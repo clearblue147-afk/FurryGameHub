@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">澄野壁紙</string>
+    <string name="wp_desc">真實公開圖源的靜態、GIF 與影片動態壁紙，支援 3D 搖晃回饋和橫直雙壁紙。</string>
+    <string name="tab_discover">發現</string>
+    <string name="tab_favorites">收藏</string>
+    <string name="tab_settings">設定</string>
+</resources>

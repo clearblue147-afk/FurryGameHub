@@ -1,0 +1,13 @@
+# 构建产物
+build/
+.gradle/
+*.apk
+*.aab
+*.hprof
+local.properties
+# 签名密钥
+keystore/
+*.jks
+*.keystore
+# IDE
+.idea/

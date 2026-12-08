@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.clearblue.zihai'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.clearblue.zihai"
+        minSdk 24
+        targetSdk 34
+        versionCode 16
+        versionName "1.5.0015"
+    }
+    signingConfigs {
+        release {
+            storeFile file("../keystore/zihai-release.jks")
+            storePassword "zh2026"
+            keyAlias "zihai"
+            keyPassword "zh2026"
+        }
+    }
+    aaptOptions { noCompress 'tsv' }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies { }

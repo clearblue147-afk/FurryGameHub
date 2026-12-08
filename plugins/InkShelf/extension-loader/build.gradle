@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.inkshelf.extension'
+    compileSdk 34
+    defaultConfig { minSdk 26 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions {
+        jvmTarget = '17'
+        freeCompilerArgs += ['-Xjvm-default=all']
+    }
+}
+
+dependencies {
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation files('libs/okhttp-5.4.0.jar')
+    implementation files('libs/okhttp-brotli-5.4.0.jar')
+    implementation files('libs/okhttp-zstd-5.4.0.jar')
+    implementation files('libs/brotli-dec-0.1.2.jar')
+    implementation 'com.squareup.okio:okio:3.17.0'
+    implementation 'org.jsoup:jsoup:1.17.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0'
+}
+
+// 宿主运行时必须提供与扩展一致的 Kotlin 2.x 标准库

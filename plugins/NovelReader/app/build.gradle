@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.clearblue.novelreader'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.clearblue.novelreader"
+        minSdk 24
+        targetSdk 34
+        versionCode 20
+        versionName "1.5.0019"
+    }
+    signingConfigs {
+        release {
+            storeFile file("../keystore/novelreader-release.jks")
+            storePassword "novel2026"
+            keyAlias "novelreader"
+            keyPassword "novel2026"
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    testOptions { unitTests.includeAndroidResources = true }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

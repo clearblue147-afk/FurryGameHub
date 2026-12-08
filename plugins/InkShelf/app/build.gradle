@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.inkshelf.reader'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.inkshelf.reader"
+        minSdk 26
+        targetSdk 34
+        versionCode 43
+        versionName "1.5.0035"
+        resConfigs "zh", "en"
+    }
+    signingConfigs {
+        release {
+            storeFile file("../keystore/inkshelf-release.jks")
+            storePassword "inkshelf2026"
+            keyAlias "inkshelf"
+            keyPassword "inkshelf2026"
+        }
+    }
+    buildFeatures { buildConfig true }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation project(':feature-about')
+    implementation project(':feature-stats')
+    implementation project(':feature-settings')
+    implementation project(':feature-detail')
+    implementation project(':feature-history')
+    implementation project(':feature-bookmarks')
+    implementation project(':feature-online')
+    implementation project(':extension-loader')
+    implementation project(':feature-extensions')
+    implementation project(':core-ui')
+    implementation project(':source-api')
+    implementation 'androidx.activity:activity:1.6.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.20'
+}

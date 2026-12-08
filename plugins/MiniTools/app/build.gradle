@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.clearblue.minitools'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.clearblue.minitools"
+        minSdk 24
+        targetSdk 34
+        versionCode 9
+        versionName "1.5.0009"
+    }
+    signingConfigs {
+        release {
+            storeFile file('../keystore/fgh-release.jks')
+            storePassword System.getenv('FGH_STORE_PASSWORD') ?: 'furryhub2026'
+            keyAlias System.getenv('FGH_KEY_ALIAS') ?: 'furrygamehub'
+            keyPassword System.getenv('FGH_KEY_PASSWORD') ?: 'furryhub2026'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}

@@ -1,0 +1,2080 @@
+{
+ "domestic": [
+  {
+   "name": "万兽社",
+   "link": "https://furrime.com/",
+   "desc": "为furry爱好者所打造，用户体量小",
+   "en": "",
+   "desc_tw": "為furry愛好者所打造，使用者體量小",
+   "desc_en": "It's made for Furry lovers. It's small."
+  },
+  {
+   "name": "兽频道",
+   "link": "https://fursuit.tv/",
+   "desc": "furry爱好者聚集地，用户体量在+20000",
+   "en": "",
+   "desc_tw": "furry愛好者聚集地，使用者體量在+20000",
+   "desc_en": "Furry lovers gather at 20000"
+  },
+  {
+   "name": "绒兽社区",
+   "link": "https://furrytv.cn/",
+   "desc": "为furry群体所打造",
+   "en": "",
+   "desc_tw": "為furry群體所打造",
+   "desc_en": "For the Furry Group"
+  },
+  {
+   "name": "绒毛墙",
+   "link": "https://i.furwall.net/",
+   "desc": "面向兽圈的图片与作品分享站点，可浏览、发布 furry 相关内容。",
+   "en": "",
+   "desc_tw": "面向獸圈的圖片與作品分享站點，可瀏覽、釋出 furry 相關內容。",
+   "desc_en": "Images and works sharing sites for the environment can be viewed and Furry related content published."
+  },
+  {
+   "name": "LetsFurry",
+   "link": "https://www.letsfurry.com/",
+   "desc": "体量很大的关于furry的一个网站，虽然有些功能出了点问题，在网站中可以看到原生APP官方暂时还没有做，那说明以后可能会有这个网站的app版本",
+   "en": "",
+   "desc_tw": "體量很大的關於furry的一個網站，雖然有些功能出了點問題，在網站中可以看到原生APP官方暫時還沒有做，那說明以後可能會有這個網站的app版本",
+   "desc_en": "A very large website on Furry, although some of its features are problematic, can be seen on the site where the original APP official has not yet done it, which means that there may be an app version of the site later."
+  },
+  {
+   "name": "FurryFans 福瑞饭",
+   "link": "https://www.furryfans.cn/",
+   "desc": "网页端的，暂时没有发现软件版的，QQ登录出现问题，建议使用邮箱或手机号登录",
+   "en": "",
+   "desc_tw": "網頁端的，暫時沒有發現軟體版的，QQ登入出現問題，建議使用郵箱或手機號登入",
+   "desc_en": "QQQ login problems have not been detected on the web page. It is recommended to log in using mailboxes or cell phone numbers."
+  },
+  {
+   "name": "furry百科",
+   "link": "https://furryfurry.cn/",
+   "desc": "furry 相关的百科类站点，整理兽圈名词与基础资料。",
+   "en": "",
+   "desc_tw": "furry 相關的百科類站點，整理獸圈名詞與基礎資料。",
+   "desc_en": "The associated encyclopaedia site, which collates the name and base of the ring."
+  },
+  {
+   "name": "FurryFandomClub – 迷兽互联",
+   "link": "https://furryfandomclub.cn/",
+   "desc": "兽迷爱好者社区，提供交流与内容分享。",
+   "en": "",
+   "desc_tw": "獸迷愛好者社群，提供交流與內容分享。",
+   "desc_en": "Veterinary fan communities provide communication and content sharing."
+  },
+  {
+   "name": "CyberFurry",
+   "link": "https://chat.wingmark.cn/",
+   "desc": "furry 主题的在线聊天与社交入口。",
+   "en": "",
+   "desc_tw": "furry 主題的線上聊天與社交入口。",
+   "desc_en": "An online chat and social portal for the Furry theme."
+  },
+  {
+   "name": "兽时社区",
+   "link": "https://www.shoutime.net/welcome",
+   "desc": "登录过于繁琐，无法查询是什么样子的，但是它的建立时间是在2022年，存在时间很长的一个网站(有软件，但是需要登录后才可下载)",
+   "en": "",
+   "desc_tw": "登入過於繁瑣，無法查詢是什麼樣子的，但是它的建立時間是在2022年，存在時間很長的一個網站(有軟體，但是需要登入後才可下載)",
+   "desc_en": "Login is too cumbersome to search for what it looks like, but it was established in 2022, with a long-lived website (software available, but only before downloading)"
+  },
+  {
+   "name": "Furry·FurLibrary毛绒绒图书馆·兽圈论坛",
+   "link": "https://furlary.com/",
+   "desc": "看网站的样子，是由于团队内出现多次分歧，导致原本计划2024年上线的网站，直到今日还需要等270天后才可上线",
+   "en": "",
+   "desc_tw": "看網站的樣子，是由於團隊內出現多次分歧，導致原本計劃2024年上線的網站，直到今日還需要等270天后才可上線",
+   "desc_en": "Seeing the site is due to a number of divisions within the team, which led to the planned site going online in 2024, which will take 270 days until today."
+  },
+  {
+   "name": "FurCraft",
+   "link": "https://furcraft.top/",
+   "desc": "furry 主题站点，收录兽圈创作与社区内容。",
+   "en": "",
+   "desc_tw": "furry 主題站點，收錄獸圈創作與社群內容。",
+   "desc_en": "The Furry theme site, which includes the creation of the ring and community content."
+  },
+  {
+   "name": "FEC·兽展历史",
+   "link": "https://www.furrycons.cn/",
+   "desc": "一个关于部分兽展记录的(不想写简介了๑˃̶͈̀Ⱉ˂̶͈́๑)",
+   "en": "",
+   "desc_tw": "一個關於部分獸展記錄的(不想寫簡介了๑˃̶͈̀Ⱉ˂̶͈́๑)",
+   "desc_en": "A part of the show record."
+  },
+  {
+   "name": "Fur-Pawᵀᴹ｜绒爪实验室",
+   "link": "https://fur-paw.com/",
+   "desc": "一个专门制作或定制关于furry或小动物主题创作品牌",
+   "en": "",
+   "desc_tw": "一個專門製作或定製關於furry或小動物主題創作品牌",
+   "desc_en": "A brand created or customized on the subject of Furry or small animals"
+  },
+  {
+   "name": "奇物志",
+   "link": "https://www.furry8.cn/",
+   "desc": "furry 主题内容站点，收录兽圈创作与资料。",
+   "en": "",
+   "desc_tw": "furry 主題內容站點，收錄獸圈創作與資料。",
+   "desc_en": "The Furry subject content site, which includes the creation of and information on the animal ring."
+  },
+  {
+   "name": "FurryStar 兽人星球",
+   "link": "https://furry1.com/",
+   "desc": "furry 主题社区站点，聚集兽人爱好者。",
+   "en": "",
+   "desc_tw": "furry 主題社群站點，聚集獸人愛好者。",
+   "desc_en": "The Furry theme community site, bringing together Orc lovers."
+  },
+  {
+   "name": "绒兽汇",
+   "link": "https://m.fluffyflow.cn/",
+   "desc": "furry 内容聚合与社区站点（移动端页面）。",
+   "en": "",
+   "desc_tw": "furry 內容聚合與社群站點（移動端頁面）。",
+   "desc_en": "Furry Content Aggregation and Community Sites (moveend page)."
+  },
+  {
+   "name": "野兽大都汇",
+   "link": "https://furryevent.com/",
+   "desc": "furry 线下活动与聚会信息站点。",
+   "en": "",
+   "desc_tw": "furry 線下活動與聚會資訊站點。",
+   "desc_en": "An information site on below-line events and gatherings."
+  },
+  {
+   "name": "云幽岛",
+   "link": "https://www.yunisland.cn/#/",
+   "desc": "furry 主题社区与交流站点。",
+   "en": "",
+   "desc_tw": "furry 主題社群與交流站點。",
+   "desc_en": "The Furry Thematic Community and Exchange Point."
+  },
+  {
+   "name": "极兽聚",
+   "link": "https://www.furrychina.com/",
+   "desc": "国内兽展与聚会信息站点。",
+   "en": "",
+   "desc_tw": "國內獸展與聚會資訊站點。",
+   "desc_en": "National Veterinary Exhibition and Gathering Information Site."
+  },
+  {
+   "name": "Steam 系列",
+   "link": "https://store.steampowered.com/franchise/furry/?l=schinese",
+   "desc": "Steam 平台的 furry 游戏专题页，可浏览相关游戏。",
+   "en": "",
+   "desc_tw": "Steam 平臺的 furry 遊戲專題頁，可瀏覽相關遊戲。",
+   "desc_en": "Steam Platform's Furry Game Theme Page, with a view to viewing the game."
+  },
+  {
+   "name": "毛哥EM",
+   "link": "https://emtech.cc/p/furry-intro/",
+   "desc": "介绍兽迷文化的科普文章页。",
+   "en": "",
+   "desc_tw": "介紹獸迷文化的科普文章頁。",
+   "desc_en": "A general page of the Veterinary Contestation."
+  },
+  {
+   "name": "FurConsCalendar",
+   "link": "https://www.furrycons.cn/en",
+   "desc": "全球兽展日程表（英文版），可查询各兽展的时间。",
+   "en": "",
+   "desc_tw": "全球獸展日程表（英文版），可查詢各獸展的時間。",
+   "desc_en": "The Global Veterinary Fair calendar (English version) provides access to Veterinary Fair time."
+  },
+  {
+   "name": "VRChat",
+   "link": "https://vrfurry.cn/",
+   "desc": "VRChat 中的 furry 社群相关站点。",
+   "en": "",
+   "desc_tw": "VRChat 中的 furry 社群相關站點。",
+   "desc_en": "VRChat's Furry Community Related Site."
+  },
+  {
+   "name": "furry - 堆糖",
+   "link": "https://m.duitang.com/album/?id=100914405",
+   "desc": "美图壁纸兴趣社区",
+   "en": "",
+   "desc_tw": "美圖桌布興趣社群",
+   "desc_en": "Community interest in membranes"
+  },
+  {
+   "name": "LetsFurry",
+   "link": "https://www.letsfurry.com/explore/videos",
+   "desc": "各种furry内容推荐",
+   "en": "",
+   "desc_tw": "各種furry內容推薦",
+   "desc_en": "Various Furry content recommendations"
+  },
+  {
+   "name": "毛绒绒图书馆",
+   "link": "https://furlary.com/",
+   "desc": "furry 创作与资料聚合站点。",
+   "en": "",
+   "desc_tw": "furry 創作與資料聚合站點。",
+   "desc_en": "furry creation and data aggregation sites."
+  },
+  {
+   "name": "Huaben Novel",
+   "link": "https://www.ihuaben.com/category/furry/",
+   "desc": "话本小说平台的 furry 分类，可阅读兽圈网络小说。",
+   "en": "",
+   "desc_tw": "話本小說平臺的 furry 分類，可閱讀獸圈網路小說。",
+   "desc_en": "The furry classification of the scripted novel platform, which reads the Veterinary Network novel."
+  },
+  {
+   "name": "绒兽志",
+   "link": "https://fursuit.cool/",
+   "desc": "furry 主题内容站点，收录兽圈资讯与创作。",
+   "en": "",
+   "desc_tw": "furry 主題內容站點，收錄獸圈資訊與創作。",
+   "desc_en": "The subject content site, which contains information and creation of the ring."
+  },
+  {
+   "name": "云湖社区",
+   "link": "https://www.yhchat.com/c/p/29423",
+   "desc": "云湖聊天社区中的 furry 频道入口。",
+   "en": "",
+   "desc_tw": "雲湖聊天社群中的 furry 頻道入口。",
+   "desc_en": "The channel portal to the cloud lake chat community."
+  },
+  {
+   "name": "花瓣网",
+   "link": "https://m.huaban.com/boards/47194997",
+   "desc": "花瓣网上的 furry 画板，收集兽圈图片素材。",
+   "en": "",
+   "desc_tw": "花瓣網上的 furry 畫板，收集獸圈圖片素材。",
+   "desc_en": "On the petals, the Furry board, collects pictures of the ring."
+  },
+  {
+   "name": "VRFurry",
+   "link": "https://vrfurry.cn/",
+   "desc": "VR 平台中的 furry 社群与活动站点。",
+   "en": "",
+   "desc_tw": "VR 平臺中的 furry 社群與活動站點。",
+   "desc_en": "The VR platform's Furry Community and Activity Site."
+  },
+  {
+   "name": "17K小说网",
+   "link": "https://www.17k.com/tags/51663/1.html",
+   "desc": "17K 小说网的 furry 标签页，可阅读兽圈题材小说。",
+   "en": "",
+   "desc_tw": "17K 小說網的 furry 標籤頁，可閱讀獸圈題材小說。",
+   "desc_en": "The Furry tab page of the 17K Network of novels, which can be used to read the veterinary novels."
+  },
+  {
+   "name": "远吠书签",
+   "link": "https://tohboe.furry.pro/chapter/?ChapterInfo=1",
+   "desc": "furry 题材网络小说的在线阅读站点。",
+   "en": "",
+   "desc_tw": "furry 題材網路小說的線上閱讀站點。",
+   "desc_en": "Online reading sites for the Furry Web novels."
+  },
+  {
+   "name": "Pixabay",
+   "link": "https://pixabay.com/zh/illustrations/search/%E5%85%BD%E4%BA%BA%20furry/",
+   "desc": "Pixabay 的兽人 / furry 插画搜索页，可下载免费素材。",
+   "en": "",
+   "desc_tw": "Pixabay 的獸人 / furry 插畫搜尋頁，可下載免費素材。",
+   "desc_en": "Pixabay's Orc / Furry illustration search page can be downloaded free of charge."
+  },
+  {
+   "name": "狼之乐园",
+   "link": "https://www.wolfbbs.net",
+   "desc": "兽圈论坛与社区站点，可交流讨论。",
+   "en": "",
+   "desc_tw": "獸圈論壇與社群站點，可交流討論。",
+   "desc_en": "Veterinary Forums and community sites can exchange discussions."
+  },
+  {
+   "name": "FurW绒兽界",
+   "link": "https://www.furw.net",
+   "desc": "furry 主题社区站点。",
+   "en": "",
+   "desc_tw": "furry 主題社群站點。",
+   "desc_en": "The Furry theme community site."
+  },
+  {
+   "name": "兽文阁",
+   "link": "",
+   "desc": "furry 题材的文字创作与阅读站点。",
+   "en": "",
+   "desc_tw": "furry 題材的文字創作與閱讀站點。",
+   "desc_en": "Writing and reading sites on the Furry topic."
+  },
+  {
+   "name": "毛兽档案",
+   "link": "https://maoshudangan.com",
+   "desc": "兽圈资料与档案类站点。",
+   "en": "",
+   "desc_tw": "獸圈資料與檔案類站點。",
+   "desc_en": "Veterinary data and archival sites."
+  },
+  {
+   "name": "兽绘集",
+   "link": "https://shouhuiji.com",
+   "desc": "兽圈插画作品集合站点，可浏览 furry 绘图。",
+   "en": "",
+   "desc_tw": "獸圈插畫作品集合站點，可瀏覽 furry 繪圖。",
+   "desc_en": "A collection site for entanglements, with access to Furry drawings."
+  },
+  {
+   "name": "毛羽工坊",
+   "link": "https://maoyugongfang.com",
+   "desc": "furry 主题创作工坊，展示兽圈手作与绘图。",
+   "en": "",
+   "desc_tw": "furry 主題創作工坊，展示獸圈手作與繪圖。",
+   "desc_en": "Furry thematic creative workshop to showcase veterinary work and mapping."
+  },
+  {
+   "name": "兽设档案馆",
+   "link": "https://shoushe.org",
+   "desc": "兽设（fursona 设定）资料归档站点。",
+   "en": "",
+   "desc_tw": "獸設（fursona 設定）資料歸檔站點。",
+   "desc_en": "Veterinary set (fursona set) data archive site."
+  },
+  {
+   "name": "茸创空间",
+   "link": "https://rongchuang.xyz",
+   "desc": "furry 创作与交流空间。",
+   "en": "",
+   "desc_tw": "furry 創作與交流空間。",
+   "desc_en": "Furry creation and communication space."
+  },
+  {
+   "name": "狐兽小站",
+   "link": "https://foxfur.site",
+   "desc": "个人向 furry 主题小站。",
+   "en": "",
+   "desc_tw": "個人向 furry 主題小站。",
+   "desc_en": "Individual to Furry Theme Substation."
+  },
+  {
+   "name": "瑞兽文创",
+   "link": "https://ruishou.wang",
+   "desc": "furry 主题文创与周边站点。",
+   "en": "",
+   "desc_tw": "furry 主題文創與周邊站點。",
+   "desc_en": "Furry theme creation and surrounding sites."
+  },
+  {
+   "name": "毛星社",
+   "link": "https://maoxingshe.com",
+   "desc": "furry 爱好者社群站点。",
+   "en": "",
+   "desc_tw": "furry 愛好者社群站點。",
+   "desc_en": "Furry lover community site."
+  },
+  {
+   "name": "兽绘方舟",
+   "link": "https://shouhuifangzhou.com",
+   "desc": "furry 绘图与作品展示站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖與作品展示站點。",
+   "desc_en": "Furry Drawings and Works Show site."
+  },
+  {
+   "name": "茸语社区",
+   "link": "https://rongyu.fun",
+   "desc": "furry 主题社区，可发帖交流。",
+   "en": "",
+   "desc_tw": "furry 主題社群，可發帖交流。",
+   "desc_en": "The Furry Thematic Community, available for post exchange."
+  },
+  {
+   "name": "灵兽阁",
+   "link": "https://lingshouge.cn",
+   "desc": "furry 主题内容站点。",
+   "en": "",
+   "desc_tw": "furry 主題內容站點。",
+   "desc_en": "The Furry theme content site."
+  },
+  {
+   "name": "兽码工坊",
+   "link": "https://shouma.xyz",
+   "desc": "面向兽圈的代码与技术创作工坊。",
+   "en": "",
+   "desc_tw": "面向獸圈的程式碼與技術創作工坊。",
+   "desc_en": "The code and technology creation workshop for the ring."
+  },
+  {
+   "name": "毛野集",
+   "link": "",
+   "desc": "furry 主题内容集合站点。",
+   "en": "",
+   "desc_tw": "furry 主題內容集合站點。",
+   "desc_en": "Furry thematic content cluster site."
+  },
+  {
+   "name": "幻兽绘",
+   "link": "https://huanshouhui.com",
+   "desc": "furry 幻想题材的绘图展示站点。",
+   "en": "",
+   "desc_tw": "furry 幻想題材的繪圖展示站點。",
+   "desc_en": "A drawing display of the furry fantasy theme."
+  },
+  {
+   "name": "绒芯工作室",
+   "link": "https://rongxin.studio",
+   "desc": "furry 主题创作工作室站点。",
+   "en": "",
+   "desc_tw": "furry 主題創作工作室站點。",
+   "desc_en": "The Furry thematic creative studio site."
+  },
+  {
+   "name": "兽图簿",
+   "link": "https://shoutu.xyz",
+   "desc": "furry 图片收录站点。",
+   "en": "",
+   "desc_tw": "furry 圖片收錄站點。",
+   "desc_en": "The Furry Photo Entry Site."
+  },
+  {
+   "name": "星茸兽社",
+   "link": "https://xingrongshe.com",
+   "desc": "furry 兽社与社群站点。",
+   "en": "",
+   "desc_tw": "furry 獸社與社群站點。",
+   "desc_en": "The Furry Veterinary Society and Community Site."
+  },
+  {
+   "name": "青兽文创",
+   "link": "https://qingshou.fun",
+   "desc": "furry 文创与周边内容站点。",
+   "en": "",
+   "desc_tw": "furry 文創與周邊內容站點。",
+   "desc_en": "We're going to have to go to the center."
+  },
+  {
+   "name": "毛迹记录",
+   "link": "https://maoji.wang",
+   "desc": "furry 创作与记录站点。",
+   "en": "",
+   "desc_tw": "furry 創作與記錄站點。",
+   "desc_en": "furry creation and recording site."
+  },
+  {
+   "name": "兽次元",
+   "link": "https://shouciyuan.cn",
+   "desc": "furry 二次元向内容站点。",
+   "en": "",
+   "desc_tw": "furry 二次元向內容站點。",
+   "desc_en": "Furry binary to content site."
+  },
+  {
+   "name": "茸页创作",
+   "link": "https://rongpage.com",
+   "desc": "furry 创作发布平台。",
+   "en": "",
+   "desc_tw": "furry 創作釋出平臺。",
+   "desc_en": "Furry creation and distribution platform."
+  },
+  {
+   "name": "羽兽工坊",
+   "link": "https://yushougfang.com",
+   "desc": "furry 主题创作工坊站点。",
+   "en": "",
+   "desc_tw": "furry 主題創作工坊站點。",
+   "desc_en": "The Furry workshop site."
+  },
+  {
+   "name": "北兽社",
+   "link": "https://beishou.xyz",
+   "desc": "furry 兽社与社群站点。",
+   "en": "",
+   "desc_tw": "furry 獸社與社群站點。",
+   "desc_en": "The Furry Veterinary Society and Community Site."
+  },
+  {
+   "name": "茸星记事",
+   "link": "https://rongxingji.com",
+   "desc": "furry 主题记事与博客站点。",
+   "en": "",
+   "desc_tw": "furry 主題記事與部落格站點。",
+   "desc_en": "This post is part of our special coverage Global Voices 2011."
+  },
+  {
+   "name": "兽稿集市",
+   "link": "https://shougaoji.com",
+   "desc": "furry 稿件与约稿的集市平台。",
+   "en": "",
+   "desc_tw": "furry 稿件與約稿的集市平臺。",
+   "desc_en": "A market platform for Furry contributions and offers."
+  },
+  {
+   "name": "毛绘小栈",
+   "link": "https://maohui.fun",
+   "desc": "furry 绘图作品小站。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品小站。",
+   "desc_en": "A small station of furry drawings."
+  },
+  {
+   "name": "灵茸绘馆",
+   "link": "https://lingrongart.com",
+   "desc": "furry 绘画作品陈列站点。",
+   "en": "",
+   "desc_tw": "furry 繪畫作品陳列站點。",
+   "desc_en": "Furry paint shows the site."
+  },
+  {
+   "name": "兽绘云",
+   "link": "https://shouhuiyun.com",
+   "desc": "furry 绘图作品的云端展示站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品的雲端展示站點。",
+   "desc_en": "A cloud-side display site for the Furry drawings."
+  },
+  {
+   "name": "茸爪纪事",
+   "link": "https://rongzhua.top",
+   "desc": "furry 主题纪事与内容站点。",
+   "en": "",
+   "desc_tw": "furry 主題紀事與內容站點。",
+   "desc_en": "The main theme and content site."
+  },
+  {
+   "name": "毛绘档案",
+   "link": "https://maohuidoc.xyz",
+   "desc": "furry 绘图作品档案站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品檔案站點。",
+   "desc_en": "A site for the archive of paintings."
+  },
+  {
+   "name": "兽设集市",
+   "link": "https://shoushe.market",
+   "desc": "兽设（fursona）交易与集市平台。",
+   "en": "",
+   "desc_tw": "獸設（fursona）交易與集市平臺。",
+   "desc_en": "Veterinary trading and market platforms."
+  },
+  {
+   "name": "羽茸绘馆",
+   "link": "https://yurongart.cn",
+   "desc": "furry 绘图作品陈列站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品陳列站點。",
+   "desc_en": "The Furry drawing displays a site."
+  },
+  {
+   "name": "毛野文社",
+   "link": "https://maoyewenshe.xyz",
+   "desc": "furry 文字创作社团站点。",
+   "en": "",
+   "desc_tw": "furry 文字創作社團站點。",
+   "desc_en": "The Furry Writing Community site."
+  },
+  {
+   "name": "兽偶图鉴",
+   "link": "https://shououtujian.com",
+   "desc": "兽偶与兽装图鉴收录站点。",
+   "en": "",
+   "desc_tw": "獸偶與獸裝圖鑑收錄站點。",
+   "desc_en": "Veterinary and animal assembly sites."
+  },
+  {
+   "name": "茸云兽社",
+   "link": "https://rongyunshe.cn",
+   "desc": "furry 兽社与社群站点。",
+   "en": "",
+   "desc_tw": "furry 獸社與社群站點。",
+   "desc_en": "The Furry Veterinary Society and Community Site."
+  },
+  {
+   "name": "爪绘档案库",
+   "link": "https://zhaohuidoc.com",
+   "desc": "furry 绘图作品档案库。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品檔案庫。",
+   "desc_en": "The Furry Paint Archive."
+  },
+  {
+   "name": "福瑞手札",
+   "link": "https://furrynote.xyz",
+   "desc": "furry 主题随笔与手札站点。",
+   "en": "",
+   "desc_tw": "furry 主題隨筆與手札站點。",
+   "desc_en": "This post is part of our special coverage Global Voices 2011."
+  },
+  {
+   "name": "毛茸兽绘馆",
+   "link": "https://maorongart.fun",
+   "desc": "furry 绘图作品陈列站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品陳列站點。",
+   "desc_en": "The Furry drawing displays a site."
+  },
+  {
+   "name": "兽圈知识库",
+   "link": "https://shoukuwiki.xyz",
+   "desc": "兽圈知识整理类 wiki 站点。",
+   "en": "",
+   "desc_tw": "獸圈知識整理類 wiki 站點。",
+   "desc_en": "Orc-knowledge sort of wiki site."
+  },
+  {
+   "name": "茸兽档案站",
+   "link": "https://rongshouarchive.cn",
+   "desc": "furry 资料归档站点。",
+   "en": "",
+   "desc_tw": "furry 資料歸檔站點。",
+   "desc_en": "Furry data archive site."
+  },
+  {
+   "name": "爪印兽文社",
+   "link": "https://zhuayinwen.xyz",
+   "desc": "furry 文字创作社团站点。",
+   "en": "",
+   "desc_tw": "furry 文字創作社團站點。",
+   "desc_en": "The Furry Writing Community site."
+  },
+  {
+   "name": "毛爪手作馆",
+   "link": "https://maozhuahand.cn",
+   "desc": "furry 手作与手工创作展示站点。",
+   "en": "",
+   "desc_tw": "furry 手作與手工創作展示站點。",
+   "desc_en": "Furry Show site for hand and hand creation."
+  },
+  {
+   "name": "星茸兽绘",
+   "link": "https://xingrongart.xyz",
+   "desc": "furry 绘图作品展示站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖作品展示站點。",
+   "desc_en": "Shows the site of the Furry drawings."
+  },
+  {
+   "name": "兽稿档案库",
+   "link": "https://shougaoarchive.com",
+   "desc": "furry 稿件归档站点。",
+   "en": "",
+   "desc_tw": "furry 稿件歸檔站點。",
+   "desc_en": "Furry manuscript archive site."
+  },
+  {
+   "name": "茸羽小说社",
+   "link": "https://rongyuwen.cn",
+   "desc": "furry 题材小说的创作与阅读站点。",
+   "en": "",
+   "desc_tw": "furry 題材小說的創作與閱讀站點。",
+   "desc_en": "This is the site of the furry novel."
+  },
+  {
+   "name": "毛茸兽聚档案",
+   "link": "https://maorongjv.xyz",
+   "desc": "furry 聚会与活动档案站点。",
+   "en": "",
+   "desc_tw": "furry 聚會與活動檔案站點。",
+   "desc_en": "Furry party and event archive site."
+  },
+  {
+   "name": "兽设灵感集",
+   "link": "https://shousheinspire.xyz",
+   "desc": "兽设（fursona）灵感与参考集合站点。",
+   "en": "",
+   "desc_tw": "獸設（fursona）靈感與參考集合站點。",
+   "desc_en": "Veterinary setting (fursona) inspiration and reference assembly sites."
+  }
+ ],
+ "foreign": [
+  {
+   "name": "外国部分",
+   "link": "",
+   "desc": "外国部分分类警示语\n第1次打开外国部分分类的时候，会弹出弹窗提示关闭后用户重启软件后再次打开外国部分会再次弹出提示(弹出提示后两秒显示关闭按钮)",
+   "en": "",
+   "desc_tw": "外國部分分類警示語\n第1次開啟外國部分分類的時候，會彈出彈窗提示關閉後使用者重啟軟體後再次開啟外國部分會再次彈出提示(彈出提示後兩秒顯示關閉按鈕)",
+   "desc_en": "Foreign Part Classification Warning\nWhen the foreign part is opened for the first time, the user re-opens the foreign part once the bullet window is closed (shows off in two seconds)"
+  },
+  {
+   "name": "第1段",
+   "link": "",
+   "desc": "提示！以下信息均来自互联网，因以下信息(外国部分链接)出现的各种问题，制作人概不负责！\n若以下链接中出现+18内容，导致的一系列行为，制作人概不负责！\n建议使用Via浏览器进行访问。若想进行互联网中大海捞针的行为，建议使用Via进行搜索，使用引擎DuckDuckGo。",
+   "en": "Warning! All information below is sourced from the internet. The creator takes no responsibility for any issues arising from the links provided (foreign links included).\nThe creator shall not be liable for any consequences if the links contain 18+ content.\nIt is recommended to use the Via Browser for access. If you wish to search for obscure content online, use Via Browser with the DuckDuckGo search engine.",
+   "desc_tw": "提示！以下資訊均來自網際網路，因以下資訊(外國部分連結)出現的各種問題，製作人概不負責！\n若以下連結中出現+18內容，導致的一系列行為，製作人概不負責！\n建議使用Via瀏覽器進行訪問。若想進行網際網路中大海撈針的行為，建議使用Via進行搜尋，使用引擎DuckDuckGo。",
+   "desc_en": "Warning! All information below is sourced from the internet. The creator takes no responsibility for any issues arising from the links provided (foreign links included).\nThe creator shall not be liable for any consequences if the links contain 18+ content.\nIt is recommended to use the Via Browser for access. If you wish to search for obscure content online, use Via Browser with the DuckDuckGo search engine."
+  },
+  {
+   "name": "第2段",
+   "link": "",
+   "desc": "部分可在国内直接访问，但还是建议使用VPN后去访问",
+   "en": "Some sites are directly accessible within mainland China, but VPN access is still recommended.",
+   "desc_tw": "部分可在國內直接訪問，但還是建議使用VPN後去訪問",
+   "desc_en": "Some sites are directly accessible within mainland China, but VPN access is still recommended."
+  },
+  {
+   "name": "第3段",
+   "link": "",
+   "desc": "推荐使用VPN软件Google Play\n下载链接：https://play.google.com/store/apps/details?id=com.ambrose.overwall\nGoFly官网:https://goflyvpn.com",
+   "en": "It is recommended to use VPN software.\nGoogle Play download link: https://play.google.com/store/apps/details?id=com.ambrose.overwall\nGoFly official website: https://goflyvpn.com",
+   "desc_tw": "推薦使用VPN軟體Google Play\n下載連結：https://play.google.com/store/apps/details?id=com.ambrose.overwall\nGoFly官網:https://goflyvpn.com",
+   "desc_en": "It is recommended to use VPN software.\nGoogle Play download link: https://play.google.com/store/apps/details?id=com.ambrose.overwall\nGoFly official website: https://goflyvpn.com"
+  },
+  {
+   "name": "翻译成英文",
+   "link": "",
+   "desc": "外国格式\n名字：\n链接：\n英语简介：\n中文简介：",
+   "en": "",
+   "desc_tw": "外國格式\n名字：\n連結：\n英語簡介：\n中文簡介：",
+   "desc_en": "Foreign Format\nName:\nLinks:\nEnglish Introduction:\nIntroduction in Chinese:"
+  },
+  {
+   "name": "Fur Affinity",
+   "link": "https://www.furaffinity.net/?home",
+   "desc": "全球最大的兽圈艺术作品与社区平台之一，可浏览、发布 furry 插画与委托作品。",
+   "en": "",
+   "desc_tw": "全球最大的獸圈藝術作品與社群平臺之一，可瀏覽、釋出 furry 插畫與委託作品。",
+   "desc_en": "One of the world ' s largest veterinary art works and community platforms is available for viewing, publishing Furry illustrations and commissioning."
+  },
+  {
+   "name": "Furry fandom",
+   "link": "https://en.wikipedia.org/wiki/Furry_fandom",
+   "desc": "维基百科「furry fandom」词条，介绍兽迷亚文化的起源与概貌。",
+   "en": "",
+   "desc_tw": "維基百科「furry fandom」詞條，介紹獸迷亞文化的起源與概貌。",
+   "desc_en": "The wikipedia \"furry fandom\" describes the origins and generalizations of animal macho culture."
+  },
+  {
+   "name": "GoFurry Navigation",
+   "link": "https://go-furry.com/en",
+   "desc": "若你不想提前开智或者换双眼睛的话，那你就不要随意打开这个链接。除了喜欢看+18的",
+   "en": "If you don’t want to have your mind blown or see things you can’t unsee, don’t open this link casually. This is for those who enjoy 18+ content only.",
+   "desc_tw": "若你不想提前開智或者換雙眼睛的話，那你就不要隨意開啟這個連結。除了喜歡看+18的",
+   "desc_en": "If you don’t want to have your mind blown or see things you can’t unsee, don’t open this link casually. This is for those who enjoy 18+ content only."
+  },
+  {
+   "name": "SoFurry",
+   "link": "https://sofurry.com/",
+   "desc": "老牌 furry 艺术与文学社区，含画廊、小说与论坛。",
+   "en": "",
+   "desc_tw": "老牌 furry 藝術與文學社群，含畫廊、小說與論壇。",
+   "desc_en": "Old Furry Arts and Literature Community, including Gallerys, Novels and Forums."
+  },
+  {
+   "name": "WildDream Art",
+   "link": "https://www.wilddream.net/",
+   "desc": "中文社区的兽人艺术创作与分享平台。",
+   "en": "",
+   "desc_tw": "中文社群的獸人藝術創作與分享平臺。",
+   "desc_en": "A platform for the creation and sharing of veterinary art in the Chinese-speaking community."
+  },
+  {
+   "name": "Kemono Cafe",
+   "link": "https://kemono.cafe/",
+   "desc": "面向兽圈的社区与内容站点。",
+   "en": "",
+   "desc_tw": "面向獸圈的社群與內容站點。",
+   "desc_en": "The site is a community and content site."
+  },
+  {
+   "name": "Furscience",
+   "link": "https://furscience.com/whats-a-furry/",
+   "desc": "以学术研究方式介绍兽迷群体的科普网站「什么是 furry」页面。",
+   "en": "",
+   "desc_tw": "以學術研究方式介紹獸迷群體的科普網站「什麼是 furry」頁面。",
+   "desc_en": "The website \"What's Furry\" is used to introduce animal fans in academic research."
+  },
+  {
+   "name": "Them",
+   "link": "https://www.them.us/story/what-is-a-furry",
+   "desc": "Them 杂志关于「什么是 furry」的科普文章。",
+   "en": "",
+   "desc_tw": "Them 雜誌關於「什麼是 furry」的科普文章。",
+   "desc_en": "Them magazine's science article on \"What's Furry.\""
+  },
+  {
+   "name": "Anthrocon",
+   "link": "https://www.anthrocon.org/what-is-furry/",
+   "desc": "全球规模最大的兽展 Anthrocon 官网的「什么是 furry」介绍页。",
+   "en": "",
+   "desc_tw": "全球規模最大的獸展 Anthrocon 官網的「什麼是 furry」介紹頁。",
+   "desc_en": "The world's largest Veterinary Fair, the Anthrocon official network's \"What's Furry\" page."
+  },
+  {
+   "name": "Furry Network",
+   "link": "https://furrynetwork.com/",
+   "desc": "furry 艺术作品与社区平台。",
+   "en": "",
+   "desc_tw": "furry 藝術作品與社群平臺。",
+   "desc_en": "Artistic works and community platforms."
+  },
+  {
+   "name": "Wikipedia",
+   "link": "https://simple.wikipedia.org/wiki/Furry",
+   "desc": "维基百科简版 furry 词条。",
+   "en": "",
+   "desc_tw": "維基百科簡版 furry 詞條。",
+   "desc_en": "Wikipedia short version Furry note."
+  },
+  {
+   "name": "Inkbunny",
+   "link": "https://inkbunny.net/",
+   "desc": "furry 艺术作品托管与社区平台。",
+   "en": "",
+   "desc_tw": "furry 藝術作品託管與社群平臺。",
+   "desc_en": "A platform for the hosting and community of works of art."
+  },
+  {
+   "name": "Psychology Today",
+   "link": "https://www.psychologytoday.com/us/blog/animals-and-us/201707/what-s-the-deal-furries",
+   "desc": "心理学媒体关于兽迷群体的科普文章。",
+   "en": "",
+   "desc_tw": "心理學媒體關於獸迷群體的科普文章。",
+   "desc_en": "Psychological media science articles on animal fans."
+  },
+  {
+   "name": "Merriam Webster",
+   "link": "https://www.merriam-webster.com/wordplay/history-of-furry-and-fursona",
+   "desc": "韦氏词典关于 furry 与 fursona 由来的科普页面。",
+   "en": "",
+   "desc_tw": "韋氏詞典關於 furry 與 fursona 由來的科普頁面。",
+   "desc_en": "Wester Dictionary on Furry and Fursona came from the science page."
+  },
+  {
+   "name": "New York Post",
+   "link": "https://nypost.com/2023/09/02/heres-what-the-furry-subculture-is-really-all-about/",
+   "desc": "《纽约邮报》介绍兽迷亚文化的报道文章。",
+   "en": "",
+   "desc_tw": "《紐約郵報》介紹獸迷亞文化的報道文章。",
+   "desc_en": "The New York Post presents an article on animal photo culture."
+  },
+  {
+   "name": "兽人游戏",
+   "link": "https://go-furry.com/site-groups/101",
+   "desc": "GoFurry 的兽人游戏与站点合集页。",
+   "en": "",
+   "desc_tw": "GoFurry 的獸人遊戲與站點合集頁。",
+   "desc_en": "GoFurry's Orc Game with Site Pages."
+  },
+  {
+   "name": "Kemono Games",
+   "link": "https://kemono.games/zh-Hans",
+   "desc": "内含有+18网站以及游戏，请谨慎观看",
+   "en": "Contains 18+ websites and games. View with caution.",
+   "desc_tw": "內含有+18網站以及遊戲，請謹慎觀看",
+   "desc_en": "Contains 18+ websites and games. View with caution."
+  },
+  {
+   "name": "CNN",
+   "link": "https://edition.cnn.com/2018/11/14/us/furries-culture/",
+   "desc": "CNN 关于兽迷文化的报道。",
+   "en": "",
+   "desc_tw": "CNN 關於獸迷文化的報道。",
+   "desc_en": "CNN's coverage of animal fascism."
+  },
+  {
+   "name": "Felld",
+   "link": "https://feeld.co/ask-feeld/how-to/what-are-furries",
+   "desc": "Feeld 平台关于「什么是 furry」的科普文章。",
+   "en": "",
+   "desc_tw": "Feeld 平臺關於「什麼是 furry」的科普文章。",
+   "desc_en": "Feeld platform's science article on \"What's Furry\""
+  },
+  {
+   "name": "Furry Refuge - Digital Furry Community",
+   "link": "https://furryrefuge.com/",
+   "desc": "furry 数字社区与交流站点。",
+   "en": "",
+   "desc_tw": "furry 數字社群與交流站點。",
+   "desc_en": "A digital community and a point of communication."
+  },
+  {
+   "name": "Merriam Webster",
+   "link": "https://www.merriam-webster.com/dictionary/furry",
+   "desc": "韦氏词典「furry」词条释义页。",
+   "en": "",
+   "desc_tw": "韋氏詞典「furry」詞條釋義頁。",
+   "desc_en": "Wester Dictionary's \"furry\" interpretation page."
+  },
+  {
+   "name": "Furtrack",
+   "link": "https://www.furtrack.com/",
+   "desc": "兽装（fursuit）照片与兽展图集分享平台。",
+   "en": "",
+   "desc_tw": "獸裝（fursuit）照片與獸展圖集分享平臺。",
+   "desc_en": "Photos of the animal show and the Veterinary Exhibition are shared platforms."
+  },
+  {
+   "name": "Rolling Stone",
+   "link": "https://www.rollingstone.com/culture/culture-pictures/midwest-furfest-furries-gallery-924437/",
+   "desc": "《滚石》杂志关于兽展 Midwest FurFest 的图片报道。",
+   "en": "",
+   "desc_tw": "《滾石》雜誌關於獸展 Midwest FurFest 的圖片報道。",
+   "desc_en": "Rolling Stone magazine's photo coverage of the Animal Fair."
+  },
+  {
+   "name": "What Are Furries",
+   "link": "https://whatarefurries.com/",
+   "desc": "介绍「什么是 furry」的科普网站。",
+   "en": "",
+   "desc_tw": "介紹「什麼是 furry」的科普網站。",
+   "desc_en": "This post is part of our special coverage “What's Furry” science website."
+  },
+  {
+   "name": "Furscience",
+   "link": "https://furscience.com/research-findings/",
+   "desc": "Furscience 的研究成果汇总页。",
+   "en": "",
+   "desc_tw": "Furscience 的研究成果彙總頁。",
+   "desc_en": "A summary of the results of the Furscience study."
+  },
+  {
+   "name": "太乱了，没找到名字",
+   "link": "https://www.littleislandfur.com/2025/what-is-a-furry/",
+   "desc": "介绍「什么是 furry」的科普文章页。",
+   "en": "",
+   "desc_tw": "介紹「什麼是 furry」的科普文章頁。",
+   "desc_en": "This post is part of our special coverage of the United Nations Development Programme (UNDP)."
+  },
+  {
+   "name": "Comic Rocket",
+   "link": "https://www.comic-rocket.com/genre/furry/",
+   "desc": "漫画导航站中的 furry 题材分类页。",
+   "en": "",
+   "desc_tw": "漫畫導航站中的 furry 題材分類頁。",
+   "desc_en": "The Furry subject classification page in the cartoon navigation station."
+  },
+  {
+   "name": "Furry Art Share",
+   "link": "https://furryartshare.com",
+   "desc": "furry 艺术作品分享站点。",
+   "en": "",
+   "desc_tw": "furry 藝術作品分享站點。",
+   "desc_en": "Furry Artwork Sharing Site."
+  },
+  {
+   "name": "FurCache",
+   "link": "https://furcache.com",
+   "desc": "furry 图片与内容缓存、展示站点。",
+   "en": "",
+   "desc_tw": "furry 圖片與內容快取、展示站點。",
+   "desc_en": "Images and content caches, display sites."
+  },
+  {
+   "name": "FurRaff",
+   "link": "https://furraff.com",
+   "desc": "furry 主题内容站点。",
+   "en": "",
+   "desc_tw": "furry 主題內容站點。",
+   "desc_en": "The Furry theme content site."
+  },
+  {
+   "name": "Fursuit Archive Project",
+   "link": "https://fursuitarchiveproject.org",
+   "desc": "兽装（fursuit）资料归档项目站点。",
+   "en": "",
+   "desc_tw": "獸裝（fursuit）資料歸檔專案站點。",
+   "desc_en": "Project site for the archiving of animal material (fursuit)."
+  },
+  {
+   "name": "Furry Writers Guild",
+   "link": "https://furrywritersguild.com",
+   "desc": "furry 写作者协会，面向兽圈文字创作者。",
+   "en": "",
+   "desc_tw": "furry 寫作者協會，面向獸圈文字創作者。",
+   "desc_en": "Association of Furry Authors, for the creators of the veterinary writings."
+  },
+  {
+   "name": "FurZap",
+   "link": "https://furzap.com",
+   "desc": "furry 主题内容站点。",
+   "en": "",
+   "desc_tw": "furry 主題內容站點。",
+   "desc_en": "The Furry theme content site."
+  },
+  {
+   "name": "AnthroArt",
+   "link": "https://anthroart.net",
+   "desc": "兽人（anthro）艺术作品展示站点。",
+   "en": "",
+   "desc_tw": "獸人（anthro）藝術作品展示站點。",
+   "desc_en": "Anthro shows the site."
+  },
+  {
+   "name": "Furry Canvas",
+   "link": "https://furrycanvas.com",
+   "desc": "furry 绘图与作品展示站点。",
+   "en": "",
+   "desc_tw": "furry 繪圖與作品展示站點。",
+   "desc_en": "Furry Drawings and Works Show site."
+  },
+  {
+   "name": "FurScrolls",
+   "link": "https://furscrolls.com",
+   "desc": "furry 主题内容与作品站点。",
+   "en": "",
+   "desc_tw": "furry 主題內容與作品站點。",
+   "desc_en": "The main topic is content and work site."
+  },
+  {
+   "name": "FurTrade",
+   "link": "https://furtrade.xyz",
+   "desc": "furry 作品交易与交换站点。",
+   "en": "",
+   "desc_tw": "furry 作品交易與交換站點。",
+   "desc_en": "Trade and exchange of works."
+  },
+  {
+   "name": "Anthro Stories",
+   "link": "https://anthrostories.com",
+   "desc": "兽人题材小说与故事站点。",
+   "en": "",
+   "desc_tw": "獸人題材小說與故事站點。",
+   "desc_en": "Orc novels and stories."
+  },
+  {
+   "name": "Furry Sketchbook",
+   "link": "https://furrysketchbook.com",
+   "desc": "furry 速写与绘图分享站点。",
+   "en": "",
+   "desc_tw": "furry 速寫與繪圖分享站點。",
+   "desc_en": "Furry Script and Map Sharing Site."
+  },
+  {
+   "name": "FurMuse",
+   "link": "https://furmuse.com",
+   "desc": "furry 创作灵感与作品站点。",
+   "en": "",
+   "desc_tw": "furry 創作靈感與作品站點。",
+   "desc_en": "Furry creation inspiration and work site."
+  },
+  {
+   "name": "Fursona Gallery",
+   "link": "https://fursonagallery.com",
+   "desc": "兽设（fursona）作品陈列站点。",
+   "en": "",
+   "desc_tw": "獸設（fursona）作品陳列站點。",
+   "desc_en": "The site shows the works of the animal."
+  },
+  {
+   "name": "Furry Comic Hub",
+   "link": "https://furrycomichub.com",
+   "desc": "furry 漫画聚合站点。",
+   "en": "",
+   "desc_tw": "furry 漫畫聚合站點。",
+   "desc_en": "Furry Comic Aggregation Site."
+  },
+  {
+   "name": "FurPalette",
+   "link": "https://furpalette.com",
+   "desc": "furry 配色与绘图工具站点。",
+   "en": "",
+   "desc_tw": "furry 配色與繪圖工具站點。",
+   "desc_en": "Furry colour and drawing tool sites."
+  },
+  {
+   "name": "Anthro Reference",
+   "link": "https://anthroreference.com",
+   "desc": "兽人绘画参考素材站点。",
+   "en": "",
+   "desc_tw": "獸人繪畫參考素材站點。",
+   "desc_en": "Orc drawing reference sites."
+  },
+  {
+   "name": "FurJournal",
+   "link": "https://furjournal.com",
+   "desc": "furry 主题日志与内容站点。",
+   "en": "",
+   "desc_tw": "furry 主題日誌與內容站點。",
+   "desc_en": "The Furry Theme Log and Content Site."
+  },
+  {
+   "name": "Furry Craft Collective",
+   "link": "https://furrycraftcollective.com",
+   "desc": "furry 手作创作者集合站点。",
+   "en": "",
+   "desc_tw": "furry 手作創作者集合站點。",
+   "desc_en": "The Furry Artistic Creator Pool site."
+  },
+  {
+   "name": "FurDoodle",
+   "link": "https://furdoodle.com",
+   "desc": "furry 涂鸦与绘图分享站点。",
+   "en": "",
+   "desc_tw": "furry 塗鴉與繪圖分享站點。",
+   "desc_en": "Furry graffiti and drawing sharing sites."
+  },
+  {
+   "name": "Fur Forge Marketplace",
+   "link": "https://furforge.comp",
+   "desc": "furry 主题商品市场站点。",
+   "en": "",
+   "desc_tw": "furry 主題商品市場站點。",
+   "desc_en": "Furry Thematic Commodity Market Site."
+  },
+  {
+   "name": "Indy Fur Con",
+   "link": "https://indyfurcon.org",
+   "desc": "美国印第安纳波利斯的兽展 Indy Fur Con 官网。",
+   "en": "",
+   "desc_tw": "美國印第安納波利斯的獸展 Indy Fur Con 官網。",
+   "desc_en": "Indy Fur Con Network of Officials."
+  },
+  {
+   "name": "Fursona Con",
+   "link": "https://fursonacon.com",
+   "desc": "以兽设为主题的兽展 Fursona Con 官网。",
+   "en": "",
+   "desc_tw": "以獸設為主題的獸展 Fursona Con 官網。",
+   "desc_en": "Fursona Con Network, a veterinary exhibition."
+  },
+  {
+   "name": "Furrstein",
+   "link": "https://www.furrstein.eu",
+   "desc": "欧洲的兽展与活动站点。",
+   "en": "",
+   "desc_tw": "歐洲的獸展與活動站點。",
+   "desc_en": "Europe’s Veterinary Exhibition and Activity Site."
+  },
+  {
+   "name": "CalFurry",
+   "link": "https://www.calfurry.ca",
+   "desc": "加拿大地区的 furry 社群与活动站点。",
+   "en": "",
+   "desc_tw": "加拿大地區的 furry 社群與活動站點。",
+   "desc_en": "In Canada, the Furry Community and Activity Site."
+  },
+  {
+   "name": "Anthro New Mexico",
+   "link": "https://anthronewmexico.com",
+   "desc": "美国新墨西哥州的兽圈聚会组织官网。",
+   "en": "",
+   "desc_tw": "美國新墨西哥州的獸圈聚會組織官網。",
+   "desc_en": "Network of Orc Gatherers, New Mexico, USA."
+  },
+  {
+   "name": "Furdance Budapest",
+   "link": "https://furdance.hu",
+   "desc": "匈牙利布达佩斯的 furry 舞会活动站点。",
+   "en": "",
+   "desc_tw": "匈牙利布達佩斯的 furry 舞會活動站點。",
+   "desc_en": "The Furry Ball site in Budapest, Hungary."
+  },
+  {
+   "name": "Anthro SoCal",
+   "link": "https://anthrosocal.org",
+   "desc": "美国南加州的兽圈社群组织官网。",
+   "en": "",
+   "desc_tw": "美國南加州的獸圈社群組織官網。",
+   "desc_en": "Orc Community Network in Southern California."
+  },
+  {
+   "name": "Furry Takeover",
+   "link": "https://furrytakeover.com",
+   "desc": "furry 主题活动与展会站点。",
+   "en": "",
+   "desc_tw": "furry 主題活動與展會站點。",
+   "desc_en": "The Furry event and exhibition site."
+  },
+  {
+   "name": "Anthro Northwest",
+   "link": "https://anthronw.com",
+   "desc": "美国西北部的兽展 Anthro Northwest 官网。",
+   "en": "",
+   "desc_tw": "美國西北部的獸展 Anthro Northwest 官網。",
+   "desc_en": "Northwest U.S. Veterinary Exhibition Anthro Northwest Network."
+  },
+  {
+   "name": "Biggest Little Fur Con",
+   "link": "https://goblfc.org",
+   "desc": "美国内华达州的兽展 Biggest Little Fur Con 官网。",
+   "en": "",
+   "desc_tw": "美國內華達州的獸展 Biggest Little Fur Con 官網。",
+   "desc_en": "Biggest Little Fur Con official network in Nevada, USA."
+  },
+  {
+   "name": "Furlingame",
+   "link": "https://furlingame.com",
+   "desc": "furry 主题活动与社区站点。",
+   "en": "",
+   "desc_tw": "furry 主題活動與社群站點。",
+   "desc_en": "The Furry thematic event and community site."
+  },
+  {
+   "name": "Furrydelphia",
+   "link": "https://furrydelphia.org",
+   "desc": "美国费城的兽展 Furrydelphia 官网。",
+   "en": "",
+   "desc_tw": "美國費城的獸展 Furrydelphia 官網。",
+   "desc_en": "Furrydelphia official network."
+  },
+  {
+   "name": "Further Confusion",
+   "link": "https://furtherconfusion.org",
+   "desc": "美国硅谷的兽展 Further Confusion 官网。",
+   "en": "",
+   "desc_tw": "美國矽谷的獸展 Further Confusion 官網。",
+   "desc_en": "Further Confusion Network."
+  },
+  {
+   "name": "Gateway Furmeet",
+   "link": "https://gatewayfurmeet.org",
+   "desc": "美国圣路易斯的 furry 聚会 Gateway Furmeet 官网。",
+   "en": "",
+   "desc_tw": "美國聖路易斯的 furry 聚會 Gateway Furmeet 官網。",
+   "desc_en": "United States of America Furry Party Gateway Furmeet Network."
+  },
+  {
+   "name": "Golden State Fur Con",
+   "link": "https://gsfurcon.org",
+   "desc": "美国加州的兽展 Golden State Fur Con 官网。",
+   "en": "",
+   "desc_tw": "美國加州的獸展 Golden State Fur Con 官網。",
+   "desc_en": "Golden State Fur Con Network."
+  },
+  {
+   "name": "New Anthrodam",
+   "link": "https://newanthrodam.com",
+   "desc": "欧洲的兽展与活动组织站点。",
+   "en": "",
+   "desc_tw": "歐洲的獸展與活動組織站點。",
+   "desc_en": "Europe's Veterinary Exhibition and Activity Organization site."
+  },
+  {
+   "name": "Palmetto Fur the Season",
+   "link": "https://palmettofurtheseason.org",
+   "desc": "美国南卡罗来纳州的兽展 Palmetto Fur the Season 官网。",
+   "en": "",
+   "desc_tw": "美國南卡羅來納州的獸展 Palmetto Fur the Season 官網。",
+   "desc_en": "Palmetto Fur the Season official network."
+  },
+  {
+   "name": "Furry Times",
+   "link": "https://furrytimes.net",
+   "desc": "furry 资讯与新闻站点。",
+   "en": "",
+   "desc_tw": "furry 資訊與新聞站點。",
+   "desc_en": "I'm sorry."
+  },
+  {
+   "name": "Furry Guides",
+   "link": "https://furryguides.com",
+   "desc": "furry 入门与指南站点。",
+   "en": "",
+   "desc_tw": "furry 入門與指南站點。",
+   "desc_en": "The Furry Introduction and Guide Site."
+  },
+  {
+   "name": "Fur-Eh!",
+   "link": "https://www.fureh.ca",
+   "desc": "加拿大艾伯塔省的兽展 Fur-Eh! 官网。",
+   "en": "",
+   "desc_tw": "加拿大艾伯塔省的獸展 Fur-Eh! 官網。",
+   "desc_en": "Fur-Eh!"
+  },
+  {
+   "name": "Furway",
+   "link": "https://www.furway.no",
+   "desc": "挪威的 furry 社群与活动站点。",
+   "en": "",
+   "desc_tw": "挪威的 furry 社群與活動站點。",
+   "desc_en": "Norway's Furry Community and Activity Site."
+  },
+  {
+   "name": "Camp Paw",
+   "link": "https://camppaw.org",
+   "desc": "furry 主题露营与聚会活动站点。",
+   "en": "",
+   "desc_tw": "furry 主題露營與聚會活動站點。",
+   "desc_en": "{\\cHFFFFFF}{\\cH00FFFF}{\\cH00FFFF} Furry theme camping and partying sites."
+  },
+  {
+   "name": "Purple Clouds",
+   "link": "https://purple-clouds.de",
+   "desc": "德国的 furry 社群与论坛站点。",
+   "en": "",
+   "desc_tw": "德國的 furry 社群與論壇站點。",
+   "desc_en": "Germany’s Furry Community and Forum Site."
+  },
+  {
+   "name": "Eufuria",
+   "link": "https://eufuria.org",
+   "desc": "欧洲的 furry 活动与展会站点。",
+   "en": "",
+   "desc_tw": "歐洲的 furry 活動與展會站點。",
+   "desc_en": "Europe’s Furry Events and Exhibition Site."
+  },
+  {
+   "name": "Aurawra",
+   "link": "https://aurawra.org",
+   "desc": "澳大利亚的 furry 社群与展会站点。",
+   "en": "",
+   "desc_tw": "澳大利亞的 furry 社群與展會站點。",
+   "desc_en": "Australia's Furry Community and Exhibition Site."
+  },
+  {
+   "name": "IWAG",
+   "link": "https://iwag.furries.id/en/",
+   "desc": "印度尼西亚的 furry 社群站点。",
+   "en": "",
+   "desc_tw": "印度尼西亞的 furry 社群站點。",
+   "desc_en": "Indonesia's Furry Community Site."
+  },
+  {
+   "name": "CabinCon",
+   "link": "https://cabincon.wixsite.com/home",
+   "desc": "furry 主题线下聚会 CabinCon 官网。",
+   "en": "",
+   "desc_tw": "furry 主題線下聚會 CabinCon 官網。",
+   "desc_en": "Furry below the theme line for the CabinCon official network."
+  },
+  {
+   "name": "Alpha Dogs Fursuits",
+   "link": "https://alphadogs.dk",
+   "desc": "丹麦的兽装（fursuit）制作工作室。",
+   "en": "",
+   "desc_tw": "丹麥的獸裝（fursuit）製作工作室。",
+   "desc_en": "The veterinary dress production studio in Denmark."
+  },
+  {
+   "name": "Twinky Arts",
+   "link": "https://twinkyarts.net",
+   "desc": "兽装与 furry 艺术作品制作站点。",
+   "en": "",
+   "desc_tw": "獸裝與 furry 藝術作品製作站點。",
+   "desc_en": "Animal costumes and Furry art production sites."
+  },
+  {
+   "name": "WhatsUpHotDog Fursuits",
+   "link": "https://wuhdfursuits.com",
+   "desc": "兽装制作工作室站点。",
+   "en": "",
+   "desc_tw": "獸裝製作工作室站點。",
+   "desc_en": "Veterinary assembly studio site."
+  },
+  {
+   "name": "Astralfetch",
+   "link": "https://astralfetch.com",
+   "desc": "兽装制作工作室站点。",
+   "en": "",
+   "desc_tw": "獸裝製作工作室站點。",
+   "desc_en": "Veterinary assembly studio site."
+  },
+  {
+   "name": "BeastSoul",
+   "link": "https://beastsoul.carrd.co",
+   "desc": "兽装与 furry 创作站点。",
+   "en": "",
+   "desc_tw": "獸裝與 furry 創作站點。",
+   "desc_en": "Veterinary costumes and Furry creation sites."
+  },
+  {
+   "name": "FursuitMaterials",
+   "link": "https://fursuitmaterials.com",
+   "desc": "兽装制作材料供应站点。",
+   "en": "",
+   "desc_tw": "獸裝製作材料供應站點。",
+   "desc_en": "Veterinary assembly material supply site."
+  },
+  {
+   "name": "Dream Vision Creations",
+   "link": "https://dreamvision-creations.myshopify.com",
+   "desc": "兽装制作工作室的在线商店。",
+   "en": "",
+   "desc_tw": "獸裝製作工作室的線上商店。",
+   "desc_en": "Online shop in the veterinary assembly studio."
+  },
+  {
+   "name": "FabricLA",
+   "link": "https://fabricla.com",
+   "desc": "兽装与玩偶用毛绒面料供应商。",
+   "en": "",
+   "desc_tw": "獸裝與玩偶用毛絨面料供應商。",
+   "desc_en": "Veterinary clothing and dolls use as a flair supply."
+  },
+  {
+   "name": "Kally.Co Fursuits",
+   "link": "https://kallyco-fursuits.square.site",
+   "desc": "兽装制作工作室的门店站点。",
+   "en": "",
+   "desc_tw": "獸裝製作工作室的門店站點。",
+   "desc_en": "At the door of the veterinary assembly studio."
+  },
+  {
+   "name": "Pawstar",
+   "link": "https://pawstar.com",
+   "desc": "furry 主题服饰与周边商店。",
+   "en": "",
+   "desc_tw": "furry 主題服飾與周邊商店。",
+   "desc_en": "Furry theme dress and the surrounding store."
+  },
+  {
+   "name": "Vaporwag Studios",
+   "link": "https://vaporwagstudios.com",
+   "desc": "兽装与 furry 创作工作室。",
+   "en": "",
+   "desc_tw": "獸裝與 furry 創作工作室。",
+   "desc_en": "Veterinary suit with Furry Creative Studio."
+  },
+  {
+   "name": "Sunny Dayz Fursuits",
+   "link": "https://sunnydayzfursuits.com",
+   "desc": "兽装制作工作室站点。",
+   "en": "",
+   "desc_tw": "獸裝製作工作室站點。",
+   "desc_en": "Veterinary assembly studio site."
+  },
+  {
+   "name": "Vintage Fursuits Archive",
+   "link": "https://vintagefursuits.neocities.com",
+   "desc": "早期兽装的历史档案站点。",
+   "en": "",
+   "desc_tw": "早期獸裝的歷史檔案站點。",
+   "desc_en": "Site of the historical archives of early veterinary kits."
+  },
+  {
+   "name": "Nate DaLion",
+   "link": "https://natedafurry.com",
+   "desc": "furry 创作者个人站点。",
+   "en": "",
+   "desc_tw": "furry 創作者個人站點。",
+   "desc_en": "The Furry creator's personal site."
+  },
+  {
+   "name": "Valyce Negative",
+   "link": "https://www.valycenegative.it",
+   "desc": "意大利的 furry 创作者个人站点。",
+   "en": "",
+   "desc_tw": "義大利的 furry 創作者個人站點。",
+   "desc_en": "Italy’s Furry Creator’s Personal Site."
+  },
+  {
+   "name": "Panda Jenn Productions",
+   "link": "https://pandajenn.carrd.co",
+   "desc": "furry 手作与兽装创作个人站点。",
+   "en": "",
+   "desc_tw": "furry 手作與獸裝創作個人站點。",
+   "desc_en": "Furry handwork and animal costume to create a personal site."
+  },
+  {
+   "name": "Flam's Dogpixels",
+   "link": "https://flam.dogpixels.net",
+   "desc": "furry 创作者个人主页。",
+   "en": "",
+   "desc_tw": "furry 創作者個人主頁。",
+   "desc_en": "The Furry creator's home page."
+  },
+  {
+   "name": "Waya's Web Hole",
+   "link": "https://waya.neocities.org",
+   "desc": "furry 创作者个人主页。",
+   "en": "",
+   "desc_tw": "furry 創作者個人主頁。",
+   "desc_en": "The Furry creator's home page."
+  },
+  {
+   "name": "S-Config",
+   "link": "https://www.s-config.com",
+   "desc": "兽装与玩偶相关的配置、资料站点。",
+   "en": "",
+   "desc_tw": "獸裝與玩偶相關的配置、資料站點。",
+   "desc_en": "(c) The configuration, data site of the animal assembly associated with the doll."
+  },
+  {
+   "name": "Danbooru",
+   "link": "https://danbooru.donmai.us",
+   "desc": "大型图片素材库站点，可检索 furry 相关插画。",
+   "en": "",
+   "desc_tw": "大型圖片素材庫站點，可檢索 furry 相關插畫。",
+   "desc_en": "Large photo material library site, searchable for Furry related illustrations."
+  },
+  {
+   "name": "Gelbooru",
+   "link": "https://gelbooru.com",
+   "desc": "图片素材库站点，可检索 furry 相关插画。",
+   "en": "",
+   "desc_tw": "圖片素材庫站點，可檢索 furry 相關插畫。",
+   "desc_en": "Photo library site, searchable for Furry related illustrations."
+  },
+  {
+   "name": "Zoo Booru",
+   "link": "https://zoo.booru.org",
+   "desc": "furry 主题图片素材库站点。",
+   "en": "",
+   "desc_tw": "furry 主題圖片素材庫站點。",
+   "desc_en": "Furry thematic photo library site."
+  },
+  {
+   "name": "FlyingDogIsland Kemono",
+   "link": "https://flyingdogis.land",
+   "desc": "兽人（kemono）题材图片分享站点。",
+   "en": "",
+   "desc_tw": "獸人（kemono）題材圖片分享站點。",
+   "desc_en": "Image sharing site on the theme of the Orc."
+  },
+  {
+   "name": "Capybarachan Kemono",
+   "link": "https://capybarachan.org",
+   "desc": "兽人（kemono）题材图片分享站点。",
+   "en": "",
+   "desc_tw": "獸人（kemono）題材圖片分享站點。",
+   "desc_en": "Image sharing site on the theme of the Orc."
+  },
+  {
+   "name": "9ch Furry板块",
+   "link": "https://www.9ch.net/fur/index.html",
+   "desc": "9ch 论坛的 furry 板块。",
+   "en": "",
+   "desc_tw": "9ch 論壇的 furry 板塊。",
+   "desc_en": "9ch Forum Furry Board."
+  },
+  {
+   "name": "Yiff.me",
+   "link": "https://yiff.me",
+   "desc": "furry 图片搜索与聚合站点（含成人内容）。",
+   "en": "",
+   "desc_tw": "furry 圖片搜尋與聚合站點（含成人內容）。",
+   "desc_en": "Furry Photo Search and Cohesion Site (with adult content)."
+  },
+  {
+   "name": "FurPlanet",
+   "link": "https://furplanet.com",
+   "desc": "furry 题材书籍的出版与销售站点。",
+   "en": "",
+   "desc_tw": "furry 題材書籍的出版與銷售站點。",
+   "desc_en": "The publication and sale of furry books."
+  },
+  {
+   "name": "FurryTalez",
+   "link": "https://furrytalez.com",
+   "desc": "furry 故事与内容站点。",
+   "en": "",
+   "desc_tw": "furry 故事與內容站點。",
+   "desc_en": "The Furry story and content site."
+  },
+  {
+   "name": "FurryAndTheBeast",
+   "link": "https://furryandthebeast.com",
+   "desc": "furry 题材漫画与故事站点。",
+   "en": "",
+   "desc_tw": "furry 題材漫畫與故事站點。",
+   "desc_en": "It's a story and a story."
+  },
+  {
+   "name": "Fursonafy",
+   "link": "https://fursonafy.com",
+   "desc": "兽设（fursona）相关创作站点。",
+   "en": "",
+   "desc_tw": "獸設（fursona）相關創作站點。",
+   "desc_en": "(d) The creation of a site for animal creation."
+  },
+  {
+   "name": "ConFuzzled",
+   "link": "https://confuzzled.org",
+   "desc": "英国的大型兽展 ConFuzzled 官网。",
+   "en": "",
+   "desc_tw": "英國的大型獸展 ConFuzzled 官網。",
+   "desc_en": "The British Large Veterinary Fair ConFuzzled Network."
+  },
+  {
+   "name": "Megaplex",
+   "link": "https://megaplex.org",
+   "desc": "美国佛罗里达州的兽展 Megaplex 官网。",
+   "en": "",
+   "desc_tw": "美國佛羅里達州的獸展 Megaplex 官網。",
+   "desc_en": "Megaplex official network, Veterinary Fair, Florida, United States."
+  },
+  {
+   "name": "Texas Furry Fiesta",
+   "link": "https://texasfurryfiesta.org",
+   "desc": "美国德克萨斯州的兽展 Texas Furry Fiesta 官网。",
+   "en": "",
+   "desc_tw": "美國德克薩斯州的獸展 Texas Furry Fiesta 官網。",
+   "desc_en": "Texas Furry Fiesta Network of Officials."
+  },
+  {
+   "name": "Furlandia",
+   "link": "https://furlandia.org",
+   "desc": "美国俄勒冈州的兽展 Furlandia 官网。",
+   "en": "",
+   "desc_tw": "美國俄勒岡州的獸展 Furlandia 官網。",
+   "desc_en": "Veterinary Fair, Oregon, USA"
+  },
+  {
+   "name": "Furry Migration",
+   "link": "https://furrymigration.org",
+   "desc": "美国明尼苏达州的兽展 Furry Migration 官网。",
+   "en": "",
+   "desc_tw": "美國明尼蘇達州的獸展 Furry Migration 官網。",
+   "desc_en": "Furry Migration Network, Minnesota, USA."
+  },
+  {
+   "name": "Denfur",
+   "link": "https://denfur.org",
+   "desc": "美国科罗拉多州的兽展 Denfur 官网。",
+   "en": "",
+   "desc_tw": "美國科羅拉多州的獸展 Denfur 官網。",
+   "desc_en": "United States Veterinary Fair, Denfur Network."
+  },
+  {
+   "name": "Furnal Equinox",
+   "link": "https://furnalequinox.com",
+   "desc": "加拿大多伦多的兽展 Furnal Equinox 官网。",
+   "en": "",
+   "desc_tw": "加拿大多倫多的獸展 Furnal Equinox 官網。",
+   "desc_en": "Furnal Equinox official network."
+  },
+  {
+   "name": "Anthro Weekend Utah",
+   "link": "https://anthroweekendutah.org",
+   "desc": "美国犹他州的兽展 Anthro Weekend Utah 官网。",
+   "en": "",
+   "desc_tw": "美國猶他州的獸展 Anthro Weekend Utah 官網。",
+   "desc_en": "Anthro Weekend Utah Network of Officials."
+  },
+  {
+   "name": "Furcationland",
+   "link": "https://furcationland.org",
+   "desc": "美国缅因州的兽展 Furcationland 官网。",
+   "en": "",
+   "desc_tw": "美國緬因州的獸展 Furcationland 官網。",
+   "desc_en": "United States Veterinary Fair Furcationland Network."
+  },
+  {
+   "name": "JMoF日本兽展",
+   "link": "https://jmof.jp",
+   "desc": "日本兽展 JMoF（Japan Meeting of Furries）官网。",
+   "en": "",
+   "desc_tw": "日本獸展 JMoF（Japan Meeting of Furries）官網。",
+   "desc_en": "Japan Veterinary Fair JMoF (Japan Meeting of Furries)"
+  },
+  {
+   "name": "TransFur",
+   "link": "https://transfur.jp",
+   "desc": "日本兽展 TRANSFUR 官网。",
+   "en": "",
+   "desc_tw": "日本獸展 TRANSFUR 官網。",
+   "desc_en": "Japan Veterinary Fair TRANSFUR Network of Officials."
+  },
+  {
+   "name": "BerliCon",
+   "link": "https://berlicon.org",
+   "desc": "德国柏林的兽展 BerliCon 官网。",
+   "en": "",
+   "desc_tw": "德國柏林的獸展 BerliCon 官網。",
+   "desc_en": "BelliCon Network of Officials."
+  },
+  {
+   "name": "Anthrocon",
+   "link": "https://www.anthrocon.org/what-is-furry/",
+   "desc": "全球规模最大的兽展 Anthrocon 官网。",
+   "en": "",
+   "desc_tw": "全球規模最大的獸展 Anthrocon 官網。",
+   "desc_en": "The world's largest veterinary exhibition, Anthrocon Network."
+  },
+  {
+   "name": "WikiFur",
+   "link": "https://zh.wikifur.com/wiki/%E5%85%BD%E8%BF%B7%E5%9C%88",
+   "desc": "中文虚拟社区 WikiFur 的「兽迷圈」词条。",
+   "en": "",
+   "desc_tw": "中文虛擬社群 WikiFur 的「獸迷圈」詞條。",
+   "desc_en": "The Chinese virtual community WikiFur's \"Foot Loop\" note."
+  },
+  {
+   "name": "wikiHow",
+   "link": "https://www.wikihow.com/Be-a-Furry",
+   "desc": "wikiHow「如何成为一名 furry」的入门指南。",
+   "en": "",
+   "desc_tw": "wikiHow「如何成為一名 furry」的入門指南。",
+   "desc_en": "WikiHow's \"how to become a Furry\" introductory guide."
+  },
+  {
+   "name": "Back March",
+   "link": "https://chatfurry.com/",
+   "desc": "furry 聊天与交友站点。",
+   "en": "",
+   "desc_tw": "furry 聊天與交友站點。",
+   "desc_en": "Furry chatting with friends."
+  },
+  {
+   "name": "English meaning",
+   "link": "https://ruixewolf.github.io/FurryFandomWeb/",
+   "desc": "介绍 furry 与 Furry Fandom 含义的英文站点。",
+   "en": "",
+   "desc_tw": "介紹 furry 與 Furry Fandom 含義的英文站點。",
+   "desc_en": "An English site that introduces the meaning of Furry and Furry Fandom."
+  },
+  {
+   "name": "Ferzu",
+   "link": "https://www.ferzu.com/",
+   "desc": "furry 社交与交友平台。",
+   "en": "",
+   "desc_tw": "furry 社交與交友平臺。",
+   "desc_en": "A social and friendship platform."
+  },
+  {
+   "name": "Barq",
+   "link": "https://barq.app/",
+   "desc": "furry 社交交友应用 Barq。",
+   "en": "",
+   "desc_tw": "furry 社交交友應用 Barq。",
+   "desc_en": "Furry social dating application Barq."
+  },
+  {
+   "name": "The Straits Times",
+   "link": "https://www.straitstimes.com/life/a-furry-cure-for-loneliness-its-like-socialising-on-easy-mode",
+   "desc": "《海峡时报》关于兽迷社群的报道。",
+   "en": "",
+   "desc_tw": "《海峽時報》關於獸迷社群的報道。",
+   "desc_en": "The Times of the Straits reported on the Veterinary Famous Community."
+  },
+  {
+   "name": "Fandom",
+   "link": "https://aesthetics.fandom.com/wiki/Furry",
+   "desc": "Fandom 维基上的 furry 词条。",
+   "en": "",
+   "desc_tw": "Fandom 維基上的 furry 詞條。",
+   "desc_en": "Fandom wiki on the Furry note."
+  },
+  {
+   "name": "Furry Nation",
+   "link": "https://www.furrynation.com/",
+   "desc": "furry 社群与内容站点。",
+   "en": "",
+   "desc_tw": "furry 社群與內容站點。",
+   "desc_en": "This post is part of our special coverage Global Voices 2011."
+  },
+  {
+   "name": "Fursuit",
+   "link": "https://www.furtrack.com/",
+   "desc": "兽装（fursuit）照片与图集分享站点。",
+   "en": "",
+   "desc_tw": "獸裝（fursuit）照片與圖集分享站點。",
+   "desc_en": "Photo and image sharing site of the animal."
+  },
+  {
+   "name": "Furry Weekend Atlanta",
+   "link": "https://furryweekend.com/",
+   "desc": "美国亚特兰大的大型兽展 Furry Weekend Atlanta 官网。",
+   "en": "",
+   "desc_tw": "美國亞特蘭大的大型獸展 Furry Weekend Atlanta 官網。",
+   "desc_en": "Furry Weekend Atlanta, a major animal show in Atlanta, USA."
+  },
+  {
+   "name": "寻星知识库",
+   "link": "https://www.seekstar.org/%E7%A6%8F%E7%91%9E",
+   "desc": "中文知识库「寻星」的福瑞（furry）条目。",
+   "en": "",
+   "desc_tw": "中文知識庫「尋星」的福瑞（furry）條目。",
+   "desc_en": "The Chinese knowledge base's Furry entry."
+  },
+  {
+   "name": "Ultimate",
+   "link": "https://myfurryrefsheet.com/what-is-a-furry-person-a-friendly-guide-to-the-furry-fandom/",
+   "desc": "关于「什么是 furry」的入门指南文章。",
+   "en": "",
+   "desc_tw": "關於「什麼是 furry」的入門指南文章。",
+   "desc_en": "An introductory guide post on \"What's Furry.\""
+  },
+  {
+   "name": "VICE",
+   "link": "https://www.vice.com/en/article/furries-tell-us-how-they-figured-out-they-were-furries/",
+   "desc": "VICE 关于兽迷群体的报道文章。",
+   "en": "",
+   "desc_tw": "VICE 關於獸迷群體的報道文章。",
+   "desc_en": "Vice, an article on the animal fan group."
+  },
+  {
+   "name": "Vocabulary",
+   "link": "https://www.vocabulary.com/dictionary/furry",
+   "desc": "Vocabulary.com 的「furry」词条释义。",
+   "en": "",
+   "desc_tw": "Vocabulary.com 的「furry」詞條釋義。",
+   "desc_en": "The word \"furry\" is used in Vocabulary.com."
+  },
+  {
+   "name": "Dazed",
+   "link": "https://www.dazeddigital.com/life-culture/article/61393/1/how-furries-misunderstood-fandom-in-the-uk-tim-stoddard-furtannia",
+   "desc": "Dazed 关于英国兽迷群体的报道。",
+   "en": "",
+   "desc_tw": "Dazed 關於英國獸迷群體的報道。",
+   "desc_en": "Dazed reports about the British Veterinarians."
+  },
+  {
+   "name": "furality",
+   "link": "https://furality.org/",
+   "desc": "VRChat 平台上的兽展 Furality 官网。",
+   "en": "",
+   "desc_tw": "VRChat 平臺上的獸展 Furality 官網。",
+   "desc_en": "VRChat Veterinary Exhibition Furality Network."
+  },
+  {
+   "name": "welqum",
+   "link": "https://www.welqum.com/comics/Night%20on%20the%20Yacht",
+   "desc": "若你不想提前开智或者换双眼睛的话，那你就不要随意打开这个链接。除了喜欢看+18的",
+   "en": "If you don’t want to have your mind blown or see things you can’t unsee, don’t open this link casually. This is for those who enjoy 18+ content only.",
+   "desc_tw": "若你不想提前開智或者換雙眼睛的話，那你就不要隨意開啟這個連結。除了喜歡看+18的",
+   "desc_en": "If you don’t want to have your mind blown or see things you can’t unsee, don’t open this link casually. This is for those who enjoy 18+ content only."
+  },
+  {
+   "name": "Furbooru",
+   "link": "",
+   "desc": "furry 主题图片素材库站点（Booru 类）。",
+   "en": "",
+   "desc_tw": "furry 主題圖片素材庫站點（Booru 類）。",
+   "desc_en": "The Furry thematic photo library site (Booru category)."
+  },
+  {
+   "name": "foxxfire",
+   "link": "https://www.foxxfire.com/gallery",
+   "desc": "若你不想提前开智或者换双眼睛的话，那你就不要随意打开这个链接。除了喜欢看+18的",
+   "en": "If you don’t want to have your mind blown or see things you can’t unsee, don’t open this link casually. This is for those who enjoy 18+ content only.",
+   "desc_tw": "若你不想提前開智或者換雙眼睛的話，那你就不要隨意開啟這個連結。除了喜歡看+18的",
+   "desc_en": "If you don’t want to have your mind blown or see things you can’t unsee, don’t open this link casually. This is for those who enjoy 18+ content only."
+  },
+  {
+   "name": "Current Openings",
+   "link": "https://apply.workable.com/furrynetwork/",
+   "desc": "Furry Network 的招聘页面。",
+   "en": "",
+   "desc_tw": "Furry Network 的招聘頁面。",
+   "desc_en": "Furry Network's recruitment page."
+  },
+  {
+   "name": "Furtail Comics",
+   "link": "https://m.furtailcomics.com/",
+   "desc": "兽圈向的漫画站点 Furtail Comics。",
+   "en": "",
+   "desc_tw": "獸圈向的漫畫站點 Furtail Comics。",
+   "desc_en": "Furtail Comics."
+  },
+  {
+   "name": "果糖含量 - VRoid Hub",
+   "link": "https://hub.vroid.com/en/users/9010664",
+   "desc": "VRoid Hub 上的「果糖含量」创作者主页，含 3D 虚拟形象作品。",
+   "en": "",
+   "desc_tw": "VRoid Hub 上的「果糖含量」創作者主頁，含 3D 虛擬形象作品。",
+   "desc_en": "The homepage of the creators of the “grubber content” on VRoid Hub contains 3D virtual images."
+  },
+  {
+   "name": "Furry Games Index",
+   "link": "https://furrygames.top/zh-cn/",
+   "desc": "FGI 兽人游戏索引：收集、分类、标签 Furry / Kemono 游戏，并提供第三方本地化资源链接。",
+   "en": "FGI — Furry Games Index: a community index of furry and kemono games with tags, categories and third-party localization links.",
+   "desc_tw": "FGI 獸人遊戲索引：收集、分類、標籤 Furry / Kemono 遊戲，並提供第三方本地化資源連結。",
+   "desc_en": "FGI — Furry Games Index: a community index of furry and kemono games with tags, categories and third-party localization links."
+  },
+  {
+   "name": "Game Jolt — Newest Furry Games",
+   "link": "https://gamejolt.com/games/new/tag-furry",
+   "desc": "Game Jolt 的 Furry 标签新作页，聚合免费/付费的独立 Furry 游戏和试玩。",
+   "en": "Game Jolt newest furry-tagged games: free and paid indie furry games and demos.",
+   "desc_tw": "Game Jolt 的 Furry 標籤新作頁，聚合免費/付費的獨立 Furry 遊戲和試玩。",
+   "desc_en": "Game Jolt newest furry-tagged games: free and paid indie furry games and demos."
+  },
+  {
+   "name": "Game Jolt — Hot Furry Games",
+   "link": "https://gamejolt.com/games/hot/tag-furry",
+   "desc": "Game Jolt 的 Furry 标签热门页，按热度浏览独立游戏。",
+   "en": "Game Jolt hot furry-tagged games, browsable by popularity.",
+   "desc_tw": "Game Jolt 的 Furry 標籤熱門頁，按熱度瀏覽獨立遊戲。",
+   "desc_en": "Game Jolt hot furry-tagged games, browsable by popularity."
+  },
+  {
+   "name": "itch.io — Furry Tag",
+   "link": "https://itch.io/games/tag-furry",
+   "desc": "itch.io 的 Furry 标签页，聚合视觉小说、RPG、冒险和实验性独立游戏。",
+   "en": "itch.io furry tag: visual novels, RPGs, adventures and experimental indie games.",
+   "desc_tw": "itch.io 的 Furry 標籤頁，聚合視覺小說、RPG、冒險和實驗性獨立遊戲。",
+   "desc_en": "itch.io furry tag: visual novels, RPGs, adventures and experimental indie games."
+  },
+  {
+   "name": "Steam — Furry Search",
+   "link": "https://store.steampowered.com/search/?term=furry",
+   "desc": "Steam 商店按 “furry” 关键词搜索，可按价格、类型、平台和评价筛选。",
+   "en": "Steam store search for “furry”, filterable by price, genre, platform and reviews.",
+   "desc_tw": "Steam 商店按 “furry” 關鍵詞搜尋，可按價格、型別、平臺和評價篩選。",
+   "desc_en": "Steam store search for “furry”, filterable by price, genre, platform and reviews."
+  },
+  {
+   "name": "TapTap — Furry Search",
+   "link": "https://www.taptap.io/search?q=furry",
+   "desc": "TapTap 的 Furry 关键词搜索，可找 Android/iOS 游戏、测试和社区评价。",
+   "en": "TapTap search for furry: Android/iOS games, tests and community reviews.",
+   "desc_tw": "TapTap 的 Furry 關鍵詞搜尋，可找 Android/iOS 遊戲、測試和社群評價。",
+   "desc_en": "TapTap search for furry: Android/iOS games, tests and community reviews."
+  },
+  {
+   "name": "QooApp — Furry Search",
+   "link": "https://www.qoo-app.com/en/search?q=furry",
+   "desc": "QooApp 的 Furry 关键词搜索，覆盖日韩、国际服手游和 APK。",
+   "en": "QooApp search for furry, covering Japanese, Korean and global mobile games and APKs.",
+   "desc_tw": "QooApp 的 Furry 關鍵詞搜尋，覆蓋日韓、國際服手遊和 APK。",
+   "desc_en": "QooApp search for furry, covering Japanese, Korean and global mobile games and APKs."
+  },
+  {
+   "name": "APKPure — Furry Search",
+   "link": "https://apkpure.com/search?q=furry",
+   "desc": "APKPure 的 Furry 关键词搜索，提供 Android APK/XAPK 商店页。",
+   "en": "APKPure search for furry Android APK/XAPK listings.",
+   "desc_tw": "APKPure 的 Furry 關鍵詞搜尋，提供 Android APK/XAPK 商店頁。",
+   "desc_en": "APKPure search for furry Android APK/XAPK listings."
+  },
+  {
+   "name": "Google Play — Furry Search",
+   "link": "https://play.google.com/store/search?q=furry&c=apps",
+   "desc": "Google Play 应用与游戏搜索，含 Furry 社交、恋爱、休闲和生存类应用。",
+   "en": "Google Play apps and games search for furry: social, dating, casual and survival titles.",
+   "desc_tw": "Google Play 應用與遊戲搜尋，含 Furry 社交、戀愛、休閒和生存類應用。",
+   "desc_en": "Google Play apps and games search for furry: social, dating, casual and survival titles."
+  },
+  {
+   "name": "App Store — Furry Search",
+   "link": "https://apps.apple.com/us/search?term=furry",
+   "desc": "Apple App Store 的 Furry 关键词搜索，覆盖 iPhone、iPad 和 Apple TV 应用。",
+   "en": "Apple App Store search for furry across iPhone, iPad and Apple TV apps.",
+   "desc_tw": "Apple App Store 的 Furry 關鍵詞搜尋，覆蓋 iPhone、iPad 和 Apple TV 應用。",
+   "desc_en": "Apple App Store search for furry across iPhone, iPad and Apple TV apps."
+  },
+  {
+   "name": "Microsoft Store — Furry Search",
+   "link": "https://apps.microsoft.com/search?query=furry",
+   "desc": "Microsoft Store 的 Furry 关键词搜索，覆盖 Windows 应用和游戏。",
+   "en": "Microsoft Store search for furry Windows apps and games.",
+   "desc_tw": "Microsoft Store 的 Furry 關鍵詞搜尋，覆蓋 Windows 應用和遊戲。",
+   "desc_en": "Microsoft Store search for furry Windows apps and games."
+  },
+  {
+   "name": "Epic Games Store — Furry Search",
+   "link": "https://store.epicgames.com/en-US/browse?q=furry&sortBy=relevancy",
+   "desc": "Epic Games Store 的 Furry 关键词浏览，含 PC 游戏和免费游戏。",
+   "en": "Epic Games Store browse for furry PC games, including free titles.",
+   "desc_tw": "Epic Games Store 的 Furry 關鍵詞瀏覽，含 PC 遊戲和免費遊戲。",
+   "desc_en": "Epic Games Store browse for furry PC games, including free titles."
+  },
+  {
+   "name": "GOG — Furry Search",
+   "link": "https://www.gog.com/en/games?query=furry",
+   "desc": "GOG 商店的 Furry 关键词搜索，主打无 DRM 的 PC 游戏。",
+   "en": "GOG store search for furry DRM-free PC games.",
+   "desc_tw": "GOG 商店的 Furry 關鍵詞搜尋，主打無 DRM 的 PC 遊戲。",
+   "desc_en": "GOG store search for furry DRM-free PC games."
+  },
+  {
+   "name": "Humble Store — Furry Search",
+   "link": "https://www.humblebundle.com/store/search?search=furry",
+   "desc": "Humble Store 的 Furry 关键词搜索，含独立游戏、捆绑包和慈善包。",
+   "en": "Humble Store search for furry indie games, bundles and charity bundles.",
+   "desc_tw": "Humble Store 的 Furry 關鍵詞搜尋，含獨立遊戲、捆綁包和慈善包。",
+   "desc_en": "Humble Store search for furry indie games, bundles and charity bundles."
+  },
+  {
+   "name": "Newgrounds — Furry Games",
+   "link": "https://www.newgrounds.com/search/conduct/games?tags=furry",
+   "desc": "Newgrounds 的 Furry 标签游戏搜索，聚合 Flash/HTML5 独立小游戏。",
+   "en": "Newgrounds furry-tagged game search for Flash and HTML5 indie games.",
+   "desc_tw": "Newgrounds 的 Furry 標籤遊戲搜尋，聚合 Flash/HTML5 獨立小遊戲。",
+   "desc_en": "Newgrounds furry-tagged game search for Flash and HTML5 indie games."
+  },
+  {
+   "name": "CrazyGames — Furry Search",
+   "link": "https://www.crazygames.com/search?q=furry",
+   "desc": "CrazyGames 的 Furry 关键词搜索，浏览器和手机可直接游玩。",
+   "en": "CrazyGames search for furry browser and mobile games.",
+   "desc_tw": "CrazyGames 的 Furry 關鍵詞搜尋，瀏覽器和手機可直接遊玩。",
+   "desc_en": "CrazyGames search for furry browser and mobile games."
+  },
+  {
+   "name": "Poki — Furry Search",
+   "link": "https://poki.com/en/search?q=furry",
+   "desc": "Poki 的 Furry 关键词搜索，免费浏览器小游戏，支持手机和平板。",
+   "en": "Poki search for free furry browser games on desktop, phone and tablet.",
+   "desc_tw": "Poki 的 Furry 關鍵詞搜尋，免費瀏覽器小遊戲，支援手機和平板。",
+   "desc_en": "Poki search for free furry browser games on desktop, phone and tablet."
+  },
+  {
+   "name": "BOOTH — Furry Search",
+   "link": "https://booth.pm/en/search/furry",
+   "desc": "BOOTH 的 Furry 关键词搜索，日系同人游戏、素材和数字商品平台。",
+   "en": "BOOTH search for furry doujin games, assets and digital goods.",
+   "desc_tw": "BOOTH 的 Furry 關鍵詞搜尋，日系同人遊戲、素材和數字商品平臺。",
+   "desc_en": "BOOTH search for furry doujin games, assets and digital goods."
+  },
+  {
+   "name": "F-Droid — Furry Search",
+   "link": "https://search.f-droid.org/?q=furry",
+   "desc": "F-Droid 的 Furry 关键词搜索，开源 Android 应用与游戏仓库。",
+   "en": "F-Droid search for furry open-source Android apps and games.",
+   "desc_tw": "F-Droid 的 Furry 關鍵詞搜尋，開源 Android 應用與遊戲倉庫。",
+   "desc_en": "F-Droid search for furry open-source Android apps and games."
+  },
+  {
+   "name": "Furry Amino",
+   "link": "https://aminoapps.com/c/furry/home/",
+   "desc": "Furry Amino 社区，Furry 主题的图文、问答、群组和活动社区。",
+   "en": "Furry Amino community for posts, Q&A, groups and events.",
+   "desc_tw": "Furry Amino 社群，Furry 主題的圖文、問答、群組和活動社群。",
+   "desc_en": "Furry Amino community for posts, Q&A, groups and events."
+  }
+ ],
+ "warnings": {
+  "第1段": [
+   "Warning! All information below is sourced from the internet. The creator takes no responsibility for any issues arising from the links provided (foreign links included).",
+   "The creator shall not be liable for any consequences if the links contain 18+ content.",
+   "It is recommended to use the Via Browser for access. If you wish to search for obscure content online, use Via Browser with the DuckDuckGo search engine.",
+   "提示！以下信息均来自互联网，因以下信息(外国部分链接)出现的各种问题，制作人概不负责！",
+   "若以下链接中出现+18内容，导致的一系列行为，制作人概不负责！",
+   "建议使用Via浏览器进行访问。若想进行互联网中大海捞针的行为，建议使用Via进行搜索，使用引擎DuckDuckGo。"
+  ],
+  "第2段": [
+   "Some sites are directly accessible within mainland China, but VPN access is still recommended.",
+   "部分可在国内直接访问，但还是建议使用VPN后去访问"
+  ],
+  "第3段": [
+   "It is recommended to use VPN software.",
+   "Google Play download link: https://play.google.com/store/apps/details?id=com.ambrose.overwall",
+   "GoFly official website: https://goflyvpn.com",
+   "推荐使用VPN软件Google Play",
+   "下载链接：https://play.google.com/store/apps/details?id=com.ambrose.overwall",
+   "GoFly官网:https://goflyvpn.com"
+  ]
+ },
+ "warnings_tw": {
+  "第1段": [
+   "Warning! All information below is sourced from the internet. The creator takes no responsibility for any issues arising from the links provided (foreign links included).",
+   "The creator shall not be liable for any consequences if the links contain 18+ content.",
+   "It is recommended to use the Via Browser for access. If you wish to search for obscure content online, use Via Browser with the DuckDuckGo search engine.",
+   "提示！以下資訊均來自網際網路，因以下資訊(外國部分連結)出現的各種問題，製作人概不負責！",
+   "若以下連結中出現+18內容，導致的一系列行為，製作人概不負責！",
+   "建議使用Via瀏覽器進行訪問。若想進行網際網路中大海撈針的行為，建議使用Via進行搜尋，使用引擎DuckDuckGo。"
+  ],
+  "第2段": [
+   "Some sites are directly accessible within mainland China, but VPN access is still recommended.",
+   "部分可在國內直接訪問，但還是建議使用VPN後去訪問"
+  ],
+  "第3段": [
+   "It is recommended to use VPN software.",
+   "Google Play download link: https://play.google.com/store/apps/details?id=com.ambrose.overwall",
+   "GoFly official website: https://goflyvpn.com",
+   "推薦使用VPN軟體Google Play",
+   "下載連結：https://play.google.com/store/apps/details?id=com.ambrose.overwall",
+   "GoFly官網:https://goflyvpn.com"
+  ]
+ },
+ "warnings_en": {
+  "第1段": [
+   "Warning! All information below is sourced from the internet. The creator takes no responsibility for any issues arising from the links provided (foreign links included).",
+   "The creator shall not be liable for any consequences if the links contain 18+ content.",
+   "It is recommended to use the Via Browser for access. If you wish to search for obscure content online, use Via Browser with the DuckDuckGo search engine.",
+   "Tip! The following information comes from the Internet and the producers are not responsible for problems arising from the following information (foreign partial link).",
+   "The producer is not responsible if the +18 content appears in the following link leading to a series of behaviours!",
+   "Access is recommended using the Via browser. If you want a needle in the Internet, use Via for a search and use the engine DuckDuckGo."
+  ],
+  "第2段": [
+   "Some sites are directly accessible within mainland China, but VPN access is still recommended.",
+   "Part of the visit could take place directly within the country, but the use of VPN was recommended."
+  ],
+  "第3段": [
+   "It is recommended to use VPN software.",
+   "Google Play download link: https://play.google.com/store/apps/details?id=com.ambrose.overwall",
+   "GoFly official website: https://goflyvpn.com",
+   "Recommended VPN Google Play",
+   "Download links: https://play.google.com/store/apps/data?id=com.ambrose.overwall",
+   "GoFly website: https://goflyvpn.com"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.fakecall'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.fakecall"
+        minSdk 24
+        targetSdk 34
+        versionCode 18
+        versionName "1.5.0015"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/fakecall-release.jks")
+            storePassword "fakecall2026"
+            keyAlias "fakecall"
+            keyPassword "fakecall2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

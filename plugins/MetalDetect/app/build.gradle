@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.metaldetect'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.metaldetect"
+        minSdk 24
+        targetSdk 34
+        versionCode 13
+        versionName "1.5.0010"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/metal-release.jks")
+            storePassword "metal2026"
+            keyAlias "metaldetect"
+            keyPassword "metal2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

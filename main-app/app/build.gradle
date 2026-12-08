@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.furrygamehub'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.furrygamehub"
+        minSdk 21
+        targetSdk 34
+        versionCode 463
+        versionName "1.5.0459"
+    }
+
+    /* 自建签名：keystore 随工程一起交付（仅用于本软件自己的升级安装） */
+    signingConfigs {
+        release {
+            storeFile file("../keystore/fgh-release.jks")
+            storePassword "furryhub2026"
+            keyAlias "furrygamehub"
+            keyPassword "furryhub2026"
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/**']
+        }
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+
+    tasks.withType(Test).configureEach {
+        maxHeapSize = "2048m"
+    }
+}
+
+dependencies {
+    implementation files('libs/zxing-core-3.5.3.jar')
+    // 纯原生（framework-only）实现：应用本身不依赖 AndroidX / Material 组件库
+    // 下面两项仅用于本地单元测试（在 JVM 上真实创建 Activity 与页面做功能校验）
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

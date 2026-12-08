@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "files": {
+  "opt/wine/bin/wineserver": {
+   "size": 781200,
+   "sha256": "e876330b5d4449c19b3696dcc657beace1897aed239fb9b8f53cd7a31b498706"
+  },
+  "opt/wine/lib/wine/x86_64-unix/ntdll.so": {
+   "size": 600976,
+   "sha256": "b18399ae418507b6163edc57ace6bceba0277efb63e3fa6101e3554f03345332"
+  },
+  "opt/wine/lib/wine/x86_64-unix/nsiproxy.so": {
+   "size": 56880,
+   "sha256": "54d79c6252dbf7d74b2800118a6955db6e6165a15edb0e6f65c459652ede3d14"
+  },
+  "usr/lib/libc.so.6": {
+   "size": 1657608,
+   "sha256": "95be781775b5a25fbac92df2694762d64bc17a87d61b9b988f8a8bbfe38d405e"
+  },
+  "usr/lib/libkrb5.so.3.3": {
+   "size": 862672,
+   "sha256": "cee84980c8d60357e6494118bb00af7af8887f06196edc0a0236770566cce09d"
+  },
+  "usr/lib/libasound.so.2.0.0": {
+   "size": 1188616,
+   "sha256": "764434f30b115440a48c7d14d8896be404f2e3fd86000849d781ce9b26d8b55f"
+  },
+  "usr/lib/libxcb.so.1.1.0": {
+   "size": 199560,
+   "sha256": "413b1f9267f0d0cd87fe2ffe6fc9115b3a43982b334c4db503784a5d28baaf39"
+  },
+  "usr/lib/pulseaudio/libpulsecommon-17.0.so": {
+   "size": 636848,
+   "sha256": "1a372e140ea351b1454e92bf8fb31807b1187656ea180dcbc6e8826d5191cc74"
+  },
+  "usr/lib/x86_64-linux-gnu/libc.so.6": {
+   "size": 2125328,
+   "sha256": "de259f5276c4a991f78bf87225d6b40e56edbffe0dcbc0ffca36ec7fe30f3f77"
+  },
+  "usr/local/bin/box64": {
+   "size": 30791208,
+   "sha256": "ad62eac980e3d6080dad2a8e00b7c3133336e140c245b99e9e35bf0b2c676c3f"
+  }
+ }
+}

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 日志与崩溃记录优先写公共 FurryGameHub 目录；Android 10 及以下用写权限，
+         更高版本自动退回应用自己的外部目录，不申请所有文件访问。 -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <!-- 主软件内安装随包提供的附属插件 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- 主软件内卸载已安装的附属插件（跳转系统卸载界面） -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Android 11（API 30）起默认的包可见性过滤：不声明就查不到、也拉不起别的应用。
+         附属插件是单独安装的另一个包，这里显式声明，才能正确查询它的安装状态并跳转打开 -->
+    <!-- 每个内置插件都要在这里声明包名，否则 Android 11+ 看不到它，会当成“没安装”。 -->
+    <queries>
+        <package android:name="com.clearblue.videoaudioextractor" />
+        <package android:name="com.clearblue.execompat" />
+        <package android:name="com.clearblue.filemanager" />
+        <package android:name="com.clearblue.dynamicisland" />
+        <package android:name="com.clearblue.translator" />
+        <package android:name="com.clearblue.perfboost" />
+        <package android:name="com.clearblue.metaldetect" />
+        <package android:name="com.clearblue.fakecall" />
+        <package android:name="com.clearblue.videowatermark" />
+        <package android:name="com.clearblue.sparkguard" />
+        <package android:name="com.clearblue.loudalarm" />
+        <package android:name="com.clearblue.wifiscreen" />
+        <package android:name="com.clearblue.permforce" />
+        <package android:name="com.clearblue.wifiblock" />
+        <package android:name="com.clearblue.closeapp" />
+        <package android:name="com.clearblue.adskip" />
+        <package android:name="com.inkshelf.reader" />
+        <package android:name="com.clearblue.multiwindow" />
+        <package android:name="com.clearblue.furrywall" />
+        <package android:name="com.clearblue.zihai" />
+        <package android:name="com.clearblue.svgstudio" />
+        <package android:name="com.clearblue.novelreader" />
+        <package android:name="com.clearblue.minitools" />
+        <package android:name="com.clearblue.mcskin" />
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.FGH.Light"
+        android:supportsRtl="true"
+        android:allowBackup="false"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
+        android:hardwareAccelerated="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="furrygamehub" android:host="open" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ShortcutLaunchActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name=".DownloadActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:resizeableActivity="true"
+            android:parentActivityName=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
+
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:resizeableActivity="true"
+            android:parentActivityName=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
+
+        <!-- 把释放出来的插件安装包以 content:// 形式交给系统自带安装界面（file:// 在 API 24 起不允许跨应用传递） -->
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="${applicationId}.apkprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        <receiver
+            android:name=".PluginCleanupReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".FghWidget" android:exported="true">
+        <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data android:name="android.appwidget.provider"
+            android:resource="@xml/widget_fgh_info"
+            android:configure="com.clearblue.furrygamehub.FghWidgetConfig" />
+    </receiver>
+    <activity android:name=".QrScanActivity" android:exported="false" />
+    <receiver android:name=".DownloadActionReceiver" android:exported="false" />
+    <service android:name=".FghTileService"
+        android:exported="true"
+        android:enabled="@bool/tile_enabled"
+        android:label="FurryGameHub 下载"
+        android:icon="@mipmap/ic_launcher"
+        android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+        <intent-filter>
+            <action android:name="android.service.quicksettings.action.QS_TILE" />
+        </intent-filter>
+    </service>
+    <activity android:name=".FghWidgetConfig" android:exported="true" />
+    <activity android:name=".BrowserActivity" android:exported="false" />
+    <activity android:name=".MaintenanceActivity" android:exported="false" />
+</application>
+</manifest>

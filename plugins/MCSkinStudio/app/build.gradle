@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.mcskin'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.mcskin"
+        minSdk 24
+        targetSdk 34
+        versionCode 10
+        versionName "1.5.0010"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/mcskin-release.jks")
+            storePassword "mcskin2026"
+            keyAlias "mcskin"
+            keyPassword "mcskin2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

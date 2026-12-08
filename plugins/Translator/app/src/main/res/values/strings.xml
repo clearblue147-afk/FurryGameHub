@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">各种语言翻译</string>
+    <string name="accessibility_desc">用于临时截取当前屏幕并翻译文字；不会持续录屏，也不会保存屏幕内容。</string>
+</resources>

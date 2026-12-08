@@ -1,0 +1,96 @@
+package com.clearblue.furrygamehub;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** 应用、AI 官网、Furry 站点的本机收藏；按类型+序号定位，不依赖网址是否失效。 */
+public final class FavStore {
+    private static final String PREF = "fgh_favorites";
+
+    public static class Item {
+        public String type;
+        public int index;
+        public String title;
+        public long time;
+    }
+
+    private FavStore() {}
+
+    public static boolean isFav(Context c, String type, int index) {
+        for (Item it : list(c)) if (type.equals(it.type) && it.index == index) return true;
+        return false;
+    }
+
+    public static boolean toggle(Context c, String type, int index, String title) {
+        List<Item> list = list(c);
+        for (int i = 0; i < list.size(); i++) {
+            Item it = list.get(i);
+            if (type.equals(it.type) && it.index == index) {
+                list.remove(i);
+                write(c, list);
+                return false;
+            }
+        }
+        Item it = new Item();
+        it.type = type;
+        it.index = index;
+        it.title = title;
+        it.time = System.currentTimeMillis();
+        list.add(0, it);
+        write(c, list);
+        return true;
+    }
+
+    public static void remove(Context c, String type, int index) {
+        List<Item> list = list(c);
+        for (int i = 0; i < list.size(); i++) {
+            if (type.equals(list.get(i).type) && list.get(i).index == index) {
+                list.remove(i);
+                break;
+            }
+        }
+        write(c, list);
+    }
+
+    public static List<Item> list(Context c) {
+        List<Item> out = new ArrayList<>();
+        try {
+            String raw = c.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString("items", "[]");
+            JSONArray arr = new JSONArray(raw);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                Item it = new Item();
+                it.type = o.optString("type");
+                it.index = o.optInt("index", -1);
+                it.title = o.optString("title");
+                it.time = o.optLong("time");
+                if (it.type.length() > 0 && it.index >= 0) out.add(it);
+            }
+        } catch (Throwable ignored) {
+        }
+        return out;
+    }
+
+    private static void write(Context c, List<Item> list) {
+        try {
+            JSONArray arr = new JSONArray();
+            for (Item it : list) {
+                JSONObject o = new JSONObject();
+                o.put("type", it.type);
+                o.put("index", it.index);
+                o.put("title", it.title);
+                o.put("time", it.time);
+                arr.put(o);
+            }
+            c.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit()
+                    .putString("items", arr.toString()).apply();
+        } catch (Throwable ignored) {
+        }
+    }
+}

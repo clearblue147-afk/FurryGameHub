@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.clearblue.svgstudio'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.clearblue.svgstudio"
+        minSdk 24
+        targetSdk 34
+        versionCode 14
+        versionName "1.5.0013"
+    }
+    signingConfigs {
+        release {
+            storeFile file("../keystore/svgstudio-release.jks")
+            storePassword "svg2026"
+            keyAlias "svgstudio"
+            keyPassword "svg2026"
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'com.caverock:androidsvg-aar:1.4'
+}

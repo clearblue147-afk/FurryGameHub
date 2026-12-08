@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Furry Game Hub zip 兽游聚集</string>
+
+    <string name="nav_home">首页</string>
+    <string name="nav_apps">应用</string>
+    <string name="nav_sites">网站</string>
+    <string name="nav_settings">设置</string>
+    <string name="nav_about">关于</string>
+
+    <string name="home_sub">Furry 网站与应用索引</string>
+    <string name="home_apps">Furry 应用</string>
+    <string name="home_sites">Furry 网站</string>
+    <string name="home_status">已审 %1$d · 未审 %2$d</string>
+
+    <string name="apps_title">Furry 应用</string>
+    <string name="tab_all">全部</string>
+    <string name="tab_reviewed">已审</string>
+    <string name="tab_unreviewed">未审</string>
+    <string name="status_reviewed">已审</string>
+    <string name="status_unreviewed">未审</string>
+    <string name="search_hint">搜索名称</string>
+    <string name="empty">没有结果</string>
+    <string name="page_prev">上一页</string>
+    <string name="page_next">下一页</string>
+    <string name="page_format">%1$d / %2$d</string>
+
+    <string name="sites_title">Furry 网站</string>
+    <string name="site_tab_domestic">国内</string>
+    <string name="site_tab_foreign">国外</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_theme">外观</string>
+    <string name="settings_clear_cache">清除缓存</string>
+    <string name="settings_terms">条款与免责</string>
+    <string name="settings_about">关于</string>
+    <string name="theme_auto">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="lang_zh_cn">简体中文</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+    <string name="clear_done">缓存已清除</string>
+    <string name="clear_none">没有可清除的缓存</string>
+
+    <string name="about_title">关于</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_lite">精简版：只保留 Furry 网站、Furry 应用、首页、设置和关于。</string>
+    <string name="about_data">18,172 条应用 · 已审 84 · 未审 18,088</string>
+    <string name="about_disclaimer">所有链接均指向原作者或原站点。本软件不转存、不下载、不安装任何内容。</string>
+    <string name="about_privacy">零权限 · 不联网 · 不收集数据</string>
+    <string name="about_license">本软件仅使用 Android 平台组件，不包含第三方运行库。</string>
+
+    <string name="terms_title">条款与免责</string>
+    <string name="terms_text">1. 18+ 提示\n本索引包含可能适合成年人的 Furry 相关内容。请自行确认年龄与当地法律，未成年人请在监护人陪同下使用。\n\n2. 第三方链接\n所有条目均指向原作者、商店或原站点。本软件不转存、不下载、不安装任何文件，也不控制外部页面内容。\n\n3. 隐私\n本软件不申请网络、存储、通知等权限，不收集、不上传任何个人数据。所有数据随安装包保存在本地。\n\n4. 免责\n外部链接的内容、可用性、安全性和版权由对应站点与作者负责。因访问或使用第三方内容产生的风险由用户自行承担。</string>
+
+    <string name="platform_android">Android</string>
+    <string name="platform_windows">Windows</string>
+    <string name="platform_linux">Linux</string>
+    <string name="platform_macos">macOS</string>
+    <string name="platform_ios">iOS</string>
+    <string name="platform_web">Web</string>
+    <string name="platform_switch">Switch</string>
+    <string name="platform_playstation">PlayStation</string>
+    <string name="platform_vita">PS Vita</string>
+    <string name="platform_nds">Nintendo DS</string>
+    <string name="platform_roblox">Roblox</string>
+    <string name="platform_other">其他</string>
+    <string name="platform_unknown">未知</string>
+    <string name="platform_separator"> / </string>
+    <string name="open_failed">没有可用的浏览器</string>
+</resources>

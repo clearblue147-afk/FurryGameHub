@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.Translator" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tr_bg</item>
+        <item name="android:statusBarColor">@color/tr_bg</item>
+        <item name="android:navigationBarColor">@color/tr_bg</item>
+        <item name="android:colorPrimary">@color/tr_primary</item>
+        <item name="android:colorAccent">@color/tr_primary</item>
+        <item name="android:textColorPrimary">#E6F5F1</item>
+        <item name="android:textColorSecondary">#9DB8B2</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

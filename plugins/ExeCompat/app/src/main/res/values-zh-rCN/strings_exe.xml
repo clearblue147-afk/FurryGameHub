@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="execompat_name">EXE兼容</string>
+    <string name="execompat_bg_channel">EXE兼容后台</string>
+    <string name="execompat_bg_title">EXE兼容</string>
+    <string name="execompat_bg_text">后台显示已开启</string>
+</resources>

@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Furry Game Hub 獸遊聚集</string>
+    <string name="tab_home">主頁</string>
+    <string name="tab_apps">應用</string>
+    <string name="tab_ai">AI官網</string>
+    <string name="tab_furry">furry網站</string>
+    <string name="tab_plugins">插件</string>
+    <string name="tab_settings">設定</string>
+    <string name="tab_about">關於</string>
+
+    <string name="home_greeting">歡迎來到</string>
+    <string name="home_tagline">獸遊聚集 · 獸遊與 AI 官網一站式導覽</string>
+    <string name="card_no_1">01</string>
+    <string name="card_no_2">02</string>
+    <string name="card_no_3">03</string>
+    <string name="card_no_4">04</string>
+    <string name="card_apps_desc">85 款獸遊與工具，分類瀏覽與搜尋直達</string>
+    <string name="card_ai_desc">34 個 AI 站點，官網與線上聊直達</string>
+    <string name="card_furry_desc">國內 85 條 + 外國 146 條</string>
+    <string name="card_plug_desc">隨包小工具，裝機即用</string>
+    <string name="home_about_title">軟體簡介</string>
+    <string name="home_about_body">獸遊聚集把「獸遊、AI 官網與 furry 網站」整理到一起：應用頁可依分類瀏覽 85 款獸遊與工具，AI 官網頁收錄 34 個常用 AI 站點，furry 網站頁分國內與外國兩部分，關於頁彙整其他作品與官方帳號。條目點開即為詳情頁，可在應用內開啟或複製連結。</string>
+    <string name="home_features_title">功能一覽</string>
+    <string name="home_features_body">• 應用清單：85 款獸遊與工具，支援分類篩選與名稱搜尋\n• AI 官網：34 個站點，含官網、網頁線上聊與官方下載頁\n• furry 網站：國內 85 條 + 外國 146 條，國內與外國分區瀏覽\n• 作品與帳號：其他作品依類別分組並預設收起，官方帳號與群聊頻道單獨成欄\n• 介面：简体中文 / 繁體中文 / English 三語；薄荷主題；深淺色、字型大小、字體顏色、動畫速度皆可調\n• 適配：一般手機、大螢幕手機、平板與摺疊機分別排版</string>
+    <string name="home_source_title">來源說明</string>
+    <string name="home_source_body">以上內容皆來自作者整理的素材清單（應用清單、AI 網站清單、furry 網站清單、作品與帳號清單），圖示與擬人立繪取自同一素材包；清單中留空的簡介按原文保留。本應用僅作導覽與整理，不託管任何第三方內容。</string>
+    <string name="home_stats_title">內容總覽</string>
+    <string name="stat_apps">收錄應用</string>
+    <string name="stat_ai">AI 站點</string>
+    <string name="stat_furry">furry 網站</string>
+    <string name="stat_works">我的作品</string>
+    <string name="home_shortcuts">快捷入口</string>
+    <string name="home_shortcut_desc">點擊進入對應欄目</string>
+
+    <string name="apps_title">應用</string>
+    <string name="apps_subtitle">共 %1$d 款 · 遊戲與工具</string>
+    <string name="apps_search_hint">搜尋名稱或分類</string>
+    <string name="apps_filter_all">全部</string>
+    <string name="apps_empty">沒有符合的條目</string>
+    <string name="label_version">版本</string>
+    <string name="label_size">大小</string>
+    <string name="label_package">套件名稱</string>
+    <string name="label_category">分類</string>
+    <string name="label_links">相關連結</string>
+    <string name="label_source">網盤</string>
+
+    <string name="ai_title">AI 官網</string>
+    <string name="ai_subtitle">共 %1$d 個站點</string>
+    <string name="ai_official">官網</string>
+    <string name="ai_chat">網頁線上聊</string>
+    <string name="ai_download">官方下載頁</string>
+
+    <string name="furry_title">furry 網站</string>
+    <string name="furry_subtitle">國內與外國站點導覽</string>
+    <string name="tab_domestic">國內部分</string>
+    <string name="tab_foreign">外國部分</string>
+    <string name="furry_warning_title">訪問提醒</string>
+    <string name="furry_warning_close">關閉</string>
+    <string name="furry_warning_wait">請稍候…</string>
+    <string name="furry_empty">暫無條目</string>
+
+    <string name="plugins_title">插件</string>
+    <string name="plugins_subtitle">功能預留</string>
+    <string name="plugins_placeholder">插件功能正在規劃中，將在後續版本加入。</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_language">語言</string>
+    <string name="settings_glass_wallpaper">液態玻璃背景</string>
+    <string name="wallpaper_custom">自訂</string>
+    <string name="wallpaper_title">選擇背景</string>
+    <string name="wallpaper_note">點縮圖只做臨時預覽；按「套用」才儲存。橫豎屏自動置中裁切，不拉伸。</string>
+    <string name="wallpaper_random">隨機（每次啟動換一張）</string>
+    <string name="wallpaper_custom_upload">上傳自訂圖片</string>
+    <string name="wallpaper_custom_hint">從相簿選擇，等比縮到最長邊 1600px 後儲存</string>
+    <string name="wallpaper_apply">套用此背景</string>
+    <string name="wallpaper_cancel">取消</string>
+    <string name="wallpaper_online_label">線上 · %1$s</string>
+    <string name="wallpaper_online_section">線上壁紙</string>
+    <string name="wallpaper_online_entry">線上壁紙庫</string>
+    <string name="wallpaper_online_entry_hint">從公開圖源下載，下載後可直接選用</string>
+    <string name="wallpaper_online_title">線上壁紙庫</string>
+    <string name="wallpaper_cat_landscape">風景</string>
+    <string name="wallpaper_cat_pet">萌寵</string>
+    <string name="wallpaper_cat_game">遊戲</string>
+    <string name="wallpaper_cat_fresh">小清新</string>
+    <string name="wallpaper_cat_car">汽車</string>
+    <string name="wallpaper_cat_movie">影視</string>
+    <string name="wallpaper_cat_texture">紋理</string>
+    <string name="wallpaper_cat_4k">4K</string>
+    <string name="wallpaper_cat_featured">精選</string>
+    <string name="wallpaper_cat_mammal">動物</string>
+    <string name="wallpaper_cat_bird">鳥類</string>
+    <string name="wallpaper_cat_plant">植物</string>
+    <string name="wallpaper_cat_insect">昆蟲</string>
+    <string name="wallpaper_cat_space">太空</string>
+    <string name="wallpaper_cat_art">藝術</string>
+    <string name="wallpaper_cat_anime">動漫</string>
+    <string name="wallpaper_cat_photo">攝影</string>
+    <string name="wallpaper_online_note">公開圖源：360 壁紙與 Lorem Picsum；全部為真實攝影/壁紙圖片，沒有虛擬資料。依分類分頁，作者與來源見圖片，只在你點擊時下載到本機。</string>
+    <string name="wallpaper_online_loading">正在連線公開圖源…</string>
+    <string name="wallpaper_online_failed">連線失敗，請檢查網路後重試</string>
+    <string name="wallpaper_online_more">載入更多</string>
+    <string name="wallpaper_online_retry">重試</string>
+    <string name="wallpaper_online_download">下載</string>
+    <string name="wallpaper_online_downloading">下載中…</string>
+    <string name="wallpaper_online_downloaded">已下載，可在背景選擇器裡直接使用</string>
+    <string name="wallpaper_online_download_failed">下載失敗</string>
+    <string name="wallpaper_online_empty">暫無可下載壁紙</string>
+    <string name="wallpaper_online_by">作者：%1$s</string>
+    <string name="wallpaper_online_view">檢視</string>
+    <string name="wallpaper_preview_loading">正在載入大圖…</string>
+    <string name="wallpaper_preview_failed">大圖載入失敗，可直接下載原圖</string>
+    <string name="wallpaper_preview_download">下載到本機</string>
+    <string name="wallpaper_preview_close">關閉</string>
+    <string name="wallpaper_online_source_note">公開圖源，作者與來源見列表；只在點擊下載時寫入本機。</string>
+    <string name="wallpaper_preview_local_note">已下載到本機；可以先預覽實際背景效果，再決定套用。</string>
+    <string name="wallpaper_preview_effect">預覽效果</string>
+    <string name="wallpaper_preview_apply">套用此背景</string>
+    <string name="wallpaper_preview_builtin_note">內建壁紙；可檢視大圖、預覽實際背景效果或直接套用。</string>
+    <string name="wallpaper_current_loading">%1$s · 第 %2$d / %3$d 頁 · 正在載入…</string>
+    <string name="wallpaper_current_slow">%1$s · 第 %2$d / %3$d 頁 · 載入較慢，點重試</string>
+    <string name="wallpaper_current_empty">%1$s · 第 %2$d / %3$d 頁 · 暫無圖片，點重試</string>
+    <string name="wallpaper_current">當前分類：%1$s · 第 %2$d / %3$d 頁</string>
+    <string name="wallpaper_page_label">第</string>
+    <string name="wallpaper_page_total">頁 / 共 %1$d 頁</string>
+    <string name="wallpaper_page_jump">跳轉</string>
+    <string name="wallpaper_page_prev">上一頁</string>
+    <string name="wallpaper_page_next">下一頁</string>
+    <string name="wallpaper_page_invalid">請輸入 1–%1$d 的頁碼</string>
+    <string name="wallpaper_page_slow">載入較慢，可點重試或換個分類</string>
+    <string name="wallpaper_page_empty">這一頁沒有更多壁紙了</string>
+    <string name="wallpaper_page_loading">正在載入第 %1$d 頁…</string>
+    <string name="settings_clear_images">清除圖片資料</string>
+    <string name="clear_images_title">清除壁紙圖片</string>
+    <string name="clear_images_note">勾選要刪除的線上壁紙或自訂圖片；內建 12 張不會刪除。</string>
+    <string name="clear_images_none">沒有可清除的線上或自訂圖片</string>
+    <string name="clear_images_custom">自訂上傳圖片</string>
+    <string name="clear_images_ok">清除選取</string>
+    <string name="clear_images_cancel">取消</string>
+    <string name="clear_images_selected">請先勾選要清除的圖片</string>
+    <string name="clear_images_done">已清除 %1$d 張圖片</string>
+    <string name="wallpaper_data_online">線上 %1$d 張</string>
+    <string name="wallpaper_data_custom">自訂 1 張</string>
+    <string name="wallpaper_data_both">線上 %1$d 張 · 自訂 1 張</string>
+    <string name="wallpaper_custom_failed">無法讀取這張圖片</string>
+    <string name="settings_style">介面風格</string>
+    <string name="style_mint">薄荷</string>
+    <string name="style_glass">液態玻璃</string>
+    <string name="style_glass_experimental">液態玻璃（實驗級）</string>
+    <string name="glass_exp_title">開啟實驗級液態玻璃？</string>
+    <string name="glass_exp_body">液態玻璃仍是實驗級功能：部分機型上玻璃折射、背景位移和彈窗模糊可能不穩定，也可能出現輕微卡頓。是否仍要開啟？</string>
+    <string name="glass_exp_yes">仍要開啟</string>
+    <string name="glass_exp_cancel">先不開啟</string>
+    <string name="settings_theme">主題</string>
+    <string name="settings_theme_auto">跟隨系統</string>
+    <string name="settings_theme_light">淺色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_layout">排版比例</string>
+    <string name="settings_layout_desc">可手動切換為其他裝置的排版方式，切換後立即生效</string>
+    <string name="layout_auto">自動辨識</string>
+    <string name="layout_phone">手機</string>
+    <string name="layout_large_phone">大螢幕手機</string>
+    <string name="layout_tablet">平板</string>
+    <string name="layout_fold2">二摺疊</string>
+    <string name="layout_fold3">三摺疊</string>
+    <string name="settings_current">目前生效</string>
+    <string name="settings_about">關於本應用</string>
+    <string name="settings_font_size">字型大小</string>
+    <string name="settings_text_color">字體顏色</string>
+    <string name="settings_anim_speed">動畫速度</string>
+    <string name="font_small">小</string>
+    <string name="font_normal">標準</string>
+    <string name="font_large">大</string>
+    <string name="font_xlarge">特大</string>
+    <string name="color_auto">跟隨主題</string>
+    <string name="color_black">黑色</string>
+    <string name="color_white">白色</string>
+    <string name="color_mint">薄荷色</string>
+    <string name="anim_off">關閉</string>
+    <string name="anim_slow">慢</string>
+    <string name="anim_normal">標準</string>
+    <string name="anim_fast">快</string>
+
+    <string name="about_title">關於</string>
+    <string name="about_accounts">官方帳號</string>
+    <string name="about_group">宣群</string>
+    <string name="about_group_title">官方宣群</string>
+    <string name="about_group_hint">只放宣群連結，不放二維碼或圖片</string>
+    <string name="about_group_badge">連結位已預留</string>
+    <string name="about_works">其他作品</string>
+    <string name="about_works_hint">依類別分組，預設收起，點標題展開</string>
+    <string name="group_ranks">排行榜與名錄</string>
+    <string name="group_games">小遊戲與互動</string>
+    <string name="group_tools">實用工具</string>
+    <string name="group_render">圖形與渲染</string>
+    <string name="group_algo">演算法與結構視覺化</string>
+    <string name="group_physics">物理與流體沙盒</string>
+    <string name="group_sim">模擬與生成</string>
+    <string name="group_misc">其他</string>
+    <string name="about_app_name">應用名稱</string>
+    <string name="about_version">版本</string>
+    <string name="about_pages">內容來源</string>
+    <string name="about_pages_desc">應用、AI官網、furry網站、關於等欄目的內容均來自作者整理的素材清單</string>
+
+    <string name="action_open_in_app">應用內開啟</string>
+    <string name="action_copy_link">複製連結</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">關閉</string>
+    <string name="action_open_external">用系統開啟</string>
+    <string name="dialog_choose_action">選擇操作</string>
+    <string name="copied">連結已複製</string>
+    <string name="no_link">該條目沒有可開啟的連結</string>
+    <string name="detail_intro">簡介</string>
+    <string name="detail_access">存取入口</string>
+    <string name="detail_no_intro">暫無簡介</string>
+    <string name="detail_desc_en">英文簡介</string>
+
+    <string name="first_launch_title">選擇語言</string>
+    <string name="first_launch_desc">你可以隨時在「設定」中更改語言。</string>
+    <string name="lang_zh_cn">简体中文</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="loading">載入中…</string>
+    <string name="web_loading">正在載入</string>
+
+    <string name="cat_game">遊戲</string>
+    <string name="cat_tool">工具</string>
+    <string name="cat_social">社交</string>
+    <string name="cat_other">其他</string>
+    <string name="cat_trade">交易</string>
+    <string name="cat_resource">資源</string>
+    <string name="cat_none">未分類</string>
+
+    <string name="detail_title">詳情</string>
+    <string name="detail_hint">從左側選擇一筆查看詳情</string>
+    <string name="notice_foreign_once">該提醒在每次啟動軟體後首次進入外國部分時彈出</string>
+
+    <string name="exit_title">確定要退出軟體嗎？</string>
+    <string name="exit_message">再按一次返回鍵即可退出獸遊聚集。</string>
+    <string name="exit_yes">退出</string>
+    <string name="exit_no">取消</string>
+
+    <string name="settings_log_dir">日誌目錄</string>
+    <string name="settings_log_dir_copied">日誌目錄路徑已複製</string>
+    <string name="settings_storage">儲存權限</string>
+    <string name="settings_storage_public">已寫入公用目錄 FurryGameHub</string>
+    <string name="settings_storage_private">未授權，暫存於應用目錄</string>
+    <string name="settings_storage_manual">未能開啟授權頁面，請手動在系統設定中允許本應用存取儲存</string>
+
+    <string name="settings_nav_side">導覽列位置</string>
+    <string name="nav_side_right">右側（預設）</string>
+    <string name="nav_side_left">左側</string>
+    <string name="settings_nav_side_hint">豎屏手機用底部導覽列；橫屏與平板 / 折疊屏用側邊導覽列，靠螢幕哪一側由上面的「導覽列位置」決定，左撇子可改成左側。</string>
+
+    <string name="plugin_name">視頻音頻提取器</string>
+    <string name="plugin_desc">從影片或音訊裡提取音軌，去首尾靜音、調音量、緩入緩出與關鍵幀曲線，匯出多種音訊格式。</string>
+    <string name="plugin_bundled">隨主軟體提供</string>
+    <string name="plugin_not_bundled">未隨包，需從外掛發布渠道取得</string>
+    <string name="plugin_installed">已安裝</string>
+    <string name="plugin_not_installed">未安裝</string>
+    <string name="plugins_actions">外掛操作</string>
+    <string name="plugins_perms">權限管理</string>
+    <string name="plugins_note">外掛不會在桌面顯示，只能從主軟體內進入；兩個軟體的日常日誌都保留 7 天，崩潰日誌一直保留。</string>
+    <string name="action_open_plugin">點擊開啟應用</string>
+    <string name="action_get_plugin">取得並安裝</string>
+    <string name="plugin_download_title">下載外掛</string>
+    <string name="plugin_download_message">外掛還沒有下載。現在下載嗎？下載完成後會直接開啟系統內建的安裝介面，由你確認安裝。</string>
+    <string name="plugin_download_yes">立即下載並安裝</string>
+    <string name="plugin_download_done">外掛下載完成，正在開啟系統安裝介面</string>
+    <string name="plugin_download_failed">外掛下載失敗，請稍後重試</string>
+    <string name="action_plugin_apk_dir">外掛安裝包目錄</string>
+    <string name="plugin_open_failed">開啟外掛失敗，請先安裝</string>
+    <string name="plugin_installing">正在安裝外掛，請在系統提示中確認</string>
+    <string name="plugin_install_failed">安裝失敗，可在「外掛安裝包目錄」中手動安裝</string>
+    <string name="plugin_apk_dir_copied">外掛安裝包目錄已複製</string>
+    <string name="perm_app">本軟體權限</string>
+    <string name="perm_plugin">外掛權限</string>
+    <string name="perm_none">（無）</string>
+    <string name="perm_plugin_unknown">外掛未安裝且未隨包，暫時讀不到權限</string>
+    <!-- 主頁（依參考圖排版）：頁首副標題、四張欄目卡、軟體詳情、功能一覽 -->
+    <string name="home_hero_sub">獸遊與 AI 官網一站式導覽</string>
+    <string name="card_title_apps">遊戲清單</string>
+    <string name="card_title_ai">AI 官網</string>
+    <string name="card_title_furry">Furry 網站</string>
+    <string name="card_title_plug">外掛中心</string>
+    <string name="home_detail_title">軟體詳情</string>
+    <string name="home_detail_b1">獸遊聚集：獸遊、AI 官網、Furry 站點</string>
+    <string name="home_detail_b2">導覽聚合：分類瀏覽與搜尋直達</string>
+    <string name="home_detail_b3">使用方式：點擊條目開啟連結或複製網址</string>
+    <string name="feat_1_title">遊戲清單</string>
+    <string name="feat_1_desc">85 款獸遊與工具</string>
+    <string name="feat_2_title">AI 導覽</string>
+    <string name="feat_2_desc">34 個 AI 站點</string>
+    <string name="feat_3_title">Furry站</string>
+    <string name="feat_3_desc">國內 85 + 外國 146</string>
+    <string name="feat_4_title">多端適配</string>
+    <string name="feat_4_desc">手機 · 平板 · 摺疊機</string>
+    <string name="feat_5_title">主題字級</string>
+    <string name="feat_5_desc">深淺色與字級自選</string>
+    <string name="plugin_downloading">正在下載外掛…</string>
+    <string name="plugin_downloaded">已下載安裝包</string>
+    <string name="apps_audit_reviewed">已審</string>
+    <string name="apps_audit_pending">未審</string>
+    <string name="apps_pending_empty">暫無待審條目</string>
+    <string name="pick_link">選擇連結</string>
+    <string name="pick_link_hint">請選擇要使用的連結</string>
+    <string name="home_quote">科技是服務於人民的，不是掌控於人民的。
+當有科技造出來就是專門用於掌控人民的，那它就不應該出現。</string>
+    <string name="platform_filter_all">全部平台</string>
+    <string name="platform_windows">Windows</string>
+    <string name="platform_ios">iOS</string>
+    <string name="platform_android">Android</string>
+    <string name="platform_other">其他</string>
+    <string name="platform_macos">macOS</string>
+    <string name="platform_linux">Linux</string>
+    <string name="platform_harmony">HarmonyOS</string>
+    <string name="refresh_pull">下拉重新整理</string>
+    <string name="refresh_release">放開重新整理</string>
+    <string name="refresh_running">正在重新整理…</string>
+    <string name="refresh_done">已更新</string>
+    <string name="plugins_search_hint">搜尋外掛名稱</string>
+    <string name="cat_special">特殊</string>
+    <string name="plugin_kind">獨立附屬外掛</string>
+    <string name="plugin_desc_long">匯入影片或音訊後去掉開頭與結尾的靜音，整體音量可增減，緩入與緩出時長分別設定；關鍵幀配合線性、緩入、緩出、指數、平滑或自定義貝塞爾曲線逐段調音量；處理結果一次匯出為多種音訊格式。獨立安裝，設定與資料自存。</string>
+    <string name="plugin_detail_hint">點擊卡片查看外掛詳情與操作入口</string>
+    <string name="plugin_features">功能</string>
+    <string name="plugin_features_body">選擇影片或音訊檔案，自動解碼出音軌
+去掉開頭與結尾的靜音（可設判定閾值與最短靜音時長）
+緩入與緩出時長可分別調整
+整體音量可在 1.0 基礎上增減
+關鍵幀逐段調節音量，曲線支援線性、緩入、緩出、緩入緩出、指數、平滑與自定義四點
+一次勾選並匯出多種音訊格式（共 30 種組合）
+介面風格與主軟體一致，但使用外掛自己的一套設定與儲存
+日常日誌保留 7 天，崩潰日誌一直保留</string>
+    <string name="plugin_state_label">狀態</string>
+    <string name="label_unknown">未知</string>
+    <string name="action_uninstall_plugin">解除安裝外掛</string>
+    <string name="plugin_uninstall_title">解除安裝外掛？</string>
+    <string name="plugin_uninstall_message">外掛及其本機資料會被移除，主軟體不受影響。</string>
+    <string name="plugin_uninstall_yes">解除安裝</string>
+    <string name="plugin_uninstall_failed">無法開啟系統解除安裝介面</string>
+    <string name="plugins_tools">外掛工具</string>
+    <string name="plugins_perms_one">項權限</string>
+    <string name="plugins_perms_all">項權限</string>
+    <string name="perm_plugin_suffix">外掛權限</string>
+    <string name="plugin2_name">檔案管理</string>
+    <string name="plugin2_desc">分類瀏覽、搜尋排序、新建複製移動刪除，壓縮包可直讀預覽，另帶儲存分析、雙欄、Wi-Fi 傳輸與加解密工具箱。</string>
+    <string name="plugin2_desc_long">按圖片、影片、音訊、文件、安裝包、壓縮包分類瀏覽，支援搜尋、按名稱大小時間型別排序、顯示隱藏項；可新建資料夾、重新命名、複製、移動、刪除前二次確認、分享、交給系統開啟、檢視大小與修改時間、收藏常用目錄；rar 與 7z 可直接點開預覽；工具箱含儲存分析、全盤搜尋、雙欄瀏覽、圖片牆、應用管理、Wi-Fi 傳輸、校驗和、拆分合並、AES 加解密、tar.gz、內建播放器與十六進位制檢視。</string>
+    <string name="plugin2_features_body">內建文字編輯器：txt / md / json / csv / html / js / java / py / srt / 配置與程式碼都能開啟、改、存（原子寫，自動留 .bak）
+內建圖片檢視器：雙指與雙擊縮放、拖動、適應螢幕
+新建任意格式檔案：寫什麼副檔名就建什麼
+壓縮與解壓：多選 / 整個目錄壓成 zip，zip 一鍵解壓到當前目錄
+回收站：刪除先移入回收站，可單條恢復或清空
+批次重新命名：統一字首 + 序號，副檔名不變
+最近開啟的記錄（最多 20 條）
+按分類瀏覽：全部 / 圖片 / 影片 / 音訊 / 文件 / 安裝包 / 壓縮包 / 收藏\n工具箱：儲存分析（佔空間/大檔案/重複/空目錄）、全盤搜尋（正則/體積/字尾）\n雙欄瀏覽：兩欄並排，選中直接複製或移到另一欄\n圖片牆：目錄內圖片鋪成網格\n應用管理：裝機應用、備份 APK、看許可權、解除安裝\nWi-Fi 傳輸：內建 HTTP 伺服器，瀏覽器收發檔案\n校驗和 MD5/SHA-1/SHA-256，拆分 .partN 與合併\nAES 加密解密（PBKDF2 + AES/CBC），tar.gz 打包與解包\n內建音影片播放器、十六進位制檢視器\n壓縮包直接點開就能瀏覽：zip / rar / 7z / tar / tar.gz 裡面的包內目錄可逐級進\n包裡的文字/圖片/網頁/音影片點一條就地預覽，不用先解壓到手機\n只有要改動時才解：解這一條或整包解開\nFTP / SFTP / SMB / WebDAV 遠端瀏覽與下載\nFTP / SFTP / SMB / WebDAV 遠端瀏覽與下載\n網頁預覽：html 直接在外掛裡渲染，可一鍵跳去改程式碼\n搜尋當前目錄裡的檔案與資料夾（邊輸邊篩）\n四種排序：名稱、大小、修改時間、型別，可正反切換\n顯示或隱藏以點開頭的隱藏項\n新建資料夾、重新命名、複製、移動、貼上、刪除（刪除前二次確認）\n分享給別的應用，或交給系統裡能開啟這類檔案的應用\n檢視單個條目的路徑、型別、大小、修改時間與可否讀寫\n收藏常用目錄，一鍵回到收藏列表\n首頁顯示儲存容量與各分類的檔案數量\n介面風格與主軟體一致，但使用外掛自己的一套設定與儲存</string>
+    <string name="plugin3_name">靈動島</string>
+    <string name="plugin3_desc">貼頂黑色膠囊，隨內容形變：電量、計時器、音樂、通知、來電輪流顯示，位置與配色可調。</string>
+    <string name="plugin3_desc_long">螢幕頂部懸浮小膠囊，點選彈簧式展開、再點收回；活動包括充電與電量進度、可暫停和加一分鐘的計時器、正在播放的音樂（歌名歌手與上下首）、最新通知（可開啟或清除）、來電提醒，左右輕滑切換；可調上下位置避開劉海挖孔，寬度、高度、圓角、六種顏色與動畫速度也能改；需要懸浮窗、通知使用權與電話狀態許可權，缺哪個隻影響對應活動。</string>
+    <string name="plugin3_features_body">真實島形：黑色膠囊，圓角永遠等於高度一半，展開時圓角連續過渡，不是圓角方塊
+文字級動效：淡入自下向中間、淡出自中間向上，全程帶模糊，位移不出背景邊框
+背景隨內容自適應寬高；尺寸變化走欠阻尼彈簧曲線，先快後慢、收尾不硬停
+換活動時文字先帶模糊向上淡出，再自下向中淡入，位移不出背景邊框
+沒內容時先收成一顆小球，再向上滑出螢幕；來訊息從上方滑下來並放大到內容大小
+來電專屬效果：邊緣呼吸光暈 + 三層擴散圓環 + 回到通話按鈕
+頂部懸浮膠囊：不佔桌面圖示，由主軟體按元件名開啟\n點一下彈簧式長開、再點一下收起，展開時內容隨尺寸淡入\n實時活動：充電與電量、計時器、正在播放的音樂、新通知、來電\n左右輕滑在這些活動之間迴圈切換\n展開後可操作：暫停／繼續計時、加一分鐘、播放／暫停、下一首、開啟或清掉通知\n上下位置 0–240 dp 自由調節，專為躲開劉海與狀態列\n寬度、高度、圓角、六種配色、動畫速度都能改\n按需申請許可權：懸浮窗、通知使用權、電話狀態、通知\n設定與資料獨立存在外掛裡，與主軟體互不相通</string>
+    <string name="settings_legal">協議與條款</string>
+    <string name="plugin5_name">效能提升</string>
+    <string name="plugin5_desc">效能、均衡、墓碑、省電四種模式，WiFi 觸控動畫微調，電量偽裝、效能懸浮層、後臺清理與白名單。</string>
+    <string name="plugin5_desc_long">四模式一鍵切換，效能與均衡互斥；更多最佳化含 WiFi 提升、增強觸控、Scene 喚起與動畫微調；電量魔法師可改系統顯示電量、模擬充放電並隨時恢復真實值；左下角監控只顯示並可點穿，每秒重新整理 CPU、GPU、幀率、記憶體與溫度，支援五種佈局和透明度；後臺清理結束隱藏後臺，白名單免疫清理與懸浮窗收回；高階項含鎖最高頻、固定效能、解除溫控、關閉模糊、Vulkan、不保留活動、清頁快取、DEX 預編譯與恢復全部；品牌頁分 vivo、OPPO 系、小米系與榮耀；系統動作走 Shizuku 或 root，未授權會直接提示。</string>
+    <string name="plugin5_features_body">模式：效能 / 均衡 / 墓碑 / 省電，效能與均衡只能留一個
+更多最佳化：WiFi 提升、增強觸控 Pro、啟用 Scene、動畫微調 0.00 - 10.00
+電量魔法師：滑桿改顯示值、恢復真實電量、假充電 / 假不充電
+全域性監控：左下角懸浮、觸控穿透、1 秒重新整理 CPU / GPU / 幀率 / 記憶體 / 溫度曲線
+後臺與懸浮窗：強制清後臺（隱藏後臺也清）、收回所有非白名單應用懸浮窗、共享白名單
+高階效能：CPU/GPU 鎖最高頻、固定效能模式、解除溫控、關閉模糊、Vulkan、不保留活動、快取程序清零、清頁快取、DEX 預編譯、恢復全部
+品牌專屬：vivo / iQOO、OPPO / 1+ / 真我、小米 / 紅米、榮耀
+許可權：需要安裝並啟動 Shizuku，再到外掛裡授權；沒裝 Shizuku 時嘗試 root，兩者都沒有就只讀頁面</string>
+    <string name="plugin4_name">多語言翻譯</string>
+    <string name="plugin4_desc">全球語言、方言、文言文互譯，多目標同時輸出，4096 條通道測速擇優，可下離線模型與整篇 TXT 翻譯。</string>
+    <string name="plugin4_desc_long">原文可自動檢測或手動選擇國家與語言，目標語言可多選並逐卡輸出；語言表覆蓋 ISO 語言、地區變體、中國各方言與文言文，介面不支援的小語種自動降級並在卡片標註；聯網翻譯內建 4096 條通道，併發測速後最快先用、失敗自動降檔；可下載離線模型，斷網本地翻譯，有網可設優先本地；匯入 TXT 讀全文，結果寫到同一資料夾並在原名後加 _翻譯結果，多目標各寫一份。</string>
+    <string name="plugin4_features_body">全球語言：ISO 語言 + 國家地區變體，中英文名稱都能搜
+方言與文言文：粵語、閩南語、客家話、吳語、湘語、贛語、晉語、徽語、閩東/閩北/莆仙語、文言文
+多目標翻譯：一次選多個語言，逐張卡片輸出，可單獨複製
+4096 條聯網通道：啟動併發測速，按耗時排序，最快的先用，失敗自動換下一條
+離線翻譯：按語言對下載本地模型，斷網可用；有網時是否優先本地可手動切換
+語序適配：按目標語言的主賓動/主謂賓語序處理簡單句，長句交給引擎
+TXT 匯入匯出：讀全文，翻譯後寫到原目錄，檔名加 _翻譯結果
+翻譯來源：第四行直接切聯網翻譯 / 本地翻譯
+不申請賬號，不上傳檔案，翻譯文字只發給所選翻譯通道</string>
+    <string name="plugin6_name">金屬探測</string>
+    <string name="plugin6_desc">真實磁力計金屬探測：8 字校準、傾斜與移動抑制、三級報警、自適應閾值、記錄與 CSV/JSON 匯出。</string>
+    <string name="plugin6_desc_long">讀取三軸磁力計、加速度計與陀螺儀，進入後靜止約兩秒自動校準基線，實時計算磁場強度與增量；連續三個取樣點超過閾值才判定命中，觸發提示音、震動、閃屏與曲線標記；手機傾斜或快速移動時自動忽略報警；8 字校準採集硬鐵偏移並儲存；支援三級提示、自適應噪聲閾值、基線跟蹤、峰值與命中次數、30 秒與 5 分鐘曲線、暫停檢視、會話統計、命中時間線、CSV/JSON 匯出、橫屏、單手模式與螢幕常亮；沒有磁力計或受干擾會直接說明。</string>
+    <string name="plugin6_features_body">真實磁力計：TYPE_MAGNETIC_FIELD 三軸取樣，校正後 B = √(x²+y²+z²)，沒有感測器就明確提示
+硬鐵校準：8 字轉動採集偏移並儲存，傾斜手機不再輕易誤報
+傾斜/移動抑制：加速度計 + 陀螺儀檢測姿態變化和快速移動，自動暫停報警
+確認與遲滯：連續 3 個取樣點超閾值才命中，回落到閾值 72% 以下才解除
+三級報警：接近 / 命中 / 強訊號，提示音音調、震動節奏、螢幕閃爍不同
+自適應閾值：根據環境噪聲自動抬高動態閾值，減少無意義報警
+基線：自動校準、校準歸零、基線自動跟蹤
+曲線：30 秒 / 5 分鐘視窗，可暫停檢視，超閾值點標紅
+記錄：本次探測時長、命中次數、峰值，命中時間線
+匯出：CSV / JSON 匯出到外掛目錄
+介面：主軟體同款淺綠/深色主題，橫屏、單手模式、螢幕常亮
+說明：鐵磁金屬（鐵/鋼/鎳）最靈敏；金/銀/銅/鋁等非鐵磁金屬幾乎不改變靜態地磁，僅供娛樂與輔助參考</string>
+    <string name="plugin7_name">假來電</string>
+    <string name="plugin7_desc">經系統 Telecom 模擬本地來電：系統電話介面、鈴聲、震動、TTS 臺詞與接聽計時，可寫入通話記錄。</string>
+    <string name="plugin7_desc_long">輸入任意號碼後透過 PhoneAccount 把來電交給系統電話介面，按設定響鈴與震動；接聽顯示通話計時，並用系統 TTS 按你寫的臺詞發聲；名稱留空時官方機構號碼顯示機構名稱，普通號碼只顯示號碼，填寫名稱則覆蓋；可寫入系統通話記錄或存為通訊錄聯絡人；支援 5 秒自動接聽、靜音、揚聲器、立即來電或 10/30/60 秒預約、常用號碼與最近 12 條記錄；不撥真電話、不產生話費。</string>
+    <string name="plugin7_features_body">任意號碼：數字、+、*、# 都能輸入，名稱可自定義
+來電介面：全屏頭像、名稱、號碼、接聽 / 結束通話
+聲音：系統鈴聲、迴圈震動、系統 TTS 臺詞；可單獨關閉
+接聽：通話計時、靜音、揚聲器、結束
+預約：立即 / 10 秒 / 30 秒 / 1 分鐘；預約期間保持頁面在前臺
+自動接聽：可設 5 秒後自動接聽
+記錄：最近 12 條本地記錄；可寫系統通話記錄，也可寫通訊錄聯絡人（留記錄）
+許可權：震動、通知、通話記錄、通訊錄；不撥真電話、不產生話費
+外觀：淺色 / 深色 / 跟隨系統
+</string>
+    <string name="plugin8_name">影片浮水印與摩爾紋保護</string>
+    <string name="plugin8_desc">給影片或圖片疊水印與摩爾紋雙重保護，位置、粗細、透明度、數量與覆蓋方式實時調。</string>
+    <string name="plugin8_desc_long">匯入影片或圖片後按原始比例預覽並顯示尺寸與時長；水印畫在底層、摩爾紋蓋在上層；水印支援文字、顏色、數量、字號、旋轉、透明度、平鋪或居中左上右下、粗斜體，以及正常、正片疊底、濾色、疊加；摩爾紋支援透明度、線粗、密度縮放、全屏或上半右下中間、顏色與覆蓋方式；引數實時預覽，匯出時按同樣順序逐幀繪製，影片重編碼並保留原音訊，圖片輸出 PNG 到相簿獨立目錄。</string>
+    <string name="plugin8_features_body">匯入：影片 / 圖片，系統檔案選擇器，保留原始尺寸和影片時長
+預覽：完整顯示畫面比例、尺寸、影片長度；引數改動實時疊加
+水印（下層）：文字內容、數量、字號、旋轉、透明度、顏色、平鋪/居中/左上/右下、加粗/斜體
+水印覆蓋：正常 / 正片疊底 / 濾色 / 疊加
+摩爾紋（上層）：透明度、線條粗細、密度縮放、顏色
+摩爾紋覆蓋：全屏 / 上半 / 右下 / 中間；正常 / 正片疊底 / 濾色 / 疊加
+匯出：影片逐幀重編碼並複製原音訊；圖片輸出 PNG，儲存到相簿
+介面：主軟體同款青綠主題，淺色 / 深色 / 跟隨系統</string>
+    <string name="plugin_check_update">檢查更新</string>
+    <string name="plugin_check_all">檢查全部外掛</string>
+    <string name="plugin_update_latest_title">已是最新版本</string>
+    <string name="plugin_update_latest_body">已安裝 %1$s，主軟體記錄的該外掛最新版也是 %2$s。</string>
+    <string name="plugin_update_new_title">有新版本</string>
+    <string name="plugin_update_new_body">已安裝 %1$s，主軟體記錄的版本是 %2$s。要下載並安裝最新版嗎？</string>
+    <string name="plugin_update_newer_body">已安裝 %1$s，比主軟體記錄的 %2$s 還新，保留目前版本。</string>
+    <string name="plugin_update_not_installed_body">這個外掛還沒安裝。主軟體記錄的最新版是 %1$s，點「下載並安裝」開始。</string>
+    <string name="plugin9_name">火花續期</string>
+    <string name="plugin9_desc">按賬號名搜尋聯絡人並自動傳送“續火花”，支援抖音、多閃、QQ、微信、小紅書、嗶哩嗶哩、微博、快手。</string>
+    <string name="plugin9_desc_long">用無障礙服務讀取當前介面控制元件文字與位置，按填寫的賬號名字搜尋聯絡人、點進聊天、傳送續火花；可新增多個聯絡人與每日時間，到點由前臺服務喚醒螢幕並拉起 App；速度可自動、慢、標準或快；內建識別資料庫記錄有火花、將斷、普通聊天、表情面板、深色大字、群聊等狀態；可採集截圖與控制元件樹樣本存本地用於模板與 OCR 兜底，不上傳、不讀聊天正文；失敗會寫明原因。</string>
+    <string name="plugin9_features_body">按名字搜尋：賬號名字 → 搜尋結果 → 聊天 → 傳送\n多聯絡人：每個聯絡人一條每日定時任務\n多 App：抖音 / 多閃 / QQ / 微信 / 小紅書 / B站 / 微博 / 快手\n速度可選：慢 / 標準 / 快，低記憶體裝置自動再放慢\n本地識別庫：火花狀態、表情面板、深色、群聊\n隱私：只讀當前介面控制元件，不讀聊天正文，不上傳</string>
+    <string name="plugin10_name">真「鬧」鐘</string>
+    <string name="plugin10_desc">到點全屏、鬧鐘音量拉滿、脈衝雙音強震，長按 3 秒才停，預設 10 分鐘自動停，可試響。</string>
+    <string name="plugin10_desc_long">到點走系統鬧鐘音訊通道並把鬧鐘音量調到最大，疊加脈衝雙音、強震與全屏閃爍；鎖屏直接顯示大時間，必須長按 3 秒才能停止，返回鍵與音量鍵關不掉；預設 10 分鐘自動停，可選 5、10、15 分鐘；支援多個鬧鐘、工作日或自定義星期、只響一次、標籤、語音喊起床、一鍵 1/5/10 分鐘後響與試響 10 秒；提供精確鬧鐘、全屏通知、電池最佳化與通知許可權狀態檢查，系統限制會如實顯示。</string>
+    <string name="plugin10_features_body">巨吵模式：鬧鐘音量拉滿 + 脈衝雙音 + 強震 + 全屏閃爍
+防誤關：大按鈕長按 3 秒停止，返回鍵/音量鍵不能關
+多鬧鐘：單次 / 每天 / 工作日 / 自定義星期
+一鍵響：1 / 5 / 10 分鐘後，或明早固定時間
+時長封頂：5 / 10 / 15 分鐘，預設 10 分鐘自動停
+語音：可選 TTS 喊“起床了”
+許可權檢查：精確鬧鐘、全屏通知、電池最佳化、通知
+隱私：只存鬧鐘設定，不聯網、不讀通訊錄</string>
+    <string name="plugin11_name">WIFI 共享螢幕</string>
+    <string name="plugin11_desc">同一 Wi-Fi 共享螢幕：瀏覽器只讀觀看，App 觀看端可被授權控制，點選位置在共享端標出。</string>
+    <string name="plugin11_desc_long">共享端用 MediaProjection 採集螢幕並開區域網 HTTP/MJPEG 服務，同網裝置用瀏覽器開啟地址即可只讀觀看，不裝 App；App 觀看端可發點選與滑動，主持人可逐個授權或整房放權，手勢經共享端無障礙執行；每位觀看者的點選用不同顏色標出；房間可選公開、密碼或二維碼，二維碼與連結帶房號密碼；可選錄制與截圖限制，不開啟時 App 觀看端用 FLAG_SECURE 攔截常規截圖錄屏；電腦端可共享電腦螢幕，手機授權後反向控制滑鼠，瀏覽器仍只讀。</string>
+    <string name="plugin11_features_body">同一區域網：共享端開 HTTP/MJPEG，瀏覽器無需裝 App 只讀觀看
+房間模式：公開 / 密碼 / 二維碼，二維碼帶上房間號和密碼；觀看端可直接掃碼加入，也能貼上完整連結
+多人控制：主持人逐位授權，或一次允許房間內所有 App/電腦端觀看者控制（瀏覽器永不控制）
+點選位置：每位觀看者的點選在共享端用不同顏色顯示
+遠端手勢：App 觀看端點選/滑動，共享端無障礙服務執行；未授權只能顯示位置
+錄製/截圖策略：共享端可關閉錄製或截圖；App 觀看端用 FLAG_SECURE 攔截常規截圖/錄屏
+瀏覽器限制：瀏覽器只讀，不能控制；系統/第三方錄屏無法被共享端遠端強制禁止
+反向共享：電腦端共享電腦螢幕，手機/平板 App 觀看並可反向控制電腦；瀏覽器只讀
+同網路限制：加入時校驗同網段，共享端切換網路會自動斷開；其他網路無法連入
+隱私：畫面只在區域網內傳輸，不走作者伺服器，共享期間有常駐通知</string>
+    <string name="shortcut_download_short">下載</string>
+    <string name="shortcut_download_long">開啟 FurryGameHub 下載中心</string>
+    <string name="shortcut_doctor_short">軟體自檢</string>
+    <string name="shortcut_doctor_long">檢查外掛、許可權與安裝包</string>
+    <string name="shortcut_wifi_short">WIFI 共享螢幕</string>
+    <string name="shortcut_wifi_long">開啟 WIFI 共享螢幕外掛</string>
+    <string name="link_copied">連結已複製</string>
+    <string name="plugin12_name">強制賦予權限</string>
+    <string name="plugin12_desc">用 Shizuku + AppOps 檢視並強制允許或拒絕任意應用的許可權，顯示忽略與拒絕記錄。</string>
+    <string name="plugin12_desc_long">連線 Shizuku 後列出全部應用並區分系統與普通；點進應用可看所有申請許可權、當前是否允許、AppOps 是否被忽略或系統拒絕、申請與拒絕時間；每一項都能強制允許或拒絕，底層用 pm grant、pm revoke 與 appops set 完成；簽名級與系統專屬許可權無法強授時，原樣顯示系統返回原因；資料只存本地。</string>
+    <string name="plugin12_features_body">全部應用列表 · 應用圖示 · 系統/普通分類 · 名稱與包名搜尋
+全部已申請許可權 · AppOps 當前模式 · 被忽略/拒絕狀態
+申請時間與拒絕時間 · 強制允許 · 拒絕 · 失敗原因回顯</string>
+    <string name="plugin13_name">關閉 WIFI 權限</string>
+    <string name="plugin13_desc">按應用斷網：勾選的應用 WiFi 與移動資料都不通，其他應用照常上網。</string>
+    <string name="plugin13_desc_long">不改系統 WiFi 開關，而是用本地 VPN 的允許名單：勾選應用的流量進入 VPN 後被丟棄，WiFi 與移動資料都無法聯網；未勾選的應用仍走正常網路；可搜尋應用、區分系統與普通、檢視已斷網列表、一鍵啟停；首次啟動需要系統 VPN 授權；同一 UID 下的應用會一起斷網。</string>
+    <string name="plugin13_features_body">應用搜尋 · 系統/普通分類 · 已斷網篩選
+勾選即斷網 · 一鍵啟動/停止 · 本地 VPN 允許名單
+不改系統 WiFi · 不影響未勾選應用 · 通知欄停止入口</string>
+    <string name="plugin14_name">關閉應用</string>
+    <string name="plugin14_desc">用 Shizuku 停用任意應用：不能開啟、不能後臺執行，相關許可權行為一起停下，可隨時恢復。</string>
+    <string name="plugin14_desc_long">連線 Shizuku 後可搜尋並選擇任意應用，執行關閉：用 pm disable-user 設為停用並強制停止程序，桌面入口、啟動頁、後臺服務、廣播與依賴它的許可權行為一起停下；恢復時執行 pm enable；系統應用也能關閉，但會先彈二次確認，提示關閉桌面、設定、電話、簡訊等核心元件的風險；資料只存本地。</string>
+    <string name="plugin14_features_body">應用搜尋 · 使用者/系統分類 · 執行狀態標記
+關閉全部行為 · 強制停止程序 · 外掛內一鍵恢復
+系統應用二次確認 · Shizuku 本機執行 · 不上傳應用列表</string>
+    <string name="plugin_install_downloaded">已找到本地安裝包，正在開啟系統安裝介面</string>
+    <string name="plugin_terms_entry">本外掛的專項協議</string>
+
+    <string name="plugin16_name">墨閣</string>
+    <string name="plugin16_desc">獨立漫畫閱讀器：不內建圖源，匯入本地資料夾或自加 index.json 倉庫，四種閱讀模式與 JSON 備份。</string>
+    <string name="plugin16_desc_long">不內建任何圖源、站點或倉庫：本地閱讀用系統資料夾選擇器匯入資料夾並遞迴掃描圖片生成條目；網路擴充套件需手動新增 index.json 倉庫地址，實時拉取清單顯示副檔名、包名、版本、語言、分級、圖示與簽名指紋，下載後校驗包名與簽名再交系統安裝，倉庫未給指紋會明確提示無法強繫結；首頁有繼續閱讀橫幅、統計與快捷入口；書架支援分類、篩選、網格與長按選單；探索頁管理倉庫與本地源；我的頁含歷史、統計、更新、JSON 備份與設定；閱讀器支援左右分頁、RTL、上下分頁與長條 Webtoon，雙擊雙指縮放、切頁淡入、進度儲存與閱讀計時；資料全在本機，無賬號無廣告。</string>
+    <string name="plugin16_features_body">本機資料夾匯入 · 倉庫擴充安裝
+四種閱讀模式 · JSON 快照 · 無內建內容</string>
+
+    <string name="plugin17_name">澄野壁紙</string>
+    <string name="plugin17_desc">Safebooru 高畫質動漫與 Kitsu 角色桌布，靜態與動態分割槽，3D 手動開啟且幅度很小。</string>
+    <string name="plugin17_desc_long">靜態只用 Safebooru 高畫質動漫與 Kitsu 角色，分頁只展示真實返回條目，不顯示總數；動態用 Mixkit 免費迴圈短片，覆蓋風景、抽象、水、城市與太空，720p 原片先快取再播放，失敗回退真實封面；可搜尋角色或作品名，每頁 10 張並支援繼續翻頁；靜態讀原圖，不把 1080P 壓成 480P；3D 由動態桌布服務生效且限制在 5 度內，只設靜態桌布時不帶感測器動畫；應用圖片統一進裁剪頁，按螢幕比例生成裁剪框，可切橫豎、雙指縮放與拖動選位。</string>
+    <string name="plugin17_features_body">· 靜態只用 Safebooru 高清動漫 + Kitsu 角色，分頁只顯示真實返回條目，不顯示總數
+· 動態改用 Mixkit 免費循環短片（風景/抽象/水/城市/太空），不再放動漫片段
+· 搜尋角色/作品名；每頁 10 張；第 3 頁可直接翻第 4 頁；翻頁動畫
+· 動態 720p 原片先快取再播放，失敗回退真實封面圖，不拿縮圖冒充
+· 靜態壁紙讀取原圖，不再把 1080P 縮成 480P
+· 3D 圖片由動態壁紙服務生效；只寫系統靜態壁紙時不帶感測器動畫
+· 發現 / 收藏 / 設定三個入口，合集已移除；單/雙壁紙、旋轉過渡；簡繁英</string>
+
+    <!-- 第十五个插件：開屏廣告跳過（補繁中，避免 MissingTranslation） -->
+    <string name="plugin15_name">開屏廣告跳過</string>
+    <string name="plugin15_desc">本地 VPN 在 DNS 階段攔廣告域名，開屏素材載入失敗直接進主頁，帶攔截統計與日誌。</string>
+    <string name="plugin15_desc_long">開啟總開關並允許 VPN 後，只把系統 DNS 查詢路由進本機 VPN，命中公開廣告與追蹤規則就返回 NXDOMAIN，廣告 SDK 拿不到伺服器地址，開屏素材載入失敗，應用直接進主頁；未命中的域名正常轉發，網頁、影片與下載流量不走本機 VPN，也不上傳外部；規則合併 AdGuard、EasyList、EasyPrivacy、1Hosts、HaGeZi、OISD 等並去重約 38.9 萬條；可看查詢數、攔截數、攔截率、節省流量、執行時長與完整日誌；可用 Shizuku 臨時凍結搖一搖廣告的感測器與定位；同一時間只能開一個 VPN，不能與「關閉 WIFI 許可權」同開；寫死域名、IP 直連或 DNS over HTTPS 可能攔不到。</string>
+    <string name="plugin15_features_body">本機 VPN · DNS 級攔截 · 約 38.9 萬規則
+應用內記錄 · 攔截排行 · Shizuku 搖一搖防護</string>
+    <string name="plugin18_name">多窗工坊</string>
+    <string name="plugin18_desc">用 Shizuku 把應用擺進自建網格，拖動分割線改比例，長按標題欄拖出即成懸浮窗。</string>
+    <string name="plugin18_desc_long">透過 Shizuku 為每個應用建立真實 freeform 視窗；網格支援 1 到 3 行、1 到 4 列，含橫槓、豎槓、2×2、2×3、3×3、3×4 預設；拖分割線改比例，或一鍵切 1:1、2:3、3:4、1:2，比例隨佈局儲存；點格子選應用、長按清空、同名應用自動跳過；視窗帶系統標題欄、圓角與陰影，長按頂部拖走即成浮窗，縮放後內容仍可點選；實時提示每格寬度，低於系統 220dp 最小寬度會警告並統計被撐開的視窗；只申請讀取應用列表與 Shizuku 許可權，無桌面入口與常駐服務。</string>
+    <string name="plugin18_features_body">· 自建網格：1–3 行 × 1–4 列，可用橫槓/豎槓、2×2、2×3、3×3、3×4 預設
+· 拖動分割線改比例，或一鍵切 1:1、2:3、3:4、1:2；比例隨佈局保存
+· 點格子選應用，長按清空；同名應用自動跳過，避免重複視窗
+· 真實 freeform task：有系統標題欄、圓角和陰影；長按頂部拖走即成懸浮視窗
+· 視窗縮放交給系統，外掛不蓋透明層，縮小後內容仍可點擊
+· 即時提示每格寬度；低於系統 220dp 最小寬度時直接警告，並統計被撐開的視窗
+· 只申請讀取應用清單和 Shizuku 權限；無桌面入口、無最近任務卡片、無常駐服務；簡繁英</string>
+    <string name="plugin19_name">字海</string>
+    <string name="plugin19_desc">離線漢字、成語、名言與古詩文全集：27,584 字、30,929 條成語、116,796 篇詩文與 13,834 位作家。</string>
+    <string name="plugin19_desc_long">收錄 27,584 個漢字（含擴充套件 A）、30,929 條成語、40 條短句、222 條名言、116,796 篇詩文小說與 13,834 位作家合集；每字有拼音、部首、筆畫與釋義，生僻字補 Unihan 讀音；另有民族文字 8 類、鄉音 6 類條目；可搜字形、拼音（可省聲調）、簡繁字形、釋義、作者、出處、語言與地區，命中內容變色；分類、作家、簡介、語言各有獨立入口與整頁排版；檢索單執行緒可取消、結果封頂 2,000，長釋義按需讀取；完全離線、零敏感許可權。</string>
+    <string name="plugin19_features_body">· 27,584 個漢字：基本區 20,992 + 擴展 A 6,592；繁體、異體與簡化字同卷並列
+· 30,929 條成語（二字/三字/四字/多字）+ 40 條短句
+· 222 條名人名言：按作者、出處、主題標籤歸類，獨立引語卡詳情頁，均有拼音、釋義、類型
+· 每字拼音、部首、筆畫、釋義；生僻字補 Unihan 讀音與可讀說明
+· 民族文字 8 類、鄉音 6 類共 140 條常用條目，標註地區與語言
+· 搜尋字形、拼音（可省聲調）、釋義、語言、地區；連續優先、隔開其次、命中珊瑚色
+· 獨立簡介頁，不拿彈窗糊弄；單字頁可複製
+· 116,796 篇詩文（唐詩/宋詞/元曲/先秦典籍）+ 13,834 位作家合集；每篇有作者、出處，原書有註的保留原註
+· 作家總目按作品數排，點作家進入獨立合集頁，作品按篇名集中展示
+· ListView 按可見行綁定，滑到哪畫到哪，不一次性鋪 13 萬張視圖
+· 效能：檢索單執行緒可取消、結果上限 2,000；13 萬條釋義按需讀取，不再全部常駐記憶體；超過 500 條時關閉逐行動畫
+· 單入口排版：分類只在橫向分類條，作家/簡介只在底部導覽，語言只在題簽右上角；不再有抽屜和右側快捷欄重複入口
+· 零敏感權限、完全離線、簡繁英</string>
+    <string name="clear_search">清空搜尋</string>
+
+    <string name="plugin20_name">SVG 工坊</string>
+    <string name="plugin20_desc">圖片作底圖寫 SVG：向量逐點繪製、圖層排序改色，匯出帶原圖或透明底，附 61 條語法手冊。</string>
+    <string name="plugin20_desc_long">匯入圖片作底圖，畫布寬高自動跟隨；程式碼編輯約 0.3 秒重新整理預覽，語法錯誤保留上一版；標籤、屬性名、屬性值與註釋分色顯示；支援雙指縮放、拖動、一鍵適配與吸管取原圖顏色；圓形、矩形、線條、文字、曲線、星形等可一鍵插入，配撤銷重做與薄荷色板；向量模式可逐點落點、調控制點曲線、區域填充，關閉後自動生成程式碼；圖層條可點選切換、上下移排序、直接改顏色；匯出可選帶原圖或不帶原圖的透明底純向量；多專案獨立儲存，草稿與崩潰均可恢復；內建 10 組 61 條語法手冊，可搜尋並複製；橫屏雙欄、豎屏上下佈局。</string>
+    <string name="plugin20_features_body">· 圖片匯入作底圖，畫布寬高自動跟隨圖片
+· 向量繪製模式：螢幕外延伸的虛線十字準心、底部十字移動板、逐點落點
+· 三點起可開關區域填充；點選單點可改位置，左右兩側曲線控制點可分開調整，相鄰控制點自動合併成曲線
+· 關閉向量模式後圖形自動生成 SVG 程式碼，寫回程式碼區
+· 支援匯入 SVG 檔案，按 viewBox 建立透明畫布繼續編輯
+· 上層 SVG 程式碼編輯，輸入後約 0.3 秒刷新預覽；語法錯誤保留上一版
+· 程式碼分色：標籤、屬性名、屬性值、註解各不同顏色，新手也能看清結構
+· 雙指縮放、拖動、一鍵適合；點底圖直接吸取原圖像素色
+· 圓形、矩形、線條、文字、曲線、實心圓、星形、不規則形狀、半彎形一鍵插入；復原/重做；手動薄荷色板
+· 匯出可選帶原圖（底圖嵌進 SVG）或不帶原圖（透明底純向量），分享、儲存或用其他應用開啟都完整
+· 範例專案內建 1800×1800 三層路徑，舊範例自動升級；改過程式碼再切回向量會依目前程式碼重建節點
+· 圖層條同時顯示全部圖層：點選切換、上移/下移排序、直接改圖層顏色；程式碼立即跟隨，每層之間空一行
+· 多專案獨立儲存；輸入草稿、切專案、退出、崩潰/關機均可恢復
+· 獨立 SVG 語法手冊：10 組 61 條，涵蓋路徑指令大小寫/絕對相對、圓弧與 fill-rule、顏色格式與單位、虛線/拐角/透明度/徑向漸變、use/symbol/clipPath/mask/pattern/image/marker/filter、心形/圓環/箭頭/氣泡/定位針/波浪配方、字體/tspan/命名空間；頂部可搜尋，每卡可複製
+· 橫屏左右雙欄與直屏上下佈局各自獨立；簡繁英三語
+· 零敏感權限：不申請儲存、相機、位置、網路；不在桌面顯示圖示，僅從主軟體進入</string>
+
+    <string name="plugin21_name">墨卷</string>
+    <string name="plugin21_desc">小說閱讀器：本地 ZIP 與 TXT 匯入，14 個線上書庫約 18 萬冊，目錄、書籤、朗讀與護眼排版。</string>
+    <string name="plugin21_desc_long">本地支援 ZIP 與 txt、md、html、xml、json 等文字，Markdown 按標題分章、HTML 先抽正文再分章；封面只用來源原封面或壓縮包內 cover，沒有就整塊不顯示佔點陣圖；線上庫 14 個來源約 180,505 條，中文 102,854 條，含殆知閣、Project Gutenberg 與中文網文語料，目錄單獨下載不打包進安裝包；正文按來源抓取，分卷會拼接，大語料按位元組偏移只取當前這本；閱讀器有目錄、書籤、章內查詢高亮、朗讀、字號行距、紙白護眼夜間、上下章、進度儲存與閱讀計時；只申請聯網許可權。</string>
+    <string name="plugin21_features_body">· 本地 ZIP：壓縮包內每個 .txt 一章，章節名取檔名，支援中文/英文數字自然排序
+· 封面：可用壓縮包裡的 cover.jpg/png，也可匯入後從相簿或檔案選擇器更換；無封面時按書名產生純色佔位，不是 AI 圖片
+· 線上書庫：14 個來源、180,505 條，其中中文 102,854 條；殆知閣全站 15,371 條 + Project Gutenberg 78,086 條（含 435 條中文）+ 中文網文開放了語料 87,048 條
+· 來源篩選：全部來源 / 殆知閣全站 / 殆知閣儒藏、史藏、子藏、集藏、詩藏、藝藏、易藏、醫藏、佛藏、道藏、現代作品、四庫全書 / Project Gutenberg
+· 正文下載：Project Gutenberg 走可用鏡像；殆知閣網頁正文轉純文字，書籍首頁僅簡介時自動抓取同一本書的全部分卷再拼接
+· 多語言：中文 15,806 條，英文 61,786 條，另有法、德、西、義、荷、葡、俄、日、芬蘭、匈牙利、瑞典、拉丁、加泰隆尼亞、丹麥等；沒有中文譯本時明確標註原文語言
+· 不內建目錄：線上書庫每次聯網拉取；斷網只提示失敗，不退回到安裝包裡的舊目錄
+· 閱讀器：目錄、書籤、章內搜尋高亮、朗讀、字號/行距、紙白/護眼/夜間、上一章/下一章、捲動進度保存、閱讀計時
+· 零多餘權限：只申請聯網（線上書庫/封面下載）；不申請儲存、相機、位置、通知
+· 不顯示桌面圖示：只從主軟體外掛頁進入；簡繁英介面</string>
+
+    <string name="plugin22_name">EXE相容</string>
+    <string name="plugin22_desc">雙系統：Windows 側用 Wine 原生桌面跑 exe，Linux 側是完整 Ubuntu 終端，檔案雙向互通。</string>
+    <string name="plugin22_desc_long">啟動是雙系統引導頁：Windows 卡把畫面交給 Wine 自己的 explorer 桌面，桌布、視窗與右鍵選單由 Wine 繪製，程式頁可匯入 exe、管理容器與檢視相容報告；Linux 卡是內建 Ubuntu 22.04 arm64，proot 裡跑真 bash，可 apt 裝包，/mnt/c 是容器 C 盤、/mnt/share 與 C:\Share 同一目錄；終端支援 ANSI 配色、stderr 標紅與語義上色，帶 fgh-doctor 修 apt 與 fgh-mirror 換源；清理可刪掃雷、winefile、IE 與 WMP 空殼及桌面快捷方式；不含微軟原版開始選單與工作列，這是 Wine 的上限。</string>
+    <string name="plugin22_features_body">· 雙系統引導頁：Windows 卡進 Wine 原生 explorer 桌面（桌布、視窗、右鍵選單都由 Wine 繪製），Linux 卡進 Ubuntu 終端，隨時切回
+· 本機執行：內建 Wine、Box64、DXVK/VKD3D 與 rootfs，不依賴伺服器，不上傳 EXE
+· Linux 子系統：內建 Ubuntu 22.04 arm64，proot 裡真 bash，可 apt 裝套件，/mnt/c 是容器 C 盤、/mnt/share 與 C:\Share 同一目錄
+· 匯入方式：單檔、資料夾、ZIP/7Z/TAR/TAR.GZ/GZ、MSI；資料夾與壓縮包會要求手動選擇啟動檔
+· 可靠性：匯入可取消，失敗清理半成品；複製/解壓/移動前檢查剩餘空間；ZIP 炸彈攔截；SHA-256 去重；記錄暫存檔＋備份原子寫入
+· 應用管理：搜尋與可適配/有限/不可篩選；改名、啟動參數、工作目錄、環境變數、重新選容器、開啟所在資料夾
+· 啟動格式：EXE、MSI、BAT、CMD、LNK、SCR、CPL、JAR、PY、PYW、COM、SWF、AIR、VBS、JS、WSF、HTA、PS1
+· 依賴判斷：讀取 PE 匯入表並掃描同目錄 DLL／資源／設定；單檔匯入可能不完整時給警告
+· 公共目錄：可把每個軟體移到 FurryGameHub/EXE相容 下自己的資料夾，或留在私有目錄
+· 進度提示：統計、複製、解壓、依賴掃描、PE 版本讀取、移動、容器複製與容器掃描都有彈窗或進度；可取消
+· 容器與清理：按 App 記住容器 ID；容器副本帶雜湊標記，命中快取不再整包複製；刪除/清空同時清理容器副本
+· 安全提示：Wine/Box64 會執行任意 Windows 二進位，程式仍可存取網路和容器檔案，只匯入可信軟體
+· 偵測：讀取 PE 標頭，辨識 x86/x64/ARM64、GUI/主控台、PE32/PE32+，掃描驅動、反作弊、DRM、WebView2、D3D12 等特徵
+· 一鍵執行：自動建立 1280×720 的「EXE相容」容器，複製到 drive_c/Program Files/EXECompat 後直接啟動
+· 可適配：32/64 位元 Win32 桌面工具、離線/可攜綠色軟體；視覺小說、Galgame、無 DRM 的 2D 遊戲；DirectX 9/10/11 的輕量 2D/3D；舊版辦公、閱讀、圖片、壓縮、轉換工具；不依賴核心驅動的小工具、計算機、字典；少量 .NET Framework 工具（配 Wine Mono，成功率中等）
+· 有限適配：DirectX 12（VKD3D）；輕量 Unity/Unreal；依賴 IE/WebView2/舊瀏覽器核心；複雜安裝器、多程序啟動器、自動更新元件；高解析度 3D、重負載遊戲；依賴特定字型、編解碼器或外部外掛的程式
+· 不可適配：核心驅動、防毒、防火牆、系統服務、登錄檔底層工具；EAC/BattlEye/Vanguard 等反作弊線上遊戲；硬體加密鎖、Denuvo/SecuROM/StarForce 等 DRM；UWP/Microsoft Store 應用、Windows 系統元件；16 位元 DOS、非 PE、ARM64 原生 Windows 程式；依賴 Hyper-V/WSL/VMware/CUDA/ROCm；需要 macOS/Linux 或專用硬體的程式
+· 設定：桌面顯示圖示、背景顯示預設關閉；首次 rootfs 初始化仍需進入引擎頁完成一次系統檔案安裝
+· 三語：簡中/繁中/英文；簽章與主軟體一致，不讀取主軟體資料\n· 1.4.0009：同時匯入攔截、批次停止/確認、SAF 恢復回滾、同名資料夾唯一化、多類型批次分派、多檔分享與更多 MIME、Users 掃描、逐檔空間保護。\n· 1.4.0010：應用多選批次刪除/改容器/重新命名、資料夾佇列、JSON 記錄恢復、開始功能表 LNK 掃描、PE 憑證表識別、MSI 返回掃描、失效記錄清理。</string>
+
+    <string name="plugin23_name">小功能</string>
+    <string name="plugin23_desc">7,223 個離線小工具、51 類：文字編碼轉換、JSON/CSV/表格互轉、雜湊校驗、壓縮打包、圖片轉換與匯率換算。</string>
+    <string name="plugin23_desc_long">覆蓋文字處理、編碼轉換、JSON、CSV、XML、Markdown 與表格互轉、雜湊與校驗、GZIP 與 ZIP、Base64 與十六進位制、檔案識別與統計、圖片格式轉換、40 種貨幣兩兩換算等 51 類共 7,223 個工具；選檔案或直接貼上內容都能算，結果可儲存為檔案匯出；支援分類瀏覽與搜尋，切頁與結果卡片帶淡入動效；全部本地計算，不聯網。</string>
+    <string name="plugin23_features_body">· 7223 個工具 / 51 類，底部三頁：最近使用 · 全部與分類 · 收藏
+· 檔案轉換 85 個：選檔案即可換編碼、換行尾、換表格格式、算雜湊、壓 GZIP / ZIP，匯出新檔
+· 圖片轉換 23 個：PNG / JPG / WEBP 互轉、縮放、旋轉、翻轉、灰階、方圖裁切、縮圖、取主色
+· 貨幣換算 1560 組：40 種貨幣兩兩互轉，內建參考匯率，連網取最新價
+· 檔案欄與輸入框二選一：不選檔案直接貼上內容也能出結果，文字結果同樣能存成檔案
+· 匯出結果可儲存或直接分享給別的應用，不用再找檔案管理員
+· 動畫：切頁與切排版淡入上浮、球陣逐個入場、導覽選取放大、結果卡片淡入
+· 三種排版隨時切換：圓球（40px 球，名字置中在球下、自動換行）/ 清單 / 雙欄卡片
+· 記憶模式：每頁每種排版單獨記住捲動位置，退出工具頁或重啟回來仍在原處
+· 紙白 + 薄荷綠，淺色深色兩套，沒有霓虹、沒有賽博元素</string>
+
+    <string name="plugin24_name">MC 皮膚工坊</string>
+    <string name="plugin24_desc">我的世界皮膚編輯器：左側 3D 即時預覽，右側像素繪製，帶部位分區標註與兩層貼圖。</string>
+    <string name="plugin24_desc_long">橫屏工坊介面，左側是真 OpenGL 的方塊模型預覽：可看整體或單看頭、身體、左右臂、左右腿，隨時切正面、背面、左右與俯視，可單看基礎層、外層或兩層疊加，預設依皮膚判定纖細或經典手臂；右側是像素繪畫區，畫布格子數等於專案檔位，每一塊區域都標註對應部位，外層用另一種線色區分。八檔邊長 16、32、60、64、128、256、512、1024，選哪檔畫布就是多少格、匯出就是多少像素，格子以硬邊顯示，相鄰色塊不會糊在一起。畫筆 1 到 16 像素，帶橡皮、油漆桶、吸管、對稱與復原重做；可建多個專案、複製目前專案、把小檔轉成大檔；雙指點擊兩次復原，雙指縮放與旋轉調整畫布。匯入圖片時依圖片邊長建立同尺寸畫布，不做壓縮。匯出 PNG 到相簿或直接分享，工作區自動儲存。</string>
+    <string name="plugin24_features_body">· 左側 3D 即時預覽：真方塊模型，雙層貼圖，外層透明處能看到基礎層
+· 單看一個部位或看整體：頭、身體、左右臂、左右腿隨時切換，鏡頭自動對準該部位
+· 視角：正面、背面、左側、右側、俯視一鍵到位，也可以單指拖動旋轉、雙指縮放
+· 圖層：兩層 / 僅基礎層 / 僅外層；模型：經典手臂 / 纖細手臂，預設依皮膚自動判定
+· 左側模型同樣以白灰格區分層級，不會把兩層看成一張平面
+· 右側平面繪畫：畫布格子數等於專案檔位，每個面畫上分區線並標註對應部位，兩層用不同線色
+· 檔位：16 / 32 / 60 / 64 / 128 / 256 / 512 / 1024，邊長即格數，選哪檔畫布就是多少格
+· 匯出解析度跟著檔位走，匯出多少像素就是畫布多少格，不做額外縮放
+· 畫布以方格顯示：一個格子就是一個像素，放大是硬邊，相鄰色塊的分界不會糊成一條
+· 圖層開關決定能不能塗：只開基礎層只能塗基礎層，只開外層只能塗外層，兩層全開才能一起塗
+· 工具：筆、橡皮、油漆桶、吸管取色、對稱繪製、復原、重做、網格開關，筆刷 1–16 像素
+· 手勢：雙指雙擊快速復原兩次、雙指縮放、雙指旋轉畫布，畫筆粗細隨時可調
+· 專案管理：新建多個專案、複製目前專案、把小檔轉換為大檔（不能由大變小）
+· 匯入：依圖片邊長建立同尺寸畫布，128 的圖進來就是 128 格，不再壓成 64 格
+· 匯出：PNG 存進相簿，或直接分享給別的應用；工作區退出自動儲存
+· 簡約工具感介面：炭黑、陶土橙、砂黃，直角描邊，沒有漸層、沒有圓角卡片
+· 三種語言：簡體中文、繁體中文、English，跟著系統走也可以手動切</string>
+
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DI.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/di_bg_light</item>
+        <item name="android:statusBarColor">@color/di_bg_light</item>
+        <item name="android:navigationBarColor">@color/di_bg_light</item>
+        <item name="android:colorPrimary">@color/di_primary</item>
+        <item name="android:colorAccent">@color/di_primary</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.DI.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/di_bg_dark</item>
+        <item name="android:statusBarColor">@color/di_bg_dark</item>
+        <item name="android:navigationBarColor">@color/di_bg_dark</item>
+        <item name="android:colorPrimary">@color/di_primary_light</item>
+        <item name="android:colorAccent">@color/di_primary_light</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <!-- 弹窗：整屏透明，靠自己画遮罩与卡片，交给系统做背景模糊 -->
+    <style name="Theme.DI.Popup" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

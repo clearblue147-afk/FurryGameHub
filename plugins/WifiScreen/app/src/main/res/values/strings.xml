@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WIFI共享屏幕</string>
+    <string name="accessibility_desc">允许房间主持人授权的观看者远程点击和滑动这块屏幕。服务只执行房间内已授权的手势，不读取屏幕文字。</string>
+</resources>

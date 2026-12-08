@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">关闭 WIFI 权限</string>
+    <string name="plugin_subtitle">插件 · 本地文件整理</string>
+
+    <!-- 通用 -->
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_delete">删除</string>
+    <string name="action_rename">重命名</string>
+    <string name="action_copy">复制</string>
+    <string name="action_move">移动</string>
+    <string name="action_share">分享</string>
+    <string name="action_info">详情</string>
+    <string name="action_open">打开</string>
+    <string name="action_refresh">刷新</string>
+    <string name="action_sort">排序</string>
+    <string name="action_new_folder">新建文件夹</string>
+    <string name="action_paste">粘贴到这里</string>
+    <string name="action_select_all">全选</string>
+    <string name="action_select_none">取消全选</string>
+    <string name="action_up">上一级</string>
+    <string name="action_root">根目录</string>
+
+    <!-- 状态与数据 -->
+    <string name="status_idle">还没有执行操作；点文件夹进去，长按条目可以多选。</string>
+    <string name="status_outside">还没有拿到存储权限：先在「授权」里打开「管理所有文件」，才能浏览整个存储。</string>
+    <string name="status_empty">这个位置是空的</string>
+    <string name="status_loading">正在读取目录…</string>
+    <string name="status_copied_clip">已记下要复制的条目，进目标文件夹后点「粘贴到这里」</string>
+    <string name="status_cut_clip">已记下要移动的条目，进目标文件夹后点「粘贴到这里」</string>
+    <string name="status_clipboard_empty">剪贴板是空的</string>
+    <string name="status_pasted">已粘贴 %1$d 项</string>
+    <string name="status_deleted">已删除 %1$d 项</string>
+    <string name="status_renamed">已重命名为「%1$s」</string>
+    <string name="status_created">已新建文件夹「%1$s」</string>
+    <string name="status_failed">操作没成功，可能没有权限或文件被占用</string>
+    <string name="status_partial">有 %1$d 项没处理成功</string>
+    <string name="status_selected">已选 %1$d 项</string>
+    <string name="status_search">在「%1$s」里找到 %2$d 项</string>
+    <string name="status_search_none">没有找到匹配的条目</string>
+    <string name="status_sort">已按「%1$s」排序</string>
+    <string name="status_fav_added">已收藏这个位置</string>
+    <string name="status_fav_removed">已取消收藏</string>
+    <string name="status_starred">已加星 %1$d 项</string>
+
+    <!-- 页头 -->
+    <string name="chip_free">可用 %1$s</string>
+    <string name="chip_no_perm">未授权</string>
+    <string name="chip_loading">读取中</string>
+    <string name="label_path">当前位置</string>
+    <string name="label_used">已用 %1$s / 共 %2$s</string>
+
+    <string name="action_search_hint">在当前位置里搜名称</string>
+    <string name="action_hidden">显示隐藏项</string>
+    <string name="action_hidden_on">隐藏隐藏项</string>
+    <string name="status_hidden_on">已显示隐藏文件（以点开头的条目）</string>
+    <string name="status_hidden_off">已隐藏隐藏文件</string>
+
+    <!-- 概览 -->
+    <string name="section_overview">存储概览</string>
+    <string name="overview_free">可用空间</string>
+    <string name="overview_calc">正在统计…</string>
+    <string name="overview_line">%1$d 个文件 · %2$s</string>
+    <string name="overview_hint">统计按扩展名归类，只扫当前存储的常用公共目录，不读隐藏文件。</string>
+
+    <!-- 分类 -->
+    <string name="cat_all">全部</string>
+    <string name="cat_image">图片</string>
+    <string name="cat_video">视频</string>
+    <string name="cat_audio">音频</string>
+    <string name="cat_doc">文档</string>
+    <string name="cat_apk">安装包</string>
+    <string name="cat_zip">压缩包</string>
+    <string name="cat_fav">收藏</string>
+
+    <!-- 排序 -->
+    <string name="sort_name">名称</string>
+    <string name="sort_size">大小</string>
+    <string name="sort_time">修改时间</string>
+    <string name="sort_type">类型</string>
+    <string name="sort_title">排序方式</string>
+
+    <!-- 列表 -->
+    <string name="row_dir">文件夹</string>
+    <string name="row_file">文件</string>
+    <string name="row_more">%1$d 项</string>
+    <string name="row_go">›</string>
+
+    <!-- 选择模式 -->
+    <string name="select_title">已选 %1$d 项</string>
+    <string name="select_hint">选择要一起处理的条目</string>
+
+    <!-- 授权 -->
+    <string name="fallback_message">这一屏没能正常搭起来。可以点下面的按钮再试一次；还不行的话，请到系统设置里给「文件管理」打开“所有文件访问”权限。</string>
+    <string name="fallback_retry">再试一次</string>
+    <string name="status_perm_ok">已获得文件访问权限</string>
+    <string name="status_perm_denied">还没有文件访问权限，去设置里授权后才能浏览文件</string>
+
+    <string name="perm_title">文件管理授权</string>
+    <string name="perm_message">要浏览和整理整个存储，需要在系统设置里给「文件管理」打开「管理所有文件」的访问权限。没有这个权限时，只能看到本插件自己的目录。</string>
+    <string name="perm_go">去设置里授权</string>
+    <string name="perm_app_dir">本插件目录</string>
+    <string name="perm_granted">已获得存储权限</string>
+
+    <!-- 新建文件夹 / 重命名弹窗 -->
+    <string name="dialog_new_folder">新建文件夹</string>
+    <string name="dialog_rename">重命名</string>
+    <string name="dialog_name_hint">输入名称</string>
+    <string name="dialog_bad_name">名称里不能带路径分隔符</string>
+    <string name="dialog_exists">同名条目已存在</string>
+
+    <!-- 删除确认 -->
+    <string name="delete_title">删除条目</string>
+    <string name="delete_message">要删除 %1$d 项吗？删除后不会进回收站，无法从本插件恢复。</string>
+
+    <!-- 详情 -->
+    <string name="detail_title">文件详情</string>
+    <string name="detail_name">名称</string>
+    <string name="detail_path">路径</string>
+    <string name="detail_size">大小</string>
+    <string name="detail_time">修改时间</string>
+    <string name="detail_type">类型</string>
+    <string name="detail_readable">可读</string>
+    <string name="detail_writable">可写</string>
+    <string name="detail_yes">是</string>
+    <string name="detail_no">否</string>
+
+    <!-- 单位 -->
+    <string name="unit_b">B</string>
+    <string name="action_back">返回</string>
+    <string name="editor_save">保存</string>
+    <string name="editor_hint">在这里输入内容…</string>
+    <string name="editor_stat">%1$d 个字符 · %2$d 行</string>
+    <string name="editor_wrap">自动换行</string>
+    <string name="editor_wrap_on">已开启自动换行</string>
+    <string name="editor_wrap_off">已关闭自动换行</string>
+    <string name="editor_revert">还原</string>
+    <string name="editor_rename">改文件名</string>
+    <string name="editor_failed">保存失败：可能是没有写入权限，去权限里给「所有文件访问」后再试</string>
+    <string name="image_fit">适应屏幕</string>
+    <string name="action_edit_text">用编辑器打开</string>
+    <string name="action_extract">解压到当前目录</string>
+    <string name="action_compress">压缩成 zip</string>
+    <string name="action_new_file">新建文件</string>
+    <string name="action_create">创建</string>
+    <string name="new_file_hint">文件名，可带任意扩展名，如 note.md</string>
+    <string name="new_file_note">写什么扩展名就建什么文件：txt / md / json / csv / html / js / java / py / srt … 不带扩展名则默认 .txt。</string>
+    <string name="batch_rename">批量重命名</string>
+    <string name="batch_rename_note">把选中的 %1$d 个条目统一改成「前缀_序号」，扩展名保持不变。</string>
+    <string name="trash_title">回收站</string>
+    <string name="trash_empty">回收站是空的。删除的文件会先放进来，可以随时恢复。</string>
+    <string name="trash_clear">清空回收站</string>
+    <string name="trash_cleared">回收站已清空</string>
+    <string name="status_trashed">已移入回收站：%1$d 项，可在回收站里恢复</string>
+    <string name="status_restored">已恢复：%1$s</string>
+    <string name="status_zipped">已压缩：%1$s</string>
+    <string name="status_unzipped">已解压 %1$d 个文件</string>
+    <string name="status_saved">已保存</string>
+    <string name="status_renamed_many">已重命名 %1$d 个</string>
+    <string name="unzip_failed">这个压缩包解不开（目前原生支持 zip；rar / 7z 需要先转成 zip）</string>
+
+    <!-- 工具箱 / 分析 / 搜索 / 双栏 / 图库 / 应用 / 服务器 / 播放 / 十六进制 -->
+    <string name="tools_title">工具箱</string>
+    <string name="tools_group_analysis">分析</string>
+    <string name="tools_group_browse">浏览</string>
+    <string name="tools_group_transfer">传输</string>
+    <string name="tools_group_tools">实用工具</string>
+    <string name="tools_analyzer">存储分析</string>
+    <string name="tools_analyzer_sub">谁占地方、大文件、重复文件、空文件夹</string>
+    <string name="tools_search">全盘搜索</string>
+    <string name="tools_search_sub">递归子目录，支持正则、体积与后缀过滤</string>
+    <string name="tools_dual">双栏浏览</string>
+    <string name="tools_dual_sub">两栏并排，选中直接复制或移到另一栏</string>
+    <string name="tools_gallery">图片墙</string>
+    <string name="tools_gallery_sub">当前目录里的图片铺成网格</string>
+    <string name="tools_apps">应用管理</string>
+    <string name="tools_apps_sub">装机应用、备份 APK、看权限、卸载</string>
+    <string name="tools_server">Wi‑Fi 传输</string>
+    <string name="tools_server_sub">内置 HTTP 服务器，浏览器就能收发文件</string>
+    <string name="tools_checksum">校验和</string>
+    <string name="tools_checksum_sub">MD5 / SHA‑1 / SHA‑256，验文件有没有坏</string>
+    <string name="tools_split">拆分文件</string>
+    <string name="tools_split_sub">按体积切成 .part1、.part2…</string>
+    <string name="tools_merge">合并分片</string>
+    <string name="tools_merge_sub">把当前目录里的 .partN 拼回一个文件</string>
+    <string name="tools_encrypt">加密文件（AES）</string>
+    <string name="tools_encrypt_sub">密码加密成 .aes，原生 AES‑256</string>
+    <string name="tools_decrypt">解密 .aes</string>
+    <string name="tools_decrypt_sub">输入密码还原原文件</string>
+    <string name="tools_targz">打包为 tar.gz</string>
+    <string name="tools_targz_sub">把当前目录打包成 tar.gz</string>
+    <string name="tools_working">处理中…</string>
+    <string name="tools_copied">已复制 SHA‑256</string>
+    <string name="tools_copy_hash">复制 SHA‑256</string>
+    <string name="tools_password">密码</string>
+    <string name="tools_password_empty">密码不能为空</string>
+    <string name="tools_crypto_note">用的是原生 AES‑CBC + PBKDF2（1 万轮），密码丢了没法恢复，请自己记牢。</string>
+    <string name="tools_crypto_done">已生成 %1$s</string>
+    <string name="tools_encrypt_fail">加密失败</string>
+    <string name="tools_decrypt_fail">解密失败，密码不对或文件不是加密过的</string>
+    <string name="tools_split_note">每份多少 MB 就填多少，小于 0.06 会按 0.06 处理。</string>
+    <string name="tools_split_done">已拆成 %1$d 份</string>
+    <string name="tools_merge_none">这个目录里没有 .partN 分片</string>
+    <string name="tools_merge_done">已合并为 %1$s</string>
+    <string name="tools_targz_done">已打包 %1$s</string>
+    <string name="tools_no_files">这个目录里没有可选的文件</string>
+
+    <string name="an_title">存储分析</string>
+    <string name="an_tab_size">占空间</string>
+    <string name="an_tab_large">大文件</string>
+    <string name="an_tab_dup">重复</string>
+    <string name="an_tab_empty">空目录</string>
+    <string name="an_working">计算中…</string>
+    <string name="an_none">这里没有东西</string>
+    <string name="an_size_tip">%1$d 项，共 %2$s；点文件夹就往里钻</string>
+    <string name="an_large_tip">超过 50MB 的文件 %1$d 个</string>
+    <string name="an_dup_tip">%1$d 组重复，可清理 %2$d 份</string>
+    <string name="an_empty_tip">空文件夹 %1$d 个</string>
+
+    <string name="search_title">全盘搜索</string>
+    <string name="search_hint">文件名（支持正则）</string>
+    <string name="search_regex">正则</string>
+    <string name="search_go">搜索</string>
+    <string name="search_working">搜索中…</string>
+    <string name="search_result">找到 %1$d 个</string>
+    <string name="search_none">没有匹配的文件</string>
+
+    <string name="dual_title">双栏浏览</string>
+    <string name="dual_left">左栏</string>
+    <string name="dual_right">右栏</string>
+    <string name="dual_copy">复制到另一栏</string>
+    <string name="dual_move">移到另一栏</string>
+    <string name="dual_up">上一级</string>
+    <string name="dual_none_selected">还没选文件</string>
+    <string name="dual_selected">已选：%1$s</string>
+    <string name="dual_same_dir">两栏在同一个目录，换个位置再操作</string>
+    <string name="dual_done">完成</string>
+    <string name="dual_no_up">已经到最上层了</string>
+    <string name="dual_dir">文件夹</string>
+
+    <string name="gallery_title">图片墙</string>
+    <string name="gallery_none">这个目录没有图片</string>
+
+    <string name="apps_title">应用管理</string>
+    <string name="apps_loading">读取应用列表…</string>
+    <string name="apps_count">%1$d 个应用</string>
+    <string name="apps_filter_user">只看用户应用</string>
+    <string name="apps_filter_all">全部应用</string>
+    <string name="apps_backup">备份成 APK</string>
+    <string name="apps_perms">查看权限</string>
+    <string name="apps_info">应用信息</string>
+    <string name="apps_uninstall">卸载</string>
+    <string name="apps_no_perms">没有申请任何权限</string>
+    <string name="apps_backup_done">已备份 %1$s</string>
+
+    <string name="server_title">Wi‑Fi 传输</string>
+    <string name="server_idle">服务器未启动</string>
+    <string name="server_start">启动服务器</string>
+    <string name="server_stop">停止服务器</string>
+    <string name="server_running">同一 Wi‑Fi 下用浏览器打开上面的地址</string>
+    <string name="server_stopped">已停止</string>
+    <string name="server_fail">端口被占用，起不来</string>
+    <string name="server_hint">浏览器里能浏览、下载当前目录的文件，也能点「上传到手机」把电脑上的文件塞进来。只在本机 Wi‑Fi 内可用，退出页面就自动关掉。</string>
+
+    <string name="player_play">播放</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_fail">这个格式播不了</string>
+    <string name="hex_sub">十六进制预览 · %1$s</string>
+
+    <string name="action_tools">工具箱</string>
+
+    <string name="detail_type_unknown">类型未知</string>
+    <string name="detail_hex">以十六进制查看</string>
+    <string name="detail_editor">用文本编辑器打开</string>
+    <string name="detail_system_open">交给系统应用打开</string>
+
+    <!-- 归档浏览 / 远程 / 网页预览 -->
+    <string name="archive_browse">浏览压缩包内容</string>
+    <string name="archive_extract_all">全部解压</string>
+    <string name="archive_extract_one">解这一条</string>
+    <string name="archive_extract_one_done">已解出这一条</string>
+    <string name="archive_reading">读取条目…</string>
+    <string name="archive_count">%1$d 个条目</string>
+    <string name="archive_unreadable">这个压缩包读不出内容（可能加密或格式不支持）</string>
+    <string name="archive_working">处理中…</string>
+    <string name="archive_extracted">已解出 %1$d 个文件</string>
+    <string name="archive_extracted_short">解压完成</string>
+    <string name="archive_failed">解压失败</string>
+    <string name="archive_preview">预览</string>
+    <string name="archive_up">上一级</string>
+    <string name="archive_preview_note">直接从压缩包里读出来看的，没有解压到你的目录；想改就点「解这一条」</string>
+    <string name="archive_preview_fail">这条读不出来（可能加密）</string>
+    <string name="archive_binary_note">这种二进制文件没法直接看，要改动得先解出来</string>
+    <string name="archive_truncated">后面内容太长，先看到这里</string>
+
+    <string name="html_preview">预览网页效果</string>
+    <string name="html_preview_tag">网页预览</string>
+    <string name="html_edit_code">编辑代码</string>
+    <string name="html_no_browser">没有能打开网页的应用</string>
+    <string name="editor_preview">预览效果</string>
+    <string name="editor_preview_hint">改完保存后回到预览页会自动刷新</string>
+
+    <string name="remote_title">远程连接</string>
+    <string name="remote_local">下载到 %1$s</string>
+    <string name="remote_host">服务器地址，如 192.168.1.10</string>
+    <string name="remote_port">端口</string>
+    <string name="remote_user">用户名</string>
+    <string name="remote_pass">密码</string>
+    <string name="remote_connect">连接并列出目录</string>
+    <string name="remote_need_host">先填服务器地址</string>
+    <string name="remote_working">连接中…</string>
+    <string name="remote_count">%1$d 项</string>
+    <string name="remote_fail">连不上：%1$s</string>
+    <string name="remote_downloading">正在下载 %1$s…</string>
+    <string name="remote_done">已下载 %1$s</string>
+    <string name="remote_done_short">下载完成</string>
+    <string name="tools_archive">归档浏览</string>
+    <string name="tools_archive_sub">zip / rar / 7z / tar / tar.gz 先看内容再解</string>
+    <string name="tools_remote">远程连接</string>
+    <string name="tools_remote_sub">FTP / SFTP / SMB / WebDAV，浏览并下载</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">火花续期</string>
+    <string name="accessibility_desc">读取抖音/QQ聊天页的控件文字与位置，识别火花状态，并在你允许时发送续火花消息。只读取当前聊天界面，不上传任何内容。</string>
+</resources>

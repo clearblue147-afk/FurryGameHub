@@ -1,0 +1,2348 @@
+package com.clearblue.furrygamehub;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.net.Uri;
+import android.content.res.Configuration;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.ViewConfiguration;
+import android.view.HapticFeedbackConstants;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.ScrollView;
+import android.widget.EditText;
+import android.text.Editable;
+import android.text.TextWatcher;
+
+/** 外壳：7 项导航（底部导航条 / 宽屏左侧导航栏）+ 页面容器 + 首次启动语言选择。 */
+public class MainActivity extends Activity implements Pages.Host {
+
+    private static final int TAB_COUNT = 7;
+
+    private static final int[] TAB_TITLES = {
+            R.string.tab_home, R.string.tab_apps, R.string.tab_ai, R.string.tab_furry,
+            R.string.tab_plugins, R.string.tab_settings, R.string.tab_about};
+
+    static final int[] NAV_ICON = {
+            R.drawable.ic_nav_home, R.drawable.ic_nav_apps, R.drawable.ic_nav_ai,
+            R.drawable.ic_nav_furry, R.drawable.ic_nav_plug, R.drawable.ic_nav_settings,
+            R.drawable.ic_nav_about};
+
+    static final int[] NAV_ICON_ON = {
+            R.drawable.ic_nav_home_on, R.drawable.ic_nav_apps_on, R.drawable.ic_nav_ai_on,
+            R.drawable.ic_nav_furry_on, R.drawable.ic_nav_plug_on, R.drawable.ic_nav_settings_on,
+            R.drawable.ic_nav_about_on};
+
+    /** 每次启动软件都会重置：进入 furry 外国部分时是否需要再次弹出提醒。 */
+    public static boolean foreignWarned = false;
+
+    /** 保存当前栏目用的键：转屏或界面重建后据此回到原来的栏目。 */
+    private static final String STATE_TAB = "fgh_current_tab";
+
+    private Palette p;
+    private LayoutCfg cfg;
+    private FrameLayout content;
+    private FrameLayout rootView;
+    private LinearLayout nav;
+    private FrameLayout navHost;
+    private View navGlow;
+    private ValueAnimator navAnim;
+    private final View[] navItems = new View[TAB_COUNT];
+    private final ImageView[] navIcons = new ImageView[TAB_COUNT];
+    private final TextView[] navLabels = new TextView[TAB_COUNT];
+    private int current = Pages.TAB_HOME;
+    /** 防止「等布局再定位」被反复排队。 */
+    private boolean navRepositionDone;
+    /** 系统安全区变化后，页面根容器的内边距要按新值重建一次。 */
+    private boolean safeAreaRebuildPending;
+    /** 长按导航后，选中的圆形透镜跟着手指横向拖动，松手落到最近的一项。 */
+    private boolean navDragActive;
+    private int navDragTarget;
+    private View navDragItem;
+    private float navDragLastX, navDragLastT, navDragVelocity;
+
+    /** 底栏当前实际显示的栏目序列；-1 表示「更多」，宽屏侧边导航固定 7 项。 */
+    private int[] navPosTab = new int[]{0, 1, 2, 3, 4, 5, 6};
+    /** 拖动起点中心：阻力按离起点的距离累加，越远越“黏”。 */
+    private float navDragAnchor;
+
+    /** 返回键状态：已拦截一次、正在等待二次确认。 */
+    private boolean exitArmed;
+    /** 首次 onResume 不重建页面（onCreate 已经建过），之后从系统界面返回时才需要刷新。 */
+    private boolean firstResumeDone;
+    /** 「确定要退出软件吗？」弹窗；它自行处理返回键，不参与 {@link Sheet#dismissTop()}。 */
+    private Dialog exitDialog;
+    private GlassParallax backdropParallax;
+    /** 左右两个独立侧栏页：左栏是全站目录，右栏是工具与外观。 */
+    private FrameLayout leftSideLayer, rightSideLayer;
+    private LinearLayout leftSidePanel, rightSidePanel;
+    private int sideOpen; // 0 关，1 左，2 右
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(LocaleHelper.wrap(base));
+    }
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        /* 横屏右键/三键栏也铺到导航栏后面，避免侧栏底部出现一条被截断的黑带；
+           实际底部高度仍由 applySystemBarInsets 让给导航项。 */
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        /* 冷启动时先换一张随机背景，再建界面；转屏走 configChanges，不会重抽 */
+        if (state == null) WallpaperStore.reroll();
+        /* 崩溃捕获与专属目录树要在界面构建之前就位：建页过程中的异常也要能落盘 */
+        CrashLog.install(getApplicationContext());
+        AppLog.init(getApplicationContext());
+        AppLog.add("APP", "主软件启动 " + versionName(this));
+        Storage.ensureTree(this);
+        /* 转屏或界面重建后仍停在原来那个栏目 */
+        if (state != null) current = state.getInt(STATE_TAB, Pages.TAB_HOME);
+        SystemBars.reset();
+        applyTheme();
+        p = Palette.of(this);
+        cfg = LayoutCfg.compute(this);
+        Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
+        setContentView(buildRoot());
+        syncPluginShortcuts();
+        if (rootView != null) rootView.requestApplyInsets();
+        if (getIntent() != null && getIntent().getBooleanExtra("open_doctor", false)) {
+            getIntent().removeExtra("open_doctor");
+            if (rootView != null) rootView.postDelayed(new Runnable() {
+                @Override public void run() { PluginDoctor.showAll(MainActivity.this, p); }
+            }, 700);
+        }
+        if (getIntent() != null && getIntent().getBooleanExtra("open_maintenance", false)) {
+            getIntent().removeExtra("open_maintenance");
+            if (rootView != null) rootView.postDelayed(new Runnable() {
+                @Override public void run() { Maintenance.showCenter(MainActivity.this, p); }
+            }, 700);
+        }
+        if (getIntent() != null) handleShare(getIntent());
+        if (getIntent() != null) handleDeepLink(getIntent());
+        /* 等第一帧真正挂到窗口后再弹条款/更新公告：此前 decor 还没进入硬件绘制，
+           背景模糊偶尔会贴不上去，公告看起来就像一块不透明的板。 */
+        if (rootView != null) rootView.post(new Runnable() {
+            @Override public void run() {
+                if (!LocaleHelper.hasLanguage(MainActivity.this)) firstRun();
+                else termsGate();
+            }
+        });
+        else if (!LocaleHelper.hasLanguage(this)) firstRun();
+        else termsGate();
+        rootView.postDelayed(new Runnable() {
+            @Override public void run() { CrashGate.maybeShow(MainActivity.this, p); }
+        }, 1200);
+    }
+
+    /**
+     * 长按桌面图标时出现的“快捷方式”菜单：只有装了的插件才放进去，
+     * 插件被卸掉后再进来会自动消失。不是往桌面强行钉图标，钉图标仍然走插件页那个按钮。
+     */
+    private void syncPluginShortcuts() {
+        if (Build.VERSION.SDK_INT < 25) return;
+        try {
+            android.content.pm.ShortcutManager sm =
+                    (android.content.pm.ShortcutManager) getSystemService(SHORTCUT_SERVICE);
+            if (sm == null) return;
+            int max = Math.max(0, sm.getMaxShortcutCountPerActivity());
+            java.util.List<android.content.pm.ShortcutInfo> list = new java.util.ArrayList<>();
+            int rank = 0;
+            for (PluginWare.Item it : PluginWare.all()) {
+                if (!it.isInstalled(this)) continue;
+                if (list.size() >= max) break;
+                Intent target = new Intent(this, ShortcutLaunchActivity.class);
+                target.putExtra(ShortcutLaunchActivity.EXTRA_PKG, it.pkg);
+                target.putExtra(ShortcutLaunchActivity.EXTRA_ACT, it.activity);
+                target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                android.graphics.drawable.Icon icon =
+                        android.graphics.drawable.Icon.createWithResource(this, it.iconRes);
+                list.add(new android.content.pm.ShortcutInfo.Builder(this, "plugin_" + it.key)
+                        .setShortLabel(it.name(this))
+                        .setLongLabel(it.name(this))
+                        .setIcon(icon)
+                        .setIntent(target)
+                        .setRank(rank++)
+                        .build());
+            }
+            sm.setDynamicShortcuts(list);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 首次打开：必须读过条款并勾选同意；不同意就去系统卸载页。 */
+    private void termsGate() {
+        android.content.SharedPreferences sp = getSharedPreferences("fgh_state", MODE_PRIVATE);
+        if (sp.getBoolean("terms_ok", false)
+                && TermsGate.TERMS_VERSION.equals(sp.getString("terms_version", ""))) {
+            updateNotice();
+            return;
+        }
+        TermsGate.show(this, p, new Runnable() {
+            @Override
+            public void run() {
+                updateNotice();
+            }
+        });
+    }
+
+    /** 每个版本第一次打开：只写这一版真实改动，样式跟软件里的卡片一致。 */
+    private void updateNotice() {
+        android.content.SharedPreferences sp = getSharedPreferences("fgh_state", MODE_PRIVATE);
+        String seen = sp.getString("notice_version", "");
+        String now = versionName(this) + "-notice";
+        if (now.equals(seen)) return;
+        final android.content.SharedPreferences state = sp;
+        final String shown = now;
+        /* 设置页的“更新公告”入口也调用同一个 UpdateNotice，不再各写一份。 */
+        UpdateNotice.show(this, p, new Runnable() {
+            @Override public void run() {
+                state.edit().putString("notice_version", shown).apply();
+            }
+        });
+    }
+
+    private String versionName(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+        } catch (Throwable e) {
+            return "1.1.0177";
+        }
+    }
+
+    private void applyTheme() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                getWindow().setColorMode(ActivityInfo.COLOR_MODE_WIDE_COLOR_GAMUT);
+            } catch (Throwable ignored) {}
+        }
+        String t = LocaleHelper.theme(this);
+        boolean dark;
+        if ("dark".equals(t)) dark = true;
+        else if ("light".equals(t)) dark = false;
+        else dark = Palette.systemDark(this);
+        setTheme(dark ? R.style.Theme_FGH_Dark : R.style.Theme_FGH_Light);
+    }
+
+    private View buildRoot() {
+        boolean glass = GlassStyle.on(this);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(p.bg);
+        if (glass) {
+            /* 壁纸和光泽放进同一个背景层：整层做最多 4° 的轻微 3D 反馈，
+               页面文字不跟着转，避免发虚。 */
+            FrameLayout backdrop = new FrameLayout(this);
+            backdrop.setClipChildren(false);
+            backdrop.addView(new GlassWallpaperView(this, WallpaperStore.resolve(this)), new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            backdrop.addView(new GlassSheenView(this), new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            root.addView(backdrop, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            backdropParallax = new GlassParallax(this, backdrop);
+        } else {
+            backdropParallax = null;
+        }
+
+        LinearLayout shell = cfg.rail ? Ui.row(this) : Ui.col(this);
+        shell.setClipChildren(false);
+        shell.setLayoutParams(new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        nav = cfg.rail ? Ui.col(this) : Ui.row(this);
+
+        /* 导航用一层 FrameLayout 托着：底下一块会滑动的色块，上面才是各个导航项 */
+        navHost = new FrameLayout(this);
+        if (glass) {
+            /* 选中透镜在端点会向外扩一点，不能让它被导航容器裁掉。 */
+            navHost.setClipChildren(false);
+            navHost.setClipToPadding(false);
+            navHost.setBackground(GlassStyle.panel(this, cfg.rail ? 24 : 28));
+            navHost.setElevation(Ui.dp(this, 10));
+            navHost.setTranslationZ(Ui.dp(this, 4));
+        } else {
+            navHost.setBackgroundColor(p.dark ? 0xFF1B1713 : 0xFFFFFFFF);
+        }
+        navHost.setTag(R.id.tag_glass_nav_overlay, Boolean.TRUE);
+        navGlow = new View(this);
+        navGlow.setBackground(glass ? GlassStyle.selection(this, 20)
+                : Ui.bg(this, (p.primary & 0x00FFFFFF) | 0x2A000000, 12));
+        navGlow.setAlpha(0f);
+        navGlow.setTag(R.id.tag_glass_nav_glow, Boolean.TRUE);
+        GlassPageCapture.setNavHost(navHost);
+        GlassPageCapture.setNavGlow(navGlow);
+        if (glass && !cfg.rail) nav.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0);
+        navHost.addView(navGlow, new FrameLayout.LayoutParams(0, 0));
+        nav.setClipChildren(false);
+        navHost.addView(nav, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        navHost.post(new Runnable() {
+            @Override public void run() { GlassPageCapture.requestNav(); }
+        });
+        if (glass) {
+            /* 一整条导航都能接手势：从图标之间的空隙起手也能拖胶囊，不再只认图标那一小块。 */
+            View swipe = new View(this);
+            swipe.setBackgroundColor(0x00000000);
+            swipe.setClickable(true);
+            final int slop = ViewConfiguration.get(this).getScaledTouchSlop();
+            final float[] down = new float[2];
+            final boolean[] moved = new boolean[1];
+            final int[] pressed = new int[1];
+            final Runnable[] press = new Runnable[1];
+            press[0] = new Runnable() {
+                @Override public void run() {
+                    int i = pressed[0];
+                    int tab = navTabAt(i);
+                    if (tab >= 0) beginNavDrag(navItems[i], tab);
+                }
+            };
+            swipe.setOnTouchListener(new View.OnTouchListener() {
+                @Override public boolean onTouch(View v, MotionEvent e) {
+                    switch (e.getActionMasked()) {
+                        case MotionEvent.ACTION_DOWN:
+                            pressed[0] = nearestNavIndex(e.getRawX(), e.getRawY());
+                            down[0] = e.getRawX();
+                            down[1] = e.getRawY();
+                            moved[0] = false;
+                            swipe.postDelayed(press[0], 300);
+                            return true;
+                        case MotionEvent.ACTION_MOVE: {
+                            float dx = e.getRawX() - down[0];
+                            float dy = e.getRawY() - down[1];
+                            if (navDragActive) {
+                                moveNavDrag(e.getRawX(), e.getRawY());
+                            } else if (Math.abs(dx) > slop || Math.abs(dy) > slop) {
+                                moved[0] = true;
+                                swipe.removeCallbacks(press[0]);
+                                float primary = cfg.rail ? dy : dx;
+                                float cross = cfg.rail ? dx : dy;
+                                if (Math.abs(primary) > slop * 1.35f && Math.abs(primary) > Math.abs(cross) * 1.2f) {
+                                    int tab0 = navTabAt(pressed[0]);
+                                    if (tab0 >= 0) beginNavDrag(navItems[pressed[0]], tab0);
+                                    moveNavDrag(e.getRawX(), e.getRawY());
+                                }
+                            }
+                            return true;
+                        }
+                        case MotionEvent.ACTION_UP:
+                            swipe.removeCallbacks(press[0]);
+                            if (navDragActive) finishNavDrag();
+                            else if (!moved[0] && navTabAt(pressed[0]) >= 0) setTab(navTabAt(pressed[0]));
+                            return true;
+                        case MotionEvent.ACTION_CANCEL:
+                            swipe.removeCallbacks(press[0]);
+                            if (navDragActive) cancelNavDrag();
+                            return true;
+                        default:
+                            return true;
+                    }
+                }
+            });
+            navHost.addView(swipe, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+
+        content = new EdgeFadeLayout(this);
+        /* 页面快照采集器的锚点：这个容器里的真实文字/图标会被玻璃折射。 */
+        content.setTag(R.id.tag_glass_page_root, Boolean.TRUE);
+        /* 可用宽度一变（首次布局、转屏、侧边导航出现/消失）就重新收敛页面宽度 */
+        content.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                       int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                if ((right - left) == (oldRight - oldLeft)) return;
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0; i < g.getChildCount(); i++) fitPageWidth(g.getChildAt(i));
+            }
+        });
+
+        boolean overlayNav = glass && !cfg.rail;
+        GlassPageCapture.setOverlayNeeded(overlayNav);
+        GlassPageCapture.setRailMode(glass && cfg.rail);
+        if (cfg.rail) {
+            int railGap = adaptiveEdgeGapPx();
+            LinearLayout.LayoutParams navLp = new LinearLayout.LayoutParams(
+                    Ui.dp(this, cfg.railWidthDp()), ViewGroup.LayoutParams.MATCH_PARENT);
+            if (glass) {
+                navLp.topMargin = SystemBars.top() + railGap;
+                navLp.bottomMargin = 0;
+                if (cfg.railRight) navLp.rightMargin = SystemBars.right() + railGap;
+                else navLp.leftMargin = SystemBars.left() + railGap;
+            }
+            LinearLayout.LayoutParams contentLp = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            if (cfg.railRight) {
+                /* 默认给右撇子：导航栏在屏幕右侧 */
+                shell.addView(content, contentLp);
+                shell.addView(navHost, navLp);
+            } else {
+                shell.addView(navHost, navLp);
+                shell.addView(content, contentLp);
+            }
+        } else if (overlayNav) {
+            /* 玻璃模式：页面铺满整屏，导航浮在最上面——底下的真实内容会穿过导航玻璃，
+               而不是把页面截断在导航上方、只剩壁纸可反射。 */
+            shell.addView(content, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        } else {
+            shell.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            LinearLayout.LayoutParams navLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 68));
+            shell.addView(navHost, navLp);
+        }
+        root.addView(shell);
+        if (overlayNav) {
+            FrameLayout.LayoutParams navLp = new FrameLayout.LayoutParams(
+                    glassNavWidthPx(), Ui.dp(this, 58));
+            navLp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+            navLp.bottomMargin = Ui.dp(this, 12);
+            root.addView(navHost, navLp);
+        }
+
+        installSidePanels(root, glass);
+
+        /* 三键导航 / 手势导航：把系统栏实际占用的位置让给导航栏，避免被遮挡 */
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                int bottom;
+                int left;
+                int right;
+                int top;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+                    bottom = bars.bottom;
+                    left = bars.left;
+                    right = bars.right;
+                    top = bars.top;
+                } else {
+                    bottom = insets.getSystemWindowInsetBottom();
+                    left = insets.getSystemWindowInsetLeft();
+                    right = insets.getSystemWindowInsetRight();
+                    top = insets.getSystemWindowInsetTop();
+                }
+                applySystemBarInsets(bottom, left, right, top);
+                return insets;
+            }
+        });
+        rootView = root;
+
+        GlassPageCapture.onCaptured = new Runnable() {
+            @Override public void run() {
+                if (navHost != null) navHost.invalidate();
+                if (navGlow != null) navGlow.invalidate();
+            }
+        };
+        refreshNav();
+        renderPage();
+        if (GlassStyle.on(this)) GlassPageCapture.attach(content);
+        return root;
+    }
+
+    /** 左右侧栏不是弹窗，是两块可以独立滚动、独立返回的页面。 */
+    private void installSidePanels(final FrameLayout root, boolean glass) {
+        final int panelW = sidePanelWidthPx();
+        int scrim = 0x99000000;
+
+        leftSideLayer = sideLayer(panelW, scrim, true);
+        leftSidePanel = sideBody(true, glass, panelW);
+        leftSideLayer.addView(leftSidePanel, new FrameLayout.LayoutParams(
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.LEFT));
+        leftSidePanel.setTranslationX(-panelW);
+
+        rightSideLayer = sideLayer(panelW, scrim, false);
+        rightSidePanel = sideBody(false, glass, panelW);
+        rightSideLayer.addView(rightSidePanel, new FrameLayout.LayoutParams(
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT));
+        rightSidePanel.setTranslationX(panelW);
+
+        leftSideLayer.setVisibility(View.GONE);
+        rightSideLayer.setVisibility(View.GONE);
+
+        // 两侧各留一个可见的窄把手，点一下就能展开；同时保留边缘滑动。
+        TextView left = Ui.tv(this, "☰", 15, p.textSub, true);
+        left.setGravity(Gravity.CENTER);
+        left.setBackground(Ui.bg(this, (p.surface & 0x00FFFFFF) | 0xCC000000, 11));
+        left.setElevation(Ui.dp(this, 6));
+        left.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openSide(1); }
+        });
+        FrameLayout.LayoutParams llp = new FrameLayout.LayoutParams(
+                Ui.dp(this, 24), Ui.dp(this, 62), Gravity.LEFT | Gravity.CENTER_VERTICAL);
+        root.addView(left, llp);
+
+        TextView right = Ui.tv(this, "⋯", 15, p.textSub, true);
+        right.setGravity(Gravity.CENTER);
+        right.setBackground(Ui.bg(this, (p.surface & 0x00FFFFFF) | 0xCC000000, 11));
+        right.setElevation(Ui.dp(this, 6));
+        right.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openSide(2); }
+        });
+        FrameLayout.LayoutParams rlp = new FrameLayout.LayoutParams(
+                Ui.dp(this, 24), Ui.dp(this, 62), Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        root.addView(right, rlp);
+
+        edgeSwipe(root, true);
+        edgeSwipe(root, false);
+
+        // 侧栏最后加，盖住把手和边缘手势层；关掉时再把把手露出来。
+        root.addView(leftSideLayer, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.addView(rightSideLayer, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    private FrameLayout sideLayer(final int panelW, int scrimColor, final boolean left) {
+        FrameLayout layer = new FrameLayout(this);
+        layer.setVisibility(View.GONE);
+        View scrim = new View(this);
+        scrim.setBackgroundColor(scrimColor);
+        /* 宽屏分栏：正文让位后侧栏不再压暗页面，也不拦截正文点击 */
+        if (splitMode()) scrim.setVisibility(View.GONE);
+        scrim.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { closeSide(); }
+        });
+        layer.addView(scrim, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        return layer;
+    }
+
+    /**
+     * 侧栏底部要同时让出系统三键/手势条和悬浮底栏；只留 18dp 会让最后几行压到导航上。
+     * 竖屏悬浮底栏约 58dp 高、离底 12dp，再留一点呼吸位；横屏侧栏模式没有底栏，只让系统栏。
+     */
+    private int sidePanelBottomPadding() {
+        int system = SystemBars.bottom();
+        int appNav = (cfg != null && !cfg.rail) ? Ui.dp(this, 78) : 0;
+        return Ui.dp(this, 18) + system + appNav;
+    }
+
+    /** 平板/三折叠这种宽屏：侧栏不再是压暗的抽屉，而是占一侧、正文自动让位的分栏。 */
+    private boolean splitMode() {
+        return cfg != null && cfg.twoPane;
+    }
+
+    private int sidePanelWidthPx() {
+        return Ui.dp(this, splitMode() ? 320 : 300);
+    }
+
+    /** 分栏模式下把正文让出一侧；非分栏保持原样，不改变手机上的抽屉行为。 */
+    private void shiftContentFor(int which) {
+        if (content == null || !splitMode()) return;
+        int w = Ui.dp(this, 320);
+        int left = which == 1 ? w : 0;
+        int right = which == 2 ? w : 0;
+        content.setPadding(left, content.getPaddingTop(), right, content.getPaddingBottom());
+    }
+
+    /** 左侧栏顶部的全站搜索：应用、插件、设置项、最近记录一起搜，结果点一下就到。 */
+    private View sideSearchBox() {
+        LinearLayout box = Ui.col(this);
+        box.setPadding(0, Ui.dp(this, 4), 0, 0);
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setTextSize(13);
+        input.setTextColor(p.text);
+        input.setHintTextColor(p.textSub);
+        input.setHint(L10n.tr(this, "搜索应用、插件、设置", "搜尋應用、外掛、設定", "Search apps, plugins, settings"));
+        input.setBackground(Ui.bgStroke(this, p.surfaceAlt, 11, p.divider, 1));
+        input.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 8));
+        input.setContentDescription(input.getHint());
+        box.addView(input, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        final LinearLayout out = Ui.col(this);
+        box.addView(out);
+        input.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence cs, int st, int c, int a) {}
+            @Override public void onTextChanged(CharSequence cs, int st, int b, int c) {}
+            @Override public void afterTextChanged(Editable e) { renderSideSearch(out, e.toString()); }
+        });
+        return box;
+    }
+
+    private void renderSideSearch(LinearLayout out, String raw) {
+        out.removeAllViews();
+        String q = raw == null ? "" : raw.trim().toLowerCase();
+        if (q.length() == 0) {
+            TextView tip = Ui.tv(this, L10n.tr(this, "输入关键词：应用名、插件名或设置项",
+                            "輸入關鍵字：應用名稱、外掛名稱或設定項目",
+                            "Type an app, plugin or settings name"),
+                    11.5f, p.textSub);
+            tip.setPadding(Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 2));
+            out.addView(tip);
+            return;
+        }
+        int shown = 0;
+        final int MAX = 14;
+
+        for (final DataStore.Software soft : DataStore.get(this).software) {
+            if (shown >= MAX) break;
+            if (soft.name == null || !soft.name.toLowerCase().contains(q)) continue;
+            out.addView(sideResultRow(soft.name, L10n.tr(this, "应用", "應用", "App"), new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    PageApps.setSearch(soft.name);
+                    closeSide();
+                    setTab(Pages.TAB_APPS);
+                }
+            }));
+            shown++;
+        }
+
+        for (final PluginWare.Item it : PluginWare.all()) {
+            if (shown >= MAX) break;
+            String name = it.name(this);
+            if (name == null || !name.toLowerCase().contains(q)) continue;
+            out.addView(sideResultRow(name, L10n.tr(this, "插件", "外掛", "Plugin"), new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    PagePlugins.setSearch(it.name(MainActivity.this));
+                    closeSide();
+                    setTab(Pages.TAB_PLUGINS);
+                }
+            }));
+            shown++;
+        }
+
+        String[][] settings = {
+                {"settings_language", "语言"}, {"settings_theme", "主题"},
+                {"settings_layout", "排版"}, {"settings_nav_side", "侧栏位置"},
+                {"settings_font_size", "字号"}, {"settings_anim_speed", "动画速度"},
+                {"settings_storage", "存储位置"}};
+        for (String[] row : settings) {
+            if (shown >= MAX) break;
+            int id = getResources().getIdentifier(row[0], "string", getPackageName());
+            if (id == 0) continue;
+            final String label = getString(id);
+            if (!label.toLowerCase().contains(q)) continue;
+            out.addView(sideResultRow(label, L10n.tr(this, "设置", "設定", "Settings"), new View.OnClickListener() {
+                @Override public void onClick(View v) { closeSide(); setTab(Pages.TAB_SETTINGS); }
+            }));
+            shown++;
+        }
+
+        for (final Recent.Entry e : Recent.list(this)) {
+            if (shown >= MAX) break;
+            if (e.label == null || !e.label.toLowerCase().contains(q)) continue;
+            out.addView(sideResultRow(e.label, L10n.tr(this, "最近", "最近", "Recent"), new View.OnClickListener() {
+                @Override public void onClick(View v) { closeSide(); Recent.open(MainActivity.this, e); }
+            }));
+            shown++;
+        }
+
+        if (shown == 0) {
+            TextView none = Ui.tv(this, L10n.tr(this, "没有匹配的条目", "沒有符合的條目", "Nothing matched"),
+                    11.5f, p.textSub);
+            none.setPadding(Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 2));
+            out.addView(none);
+        }
+    }
+
+    private View sideResultRow(String title, String type, View.OnClickListener l) {
+        LinearLayout row = Ui.row(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Ui.dp(this, 10), Ui.dp(this, 9), Ui.dp(this, 8), Ui.dp(this, 9));
+        row.setBackground(Ui.bg(this, p.surfaceAlt, 10));
+        TextView t = Ui.tv(this, title, 13.5f, p.text, true);
+        t.setMaxLines(1);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView tag = Ui.tv(this, type, 10, p.textSub);
+        tag.setPadding(Ui.dp(this, 6), 0, Ui.dp(this, 2), 0);
+        row.addView(tag);
+        row.setClickable(true);
+        row.setContentDescription(title + " " + type);
+        row.setOnClickListener(l);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(this, 6);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
+    /** 最近条目：点开、星标固定到最上面、叉号单独删掉。 */
+    private View recentRow(final Recent.Entry e) {
+        LinearLayout row = Ui.row(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8));
+        row.setBackground(Ui.bg(this, p.surfaceAlt, 10));
+        LinearLayout text = Ui.col(this);
+        TextView t = Ui.tv(this, e.label, 13.5f, p.text, true);
+        t.setMaxLines(1);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        text.addView(t);
+        TextView sub = Ui.tv(this, recentTypeLabel(e.type), 10.5f, p.textSub);
+        text.addView(sub);
+        row.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        boolean pin = Recent.isPinned(this, e);
+        TextView star = Ui.tv(this, pin ? "★" : "☆", 15, pin ? p.primary : p.textSub, true);
+        star.setGravity(Gravity.CENTER);
+        star.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4));
+        star.setContentDescription(L10n.tr(this, "固定或取消固定", "固定或取消固定", "Pin or unpin"));
+        star.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Recent.togglePin(MainActivity.this, e);
+                rebuildLeftPanel();
+                leftSidePanel.setTranslationX(0f);
+            }
+        });
+        row.addView(star);
+
+        TextView del = Ui.tv(this, "✕", 13, p.textSub, true);
+        del.setGravity(Gravity.CENTER);
+        del.setPadding(Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8), Ui.dp(this, 4));
+        del.setContentDescription(L10n.tr(this, "从最近记录移除", "從最近記錄移除", "Remove from recents"));
+        del.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Recent.remove(MainActivity.this, e);
+                rebuildLeftPanel();
+                leftSidePanel.setTranslationX(0f);
+            }
+        });
+        row.addView(del);
+
+        row.setClickable(true);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { closeSide(); Recent.open(MainActivity.this, e); }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(this, 6);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
+    /** 右侧栏顶部的动作台：常用的四个动作做成方块，不用再滚动找。 */
+    private View sideActionGrid() {
+        LinearLayout grid = Ui.col(this);
+        LinearLayout r1 = Ui.row(this);
+        r1.addView(sideTile(L10n.tr(this, "搜索", "搜尋", "Search"), new View.OnClickListener() {
+            @Override public void onClick(View v) { openSide(1); }
+        }), tileLp());
+        r1.addView(Ui.hspacer(this, 8));
+        r1.addView(sideTile(L10n.tr(this, "下载", "下載", "Downloads"), new View.OnClickListener() {
+            @Override public void onClick(View v) { closeSide(); Downloads.open(MainActivity.this); }
+        }), tileLp());
+        grid.addView(r1);
+        LinearLayout r2 = Ui.row(this);
+        r2.setPadding(0, Ui.dp(this, 8), 0, 0);
+        r2.addView(sideTile(L10n.tr(this, "维护", "維護", "Maintain"), new View.OnClickListener() {
+            @Override public void onClick(View v) { closeSide(); Maintenance.showCenter(MainActivity.this, p); }
+        }), tileLp());
+        r2.addView(Ui.hspacer(this, 8));
+        r2.addView(sideTile(L10n.tr(this, "公告", "公告", "Notice"), new View.OnClickListener() {
+            @Override public void onClick(View v) { closeSide(); UpdateNotice.show(MainActivity.this, p, null); }
+        }), tileLp());
+        grid.addView(r2);
+        return grid;
+    }
+
+    private LinearLayout.LayoutParams tileLp() {
+        return new LinearLayout.LayoutParams(0, Ui.dp(this, 54), 1f);
+    }
+
+    private View sideTile(String label, View.OnClickListener l) {
+        LinearLayout tile = Ui.col(this);
+        tile.setGravity(Gravity.CENTER);
+        tile.setBackground(Ui.bg(this, p.surfaceAlt, 13));
+        TextView t = Ui.tv(this, label, 13.5f, p.text, true);
+        t.setGravity(Gravity.CENTER);
+        tile.addView(t);
+        tile.setClickable(true);
+        tile.setContentDescription(label);
+        tile.setOnClickListener(l);
+        return tile;
+    }
+
+    private LinearLayout sideBody(boolean left, boolean glass, int panelW) {
+        LinearLayout panel = Ui.col(this);
+        panel.setBackground(glass ? GlassStyle.panel(this, 26) : Ui.bg(this, p.surface, 0));
+        panel.setPadding(Ui.dp(this, 18), Ui.dp(this, 18) + SystemBars.top(),
+                Ui.dp(this, 16), Ui.dp(this, 8) + SystemBars.bottom());
+        panel.setElevation(Ui.dp(this, 16));
+        panel.setClipChildren(false);
+
+        LinearLayout head = Ui.row(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = Ui.tv(this, left ? L10n.tr(this, "全站目录", "全站目錄", "Site index")
+                : L10n.tr(this, "工具侧栏", "工具側欄", "Tool rail"), 25, p.text, true);
+        head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView closeBtn = Ui.tv(this, "✕", 17, p.textSub, true);
+        closeBtn.setGravity(Gravity.CENTER);
+        closeBtn.setPadding(Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3));
+        closeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { closeSide(); }
+        });
+        head.addView(closeBtn);
+        panel.addView(head);
+
+        TextView sub = Ui.tv(this, left
+                ? L10n.tr(this, "左侧独立页 · 目录不占用正文", "左側獨立頁 · 目錄不佔用正文", "Left page · index without covering content")
+                : L10n.tr(this, "右侧独立页 · 工具随时可取", "右側獨立頁 · 工具隨時可取", "Right page · tools at hand"),
+                11.5f, p.textSub);
+        sub.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 10));
+        panel.addView(sub);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(false);
+        LinearLayout body = Ui.col(this);
+        scroll.addView(body);
+        panel.addView(scroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        if (left) {
+            body.addView(sideSearchBox());
+            sideSection(body, L10n.tr(this, "翻 页", "翻 頁", "PAGES"));
+            String[] names = {
+                    L10n.tr(this, "首页", "首頁", "Home"), L10n.tr(this, "应用库", "應用庫", "Apps"),
+                    L10n.tr(this, "AI 搜索", "AI 搜尋", "AI search"), L10n.tr(this, "兽圈", "獸圈", "Furry"),
+                    L10n.tr(this, "插件", "外掛", "Plugins"), L10n.tr(this, "设置", "設定", "Settings"),
+                    L10n.tr(this, "关于", "關於", "About")};
+            for (int i = 0; i < names.length; i++) {
+                final int tab = i;
+                body.addView(sideRow(names[i], "", new View.OnClickListener() {
+                    @Override public void onClick(View v) { setTab(tab); closeSide(); }
+                }));
+            }
+            sideSection(body, L10n.tr(this, "最 近 打 开", "最 近 打 開", "RECENTLY OPENED"));
+            java.util.List<Recent.Entry> recents = Recent.list(this);
+            if (recents.isEmpty()) {
+                TextView hint = Ui.tv(this, L10n.tr(this,
+                        "打开软件、AI、Furry 站点、插件或网页后，会在这里按时间列出，最多 10 条。",
+                        "開啟軟體、AI、Furry 站點、外掛或網頁後，會在這裡按時間列出，最多 10 條。",
+                        "Apps, AI, Furry sites, plugins and web pages you open appear here, newest first, up to 10."),
+                        11.5f, p.textSub);
+                hint.setLineSpacing(Ui.dp(this, 4), 1f);
+                hint.setPadding(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 10));
+                body.addView(hint);
+            } else {
+                for (final Recent.Entry e : recents) {
+                    body.addView(recentRow(e));
+                }
+            }
+        } else {
+            sideSection(body, L10n.tr(this, "快 捷", "快 捷", "QUICK"));
+            LinearLayout favWrap = Ui.col(MainActivity.this);
+            favWrap.setPadding(0, Ui.dp(MainActivity.this, 2), 0, Ui.dp(MainActivity.this, 10));
+            favWrap.addView(FavSheet.entryRow(MainActivity.this, p));
+            body.addView(favWrap);
+            body.addView(sideActionGrid());
+            sideSection(body, L10n.tr(this, "外 观", "外 觀", "APPEARANCE"));
+            body.addView(languagePicker());
+            body.addView(sideRow(L10n.tr(this, "界面风格", "介面風格", "UI style"),
+                    GlassStyle.on(MainActivity.this) ? L10n.tr(this, "液态玻璃", "液態玻璃", "Liquid glass")
+                            : L10n.tr(this, "薄荷纸张", "薄荷紙張", "Mint paper"),
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            LocaleHelper.setStyle(MainActivity.this,
+                                    GlassStyle.on(MainActivity.this) ? GlassStyle.MINT : GlassStyle.GLASS);
+                            recreate();
+                        }
+                    }));
+            body.addView(sideRow(L10n.tr(this, "侧栏靠左 / 靠右", "側欄靠左 / 靠右", "Rail side"),
+                    LocaleHelper.navSideIsRight(MainActivity.this)
+                            ? L10n.tr(this, "现在靠右", "現在靠右", "Right now")
+                            : L10n.tr(this, "现在靠左", "現在靠左", "Left now"),
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            LocaleHelper.setNavSide(MainActivity.this,
+                                    LocaleHelper.navSideIsRight(MainActivity.this)
+                                            ? LocaleHelper.SIDE_LEFT : LocaleHelper.SIDE_RIGHT);
+                            recreate();
+                        }
+                    }));
+        }
+        /* ScrollView 自己的 padding 在部分 ROM 上不会挡住绘制；在内容末尾再留一段真实空白，
+           这样滚到底时最后一条一定停在悬浮底栏和系统三键上方，横竖屏都一样。 */
+        body.addView(Ui.spacer(this, sidePanelBottomPadding()));
+        return panel;
+    }
+
+    private void sideSection(LinearLayout body, String title) {
+        TextView t = Ui.tv(this, title, 10, p.primary, true);
+        t.setLetterSpacing(0.16f);
+        t.setPadding(Ui.dp(this, 4), Ui.dp(this, 16), 0, Ui.dp(this, 6));
+        body.addView(t);
+    }
+
+    private View sideRow(String title, String sub, View.OnClickListener l) {
+        LinearLayout row = Ui.row(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Ui.dp(this, 13), Ui.dp(this, 12), Ui.dp(this, 10), Ui.dp(this, 12));
+        row.setBackground(Ui.bg(this, p.surfaceAlt, 12));
+        LinearLayout text = Ui.col(this);
+        text.addView(Ui.tv(this, title, 14.5f, p.text, true));
+        if (sub != null && sub.length() > 0) {
+            TextView s = Ui.tv(this, sub, 10.5f, p.textSub);
+            s.setPadding(0, Ui.dp(this, 2), 0, 0);
+            text.addView(s);
+        }
+        row.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(Ui.tv(this, "›", 17, p.primary, true));
+        row.setClickable(true);
+        row.setOnClickListener(l);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = Ui.dp(this, 7);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
+    private String recentTypeLabel(String type) {
+        if (DetailActivity.TYPE_APP.equals(type)) return L10n.tr(this, "软件", "軟體", "App");
+        if (DetailActivity.TYPE_AI.equals(type)) return L10n.tr(this, "AI 站点", "AI 站點", "AI site");
+        if (DetailActivity.TYPE_FURRY.equals(type)) return L10n.tr(this, "Furry 站点", "Furry 站點", "Furry site");
+        if (DetailActivity.TYPE_PLUGIN.equals(type) || "plugin".equals(type)) return L10n.tr(this, "插件", "外掛", "Plugin");
+        if ("web".equals(type)) return L10n.tr(this, "网站", "網站", "Website");
+        if ("tab".equals(type)) return L10n.tr(this, "页面", "頁面", "Page");
+        return type == null ? "" : type;
+    }
+
+    /** 语言不再循环切换：点开后向下展开简体 / 繁體 / English，点哪一项就立刻切到哪一项。 */
+    private View languagePicker() {
+        LinearLayout box = Ui.col(this);
+        String current = LocaleHelper.langIndex(this) == 1
+                ? L10n.tr(this, "繁體", "繁體", "Traditional Chinese")
+                : (LocaleHelper.langIndex(this) == 2
+                        ? "English" : L10n.tr(this, "简体", "簡體", "Simplified Chinese"));
+        View head = sideRow(L10n.tr(this, "切换语言", "切換語言", "Switch language"),
+                L10n.tr(this, "当前：", "目前：", "Current: ") + current,
+                null);
+        final LinearLayout choices = Ui.col(this);
+        choices.setVisibility(View.GONE);
+        for (int i = 0; i < 3; i++) {
+            final String code = LocaleHelper.langCode(i);
+            String label = i == 0 ? "简体" : (i == 1 ? "繁體" : "English");
+            choices.addView(languageOption(label, code));
+        }
+        head.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { toggleExpand(choices); }
+        });
+        box.addView(head);
+        box.addView(choices);
+        return box;
+    }
+
+    private View languageOption(String label, final String code) {
+        LinearLayout row = Ui.row(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Ui.dp(this, 24), Ui.dp(this, 10), Ui.dp(this, 12), Ui.dp(this, 10));
+        boolean on = code.equals(LocaleHelper.language(this));
+        TextView name = Ui.tv(this, label, 13.5f, on ? p.primary : p.text, on);
+        row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (on) row.addView(Ui.tv(this, "✓", 13.5f, p.primary, true));
+        row.setBackground(Ui.bg(this, on ? p.surfaceAlt : 0x00000000, 9));
+        row.setClickable(true);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (code.equals(LocaleHelper.language(MainActivity.this))) return;
+                LocaleHelper.setLanguage(MainActivity.this, code);
+                recreate();
+            }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = Ui.dp(this, 3);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
+    private void toggleExpand(final View target) {
+        if (target.getVisibility() == View.VISIBLE) {
+            final int h = target.getHeight();
+            ValueAnimator a = ValueAnimator.ofInt(h, 0);
+            a.setDuration(180);
+            a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override public void onAnimationUpdate(ValueAnimator v) {
+                    target.getLayoutParams().height = (Integer) v.getAnimatedValue();
+                    target.requestLayout();
+                }
+            });
+            a.addListener(new AnimatorListenerAdapter() {
+                @Override public void onAnimationEnd(Animator animation) {
+                    target.setVisibility(View.GONE);
+                    target.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                    target.requestLayout();
+                }
+            });
+            a.start();
+            return;
+        }
+        target.setVisibility(View.VISIBLE);
+        target.measure(View.MeasureSpec.makeMeasureSpec(Ui.dp(MainActivity.this, 300),
+                View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0,
+                View.MeasureSpec.UNSPECIFIED));
+        final int h = target.getMeasuredHeight();
+        target.getLayoutParams().height = 0;
+        target.setAlpha(0f);
+        target.requestLayout();
+        ValueAnimator a = ValueAnimator.ofInt(0, h);
+        a.setDuration(200);
+        a.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override public void onAnimationUpdate(ValueAnimator v) {
+                target.getLayoutParams().height = (Integer) v.getAnimatedValue();
+                target.setAlpha(v.getAnimatedFraction());
+                target.requestLayout();
+            }
+        });
+        a.addListener(new AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(Animator animation) {
+                target.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                target.setAlpha(1f);
+                target.requestLayout();
+            }
+        });
+        a.start();
+    }
+
+    private void edgeSwipe(final FrameLayout root, final boolean left) {
+        View edge = new View(this);
+        edge.setBackgroundColor(0x00000000);
+        edge.setOnTouchListener(new View.OnTouchListener() {
+            float downX, downY;
+            boolean moved;
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downX = e.getRawX(); downY = e.getRawY(); moved = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        if (Math.abs(e.getRawX() - downX) > Ui.dp(MainActivity.this, 18)) moved = true;
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (!moved) openSide(left ? 1 : 2);
+                        return true;
+                    default:
+                        return true;
+                }
+            }
+        });
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                Ui.dp(this, 10), ViewGroup.LayoutParams.MATCH_PARENT,
+                left ? Gravity.LEFT : Gravity.RIGHT);
+        root.addView(edge, lp);
+    }
+
+    private void cycleLanguage() {
+        int next = (LocaleHelper.langIndex(this) + 1) % 3;
+        LocaleHelper.setLanguage(this, LocaleHelper.langCode(next));
+        recreate();
+    }
+
+    private void rebuildLeftPanel() {
+        if (leftSideLayer == null) return;
+        int panelW = sidePanelWidthPx();
+        if (leftSidePanel != null) leftSideLayer.removeView(leftSidePanel);
+        leftSidePanel = sideBody(true, GlassStyle.on(this), panelW);
+        leftSideLayer.addView(leftSidePanel, new FrameLayout.LayoutParams(
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.LEFT));
+        leftSidePanel.setTranslationX(-panelW);
+    }
+
+    private void rebuildRightPanel() {
+        if (rightSideLayer == null) return;
+        int panelW = sidePanelWidthPx();
+        if (rightSidePanel != null) rightSideLayer.removeView(rightSidePanel);
+        rightSidePanel = sideBody(false, GlassStyle.on(this), panelW);
+        rightSideLayer.addView(rightSidePanel, new FrameLayout.LayoutParams(
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT));
+        rightSidePanel.setTranslationX(panelW);
+    }
+
+    private void openSide(int which) {
+        closeSideNow();
+        if (which == 1) rebuildLeftPanel();
+        else if (which == 2) rebuildRightPanel();
+        sideOpen = which;
+        FrameLayout layer = which == 1 ? leftSideLayer : rightSideLayer;
+        LinearLayout panel = which == 1 ? leftSidePanel : rightSidePanel;
+        if (layer == null || panel == null) return;
+        layer.setVisibility(View.VISIBLE);
+        layer.setAlpha(0f);
+        layer.animate().alpha(1f).setDuration(180).start();
+        int w = sidePanelWidthPx();
+        panel.setTranslationX(which == 1 ? -w : w);
+        panel.animate().translationX(0f).setDuration(240).start();
+        shiftContentFor(which);
+    }
+
+    private void closeSide() {
+        if (sideOpen == 0) return;
+        final int which = sideOpen;
+        sideOpen = 0;
+        FrameLayout layer = which == 1 ? leftSideLayer : rightSideLayer;
+        LinearLayout panel = which == 1 ? leftSidePanel : rightSidePanel;
+        if (layer == null || panel == null) return;
+        panel.animate().translationX(which == 1 ? -panel.getWidth() : panel.getWidth())
+                .setDuration(200).start();
+        shiftContentFor(0);
+        layer.animate().alpha(0f).setDuration(180).withEndAction(new Runnable() {
+            @Override public void run() {
+                if (sideOpen == 0) layer.setVisibility(View.GONE);
+            }
+        }).start();
+    }
+
+    private void closeSideNow() {
+        sideOpen = 0;
+        shiftContentFor(0);
+        if (leftSideLayer != null) { leftSideLayer.setVisibility(View.GONE); leftSideLayer.setAlpha(1f); }
+        if (rightSideLayer != null) { rightSideLayer.setVisibility(View.GONE); rightSideLayer.setAlpha(1f); }
+    }
+
+    private int glassNavWidthPx() {
+        int screenDp = Math.round(getResources().getDisplayMetrics().widthPixels
+                / getResources().getDisplayMetrics().density);
+        return Ui.dp(this, Math.min(336, Math.max(280, screenDp - 24)));
+    }
+
+    /** 截图/测试用：手动生成一次真实页面层快照。 */
+    void glassCaptureNow() {
+        if (content != null) GlassPageCapture.captureNow(content);
+    }
+
+    /** 把系统栏底部高度让给底部导航条：三键导航与手势导航都按实际高度适配，导航条不被遮挡。 */
+    public void applySystemBarInsets(int bottomPx) {
+        applySystemBarInsets(bottomPx, 0, 0, 0);
+    }
+
+    public void applySystemBarInsets(int bottomPx, int leftPx, int rightPx) {
+        applySystemBarInsets(bottomPx, leftPx, rightPx, 0);
+    }
+
+    /** 屏幕越小缝越窄、屏幕越大缝越宽，避免固定 8dp 在窄屏挤内容、在大屏又太贴边。 */
+    int adaptiveEdgeGapPx() {
+        int min = Math.min(getResources().getDisplayMetrics().widthPixels,
+                getResources().getDisplayMetrics().heightPixels);
+        return Math.max(Ui.dp(this, 4), Math.min(Ui.dp(this, 14), min / 60));
+    }
+
+    /**
+     * 底部导航条让出底部高度；侧边导航栏让出所在那一侧的系统栏宽度，并整体加宽相应尺寸。
+     * 同时把整个页面容器按系统栏安全区缩进，所有页面的标题、卡片、列表都不会被状态栏/挖孔压住。
+     */
+    public void applySystemBarInsets(int bottomPx, int leftPx, int rightPx, int topPx) {
+        if (nav == null) return;
+        int oldTop = SystemBars.top();
+        int oldLeft = SystemBars.left();
+        int oldRight = SystemBars.right();
+        SystemBars.set(topPx, bottomPx, leftPx, rightPx);
+        // 侧栏是独立页面，也要避开状态栏和底部导航条。
+        if (leftSidePanel != null) {
+            leftSidePanel.setPadding(Ui.dp(this, 18), Ui.dp(this, 18) + topPx,
+                    Ui.dp(this, 16), Ui.dp(this, 8) + bottomPx);
+        }
+        if (rightSidePanel != null) {
+            rightSidePanel.setPadding(Ui.dp(this, 18), Ui.dp(this, 18) + topPx,
+                    Ui.dp(this, 16), Ui.dp(this, 8) + bottomPx);
+        }
+        if (content != null && (oldTop != SystemBars.top() || oldLeft != SystemBars.left()
+                || oldRight != SystemBars.right()) && !safeAreaRebuildPending) {
+            safeAreaRebuildPending = true;
+            content.post(new Runnable() {
+                @Override public void run() {
+                    safeAreaRebuildPending = false;
+                    if (!isFinishing()) renderPage();
+                }
+            });
+        }
+        int bottom = Math.max(0, bottomPx);
+        if (cfg.rail) {
+            int left = Math.max(0, leftPx);
+            int right = Math.max(0, rightPx);
+            if (navHost.getLayoutParams() instanceof LinearLayout.LayoutParams) {
+                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) navHost.getLayoutParams();
+                lp.width = Ui.dp(this, cfg.railWidthDp()) + left + right;
+                int gap = adaptiveEdgeGapPx();
+                /* 侧栏边距 = 真实系统 inset + 随屏幕尺寸变化的缝，不再写死 8dp。 */
+                lp.topMargin = Math.max(0, topPx) + gap;
+                lp.leftMargin = 0;
+                lp.rightMargin = 0;
+                if (cfg.railRight) lp.rightMargin = right + gap;
+                else lp.leftMargin = left + gap;
+                navHost.setLayoutParams(lp);
+            }
+            nav.setPadding(left, nav.getPaddingTop(), right, bottom);
+            return;
+        }
+        nav.setPadding(nav.getPaddingLeft(), nav.getPaddingTop(), nav.getPaddingRight(), bottom);
+        ViewGroup.LayoutParams raw = navHost.getLayoutParams();
+        if (raw instanceof LinearLayout.LayoutParams) {
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) raw;
+            lp.height = Ui.dp(this, GlassStyle.on(this) ? 58 : 68) + bottom;
+            navHost.setLayoutParams(lp);
+        } else if (raw instanceof FrameLayout.LayoutParams) {
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) raw;
+            lp.width = glassNavWidthPx();
+            lp.height = Ui.dp(this, 58) + bottom;
+            lp.bottomMargin = Ui.dp(this, 12);
+            navHost.setLayoutParams(lp);
+        }
+    }
+
+    /** 位置 → 栏目；-1 是「更多」。 */
+    private int navTabAt(int pos) {
+        if (pos < 0 || pos >= navPosTab.length) return -1;
+        return navPosTab[pos];
+    }
+
+    /** 栏目 → 位置；不在当前底栏里时返回 -1。 */
+    private int navPosOf(int tab) {
+        for (int p = 0; p < navPosTab.length; p++) if (navPosTab[p] == tab) return p;
+        return -1;
+    }
+
+    /**
+     * 显示几项由设备自己决定：越窄的屏留得越少，其余收进「更多」；
+     * 宽屏与侧边导航保持 7 项全展开。
+     */
+    private int[] planNavTabs() {
+        if (cfg != null && cfg.rail) {
+            return new int[]{Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_AI, Pages.TAB_FURRY,
+                    Pages.TAB_PLUGINS, Pages.TAB_SETTINGS, Pages.TAB_ABOUT};
+        }
+        int w = getResources().getConfiguration().screenWidthDp;
+        int slots = w < 360 ? 4 : (w < 430 ? 5 : 7);
+        if (slots >= 7) return new int[]{Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_AI,
+                Pages.TAB_FURRY, Pages.TAB_PLUGINS, Pages.TAB_SETTINGS, Pages.TAB_ABOUT};
+        int[] pri = {Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_PLUGINS, Pages.TAB_SETTINGS,
+                Pages.TAB_AI, Pages.TAB_FURRY, Pages.TAB_ABOUT};
+        int real = slots - 1;
+        int[] out = new int[slots];
+        for (int i = 0; i < real; i++) out[i] = pri[i];
+        out[slots - 1] = -1;
+        return out;
+    }
+
+    /** 窄屏收进「更多」的那几项：点开一张小表选页，不占底栏位置。 */
+    private View navMoreItem() {
+        LinearLayout item = cfg.rail ? Ui.row(this) : Ui.col(this);
+        item.setGravity(Gravity.CENTER);
+        TextView dots = Ui.tv(this, "⋯", GlassStyle.on(this) ? 20 : 23, p.textSub, true);
+        dots.setGravity(Gravity.CENTER);
+        item.addView(dots, new LinearLayout.LayoutParams(
+                Ui.dp(this, 24), Ui.dp(this, 24)));
+        TextView label = Ui.tv(this, L10n.tr(this, "更多", "更多", "More"),
+                cfg.rail ? 11 : 10.5f, p.textSub, false);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(2);
+        item.setContentDescription(L10n.tr(this, "更多页面", "更多頁面", "More pages"));
+        if (cfg.rail) {
+            label.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 6), 0);
+            item.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            item.setMinimumHeight(Ui.dp(this, GlassStyle.on(this) ? 44 : 56));
+            item.setPadding(Ui.dp(this, 8), Ui.dp(this, GlassStyle.on(this) ? 6 : 12),
+                    Ui.dp(this, 4), Ui.dp(this, GlassStyle.on(this) ? 6 : 12));
+            item.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else if (GlassStyle.on(this)) {
+            item.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+            item.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 40), ViewGroup.LayoutParams.MATCH_PARENT));
+        } else {
+            item.setPadding(Ui.dp(this, 2), Ui.dp(this, 9), Ui.dp(this, 2), Ui.dp(this, 7));
+            item.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        }
+        item.setClickable(true);
+        item.setFocusable(true);
+        Ui.glassPress(this, item);
+        item.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showHiddenTabs(); }
+        });
+        return item;
+    }
+
+    private void showHiddenTabs() {
+        LinearLayout body = Sheet.body(this, p);
+        body.addView(Sheet.title(this, p, L10n.tr(this, "更多页面", "更多頁面", "More pages")));
+        for (int tab = 0; tab < TAB_COUNT; tab++) {
+            if (navPosOf(tab) >= 0) continue;
+            final int target = tab;
+            LinearLayout row = Sheet.row(this, p, getString(TAB_TITLES[tab]), null,
+                    tab == current ? p.primary : p.text);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { Sheet.dismissTop(MainActivity.this); setTab(target); }
+            });
+            body.addView(row);
+        }
+        LinearLayout close = Sheet.row(this, p, L10n.tr(this, "关闭", "關閉", "Close"), null, p.textSub);
+        close.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { Sheet.dismissTop(MainActivity.this); }
+        });
+        body.addView(close);
+        Sheet.show(this, p, body);
+    }
+
+    private void refreshNav() {
+        nav.removeAllViews();
+        navPosTab = planNavTabs();
+        for (int p = 0; p < TAB_COUNT; p++) {
+            navItems[p] = null;
+            navIcons[p] = null;
+            navLabels[p] = null;
+        }
+        for (int p = 0; p < navPosTab.length; p++) {
+            int tab = navPosTab[p];
+            navItems[p] = tab < 0 ? navMoreItem() : navItem(tab, p);
+            nav.addView(navItems[p]);
+        }
+        updateNavSelection(false);
+        if (navGlow != null) navGlow.post(new Runnable() {
+            @Override
+            public void run() {
+                moveNavGlow(false);
+            }
+        });
+    }
+
+    private View navItem(final int index, final int pos) {
+        LinearLayout item = cfg.rail ? Ui.row(this) : Ui.col(this);
+        item.setGravity(Gravity.CENTER);
+
+        ImageView iv = new ImageView(this);
+        iv.setContentDescription(getString(TAB_TITLES[index]));
+        item.setContentDescription(getString(TAB_TITLES[index]));
+        navIcons[pos] = iv;
+        item.addView(iv, new LinearLayout.LayoutParams(
+                Ui.dp(this, GlassStyle.on(this) ? 22 : 24),
+                Ui.dp(this, GlassStyle.on(this) ? 22 : 24)));
+
+        TextView label = Ui.tv(this, getString(TAB_TITLES[index]), cfg.rail ? 11 : 10.5f,
+                p.textSub, false);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(2);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        navLabels[pos] = label;
+        if (cfg.rail) {
+            label.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 6), 0);
+            item.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        } else {
+            label.setPadding(0, Ui.dp(this, 3), 0, 0);
+            item.addView(label, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        if (cfg.rail) {
+            boolean glassRail = GlassStyle.on(this);
+            item.setMinimumHeight(Ui.dp(this, glassRail ? 44 : 56));
+            item.setPadding(Ui.dp(this, 8), Ui.dp(this, glassRail ? 6 : 12),
+                    Ui.dp(this, 4), Ui.dp(this, glassRail ? 6 : 12));
+            item.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else if (GlassStyle.on(this)) {
+            item.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+            item.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 40), ViewGroup.LayoutParams.MATCH_PARENT));
+        } else {
+            item.setPadding(Ui.dp(this, 2), Ui.dp(this, 9), Ui.dp(this, 2), Ui.dp(this, 7));
+            item.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        }
+        /* 导航项不带任何自己的底色：选中只靠底下那块会滑动的色块 + 图标文字变色，
+           也避免按压时冒出很大一个圆形波纹盖住滑块 */
+        item.setBackground(null);
+        item.setClickable(true);
+        item.setFocusable(true);
+        if (GlassStyle.on(this) && !cfg.rail) installGlassNavDrag(item, index);
+        else Ui.glassPress(this, item);
+        item.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                setTab(index);
+            }
+        });
+        return item;
+    }
+
+    /** 长按/横向越过阈值时进入拖动：胶囊展开并跟手，图标按邻项缩放。 */
+    private void beginNavDrag(View item, int index) {
+        if (item == null || navGlow == null) return;
+        navDragActive = true;
+        navDragTarget = index;
+        navDragItem = item;
+        item.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS,
+                HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+        navGlow.animate().cancel();
+        /* 侧栏的选中胶囊必须跟导航项同宽同高，不能套用底栏的 48×44；
+           否则一长按就缩成一颗圆球，既不像导航，也接不上下方的映射。 */
+        int margin = cfg.rail ? Ui.dp(this, 3) : 0;
+        int w = cfg.rail ? Math.max(1, item.getWidth() - margin * 2) : Ui.dp(this, 48);
+        int h = cfg.rail ? Math.max(1, item.getHeight() - margin * 2) : Ui.dp(this, 44);
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) navGlow.getLayoutParams();
+        if (lp.width != w || lp.height != h) {
+            lp.width = w; lp.height = h; navGlow.setLayoutParams(lp);
+        }
+        navGlow.setAlpha(1f);
+        navGlow.setPivotX(w / 2f);
+        navGlow.setPivotY(h / 2f);
+        if (cfg.rail) {
+            navGlow.setTranslationX(item.getX() + margin);
+            navGlow.setTranslationY(item.getY() + margin);
+            navDragLastX = item.getY() + item.getHeight() / 2f;
+        } else {
+            navGlow.setTranslationX(item.getX());
+            navGlow.setTranslationY(item.getY() + (item.getHeight() - h) / 2f);
+            navDragLastX = item.getX() + item.getWidth() / 2f;
+        }
+        navDragAnchor = navDragLastX;
+        if (content != null) GlassPageCapture.request(content);
+        navGlow.setScaleX(1f);
+        navGlow.setScaleY(1f);
+        /* 选中胶囊要盖在图标上方，才有液态玻璃折射；图标由导航图标层提供，
+           不会再出现只剩背景或图标被直接盖住的情况。 */
+        navGlow.setTranslationZ(Ui.dp(this, 8));
+        if (cfg.rail) {
+            navGlow.animate().scaleX(1.02f).scaleY(1.08f)
+                    .setDuration(160).setInterpolator(GlassAnim.spring()).start();
+        } else {
+            navGlow.animate().scaleX(1.08f).scaleY(1.02f)
+                    .setDuration(160).setInterpolator(GlassAnim.spring()).start();
+        }
+        navDragLastT = 0f;
+        navDragVelocity = 0f;
+        tintNavDrag(index);
+    }
+
+    /** 长按底部导航：圆形透镜跟手左右拖动，松手落在最近项；短按仍按普通切换。 */
+    private void installGlassNavDrag(final View item, final int index) {
+        final int slop = ViewConfiguration.get(this).getScaledTouchSlop();
+        final float[] down = new float[2];
+        final boolean[] moved = new boolean[1];
+        final Runnable[] longPress = new Runnable[1];
+        longPress[0] = new Runnable() {
+            @Override public void run() {
+                if (!item.isAttachedToWindow()) return;
+                beginNavDrag(item, index);
+            }
+        };
+        item.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        down[0] = e.getRawX(); down[1] = e.getRawY();
+                        moved[0] = false;
+                        item.postDelayed(longPress[0], 300);
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        if (navDragActive) {
+                            moveNavDrag(e.getRawX(), e.getRawY());
+                        } else if (Math.abs(e.getRawX() - down[0]) > slop
+                                || Math.abs(e.getRawY() - down[1]) > slop) {
+                            moved[0] = true;
+                            item.removeCallbacks(longPress[0]);
+                            /* 横向先动：不必等长按，选中胶囊立刻跟手左右滑；
+                               竖向先动仍然让给滚动/其它手势，不抢。 */
+                            float primary = cfg.rail ? (e.getRawY() - down[1]) : (e.getRawX() - down[0]);
+                            float cross = cfg.rail ? (e.getRawX() - down[0]) : (e.getRawY() - down[1]);
+                            if (Math.abs(primary) > slop * 1.6f
+                                    && Math.abs(primary) > Math.abs(cross) * 1.2f) {
+                                longPress[0].run();
+                                moveNavDrag(e.getRawX(), e.getRawY());
+                            }
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        item.removeCallbacks(longPress[0]);
+                        if (navDragActive) {
+                            finishNavDrag();
+                        } else if (!moved[0]) {
+                            setTab(index);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_CANCEL:
+                        item.removeCallbacks(longPress[0]);
+                        if (navDragActive) cancelNavDrag();
+                        return true;
+                    default:
+                        return true;
+                }
+            }
+        });
+    }
+
+    private int nearestNavIndex(float rawX, float rawY) {
+        if (nav == null || navItems == null) return 0;
+        int[] loc = new int[2];
+        nav.getLocationOnScreen(loc);
+        float x = cfg.rail ? rawY - loc[1] : rawX - loc[0];
+        int best = 0;
+        float bestD = Float.MAX_VALUE;
+        for (int i = 0; i < navPosTab.length; i++) {
+            View it = navItems[i];
+            if (it == null || navTabAt(i) < 0) continue;
+            float c = cfg.rail ? it.getY() + it.getHeight() / 2f : it.getX() + it.getWidth() / 2f;
+            float d = Math.abs(c - x);
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+    }
+
+    private void moveNavDrag(float rawX, float rawY) {
+        if (navGlow == null || nav == null || navDragItem == null) return;
+        int[] loc = new int[2];
+        nav.getLocationOnScreen(loc);
+        boolean rail = cfg.rail;
+        float x = rail ? rawY - loc[1] : rawX - loc[0];
+        /* 夹在第一项中心到最后一项中心之间：拖到两端时胶囊完整显示，
+           而不是把中心夹到容器边缘、让半个胶囊被父容器裁掉。 */
+        float minX = Float.MAX_VALUE, maxX = -Float.MAX_VALUE;
+        for (int i = 0; i < navPosTab.length; i++) {
+            View it = navItems[i];
+            if (it == null || navTabAt(i) < 0) continue;
+            if ((rail ? it.getHeight() : it.getWidth()) <= 0) continue;
+            float c = rail ? it.getY() + it.getHeight() / 2f : it.getX() + it.getWidth() / 2f;
+            if (c < minX) minX = c;
+            if (c > maxX) maxX = c;
+        }
+        int size = Math.max(1, rail ? navGlow.getHeight() : navGlow.getWidth());
+        if (minX <= maxX) x = Math.max(minX, Math.min(maxX, x));
+        else x = Math.max(0f, Math.min(rail ? nav.getHeight() : nav.getWidth(), x));
+        /* 液态玻璃的手感：拖动不是 1:1 跟手，离起点越远阻力越大，
+           像在水里划，靠近两端要更用力；松手仍按最近一项吸附。 */
+        /* 压缩只做「同向可达」的归一化：以起点到该方向端点的距离为标尺，
+           t=±1 时映射结果正好是端点，所以拖到底一定能选到首/末项；
+           中段导数大于 1 起步轻快，越靠近端点导数越小、越拖越黏。 */
+        float loEdge = (minX <= maxX) ? minX : 0f;
+        float hiEdge = (minX <= maxX) ? maxX : (rail ? nav.getHeight() : nav.getWidth());
+        float over = x - navDragAnchor;
+        float reach = over >= 0f ? (hiEdge - navDragAnchor) : (navDragAnchor - loEdge);
+        if (reach > 1f) {
+            float t = Math.max(-1f, Math.min(1f, over / reach));
+            final float k = 1.8f;
+            x = navDragAnchor + reach * (float) (Math.tanh(k * t) / Math.tanh(k));
+        }
+        if (rail) {
+            navGlow.setTranslationY(x - size / 2f);
+        } else {
+            navGlow.setTranslationX(x - size / 2f);
+        }
+        navGlow.invalidate();
+        GlassPageCapture.request(navGlow);
+        long now = android.os.SystemClock.uptimeMillis();
+        if (navDragLastT > 0f) {
+            float v = (x - navDragLastX) / Math.max(1f, now - navDragLastT);
+            navDragVelocity = navDragVelocity * 0.7f + v * 0.3f;
+        }
+        navDragLastX = x;
+        navDragLastT = now;
+        float vx = Math.min(0.24f, Math.abs(navDragVelocity) * 0.055f);
+        if (rail) {
+            /* 侧栏只沿纵向拉伸胶囊，横向略微收窄，不再出现圆球。 */
+            navGlow.setScaleX(1f - vx * 0.55f);
+            navGlow.setScaleY(1.04f + vx);
+        } else {
+            navGlow.setScaleX(1.04f + vx);
+            navGlow.setScaleY(1f - vx * 0.55f);
+        }
+        int best = 0;
+        float bestD = Float.MAX_VALUE;
+        for (int i = 0; i < navPosTab.length; i++) {
+            View it = navItems[i];
+            if (it == null || navTabAt(i) < 0) continue;
+            float c = rail ? it.getY() + it.getHeight() / 2f : it.getX() + it.getWidth() / 2f;
+            float d = Math.abs(c - x);
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        navDragTarget = navTabAt(best);
+        tintNavDrag(best);
+        /* 拖动时胶囊每一帧都重新采样；页面层没变也要让玻璃自己重绘，
+           否则滑动中的胶囊会停在旧偏移，看起来像没渲染底图。 */
+        if (content != null) GlassPageCapture.request(content);
+        if (navGlow != null) navGlow.postInvalidateOnAnimation();
+        if (navHost != null) navHost.postInvalidateOnAnimation();
+    }
+
+    private int navTintLast = -1;
+
+    private void tintNavDrag(int target) {
+        boolean changed = navTintLast != target;
+        navTintLast = target;
+        int targetPos = navPosOf(target);
+        for (int i = 0; i < navPosTab.length; i++) {
+            int tab = navTabAt(i);
+            if (tab < 0 || navIcons[i] == null) continue;
+            navIcons[i].setImageResource(tab == target ? NAV_ICON_ON[tab] : NAV_ICON[tab]);
+            navIcons[i].setColorFilter(tab == target ? p.primary : p.textSub);
+            float scale = tab == target ? 1.16f
+                    : (Math.abs(i - targetPos) == 1 ? 1.05f : 0.94f);
+            navIcons[i].animate().scaleX(scale).scaleY(scale)
+                    .setDuration(170).setInterpolator(GlassAnim.spring()).start();
+        }
+        if (changed) GlassPageCapture.requestNav();
+    }
+
+    private void finishNavDrag() {
+        navDragActive = false;
+        int target = navDragTarget;
+        navDragVelocity = 0f;
+        navDragLastT = 0f;
+        if (navGlow != null) {
+            navGlow.setTranslationZ(0f);
+            navGlow.setScaleX(1f);
+            navGlow.setScaleY(1f);
+        }
+        navDragItem = null;
+        if (target != current) setTab(target);
+        else updateNavSelection(true);
+    }
+
+    private void cancelNavDrag() {
+        navDragActive = false;
+        navDragItem = null;
+        if (navGlow != null) {
+            navGlow.setTranslationZ(0f);
+            navGlow.setScaleX(1f);
+            navGlow.setScaleY(1f);
+        }
+        updateNavSelection(false);
+    }
+
+    /** 只更新选中项的外观，不再重建整条导航，色块才有东西可以「滑」。 */
+    private void updateNavSelection(boolean animate) {
+        for (int i = 0; i < navPosTab.length; i++) {
+            int tab = navTabAt(i);
+            if (tab < 0 || navIcons[i] == null || navLabels[i] == null) continue;
+            boolean on = tab == current;
+            navIcons[i].setImageResource(on ? NAV_ICON_ON[tab] : NAV_ICON[tab]);
+            navIcons[i].animate().cancel();
+            float iconScale = on ? 1.08f : 1f;
+            navIcons[i].setScaleX(iconScale);
+            navIcons[i].setScaleY(iconScale);
+            if (GlassStyle.on(this)) navIcons[i].setColorFilter(on ? p.primary : p.textSub);
+            navLabels[i].setTextColor(on ? p.primary : p.textSub);
+            navLabels[i].setTypeface(android.graphics.Typeface.DEFAULT,
+                    on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+            if (GlassStyle.on(this)) navLabels[i].setVisibility(View.GONE);
+            else if (!cfg.rail) navLabels[i].setVisibility(on ? View.VISIBLE : View.GONE);
+        }
+        navTintLast = current;
+        GlassPageCapture.requestNav();
+        moveNavGlow(animate);
+    }
+
+    /**
+     * 底下那块浅色底跟着选中项走：用户点哪一项，就按功能一览那一套（略过头再收住）滑过去。
+     */
+    private void moveNavGlow(boolean animate) {
+        int navPos = navPosOf(current);
+        if (navGlow == null || navPos < 0 || navItems[navPos] == null) return;
+        final View item = navItems[navPos];
+        if (item.getWidth() <= 0 || item.getHeight() <= 0) {
+            /* 导航项还没量出宽度：等它布局好再来定位一次，别把色块留在 0 尺寸上 */
+            navGlow.setAlpha(0f);
+            if (!navRepositionDone) {
+                navRepositionDone = true;
+                nav.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        navRepositionDone = false;
+                        moveNavGlow(false);
+                    }
+                });
+                nav.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        moveNavGlow(false);
+                    }
+                }, 120);
+            }
+            return;
+        }
+
+        final boolean glassNav = GlassStyle.on(this) && !cfg.rail;
+        final float w = glassNav ? Ui.dp(this, 48) : Math.max(1, item.getWidth() - Ui.dp(this, 6));
+        final float h = glassNav ? Ui.dp(this, 44) : Math.max(1, item.getHeight() - Ui.dp(this, 6));
+        final float left = glassNav ? item.getX() : item.getX() + Ui.dp(this, 3);
+        final float top = glassNav ? item.getY() + (item.getHeight() - h) / 2f : item.getY() + Ui.dp(this, 3);
+
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) navGlow.getLayoutParams();
+        if (lp.width != (int) w || lp.height != (int) h) {
+            lp.width = (int) w;
+            lp.height = (int) h;
+            navGlow.setLayoutParams(lp);
+        }
+        navGlow.setAlpha(1f);
+        navGlow.setPivotX(w / 2f);
+        navGlow.setPivotY(h / 2f);
+
+        float factor = LocaleHelper.animFactor(this);
+        final float fromX = navGlow.getTranslationX();
+        final float fromY = navGlow.getTranslationY();
+        if (!animate || factor <= 0f) {
+            navGlow.setTranslationX(left);
+            navGlow.setTranslationY(top);
+            navGlow.setScaleX(1f);
+            navGlow.setScaleY(1f);
+            return;
+        }
+
+        final float dx = left - fromX;
+        final float dy = top - fromY;
+        if (Math.abs(dx) < 1f && Math.abs(dy) < 1f) {
+            navGlow.setTranslationX(left);
+            navGlow.setTranslationY(top);
+            navGlow.setScaleX(1f);
+            navGlow.setScaleY(1f);
+            return;
+        }
+
+        if (navAnim != null) {
+            ValueAnimator old = navAnim;
+            navAnim = null;          /* 先摘掉引用：cancel 会走一次 onAnimationEnd，不能让它把位置钉到旧目标 */
+            old.cancel();
+        }
+        final ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
+        navAnim = anim;
+        anim.setDuration((long) ((GlassStyle.on(this) ? 430 : 300) * factor));
+        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator v) {
+                float t = (float) v.getAnimatedValue();
+                // 先快后慢：起步就冲出去，尾巴慢慢收住，不再是慢-快-慢那种顿一下
+                float e = 1f - (float) Math.pow(1f - t, 3.2f);
+                e = e + 0.06f * (float) Math.sin(Math.PI * t);
+                if (GlassStyle.on(MainActivity.this)) e = GlassAnim.spring().getInterpolation(t);
+                navGlow.setTranslationX(fromX + dx * e);
+                navGlow.setTranslationY(fromY + dy * e);
+                float squash = (float) Math.sin(Math.PI * t);
+                if (GlassStyle.on(MainActivity.this)) {
+                    navGlow.setScaleX(1f + 0.10f * squash);
+                    navGlow.setScaleY(1f - 0.07f * squash);
+                } else {
+                    navGlow.setScaleX(1f + 0.06f * squash);
+                    navGlow.setScaleY(1f - 0.07f * squash);
+                }
+            }
+        });
+        anim.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator v) {
+                if (navAnim != anim) return;   /* 被新的一次点击接管了：停在当前位置，由新动画接手 */
+                navAnim = null;
+                navGlow.setTranslationX(left);
+                navGlow.setTranslationY(top);
+                navGlow.setScaleX(1f);
+                navGlow.setScaleY(1f);
+            }
+        });
+        anim.start();
+    }
+
+    private void setTab(int index) {
+        if (index < 0 || index >= TAB_COUNT) return;
+        if (index == current) {
+            /* 正在翻页或已经在目标页：不要再重建一次，否则会闪一下、把轨道清掉 */
+            if (pageAnim == null) renderPage();
+            return;
+        }
+        int from = current;
+        /* 离开之前先把这一页滚到哪儿记下来（列表不用抢滚动监听，也就不会顶掉逐行渐入） */
+        if (content != null && content.getChildCount() > 0) {
+            PageMemory.capture(from, content.getChildAt(content.getChildCount() - 1));
+        }
+        current = index;
+        updateNavSelection(true);
+        pageTurn(from, index);
+    }
+
+    /**
+     * 翻页：从原来那一页开始，按导航顺序把中间经过的每一页都摆出来，
+     * 整体像一叠纸一样横着推过去——旧页向左滑出、中间那些依次掠过、目标页最后落进来。
+     */
+    private FrameLayout pageTrack;
+    private final java.util.HashMap<Integer, FrameLayout> trackPages =
+            new java.util.HashMap<Integer, FrameLayout>();
+    private ValueAnimator pageAnim;
+    private FrameLayout landedHolder;
+    private int trackBase;
+    private int trackAvail;
+    private int trackInset;
+    private int trackPageW;
+
+    /**
+     * 翻页：从原来那一页开始，按导航顺序把中间经过的每一页都摆出来，
+     * 整体像一叠纸一样横着推过去。中途又点了别的项时不重来——
+     * 轨道留在原处，只把终点改到新目标，让动画从当前位置继续（所以连点不会回弹、不会瞬跳）。
+     */
+    private void pageTurn(final int from, final int to) {
+        float factor = LocaleHelper.animFactor(this);
+        final int avail = contentAvail();
+        if (avail <= 0 || factor <= 0f) {
+            renderPage();
+            return;
+        }
+        if (GlassStyle.on(this)) {
+            glassPageTurn(from, to, factor);
+            return;
+        }
+        final int pw = Math.max(1, Math.min(pageWidth(), avail));
+        final int inset = (avail - pw) / 2;
+
+        /* 目标页先落位（先藏着），翻页期间由上层那条轨道盖住 */
+        if (landedHolder != null) content.removeView(landedHolder);
+        FrameLayout landed = buildHolder(to);
+        landedHolder = landed;
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        content.addView(landed, lp);
+        fitPageWidth(landed);
+        landed.setVisibility(View.INVISIBLE);
+
+        boolean resuming = pageTrack != null && pageTrack.getParent() == content;
+        if (!resuming) {
+            /* 开一条新轨道前先把上一页的静态内容撤掉（只留刚摆好的目标页与轨道，否则会两层叠着） */
+            for (int i = content.getChildCount() - 1; i >= 0; i--) {
+                View c = content.getChildAt(i);
+                if (c != landed && c != pageTrack) content.removeView(c);
+            }
+            if (pageTrack != null) content.removeView(pageTrack);
+            pageTrack = new FrameLayout(this);
+            pageTrack.setClipChildren(false);
+            trackPages.clear();
+            trackBase = from;
+            trackAvail = avail;
+            trackInset = inset;
+            trackPageW = pw;
+            content.setClipChildren(false);
+            content.addView(pageTrack, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+
+        /* 把起点到目标之间的每一页都摆出来（双向都可能） */
+        int nTo = to - trackBase;
+        ensureTrackPages(Math.min(0, nTo), Math.max(0, nTo));
+
+        final float txFrom = pageTrack.getTranslationX();
+        final float txTo = -nTo * (float) trackAvail;
+        if (pageAnim != null) {
+            ValueAnimator old = pageAnim;
+            pageAnim = null;         /* 同上：先摘引用再 cancel，免得旧动画的结束回调把轨道清掉 */
+            old.cancel();
+        }
+        if (Math.abs(txTo - txFrom) < 1f) {
+            finishTurn();
+            return;
+        }
+
+        final int dist = Math.max(1, Math.round(Math.abs(txTo - txFrom) / trackAvail));
+        final ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
+        pageAnim = anim;
+        // 先快后慢：起步立刻推出去，尾巴减速收住，不再慢-快-慢顿一下
+        anim.setDuration((long) ((520 + 180 * dist) * factor));
+        anim.setInterpolator(Fx.ease(this));
+        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator v) {
+                pageTrack.setTranslationX(txFrom + (txTo - txFrom) * (float) v.getAnimatedValue());
+            }
+        });
+        anim.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator v) {
+                if (pageAnim != anim) return;   /* 又被新的一次点击接管：由新动画继续 */
+                pageAnim = null;
+                finishTurn();
+            }
+        });
+        anim.start();
+    }
+
+    /**
+     * 液态玻璃翻页：背景照片与流光始终留在 root，不参与动画；只让页面内容做
+     * 34dp 的横向让位 + 轻微缩放淡入淡出，用 iOS 的阻尼弹簧收住。
+     */
+    private void glassPageTurn(final int from, final int to, final float factor) {
+        if (content == null) { renderPage(); return; }
+        FrameLayout oldFound = landedHolder;
+        if (oldFound == null && content.getChildCount() > 0) {
+            View last = content.getChildAt(content.getChildCount() - 1);
+            if (last instanceof FrameLayout) oldFound = (FrameLayout) last;
+        }
+        final FrameLayout old = oldFound;
+        if (pageAnim != null) {
+            ValueAnimator a = pageAnim;
+            pageAnim = null;
+            a.cancel();
+        }
+        GlassPageCapture.setAnimating(true);
+        if (old != null) {
+            old.animate().cancel();
+            old.setAlpha(1f);
+            old.setScaleX(1f);
+            old.setScaleY(1f);
+            old.setTranslationX(0f);
+            old.setTranslationY(0f);
+        }
+        /* 快速连点时，content 里可能残留「上上页 + 上一目标页」两层；
+           先只留下当前正在交接的那一页，再放新页，旧层不会等到重启才消失。 */
+        for (int i = content.getChildCount() - 1; i >= 0; i--) {
+            View c = content.getChildAt(i);
+            if (c != old) content.removeView(c);
+        }
+
+        final FrameLayout next = buildHolder(to);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        content.addView(next, lp);
+        fitPageWidth(next);
+        final float dir = to >= from ? 1f : -1f;
+        final float avail = content.getWidth() > 0 ? content.getWidth() : fallbackContentWidth();
+        /* 点击切页也要看得出左右移动：按可用宽度给一个明显的横向位移，
+           不再只是 34dp 的轻微让位；旧页反向退出，新页带着页面内容滑进来。 */
+        final float travel = Math.max(Ui.dp(this, 58),
+                Math.min(avail * 0.22f, Ui.dp(this, 150)));
+        next.setAlpha(0f);
+        next.setScaleX(1.006f);
+        next.setScaleY(1.006f);
+        next.setTranslationX(dir * travel);
+        next.setTranslationY(Ui.dp(this, 10));
+        next.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b,
+                                                 int ol, int ot, int or, int ob) {
+                next.setPivotX((r - l) / 2f);
+                next.setPivotY((b - t) / 2f);
+            }
+        });
+        landedHolder = next;
+
+        final ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
+        pageAnim = anim;
+        anim.setDuration((long) (430 * factor));
+        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override public void onAnimationUpdate(ValueAnimator v) {
+                float t = (float) v.getAnimatedValue();
+                float ease = GlassAnim.ease().getInterpolation(t);
+                float spring = GlassAnim.spring().getInterpolation(t);
+                if (old != null) {
+                    old.setAlpha(1f - 0.55f * ease);
+                    old.setScaleX(1f - 0.010f * ease);
+                    old.setScaleY(1f - 0.010f * ease);
+                    old.setTranslationX(-dir * travel * 0.78f * ease);
+                    old.setTranslationY(-Ui.dp(MainActivity.this, 6) * ease);
+                }
+                next.setAlpha(ease);
+                next.setScaleX(1.006f - 0.006f * spring);
+                next.setScaleY(1.006f - 0.006f * spring);
+                next.setTranslationX(dir * travel * (1f - spring));
+                next.setTranslationY(Ui.dp(MainActivity.this, 10) * (1f - spring));
+            }
+        });
+        anim.addListener(new AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(Animator v) {
+                if (pageAnim != anim) return;
+                pageAnim = null;
+                for (int i = content.getChildCount() - 1; i >= 0; i--) {
+                    View c = content.getChildAt(i);
+                    if (c != next) content.removeView(c);
+                }
+                next.setAlpha(1f);
+                next.setScaleX(1f);
+                next.setScaleY(1f);
+                next.setTranslationX(0f);
+                next.setTranslationY(0f);
+                GlassPageCapture.setAnimating(false);
+                GlassPageCapture.request(content);
+                content.setClipChildren(true);
+                CardBoard board = (CardBoard) findIn(next, CardBoard.class);
+                if (board != null) board.syncToMemory();
+                GlassPageCapture.request(content);
+            }
+        });
+        content.setClipChildren(false);
+        anim.start();
+    }
+
+    private void ensureTrackPages(int lo, int hi) {
+        for (int n = lo; n <= hi; n++) {
+            if (trackPages.containsKey(n)) continue;
+            int tab = trackBase + n;
+            if (tab < 0 || tab >= TAB_COUNT) continue;
+            FrameLayout holder = buildHolder(tab);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(trackPageW,
+                    ViewGroup.LayoutParams.MATCH_PARENT);
+            holder.setTranslationX(n * (float) trackAvail + trackInset);
+            pageTrack.addView(holder, lp);
+            trackPages.put(n, holder);
+        }
+    }
+
+    private void finishTurn() {
+        if (landedHolder != null) {
+            CardBoard board = (CardBoard) findIn(landedHolder, CardBoard.class);
+            if (board != null) board.syncToMemory();
+            landedHolder.setVisibility(View.VISIBLE);
+        }
+        if (pageTrack != null) content.removeView(pageTrack);
+        pageTrack = null;
+        trackPages.clear();
+        content.setClipChildren(true);
+    }
+
+    private View findIn(View v, Class<?> cls) {
+        if (cls.isInstance(v)) return v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View r = findIn(g.getChildAt(i), cls);
+                if (r != null) return r;
+            }
+        }
+        return null;
+    }
+
+    /** 单独造一页（连带外边一层壳），给翻页过程摆放用。 */
+    private FrameLayout buildHolder(int tab) {
+        FrameLayout holder = new FrameLayout(this);
+        View page = Pages.build(this, p, cfg, tab, this);
+        holder.addView(page, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        GlassTouch.installClickableTree(page);
+        GlassTouch.installSurfaces(page);
+        PageMemory.attach(holder, tab);
+        return holder;
+    }
+
+    /** 内容区可用宽度（已按最大宽度档位收过）。 */
+    /** 侧栏分栏时 content 有内边距，页面宽度必须按「去掉内边距后的可用宽度」算，否则右侧会被切掉。 */
+    private int contentAvail() {
+        int padL = content == null ? 0 : content.getPaddingLeft();
+        int padR = content == null ? 0 : content.getPaddingRight();
+        int w = content == null ? 0 : content.getWidth() - padL - padR;
+        if (w <= 0) w = fallbackContentWidth() - padL - padR;
+        return Math.max(1, w);
+    }
+
+    private int pageWidth() {
+        int avail = contentAvail();
+        int want = cfg.maxW > 0 ? Math.min(Ui.dp(this, cfg.maxW), Math.max(1, avail)) : avail;
+        return Math.max(1, want);
+    }
+
+    private void renderPage() {
+        GlassPageCapture.setAnimating(false);
+        /* 直接换页：把翻页的临时轨道收掉，别留下半截动画 */
+        if (pageAnim != null) {
+            ValueAnimator old = pageAnim;
+            pageAnim = null;
+            old.cancel();
+        }
+        if (pageTrack != null) content.removeView(pageTrack);
+        pageTrack = null;
+        trackPages.clear();
+        landedHolder = null;
+
+        FrameLayout holder = buildHolder(current);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        content.removeAllViews();
+        content.addView(holder, lp);
+        /* 内容区最多用满可用宽度：内容宽度一旦超出能用的空间就会两头被屏幕切掉 */
+        fitPageWidth(holder);
+        Fx.enterPage(holder, LocaleHelper.animFactor(this));
+    }
+
+    /**
+     * 收敛页面宽度：设了最大宽度（宽屏档位）时取「最大宽度」与「当前可用宽度」的较小值，
+     * 手机横屏、折叠屏、平板上都不会再出现内容超出屏幕被切掉的情况。
+     */
+    private void fitPageWidth(View holder) {
+        if (holder == null || !(holder.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) holder.getLayoutParams();
+
+        int avail = contentAvail();
+
+        int want = cfg.maxW > 0
+                ? Math.min(Ui.dp(this, cfg.maxW), Math.max(1, avail))
+                : ViewGroup.LayoutParams.MATCH_PARENT;
+        if (lp.width != want) {
+            lp.width = want;
+            holder.setLayoutParams(lp);
+        }
+    }
+
+    /** 内容区还没量出宽度时，用屏幕宽度减去侧边导航栏估一个可用宽度。 */
+    private int fallbackContentWidth() {
+        int w = getResources().getDisplayMetrics().widthPixels;
+        if (cfg.rail) w -= Ui.dp(this, cfg.railWidthDp());
+        return Math.max(1, w);
+    }
+
+    @Override
+    protected void onPause() {
+        if (backdropParallax != null) backdropParallax.stop();
+        super.onPause();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        /* 任何 Dialog（包括没走 GlassSheet 的直接 Dialog）关闭后，焦点回到 Activity 时再清一次，
+           防止某个弹窗漏掉 onDismiss 的 pop，把模糊永久留在页面上。 */
+        if (hasFocus && !Sheet.hasVisible(this)) GlassBlur.reset(this);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        /* 从弹窗/详情/浏览器回来后兜底清模糊：任何一次弹层异常都不能把页面永久糊住。 */
+        if (!Sheet.hasVisible(this)) GlassBlur.reset(this);
+        if (backdropParallax != null) backdropParallax.start();
+        if (GlassStyle.on(this)) {
+            /* 详情页是半透明 Activity，它自己的壁纸层会把 GlassBackdrop 改成详情页的尺寸/裁切。
+               回到主页必须先按主页的 GlassWallpaperView 重建壁纸快照，再做页面快照；
+               否则玻璃里的壁纸会整体缩放上移。 */
+            GlassWallpaperView.resync(this);
+            if (content != null) GlassPageCapture.resume(content);
+        }
+        // 插件可能在后台被装上/卸掉，回来时刷新一次长按菜单
+        syncPluginShortcuts();
+        /* 用户可能刚从系统设置里授权存储：重新判定一次，不用重开软件 */
+        Storage.refreshRoot();
+        /* 一键更新：从系统安装界面回来后检查当前插件是否装完，再自动打开下一个 */
+        PluginBatchInstaller.onHostResume(this);
+        /* 从系统安装 / 卸载界面回到插件页时，重新构建该页让「已安装 / 未安装」状态立刻正确 */
+        if (firstResumeDone && current == Pages.TAB_PLUGINS && content != null) {
+            renderPage();
+            return;
+        }
+        firstResumeDone = true;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (PluginBatchInstaller.onActivityResult(this, requestCode, resultCode, data)) return;
+        if (WallpaperPicker.onResult(this, requestCode, resultCode, data)) return;
+    }
+
+    @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent != null) handleShare(intent);
+        if (intent != null) handleDeepLink(intent);
+    }
+
+    private void handleDeepLink(android.content.Intent intent) {
+        try {
+            if (!android.content.Intent.ACTION_VIEW.equals(intent.getAction())) return;
+            android.net.Uri u = intent.getData();
+            if (u == null || !"furrygamehub".equals(u.getScheme())) return;
+            intent.setAction(null);
+            String tab = u.getQueryParameter("tab");
+            String plugin = u.getQueryParameter("plugin");
+            if (plugin != null) {
+                for (int i = 0; i < PluginWare.all().size(); i++) {
+                    PluginWare.Item it = PluginWare.at(i);
+                    if (plugin.equals(it.key) || plugin.equals(it.pkg)) {
+                        final int idx = i;
+                        final String title = it.name(this);
+                        if (rootView != null) rootView.postDelayed(new Runnable() {
+                            @Override public void run() {
+                                DetailActivity.open(MainActivity.this, DetailActivity.TYPE_PLUGIN, idx, title);
+                            }
+                        }, 500);
+                        return;
+                    }
+                }
+            }
+            if ("download".equals(tab) || u.getQueryParameter("download") != null) {
+                Downloads.open(this);
+                return;
+            }
+            if (tab != null) {
+                int idx = Pages.TAB_PLUGINS;
+                if ("home".equals(tab)) idx = Pages.TAB_HOME;
+                else if ("apps".equals(tab)) idx = Pages.TAB_APPS;
+                else if ("ai".equals(tab)) idx = Pages.TAB_AI;
+                else if ("furry".equals(tab)) idx = Pages.TAB_FURRY;
+                else if ("settings".equals(tab)) idx = Pages.TAB_SETTINGS;
+                else if ("plugins".equals(tab)) idx = Pages.TAB_PLUGINS;
+                openTab(idx);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void handleShare(android.content.Intent intent) {
+        try {
+            if (!android.content.Intent.ACTION_SEND.equals(intent.getAction())) return;
+            CharSequence text = intent.getCharSequenceExtra(android.content.Intent.EXTRA_TEXT);
+            if (text == null) return;
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("https?://[^\\s<>\"']+").matcher(text.toString());
+            if (!m.find()) return;
+            String url = m.group();
+            intent.setAction(null);
+            AppLog.add("SHARE", "收到分享链接 " + url);
+            if (rootView != null) rootView.postDelayed(new Runnable() {
+                @Override public void run() {
+                    WebSheet.openSingle(MainActivity.this, p, L10n.tr(MainActivity.this, "分享的链接", "分享的連結", "Shared link"), url);
+                }
+            }, 500);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void openTab(int index) {
+        setTab(index);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt(STATE_TAB, current);
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration nc) {
+        super.onConfigurationChanged(nc);
+        /* 转屏与系统变化后整页重算：排版比例、字号缩放、导航位置与系统栏安全区全部重新来一遍 */
+        SystemBars.reset();
+        p = Palette.of(this);
+        cfg = LayoutCfg.compute(this, nc);
+        Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
+        if (backdropParallax != null) backdropParallax.stop();
+        setContentView(buildRoot());
+        if (backdropParallax != null) backdropParallax.start();
+        syncPluginShortcuts();
+        if (rootView != null) rootView.requestApplyInsets();
+        if (getIntent() != null && getIntent().getBooleanExtra("open_doctor", false)) {
+            getIntent().removeExtra("open_doctor");
+            if (rootView != null) rootView.postDelayed(new Runnable() {
+                @Override public void run() { PluginDoctor.showAll(MainActivity.this, p); }
+            }, 700);
+        }
+        if (getIntent() != null && getIntent().getBooleanExtra("open_maintenance", false)) {
+            getIntent().removeExtra("open_maintenance");
+            if (rootView != null) rootView.postDelayed(new Runnable() {
+                @Override public void run() { Maintenance.showCenter(MainActivity.this, p); }
+            }, 700);
+        }
+        if (getIntent() != null) handleShare(getIntent());
+        if (getIntent() != null) handleDeepLink(getIntent());
+    }
+
+    private String currentPageName() {
+        try {
+            return getString(TAB_TITLES[current]);
+        } catch (Throwable t) {
+            return getString(R.string.app_name);
+        }
+    }
+
+    /**
+     * 系统返回键 / 返回手势：
+     * 屏幕上还有弹窗时，只关掉最上面的弹窗；否则拦截一次并询问是否退出，再按一次才真正退出。
+     */
+    @Override
+    public void onBackPressed() {
+        if (sideOpen != 0) { closeSide(); return; }
+        if (Sheet.dismissTop(this)) return;
+        if (exitArmed) {
+            exitArmed = false;
+            finish();
+            return;
+        }
+        exitArmed = true;
+        showExitConfirm();
+    }
+
+    private void showExitConfirm() {
+        LinearLayout body = Sheet.body(this, p);
+        body.addView(Sheet.title(this, p, getString(R.string.exit_title)));
+        body.addView(Sheet.note(this, p, getString(R.string.exit_message)));
+
+        LinearLayout yes = Sheet.row(this, p, getString(R.string.exit_yes), null, p.primary);
+        LinearLayout no = Sheet.row(this, p, getString(R.string.exit_no), null, p.textSub);
+        body.addView(yes);
+        body.addView(no);
+
+        final Dialog d = Sheet.showUntracked(this, body);
+        exitDialog = d;
+        /* 退出确认框自带返回键处理：再次返回即退出，因此不能由默认的「先关弹窗」逻辑接手。 */
+        d.setCancelable(false);
+        d.setCanceledOnTouchOutside(false);
+        d.setOnKeyListener(new DialogInterface.OnKeyListener() {
+            @Override
+            public boolean onKey(DialogInterface dialog, int keyCode, KeyEvent event) {
+                if (keyCode == KeyEvent.KEYCODE_BACK) {
+                    exitArmed = false;
+                    dialog.dismiss();
+                    finish();
+                    return true;
+                }
+                return false;
+            }
+        });
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override
+            public void onDismiss(DialogInterface dialog) {
+                exitArmed = false;
+                exitDialog = null;
+            }
+        });
+        yes.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                exitArmed = false;
+                d.dismiss();
+                finish();
+            }
+        });
+        no.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                exitArmed = false;
+                d.dismiss();
+            }
+        });
+    }
+
+    private void firstRun() {
+        final LinearLayout body = Sheet.body(this, p);
+        body.addView(Sheet.title(this, p, getString(R.string.first_launch_title)));
+        body.addView(Sheet.note(this, p, getString(R.string.first_launch_desc)));
+
+        final Dialog[] holder = new Dialog[1];
+        String[] items = {
+                getString(R.string.lang_zh_cn), getString(R.string.lang_zh_tw), getString(R.string.lang_en)};
+        for (int i = 0; i < items.length; i++) {
+            final int index = i;
+            LinearLayout row = Sheet.row(this, p, items[i], null, p.text);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LocaleHelper.setLanguage(MainActivity.this, LocaleHelper.langCode(index));
+                    if (holder[0] != null) holder[0].dismiss();
+                    try {
+                        recreate();
+                    } catch (Exception ignored) {
+                        // 语言已写入，重建失败时下次启动即生效
+                    }
+                }
+            });
+            body.addView(row);
+        }
+        holder[0] = Sheet.show(this, p, body);
+        /* 语言可稍后在设置里再改：允许返回键关掉这个弹窗，但不允许点外部误关。 */
+        holder[0].setCanceledOnTouchOutside(false);
+    }
+}

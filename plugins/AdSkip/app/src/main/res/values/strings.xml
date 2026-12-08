@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">开屏广告跳过</string>
+    <string name="accessibility_desc">只监听窗口类型和“摇一摇/跳过广告”等字样，用于识别广告页并临时冻结该应用的传感器和定位；不点击、不读取输入框、不上传内容。</string>
+</resources>

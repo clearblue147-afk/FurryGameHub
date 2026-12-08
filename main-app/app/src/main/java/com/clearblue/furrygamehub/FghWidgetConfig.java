@@ -1,0 +1,56 @@
+package com.clearblue.furrygamehub;
+
+import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** 添加桌面小组件时选择点击后打开哪里。 */
+public class FghWidgetConfig extends Activity {
+    private int id = AppWidgetManager.INVALID_APPWIDGET_ID;
+    private Palette p;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        Intent i = getIntent();
+        if (i != null) id = i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+        setResult(RESULT_CANCELED);
+        p = Palette.of(this);
+        LinearLayout root = Ui.col(this);
+        root.setBackgroundColor(p.bg);
+        root.setPadding(Ui.dp(this, 20), Ui.dp(this, 24), Ui.dp(this, 20), Ui.dp(this, 20));
+        root.addView(Ui.tv(this, "小组件点击后打开", 22, p.text, true));
+        root.addView(Ui.tv(this, "以后可以在桌面长按小组件重新选择。", 12.5f, p.textSub));
+        root.addView(Ui.spacer(this, 14));
+        root.addView(choice("主软件首页", 0));
+        root.addView(choice("下载中心", 1));
+        root.addView(choice("维护中心", 2));
+        setContentView(root);
+    }
+
+    private TextView choice(String label, final int target) {
+        TextView t = Ui.tv(this, label, 15, p.text, true);
+        t.setPadding(Ui.dp(this, 14), Ui.dp(this, 13), Ui.dp(this, 14), Ui.dp(this, 13));
+        t.setBackground(Ui.bg(this, p.surfaceAlt, 12));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = Ui.dp(this, 8);
+        t.setLayoutParams(lp);
+        t.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                getSharedPreferences("fgh_widget", MODE_PRIVATE).edit()
+                        .putInt("target", target).apply();
+                if (id != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                    Intent r = new Intent();
+                    r.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+                    setResult(RESULT_OK, r);
+                }
+                finish();
+            }
+        });
+        return t;
+    }
+}

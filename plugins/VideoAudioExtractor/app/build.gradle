@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.videoaudioextractor'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.videoaudioextractor"
+        minSdk 21
+        targetSdk 34
+        versionCode 12
+        versionName "1.5.0010"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/vae-release.jks")
+            storePassword "vaeextract2026"
+            keyAlias "videoaudioextractor"
+            keyPassword "vaeextract2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ["META-INF/*.kotlin_module"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+}
+
+dependencies {
+    /* 纯 Java 的 LAME 移植：在本机把 WAV 压成 MP3，不再依赖云端转码 */
+    implementation files('libs/jump3r-android.jar')
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

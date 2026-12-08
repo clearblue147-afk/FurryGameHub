@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SkinStudio" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1C1A17</item>
+        <item name="android:statusBarColor">#14120F</item>
+        <item name="android:navigationBarColor">#14120F</item>
+        <item name="android:colorAccent">#D97742</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

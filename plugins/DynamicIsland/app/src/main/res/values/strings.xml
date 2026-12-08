@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">灵动岛</string>
+    <string name="plugin_subtitle">插件 · 顶部悬浮实时信息</string>
+
+    <string name="state_on">已开启</string>
+    <string name="state_off">未开启</string>
+    <string name="state_granted">已授权</string>
+    <string name="state_need">未授权</string>
+    <string name="value_dp">%1$d dp</string>
+
+    <string name="sec_preview">实时预览</string>
+    <string name="preview_tip">点一下这一段试试：会按你选的尺寸、圆角与颜色长开／收回。</string>
+
+    <string name="opt_enable">显示灵动岛</string>
+    <string name="opt_enable_sub">在屏幕顶部常驻一颗悬浮胶囊，随时点开看信息</string>
+
+    <string name="sec_position">上下位置</string>
+    <string name="sec_position_sub">往下挪一点就能躲开刘海、挖孔与状态栏图标。拖动后立刻生效。</string>
+
+    <string name="sec_look">尺寸与外观</string>
+    <string name="look_width">宽度：%1$d dp</string>
+    <string name="look_height">高度：%1$d dp</string>
+    <string name="look_radius">圆角：%1$s</string>
+    <string name="radius_auto">自动（胶囊）</string>
+    <string name="look_color">颜色</string>
+    <string name="look_speed">动画速度：%1$d%%</string>
+    <string name="look_idle">无内容后收起：%1$d 秒</string>
+    <string name="look_idle_note">没有新内容时，岛会先收成一颗小球，再向上滑出屏幕；来新消息会从上方滑下来并放大到内容大小。设为 0 表示不自动收起。</string>
+
+    <string name="sec_activity">实时活动</string>
+    <string name="act_battery">充电与电量</string>
+    <string name="act_battery_sub">插上电源时显示电量与充电进度</string>
+    <string name="act_timer">计时器</string>
+    <string name="act_timer_sub">倒计时直接显示在岛上，可暂停或加一分钟</string>
+    <string name="act_music">正在播放的音乐</string>
+    <string name="act_music_sub">显示歌名与播放控制（需要通知使用权）</string>
+    <string name="act_notif">新通知</string>
+    <string name="act_intercept">拦截系统通知</string>
+    <string name="act_intercept_sub">来消息时先由灵动岛接住，系统通知栏那条撤掉；撤不掉就放行</string>
+    <string name="act_notif_sub">把最新一条通知顶上来，可打开或清掉（需要通知使用权）</string>
+    <string name="act_call">来电</string>
+    <string name="act_call_sub">来电时在岛上提示（需要电话状态权限）</string>
+
+    <string name="timer_start">开始 5 分钟计时</string>
+    <string name="timer_stop">停止计时</string>
+    <string name="timer_done">计时结束</string>
+
+    <string name="sec_permission">需要的权限</string>
+    <string name="sec_permission_sub">点某一行就能去申请；缺哪个就只用不了对应的那一条活动。</string>
+    <string name="perm_overlay">显示在其他应用上层</string>
+    <string name="perm_overlay_sub">悬浮胶囊必须的权限</string>
+    <string name="perm_notif_listener">通知使用权</string>
+    <string name="perm_notif_listener_sub">用来读最新通知与正在播放的音乐</string>
+    <string name="perm_phone">电话状态</string>
+    <string name="perm_phone_sub">用来判断来电，并让「挂断」真的挂断电话</string>
+    <string name="perm_notify">通知</string>
+    <string name="perm_notify_sub">常驻前台服务需要它来显示通知</string>
+
+    <string name="note_body">灵动岛的设置、颜色与开关都只存在本插件里，与主软件互不相通。关闭总开关后悬浮胶囊会立即消失，重新打开即恢复原来的位置与尺寸。</string>
+
+    <string name="need_overlay">还没有「显示在其他应用上层」权限，灵动岛显示不出来。请到系统设置里给「灵动岛」打开这个开关。</string>
+    <string name="notify_running_title">灵动岛正在运行</string>
+    <string name="notify_running_text">点这里可以调整位置、尺寸与要显示的活动</string>
+
+    <string name="compact_idle">就绪</string>
+    <string name="compact_call">来电</string>
+    <string name="title_idle">灵动岛</string>
+    <string name="sub_idle">当前电量 %1$d%%</string>
+    <string name="title_charging">正在充电</string>
+    <string name="sub_charging">已充到 %1$d%%，继续插着就好</string>
+    <string name="title_timer">计时器</string>
+    <string name="sub_timer">剩余 %1$s</string>
+    <string name="title_call">来电</string>
+    <string name="act_show_call">回到通话</string>
+    <string name="sub_call">在岛上轻点可回到通话界面</string>
+    <string name="call_answer">接听</string>
+    <string name="call_hangup">挂断</string>
+    <string name="call_hangup_done">已挂断</string>
+    <string name="call_end_no_perm">要有「接听/挂断电话」权限才能真的挂断，去设置里给一下</string>
+    <string name="act_pause">暂停</string>
+    <string name="act_resume">继续</string>
+    <string name="act_add_min">＋1 分钟</string>
+    <string name="act_cancel_timer">关闭计时</string>
+    <string name="act_cancel">关闭</string>
+    <string name="popup_music_from">%1$s · 正在播放</string>
+    <string name="popup_notif_from">来自 %1$s</string>
+    <string name="popup_open">打开应用</string>
+    <string name="popup_close">收起</string>
+    <string name="act_play">播放</string>
+    <string name="act_next">下一首</string>
+    <string name="act_open">打开</string>
+    <string name="act_dismiss">清掉</string>
+    <string name="vol_service_label">灵动岛音量键</string>
+    <string name="vol_service_desc">只用来监听音量键，按一下时在屏幕上显示音量条；不读取屏幕内容。</string>
+    <string name="volume_bar">音量</string>
+    <string name="volume_key_label">灵动岛音量条</string>
+    <string name="volume_key_desc">按音量键时在屏幕侧边显示一条临时音量条。只监听音量键，不读取任何界面内容。</string>
+</resources>

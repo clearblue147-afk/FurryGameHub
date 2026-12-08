@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.clearblue.closeapp'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.clearblue.closeapp"
+        minSdk 24
+        targetSdk 34
+        versionCode 16
+        versionName "1.5.0014"
+        multiDexEnabled true
+    }
+    signingConfigs {
+        release {
+            storeFile file("../keystore/fm-release.jks")
+            storePassword "filemgr2026"
+            keyAlias "filemanager"
+            keyPassword "filemgr2026"
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

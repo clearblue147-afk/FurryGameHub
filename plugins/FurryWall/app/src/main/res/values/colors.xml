@@ -1,0 +1,8 @@
+<resources>
+    <color name="mint_bg">#F2FBF8</color>
+    <color name="mint_surface">#FFFFFF</color>
+    <color name="mint_alt">#E4F6F0</color>
+    <color name="mint_primary">#16B98C</color>
+    <color name="mint_text">#102A24</color>
+    <color name="mint_sub">#5D716A</color>
+</resources>

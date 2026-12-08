@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 列表行复用时存放行内控件引用的标签键 -->
+    <item name="tag_row_holder" type="id" />
+    <item name="tag_glass_touch" type="id" />
+    <item name="tag_glass_page_root" type="id" />
+    <item name="tag_glass_nav_overlay" type="id" />
+    <item name="tag_glass_nav_glow" type="id" />
+    <item name="tag_glass_skip_touch" type="id" />
+</resources>

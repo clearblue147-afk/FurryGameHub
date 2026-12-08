@@ -1,0 +1,4 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS); repositories { google(); mavenCentral() } }
+rootProject.name = "InkShelf"
+include ':app', ':core-data', ':source-api', ':core-ui', ':feature-about', ':feature-stats', ':feature-settings', ':feature-detail', ':feature-history', ':feature-bookmarks', ':feature-online', ':extension-loader', ':feature-extensions'

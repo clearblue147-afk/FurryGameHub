@@ -1,0 +1,556 @@
+package com.clearblue.furrygamehub;
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.AbsListView;
+import android.widget.ScrollView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.WeakHashMap;
+import java.lang.ref.WeakReference;
+
+/**
+ * 页面层快照：把当前页面（去掉所有玻璃卡本身）真实绘制到一张位图，供玻璃镜头采样。
+ *
+ * 这是 AndroidLiquidGlass 的 LayerBackdrop 在纯 framework Java 里的等价实现：
+ * 玻璃不再只反射壁纸，而是反射卡片下面真实存在的标题、图标、分隔线和其它非玻璃内容。
+ * 拍照时把玻璃卡整棵子树设为 INVISIBLE，避免卡片把自己的文字当成“背景”折射一遍。
+ */
+final class GlassPageCapture {
+    private static volatile GlassBackdrop.Snapshot current;
+    private static volatile GlassBackdrop.Snapshot overlay;
+    /** 导航栏自身的内容层（图标、文字，不含导航玻璃），给选中胶囊做真实折射。 */
+    private static volatile GlassBackdrop.Snapshot navLayer;
+    private static volatile View currentRoot;
+    private static volatile boolean capturing;
+    private static volatile boolean capturingPage;
+    private static volatile long currentSig;
+    private static volatile boolean pending;
+    private static volatile boolean navPending;
+    private static volatile boolean capturingNav;
+    private static volatile long lastCaptureAt;
+    private static int seq = 1;
+    private static final WeakHashMap<View, Boolean> attached = new WeakHashMap<>();
+    private static final WeakHashMap<View, Boolean> glassViews = new WeakHashMap<>();
+    private static WeakReference<View> scrollRootRef;
+    private static WeakReference<View> navHostRef;
+    private static WeakReference<View> navGlowRef;
+    private static ViewTreeObserver.OnScrollChangedListener scrollListener;
+    /** 页面快照更新后，让浮层导航等外层玻璃也重绘，否则它只会停在旧壁纸上。 */
+    static Runnable onCaptured;
+
+    private GlassPageCapture() {}
+
+    /** 找到带 page-root 标记的页面内容容器；导航栏不在这个容器里，会走 latest()。 */
+    static View findRoot(View v) {
+        View p = v;
+        while (p != null) {
+            Object tag = p.getTag(R.id.tag_glass_page_root);
+            if (tag != null) return p;
+            if (!(p.getParent() instanceof View)) return null;
+            p = (View) p.getParent();
+        }
+        return null;
+    }
+
+    /** 卡片采样：只接受它自己页面根生成的快照；导航栏等外层玻璃用 latest()。 */
+    static GlassBackdrop.Snapshot snapshotFor(View v) {
+        View root = findRoot(v);
+        if (root == null) return isOverlayView(v) ? overlayLatest() : null;
+        return root == currentRoot ? current : null;
+    }
+
+    static boolean isNavGlass(View v) { return v != null && isOverlayView(v); }
+
+    private static boolean isOverlayView(View v) {
+        View p = v;
+        while (p != null) {
+            if (p.getTag(R.id.tag_glass_nav_overlay) != null) return true;
+            if (!(p.getParent() instanceof View)) return false;
+            p = (View) p.getParent();
+        }
+        return false;
+    }
+
+    static GlassBackdrop.Snapshot latest() { return current; }
+
+    /**
+     * 弹窗打开前先确保它下面的 Activity 已经有一张页面层快照。
+     * 否则弹窗里的玻璃只能退回壁纸，看起来就是一块固定底板，透不出下面的图案。
+     */
+    static void ensure(Activity a) {
+        if (a == null) return;
+        try {
+            View root = tagged(a.getWindow().getDecorView());
+            if (root == null) return;
+            if (current == null || currentRoot != root) request(root);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static View tagged(View v) {
+        if (v == null) return null;
+        if (v.getTag(R.id.tag_glass_page_root) != null) return v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View r = tagged(g.getChildAt(i));
+                if (r != null) return r;
+            }
+        }
+        return null;
+    }
+
+    /** 选中胶囊采样导航栏自己的图标层；没有图标层时才退回壁纸。 */
+    static GlassBackdrop.Snapshot navSnapshot() { return navLayer; }
+
+    static void setNavHost(View v) { navHostRef = v == null ? null : new WeakReference<>(v); }
+    static void setNavGlow(View v) { navGlowRef = v == null ? null : new WeakReference<>(v); }
+
+    static boolean isNavGlow(View v) {
+        View p = v;
+        while (p != null) {
+            if (p.getTag(R.id.tag_glass_nav_glow) != null) return true;
+            if (!(p.getParent() instanceof View)) return false;
+            p = (View) p.getParent();
+        }
+        return false;
+    }
+
+    /** 浮层导航看到的是「包含真实卡片」的页面；卡片自己看到的是去掉所有玻璃后的页面。 */
+    /** 没有 overlay 时回到壁纸，而不是拿内容边缘去 clamp；rail 在页面右侧，采页面会出条带。 */
+    static GlassBackdrop.Snapshot overlayLatest() { return overlay; }
+
+    static boolean isCapturing() { return capturing; }
+
+    static void attach(final View root) {
+        if (root == null) return;
+        synchronized (attached) {
+            if (attached.containsKey(root)) {
+                request(root);
+                return;
+            }
+            attached.put(root, Boolean.TRUE);
+        }
+        /* 不常驻 OnPreDrawListener：它会在 capture 里 invalidate 之后再次触发，
+           在 Robolectric / 低端机上形成「拍一帧→重绘→再拍」的循环。
+           滚动监听负责在硬件加速的 display list 平移时也重新拍页面；
+           拍完后再把所有玻璃卡 invalidate 一次，用户不点击也会刷新。 */
+        bindScroll(root);
+        request(root);
+        startRefreshLoop(root);
+    }
+
+    /** 卡片在每次 draw 时登记；页面快照更新后统一 invalidate，避免只等点击。 */
+    static void registerGlass(View v) {
+        if (v != null) glassViews.put(v, Boolean.TRUE);
+    }
+
+    private static void bindScroll(final View root) {
+        View old = scrollRootRef == null ? null : scrollRootRef.get();
+        if (old != null && old != root && scrollListener != null) {
+            try { old.getViewTreeObserver().removeOnScrollChangedListener(scrollListener); } catch (Throwable ignored) {}
+        }
+        scrollRootRef = new WeakReference<>(root);
+        if (scrollListener == null) {
+            scrollListener = new ViewTreeObserver.OnScrollChangedListener() {
+                @Override public void onScrollChanged() {
+                    View r = scrollRootRef == null ? null : scrollRootRef.get();
+                    if (r != null) request(r);
+                }
+            };
+        }
+        try { root.getViewTreeObserver().addOnScrollChangedListener(scrollListener); } catch (Throwable ignored) {}
+    }
+
+    private static void invalidateGlass() {
+        for (View v : glassViews.keySet()) {
+            if (v != null && v.isAttachedToWindow()) v.postInvalidateOnAnimation();
+        }
+    }
+
+    /** 从详情/浏览器回到主页时，把实时刷新和页面快照重新指向主页内容。 */
+    static void focus(View root) {
+        if (root == null) return;
+        scrollRootRef = new WeakReference<>(root);
+        bindScroll(root);
+        request(root);
+        startRefreshLoop(root);
+    }
+
+    /** 从详情/浏览器回来时不能复用详情页那一帧：窗口位置和系统栏可能都变了。 */
+    static void resume(View root) {
+        if (root == null) return;
+        current = null;
+        overlay = null;
+        navLayer = null;
+        currentRoot = null;
+        currentSig = 0;
+        focus(root);
+        root.postOnAnimation(new Runnable() {
+            @Override public void run() {
+                if (!root.isAttachedToWindow()) return;
+                /* 第一帧可能还在应用系统栏 inset，等布局稳定后再拍一次。 */
+                current = null;
+                overlay = null;
+                currentRoot = null;
+                currentSig = 0;
+                request(root);
+            }
+        });
+    }
+
+    static void request(View v) {
+        final View root = findRoot(v);
+        if (root == null || root.getWidth() <= 0 || root.getHeight() <= 0) return;
+        /* 精简模式/未启用玻璃时完全不要拍整页，避免白白分配 ARGB 位图和像素数组。 */
+        if (!GlassStyle.on(root.getContext())) return;
+        if (animating || pending || capturingPage) return;
+        long sig = signature(root);
+        if (current != null && root == currentRoot && sig == currentSig) {
+            /* 页面没变也要保证导航 overlay 存在；首次拖动时 overlay 可能是空的。 */
+            if (!overlayNeeded || overlay != null) return;
+        }
+        pending = true;
+        root.postOnAnimation(new Runnable() {
+            @Override public void run() {
+                pending = false;
+                capture(root);
+            }
+        });
+    }
+
+    /** 导航图标/选中态变了才重拍导航层；拖动胶囊本身不需要每帧重拍整条导航。 */
+    static void requestNav() {
+        final View navHost = navHostRef == null ? null : navHostRef.get();
+        if (navHost == null || navHost.getWidth() <= 0 || navHost.getHeight() <= 0) return;
+        if (capturingNav || navPending) return;
+        navPending = true;
+        navHost.postOnAnimation(new Runnable() {
+            @Override public void run() {
+                navPending = false;
+                captureNavLayer();
+            }
+        });
+    }
+
+    /**
+     * 导航图标层：壁纸/页面底 + 导航图标，去掉导航面板与选中胶囊本身。
+     * 选中胶囊升到图标上方后，透镜采这一层，图标才会以真实折射出现，而不是被直接盖住。
+     */
+    private static void captureNavLayer() {
+        final View navHost = navHostRef == null ? null : navHostRef.get();
+        if (navHost == null) return;
+        int w = navHost.getWidth(), h = navHost.getHeight();
+        if (w <= 0 || h <= 0) return;
+        int[] loc = new int[2];
+        navHost.getLocationInWindow(loc);
+        Bitmap page = null;
+        Drawable oldBg = navHost.getBackground();
+        View glow = navGlowRef == null ? null : navGlowRef.get();
+        int oldGlow = glow == null ? View.GONE : glow.getVisibility();
+        capturingNav = true;
+        try {
+            page = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(page);
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            GlassBackdrop.Snapshot base = railMode ? GlassBackdrop.get()
+                    : (overlay != null ? overlay : GlassBackdrop.get());
+            Bitmap baseBitmap = base == null ? null : base.bitmap();
+            if (baseBitmap != null && !baseBitmap.isRecycled()) {
+                if (base == GlassBackdrop.get()) {
+                    drawBackdrop(canvas, baseBitmap, loc[0], loc[1], paint, navHost);
+                } else {
+                    /* overlay 里的壁纸已经按当前 3D 角度画过，不能再转第二次。 */
+                    canvas.drawBitmap(baseBitmap, -loc[0], -loc[1], paint);
+                }
+            }
+            navHost.setBackground(null);
+            if (glow != null) glow.setVisibility(View.INVISIBLE);
+            try {
+                canvas.save();
+                navHost.draw(canvas);
+                canvas.restore();
+            } finally {
+                navHost.setBackground(oldBg);
+                if (glow != null) glow.setVisibility(oldGlow);
+            }
+            navLayer = GlassBackdrop.fromBitmap(page, loc[0], loc[1], seq++);
+            invalidateGlass();
+        } catch (Throwable ignored) {
+        } finally {
+            capturingNav = false;
+            if (page != null && !page.isRecycled()) page.recycle();
+        }
+    }
+
+    private static boolean refreshLoopStarted;
+
+    /**
+     * 玻璃页面的低频实时刷新：页面静止时也持续重拍页面层（约 8fps），
+     * 滚动/点击另有即时请求。这样玻璃不会停在某一张旧截图上，直到下一次点击才换图。
+     */
+    private static void startRefreshLoop(final View root) {
+        /* Robolectric 没有真实帧时钟，持续 postOnAnimation 会让单测排空队列时假死。 */
+        if (refreshLoopStarted || android.os.Build.FINGERPRINT.contains("robolectric")) return;
+        refreshLoopStarted = true;
+        root.postOnAnimation(new Runnable() {
+            @Override public void run() {
+                View r = scrollRootRef == null ? null : scrollRootRef.get();
+                if (r == null || !r.isAttachedToWindow()) {
+                    refreshLoopStarted = false;
+                    return;
+                }
+                long now = android.os.SystemClock.uptimeMillis();
+                /* 背景 3D 动的时候，页面快照也要跟着换，否则玻璃里反射的是停住的壁纸。
+                   静止时 120ms 一拍，晃动时提到 80ms 左右。 */
+                long gap = GlassParallax.isMoving() ? 78 : 120;
+                if (!animating && now - lastCaptureAt >= gap) capture(r, true);
+                r.postOnAnimation(this);
+            }
+        });
+    }
+
+    private static long signature(View root) {
+        long sig = 1469598103934665603L;
+        sig = mix(sig, root.getWidth());
+        sig = mix(sig, root.getHeight());
+        /* 同一个页面根也可能因为系统栏/窗口 inset 整体上下移动；位置变了必须重拍，
+           否则旧快照的 originY 会让玻璃里的背景整体偏上/偏下。 */
+        int[] rootLoc = new int[2];
+        root.getLocationInWindow(rootLoc);
+        sig = mix(sig, rootLoc[0]);
+        sig = mix(sig, rootLoc[1]);
+        if (!(root instanceof ViewGroup)) return sig;
+        ViewGroup g = (ViewGroup) root;
+        sig = mix(sig, g.getChildCount());
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            sig = mix(sig, c.hashCode());
+            sig = mix(sig, Float.floatToIntBits(c.getTranslationX()));
+            sig = mix(sig, Float.floatToIntBits(c.getTranslationY()));
+        }
+        sig = scrollSignature(root, sig);
+        return sig;
+    }
+
+    private static long scrollSignature(View v, long sig) {
+        if (v instanceof ScrollView) {
+            ScrollView s = (ScrollView) v;
+            sig = mix(sig, s.getScrollY());
+        } else if (v instanceof AbsListView) {
+            AbsListView l = (AbsListView) v;
+            sig = mix(sig, l.getFirstVisiblePosition());
+            sig = mix(sig, l.getLastVisiblePosition());
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) sig = scrollSignature(g.getChildAt(i), sig);
+        }
+        return sig;
+    }
+
+    private static long mix(long h, int v) {
+        h ^= v;
+        h *= 1099511628211L;
+        return h;
+    }
+
+    private static void capture(View root) { capture(root, false); }
+
+    private static void capture(View root, boolean force) {
+        if (animating || capturingPage) return;
+        capturingPage = true;
+        try {
+            captureBase(root, force);
+            int quality = GlassQuality.get(root.getContext());
+            if (overlayNeeded && quality != GlassQuality.SMOOTH) {
+                /* overlay 要再画一遍整页和卡片，是最贵的一步。
+                   标准档每两帧同步一次，极致档每帧；导航仍然实时，但竖屏滚动不会双份卡顿。 */
+                if (quality >= GlassQuality.ULTRA || (overlayFrame++ % 2 == 0)) {
+                    captureOverlay(root);
+                }
+            }
+            /* 竖屏底部导航浮在页面上：页面层更新后同步重拍导航图标层，
+               这样导航玻璃折射的也是正在滚动/变化的真实页面，而不是一张旧图。 */
+            if (!railMode) captureNavLayer();
+            lastCaptureAt = android.os.SystemClock.uptimeMillis();
+        } finally {
+            capturingPage = false;
+        }
+    }
+
+    /** 页面卡片采样层：玻璃卡整棵子树隐藏，只留下它们下面真实的文字/图标。 */
+    private static void captureBase(View root, boolean force) {
+        int w = root.getWidth(), h = root.getHeight();
+        if (w <= 0 || h <= 0) return;
+        int[] loc = new int[2];
+        root.getLocationInWindow(loc);
+        long sig = signature(root);
+        if (!force && root == currentRoot && sig == currentSig && current != null) return;
+
+        Bitmap page = null;
+        try {
+            page = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(page);
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+
+            /* 先铺当前壁纸，页面本身是透明的；这样卡片折射的是「壁纸 + 真实页面内容」。 */
+            GlassBackdrop.Snapshot wall = GlassBackdrop.get();
+            Bitmap wallBitmap = wall == null ? null : wall.bitmap();
+            if (wallBitmap != null && !wallBitmap.isRecycled()) {
+                drawBackdrop(canvas, wallBitmap, loc[0], loc[1], paint, root);
+            }
+
+            List<View> hidden = new ArrayList<>();
+            List<Integer> oldVisibility = new ArrayList<>();
+            hideGlass(root, hidden, oldVisibility);
+            try {
+                canvas.save();
+                root.draw(canvas);
+                canvas.restore();
+            } finally {
+                for (int i = 0; i < hidden.size(); i++) {
+                    View v = hidden.get(i);
+                    if (v != null) v.setVisibility(oldVisibility.get(i));
+                }
+            }
+
+            GlassBackdrop.Snapshot snapshot = GlassBackdrop.fromBitmap(page, loc[0], loc[1], seq++);
+            if (snapshot != null) {
+                current = snapshot;
+                currentRoot = root;
+                currentSig = sig;
+                /* 不再 invalidate 整页：那会把页面容器和所有卡片一起重录，
+                   滚动时特别重，也容易留下旧帧；只刷新登记过的玻璃卡。 */
+                invalidateGlass();
+                Runnable cb = onCaptured;
+                if (cb != null) cb.run();
+            }
+        } catch (Throwable ignored) {
+            /* 页面正在测量/回收时跳过这一帧，下一帧再拍，不让一次失败把玻璃卡死。 */
+        } finally {
+            if (page != null && !page.isRecycled()) page.recycle();
+        }
+    }
+
+    /** 导航浮层采样层：真实绘制页面（包括卡片文字和卡片本身），但玻璃只画壁纸底，避免递归。 */
+    private static void captureOverlay(View root) {
+        int w = root.getWidth(), h = root.getHeight();
+        if (w <= 0 || h <= 0) return;
+        int[] loc = new int[2];
+        root.getLocationInWindow(loc);
+        Bitmap page = null;
+        try {
+            page = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(page);
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            GlassBackdrop.Snapshot wall = GlassBackdrop.get();
+            Bitmap wallBitmap = wall == null ? null : wall.bitmap();
+            if (wallBitmap != null && !wallBitmap.isRecycled()) {
+                drawBackdrop(canvas, wallBitmap, loc[0], loc[1], paint, root);
+            }
+            capturing = true;
+            try {
+                canvas.save();
+                root.draw(canvas);
+                canvas.restore();
+            } finally {
+                capturing = false;
+            }
+            GlassBackdrop.Snapshot oldOverlay = overlay;
+            overlay = GlassBackdrop.fromBitmap(page, loc[0], loc[1], seq++);
+            if (oldOverlay != overlay) invalidateGlass();
+        } catch (Throwable ignored) {
+        } finally {
+            capturing = false;
+            if (page != null && !page.isRecycled()) page.recycle();
+        }
+    }
+
+    static void setOverlayNeeded(boolean needed) { overlayNeeded = needed; }
+
+    /** 横屏侧边栏：浮层下面就是壁纸，不采页面层，避免把内容层复制进竖向导航。 */
+    static void setRailMode(boolean rail) { railMode = rail; }
+    static boolean isRailMode() { return railMode; }
+
+    /** 翻页动画期间冻结页面层：玻璃只显示固定的屏幕壁纸，不再把动画中的复制页带着走。 */
+    static void setAnimating(boolean v) {
+        animating = v;
+        if (!v) invalidateGlass();
+    }
+    static boolean isAnimating() { return animating; }
+
+    /** 截图/测试用：不等下一帧，立刻拍一张当前页面。 */
+    static void captureNow(View root) { if (root != null) capture(root); }
+
+    private static long lastParallaxAt;
+
+    /**
+     * 背景 3D 每变化一点就立刻重拍页面层，而不是只等低频刷新。
+     * 玻璃卡里的壁纸/文字快照必须和真实背景同一角度，否则看起来仍是平面贴图。
+     */
+    static void requestParallax() {
+        View r = scrollRootRef == null ? null : scrollRootRef.get();
+        if (r == null || !r.isAttachedToWindow() || r.getWidth() <= 0) return;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastParallaxAt < 60) return;
+        lastParallaxAt = now;
+        /* 先让所有玻璃按新角度重画（卡片内采样偏移即时生效），再重拍页面层。 */
+        invalidateGlass();
+        final View root = r;
+        root.postOnAnimation(new Runnable() {
+            @Override public void run() {
+                if (!animating) capture(root, true);
+            }
+        });
+    }
+
+    /** 壁纸换了以后，页面层快照里的壁纸底也过期了，下一帧重拍。 */
+    static void clear() {
+        current = null;
+        overlay = null;
+        navLayer = null;
+        currentRoot = null;
+        currentSig = 0;
+    }
+    private static volatile boolean overlayNeeded = true;
+    private static volatile boolean railMode;
+    private static volatile boolean animating;
+    private static int overlayFrame;
+
+    /**
+     * 壁纸底必须和真实背景层一起按 3D 角度变换，玻璃页面/导航采到的才是
+     * 「正在晃动的那张壁纸」，而不是一张固定的平面图。
+     */
+    private static void drawBackdrop(Canvas canvas, Bitmap wall, int ox, int oy,
+                                     Paint paint, View anchor) {
+        if (wall == null || wall.isRecycled()) return;
+        float density = anchor == null ? 1f
+                : anchor.getResources().getDisplayMetrics().density;
+        Matrix m = GlassParallax.wallpaperMatrix(wall.getWidth(), wall.getHeight(), density);
+        m.postTranslate(-ox, -oy);
+        canvas.drawBitmap(wall, m, paint);
+    }
+
+    private static void hideGlass(View v, List<View> hidden, List<Integer> oldVisibility) {
+        Drawable bg = v.getBackground();
+        if (bg instanceof GlassOpticsDrawable && v.getVisibility() != View.GONE) {
+            hidden.add(v);
+            oldVisibility.add(v.getVisibility());
+            v.setVisibility(View.INVISIBLE);
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) hideGlass(g.getChildAt(i), hidden, oldVisibility);
+        }
+    }
+}

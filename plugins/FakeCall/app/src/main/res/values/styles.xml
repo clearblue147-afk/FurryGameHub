@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.FakeCall" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fc_bg</item>
+        <item name="android:statusBarColor">@color/fc_bg</item>
+        <item name="android:navigationBarColor">@color/fc_bg</item>
+        <item name="android:colorPrimary">@color/fc_primary</item>
+        <item name="android:colorAccent">@color/fc_primary</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

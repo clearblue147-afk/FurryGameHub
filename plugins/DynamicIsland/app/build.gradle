@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.dynamicisland'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.dynamicisland"
+        minSdk 21
+        targetSdk 34
+        versionCode 43
+        versionName "1.5.0038"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/di-release.jks")
+            storePassword "island2026"
+            keyAlias "dynamicisland"
+            keyPassword "island2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ["META-INF/*.kotlin_module"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

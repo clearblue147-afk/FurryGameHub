@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Clearwild Wallpaper</string>
+    <string name="wp_desc">Static, GIF and video live wallpapers from real public sources, with 3D shake feedback and portrait/landscape dual mode.</string>
+    <string name="tab_discover">Discover</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_settings">Settings</string>
+</resources>

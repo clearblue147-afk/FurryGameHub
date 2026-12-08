@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Furry Game Hub</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_ai">AI Sites</string>
+    <string name="tab_furry">Furry Sites</string>
+    <string name="tab_plugins">Plugins</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_about">About</string>
+
+    <string name="home_greeting">Welcome to</string>
+    <string name="home_tagline">Furry Game Hub · One place for furry games and AI sites</string>
+    <string name="card_no_1">01</string>
+    <string name="card_no_2">02</string>
+    <string name="card_no_3">03</string>
+    <string name="card_no_4">04</string>
+    <string name="card_apps_desc">85 furry games and tools, browse or search</string>
+    <string name="card_ai_desc">34 AI sites with official links</string>
+    <string name="card_furry_desc">85 domestic + 146 overseas</string>
+    <string name="card_plug_desc">Bundled tools, ready after install</string>
+    <string name="home_about_title">About the app</string>
+    <string name="home_about_body">Furry Game Hub gathers furry games, AI sites and furry communities in one place: browse 85 games and tools by category in Apps, 34 AI sites in AI Sites, domestic and overseas furry sites in Furry Sites, and the author works and official accounts in About. Tap an entry to open its detail page, then open the link in-app or copy it.</string>
+    <string name="home_features_title">Features</string>
+    <string name="home_features_body">• Apps: 85 games and tools with category filters and name search • AI Sites: 34 sites, including official site, web chat and download page • Furry Sites: 85 domestic plus 146 overseas, split into two sections • Works and accounts: other works grouped by type and collapsed by default; official accounts and group chats listed separately • Interface: Simplified Chinese, Traditional Chinese and English; mint theme; light or dark colors, font size, text color and animation speed are all adjustable • Layout: separate layouts for regular phones, large phones, tablets and foldables</string>
+    <string name="home_source_title">Content sources</string>
+    <string name="home_source_body">All content comes from the material lists compiled by the author (apps, AI sites, furry sites, works and accounts), and the icons and character illustrations are taken from the same material pack. Blank descriptions in the lists are kept verbatim. This app only organizes and links; it hosts no third-party content.</string>
+    <string name="home_stats_title">Overview</string>
+    <string name="stat_apps">Apps</string>
+    <string name="stat_ai">AI sites</string>
+    <string name="stat_furry">Furry sites</string>
+    <string name="stat_works">My works</string>
+    <string name="home_shortcuts">Shortcuts</string>
+    <string name="home_shortcut_desc">Tap to open a section</string>
+
+    <string name="apps_title">Apps</string>
+    <string name="apps_subtitle">%1$d entries · games and tools</string>
+    <string name="apps_search_hint">Search name or category</string>
+    <string name="apps_filter_all">All</string>
+    <string name="apps_empty">No matching entries</string>
+    <string name="label_version">Version</string>
+    <string name="label_size">Size</string>
+    <string name="label_package">Package</string>
+    <string name="label_category">Category</string>
+    <string name="label_links">Links</string>
+    <string name="label_source">Cloud drive</string>
+
+    <string name="ai_title">AI Sites</string>
+    <string name="ai_subtitle">%1$d sites in total</string>
+    <string name="ai_official">Website</string>
+    <string name="ai_chat">Web chat</string>
+    <string name="ai_download">Download page</string>
+
+    <string name="furry_title">Furry Sites</string>
+    <string name="furry_subtitle">Domestic and overseas site directory</string>
+    <string name="tab_domestic">Domestic</string>
+    <string name="tab_foreign">Overseas</string>
+    <string name="furry_warning_title">Before you continue</string>
+    <string name="furry_warning_close">Close</string>
+    <string name="furry_warning_wait">Please wait…</string>
+    <string name="furry_empty">No entries</string>
+
+    <string name="plugins_title">Plugins</string>
+    <string name="plugins_subtitle">Reserved</string>
+    <string name="plugins_placeholder">Plugins are still being planned and will arrive in a later version.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_glass_wallpaper">Liquid Glass wallpaper</string>
+    <string name="wallpaper_custom">Custom</string>
+    <string name="wallpaper_title">Choose a wallpaper</string>
+    <string name="wallpaper_note">Tap a thumbnail for a temporary preview; only Apply saves it. Landscape and portrait are centre-cropped, never stretched.</string>
+    <string name="wallpaper_random">Random (new pick each launch)</string>
+    <string name="wallpaper_custom_upload">Upload custom image</string>
+    <string name="wallpaper_custom_hint">Pick from Photos; scaled proportionally to 1600 px on the long edge</string>
+    <string name="wallpaper_apply">Apply this wallpaper</string>
+    <string name="wallpaper_cancel">Cancel</string>
+    <string name="wallpaper_online_label">Online · %1$s</string>
+    <string name="wallpaper_online_section">Online wallpapers</string>
+    <string name="wallpaper_online_entry">Online wallpaper library</string>
+    <string name="wallpaper_online_entry_hint">Download from a public source; use it here after download</string>
+    <string name="wallpaper_online_title">Online wallpaper library</string>
+    <string name="wallpaper_cat_landscape">Landscapes</string>
+    <string name="wallpaper_cat_pet">Pets</string>
+    <string name="wallpaper_cat_game">Games</string>
+    <string name="wallpaper_cat_fresh">Fresh</string>
+    <string name="wallpaper_cat_car">Cars</string>
+    <string name="wallpaper_cat_movie">Movies</string>
+    <string name="wallpaper_cat_texture">Textures</string>
+    <string name="wallpaper_cat_4k">4K</string>
+    <string name="wallpaper_cat_featured">Featured</string>
+    <string name="wallpaper_cat_mammal">Animals</string>
+    <string name="wallpaper_cat_bird">Birds</string>
+    <string name="wallpaper_cat_plant">Plants</string>
+    <string name="wallpaper_cat_insect">Insects</string>
+    <string name="wallpaper_cat_space">Space</string>
+    <string name="wallpaper_cat_art">Art</string>
+    <string name="wallpaper_cat_anime">Anime</string>
+    <string name="wallpaper_cat_photo">Photography</string>
+    <string name="wallpaper_online_note">Public sources: 360 Wallpapers and Lorem Picsum. All are real photos/wallpapers, with no virtual data. Categories are paged and authors are shown; images download only when you tap them.</string>
+    <string name="wallpaper_online_loading">Connecting to public source…</string>
+    <string name="wallpaper_online_failed">Connection failed. Check your network and retry.</string>
+    <string name="wallpaper_online_more">Load more</string>
+    <string name="wallpaper_online_retry">Retry</string>
+    <string name="wallpaper_online_download">Download</string>
+    <string name="wallpaper_online_downloading">Downloading…</string>
+    <string name="wallpaper_online_downloaded">Downloaded. It is now selectable in the wallpaper picker.</string>
+    <string name="wallpaper_online_download_failed">Download failed</string>
+    <string name="wallpaper_online_empty">No wallpapers available</string>
+    <string name="wallpaper_online_by">By %1$s</string>
+    <string name="wallpaper_online_view">View</string>
+    <string name="wallpaper_preview_loading">Loading full image…</string>
+    <string name="wallpaper_preview_failed">Full image failed; you can still download it</string>
+    <string name="wallpaper_preview_download">Download to device</string>
+    <string name="wallpaper_preview_close">Close</string>
+    <string name="wallpaper_online_source_note">Public source; author and source page are shown in the list. Images are saved only when you tap download.</string>
+    <string name="wallpaper_preview_local_note">Saved on this device. Preview the real background before applying.</string>
+    <string name="wallpaper_preview_effect">Preview effect</string>
+    <string name="wallpaper_preview_apply">Apply this background</string>
+    <string name="wallpaper_preview_builtin_note">Built-in wallpaper; view it large, preview the real background, or apply it.</string>
+    <string name="wallpaper_current_loading">%1$s · page %2$d of %3$d · loading…</string>
+    <string name="wallpaper_current_slow">%1$s · page %2$d of %3$d · slow, tap retry</string>
+    <string name="wallpaper_current_empty">%1$s · page %2$d of %3$d · no images, tap retry</string>
+    <string name="wallpaper_current">Category: %1$s · page %2$d of %3$d</string>
+    <string name="wallpaper_page_label">Page</string>
+    <string name="wallpaper_page_total">of %1$d</string>
+    <string name="wallpaper_page_jump">Go</string>
+    <string name="wallpaper_page_prev">Previous</string>
+    <string name="wallpaper_page_next">Next</string>
+    <string name="wallpaper_page_invalid">Enter a page from 1 to %1$d</string>
+    <string name="wallpaper_page_slow">Loading is slow. Retry or try another category.</string>
+    <string name="wallpaper_page_empty">No more wallpapers on this page</string>
+    <string name="wallpaper_page_loading">Loading page %1$d…</string>
+    <string name="settings_clear_images">Clear image data</string>
+    <string name="clear_images_title">Clear wallpaper images</string>
+    <string name="clear_images_note">Select online wallpapers or the custom image to delete. The 12 built-in images are never deleted.</string>
+    <string name="clear_images_none">No online or custom images to clear</string>
+    <string name="clear_images_custom">Custom uploaded image</string>
+    <string name="clear_images_ok">Clear selected</string>
+    <string name="clear_images_cancel">Cancel</string>
+    <string name="clear_images_selected">Select at least one image to clear</string>
+    <string name="clear_images_done">Cleared %1$d image(s)</string>
+    <string name="wallpaper_data_online">Online: %1$d</string>
+    <string name="wallpaper_data_custom">Custom: 1</string>
+    <string name="wallpaper_data_both">Online: %1$d · Custom: 1</string>
+    <string name="wallpaper_custom_failed">Could not read this image</string>
+    <string name="settings_style">Interface style</string>
+    <string name="style_mint">Mint</string>
+    <string name="style_glass">Liquid Glass</string>
+    <string name="style_glass_experimental">Liquid Glass (Experimental)</string>
+    <string name="glass_exp_title">Enable experimental Liquid Glass?</string>
+    <string name="glass_exp_body">Liquid Glass is still experimental: on some devices refraction, background motion and dialog blur may be unstable or slightly laggy. Enable it anyway?</string>
+    <string name="glass_exp_yes">Enable anyway</string>
+    <string name="glass_exp_cancel">Not now</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_auto">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_layout">Layout scale</string>
+    <string name="settings_layout_desc">Switch to another device layout manually, effective immediately</string>
+    <string name="layout_auto">Automatic</string>
+    <string name="layout_phone">Phone</string>
+    <string name="layout_large_phone">Large phone</string>
+    <string name="layout_tablet">Tablet</string>
+    <string name="layout_fold2">Dual fold</string>
+    <string name="layout_fold3">Triple fold</string>
+    <string name="settings_current">Currently active</string>
+    <string name="settings_about">About this app</string>
+    <string name="settings_font_size">Font size</string>
+    <string name="settings_text_color">Text color</string>
+    <string name="settings_anim_speed">Animation speed</string>
+    <string name="font_small">Small</string>
+    <string name="font_normal">Standard</string>
+    <string name="font_large">Large</string>
+    <string name="font_xlarge">Extra large</string>
+    <string name="color_auto">Follow theme</string>
+    <string name="color_black">Black</string>
+    <string name="color_white">White</string>
+    <string name="color_mint">Mint</string>
+    <string name="anim_off">Off</string>
+    <string name="anim_slow">Slow</string>
+    <string name="anim_normal">Standard</string>
+    <string name="anim_fast">Fast</string>
+
+    <string name="about_title">About</string>
+    <string name="about_accounts">Official accounts</string>
+    <string name="about_group">Group</string>
+    <string name="about_group_title">Official group</string>
+    <string name="about_group_hint">Link only; no QR code or image</string>
+    <string name="about_group_badge">Link slot reserved</string>
+    <string name="about_works">Other works</string>
+    <string name="about_works_hint">Grouped by type and collapsed by default; tap a title to expand</string>
+    <string name="group_ranks">Rankings and directories</string>
+    <string name="group_games">Mini games and interactive</string>
+    <string name="group_tools">Handy tools</string>
+    <string name="group_render">Graphics and rendering</string>
+    <string name="group_algo">Algorithms and structures</string>
+    <string name="group_physics">Physics and fluid sandboxes</string>
+    <string name="group_sim">Simulations and generators</string>
+    <string name="group_misc">Others</string>
+    <string name="about_app_name">App name</string>
+    <string name="about_version">Version</string>
+    <string name="about_pages">Content source</string>
+    <string name="about_pages_desc">The Apps, AI Sites, Furry Sites and About sections all come from the material lists compiled by the author</string>
+
+    <string name="action_open_in_app">Open in app</string>
+    <string name="action_copy_link">Copy link</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_open_external">Open with system</string>
+    <string name="dialog_choose_action">Choose an action</string>
+    <string name="copied">Link copied</string>
+    <string name="no_link">This entry has no link to open</string>
+    <string name="detail_intro">Description</string>
+    <string name="detail_access">Open link</string>
+    <string name="detail_no_intro">No description yet</string>
+    <string name="detail_desc_en">English description</string>
+
+    <string name="first_launch_title">Choose language</string>
+    <string name="first_launch_desc">You can change the language later in Settings.</string>
+    <string name="lang_zh_cn">简体中文</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="loading">Loading…</string>
+    <string name="web_loading">Loading</string>
+
+    <string name="cat_game">Game</string>
+    <string name="cat_tool">Tool</string>
+    <string name="cat_social">Social</string>
+    <string name="cat_other">Other</string>
+    <string name="cat_trade">Trade</string>
+    <string name="cat_resource">Resource</string>
+    <string name="cat_none">Uncategorized</string>
+
+    <string name="detail_title">Details</string>
+    <string name="detail_hint">Pick an item on the left to see details</string>
+    <string name="notice_foreign_once">This notice appears once per app launch when you first enter the overseas section</string>
+
+    <string name="exit_title">Exit the app?</string>
+    <string name="exit_message">Press Back again to exit Furry Game Hub.</string>
+    <string name="exit_yes">Exit</string>
+    <string name="exit_no">Cancel</string>
+
+    <string name="settings_log_dir">Log folder</string>
+    <string name="settings_log_dir_copied">Log folder path copied</string>
+    <string name="settings_storage">Storage access</string>
+    <string name="settings_storage_public">Using the public FurryGameHub folder</string>
+    <string name="settings_storage_private">Not granted, kept in the app folder</string>
+    <string name="settings_storage_manual">Could not open the permission page; please allow storage access in system settings</string>
+
+    <string name="settings_nav_side">Nav bar side</string>
+    <string name="nav_side_right">Right (default)</string>
+    <string name="nav_side_left">Left</string>
+    <string name="settings_nav_side_hint">Portrait phones use the bottom bar; landscape and tablet / foldable layouts use a side rail. Which side it sits on follows the setting above, so left-handed users can switch it to the left.</string>
+
+    <string name="plugin_name">Video &amp; Audio Extractor</string>
+    <string name="plugin_desc">Extract audio from video or audio files, trim silence, adjust volume, fades and keyframe curves, export several formats.</string>
+    <string name="plugin_bundled">Included with the main app</string>
+    <string name="plugin_not_bundled">Not bundled; get it from the plugin channel</string>
+    <string name="plugin_installed">Installed</string>
+    <string name="plugin_not_installed">Not installed</string>
+    <string name="plugins_actions">Plugin actions</string>
+    <string name="plugins_perms">Permission manager</string>
+    <string name="plugins_note">This plugin has no launcher icon and can only be opened from the main app. Daily logs of both apps are kept for 7 days; crash logs are kept.</string>
+    <string name="action_open_plugin">Tap to open app</string>
+    <string name="action_get_plugin">Get and install</string>
+    <string name="plugin_download_title">Download plugin</string>
+    <string name="plugin_download_message">The plugin has not been downloaded yet. Download it now? When it finishes, the system installer opens right away for you to confirm.</string>
+    <string name="plugin_download_yes">Download and install</string>
+    <string name="plugin_download_done">Plugin downloaded; opening the system installer</string>
+    <string name="plugin_download_failed">Plugin download failed; please try again later</string>
+    <string name="action_plugin_apk_dir">Plugin package folder</string>
+    <string name="plugin_open_failed">Could not open the plugin; please install it first</string>
+    <string name="plugin_installing">Installing; please confirm in the system prompt</string>
+    <string name="plugin_install_failed">Install failed; you can install manually from the plugin folder</string>
+    <string name="plugin_apk_dir_copied">Plugin package folder copied</string>
+    <string name="perm_app">App permissions</string>
+    <string name="perm_plugin">Plugin permissions</string>
+    <string name="perm_none">(none)</string>
+    <string name="perm_plugin_unknown">Plugin is neither installed nor bundled, so permissions are unavailable</string>
+    <!-- Home (reference layout): hero subtitle, four section cards, app details, features -->
+    <string name="home_hero_sub">Furry games and AI sites in one place</string>
+    <string name="card_title_apps">Game list</string>
+    <string name="card_title_ai">AI sites</string>
+    <string name="card_title_furry">Furry sites</string>
+    <string name="card_title_plug">Plug-ins</string>
+    <string name="home_detail_title">App details</string>
+    <string name="home_detail_b1">All in one: games, AI sites, furry communities</string>
+    <string name="home_detail_b2">Navigation: browse by category or search</string>
+    <string name="home_detail_b3">How to use: tap an entry to open the link or copy the address</string>
+    <string name="feat_1_title">Game list</string>
+    <string name="feat_1_desc">85 furry games and tools</string>
+    <string name="feat_2_title">AI navigation</string>
+    <string name="feat_2_desc">34 AI sites</string>
+    <string name="feat_3_title">Furry</string>
+    <string name="feat_3_desc">85 domestic + 146 overseas</string>
+    <string name="feat_4_title">Any screen</string>
+    <string name="feat_4_desc">Phone, tablet, foldable</string>
+    <string name="feat_5_title">Theme and text</string>
+    <string name="feat_5_desc">Light or dark, any font size</string>
+    <string name="plugin_downloading">Downloading the plugin…</string>
+    <string name="plugin_downloaded">Installer downloaded</string>
+    <string name="apps_audit_reviewed">Reviewed</string>
+    <string name="apps_audit_pending">Pending</string>
+    <string name="apps_pending_empty">No pending items yet</string>
+    <string name="pick_link">Choose a link</string>
+    <string name="pick_link_hint">Pick the link to use</string>
+    <string name="home_quote">Technology is meant to serve people, not to control them.
+If something is built only to control people, it should not exist.</string>
+    <string name="platform_filter_all">All platforms</string>
+    <string name="platform_windows">Windows</string>
+    <string name="platform_ios">iOS</string>
+    <string name="platform_android">Android</string>
+    <string name="platform_other">Other</string>
+    <string name="platform_macos">macOS</string>
+    <string name="platform_linux">Linux</string>
+    <string name="platform_harmony">HarmonyOS</string>
+    <string name="refresh_pull">Pull to refresh</string>
+    <string name="refresh_release">Release to refresh</string>
+    <string name="refresh_running">Refreshing…</string>
+    <string name="refresh_done">Updated</string>
+    <string name="plugins_search_hint">Search plugin name</string>
+    <string name="cat_special">Special</string>
+    <string name="plugin_kind">Standalone add-on</string>
+    <string name="plugin_desc_long">Import a video or audio file and remove leading and trailing silence; raise or lower overall volume; set fade in and fade out separately; shape loudness section by section with keyframes using linear, ease in, ease out, exponential, smooth or custom bezier curves; export the result once into several audio formats. Installs on its own with its own settings and storage.</string>
+    <string name="plugin_detail_hint">Tap a card to see details and actions</string>
+    <string name="plugin_features">Features</string>
+    <string name="plugin_features_body">Select video or audio files, decode tracks automatically
+Remove the silence from the beginning and end (can set a threshold for determination and a minimum silence time)
+Time between slow entry and slow exit can be adjusted separately
+The overall volume can increase or decrease from 1.0
+Key frame-by-section volume adjustments, curve supports linear, slow-in, slow-out, slow-out, index, smooth and custom 4 points
+Check and export multiple audio formats at a time (30 combinations)
+The interface style is consistent with the main software but uses the plugin\'s own set of settings and storage
+Daily logs kept. Seven days, crash logs kept.</string>
+    <string name="plugin_state_label">Status</string>
+    <string name="label_unknown">Unknown</string>
+    <string name="action_uninstall_plugin">Uninstall plugin</string>
+    <string name="plugin_uninstall_title">Uninstall plugin?</string>
+    <string name="plugin_uninstall_message">The plugin and its local data will be removed. The main app is not affected.</string>
+    <string name="plugin_uninstall_yes">Uninstall</string>
+    <string name="plugin_uninstall_failed">Could not open the system uninstaller</string>
+    <string name="plugins_tools">Plugin tools</string>
+    <string name="plugins_perms_one">permission</string>
+    <string name="plugins_perms_all">permissions</string>
+    <string name="perm_plugin_suffix">plugin permissions</string>
+    <string name="plugin2_name">File Manager</string>
+    <string name="plugin2_desc">Browse by category, search and sort, create, copy, move and delete, preview archives, plus storage analysis, dual pane, Wi-Fi transfer and a crypto toolbox.</string>
+    <string name="plugin2_desc_long">Browse by images, video, audio, documents, installers and archives; search, sort by name, size, time or type, show hidden items; create folders, rename, copy, move, delete with confirmation, share, open with another app, check size and modified time, bookmark folders. rar and 7z open and preview directly. The toolbox adds storage analysis, full disk search, dual pane browsing, image wall, app manager, Wi-Fi transfer, checksums, split and merge, AES encryption, tar.gz, a built in player and a hex viewer.</string>
+    <string name="plugin2_features_body">Inline text editor: txt / md / json / csv / html / js / java / py / srt / configuration and code can be opened, modified, stored (atom writing, automatically left. bak)
+Internal image viewer: double finger and double click zoom, drag, adapt to screen
+New Any Format File: Write Any Extension
+Compression and depression: Multiple / whole directory to zip, zip to current directory
+Wastebin: Remove first to the wastebin and restore or empty individual entries
+Batch renaming: Unified prefix + serial number, extension unchanged
+Recent records opened (up to 20)
+Browsing by category: All / Photo / Video / Audio / Document / Installation package / Compressed package / Collection   Toolbox: Storage analysis (main/large files/duplicate/ empty directories), Full search (regular/ volume/suffix)  double-bar browsing: two columns are rowed. Selected direct copying or moving to another column   wall: Images in the directory are grid-layed   application management: machine applications, backup APK, viewing rights, offloading  Wi-Fi: Inline HTTP server, viewer files   and MD5/SHA-1/SHA-256, split. PARTN with combined  AES encrypted (PBDF2 + AES/ CBC), tab. gz packaged and unpacked   video player, 16-ordered viewer direct location allows to brow to /rp/ /zg/ /rxg/ /rg/ /rg/ 7 web viewers n Solve only if changes are to be made: remove this article or package from the  FTP / SFTP / SMB / WebDAV remote browsing and downloading FTP / SFTP / SMB / WebDAV remote browsing and downloading  page preview: html is rendered directly in the plugin, can jump to change the code   search for files in the current directory and folders (past-and-drop sift)  four sortings: name, size, change time, type, reverse to   display or hide hidden items starting with a point   new folder, rename, copy, move, paste, remove (delete the first two confirmations)  to share other applications, or give applications in the system that can open such files   n View the path, type, size, change time and read-and-write common directory of the collection, return to the collection list   on the first page to show the storage capacity and the number of files by category / n Interface style is consistent with main software, but uses the plugin\'s own set of settings and storage</string>
+    <string name="plugin3_name">Dynamic Island</string>
+    <string name="plugin3_desc">A black capsule at the top edge that morphs with content: battery, timer, music, notifications and calls, with adjustable position and colours.</string>
+    <string name="plugin3_desc_long">A small capsule floats at the top of the screen. Tap it and it springs open, tap again to collapse. It cycles through charging and battery progress, a timer that can pause and add one minute, now playing music with title, artist and previous or next, the latest notification that can be opened or cleared, and incoming call alerts, with a horizontal swipe to switch. Position can be moved down to clear notches and punch holes, and width, height, corner radius, six colours and animation speed are adjustable. It needs overlay, notification access and phone state permission; a missing one only disables its own activity.</string>
+    <string name="plugin3_features_body">Real island shape: black capsules, round corners are always equal to half altitude, round angles expand continuously, not round squares
+Text-level action: faded from centre to centre, faded from centre to centre, blurring of the entire journey, no background border
+Background and content adaptation; The size changes don\'t stop.
+Change action text with blurs up, then down, without moving background borders
+When it\'s empty, you harvest a little ball and slide up the screen; Message slides down from above and zooms into content
+Earning effects: Peripheral lumber on edge + 3-layer spreading circle + return to call button
+Top floating capsules: not on desktop icons, open by main software   springs and clicks and drops into real-time activities   with sizes: charge and charge, timers, music playing, new circulars, call   or so softly slide between these activities   after expansion: pause/continuation, one minute, play/suspension, next head, open or clear the top   and bottom of the notification  , freely adjust to hide from the main software   width, height, round angles, six colours, animation speeds   Request permission as required: suspended window, notice access, telephone status, notification   settings in stand-alone plugins</string>
+    <string name="settings_legal">Agreements and clauses</string>
+    <string name="plugin5_name">Performance Boost</string>
+    <string name="plugin5_desc">Performance, balanced, tombstone and power saving modes, Wi-Fi, touch and animation tuning, battery overlay, on screen monitor, background clean and whitelist.</string>
+    <string name="plugin5_desc_long">Switch between performance, balanced, tombstone and power saving, with performance and balanced exclusive. Extra tuning covers Wi-Fi boost, enhanced touch, Scene launch and animation speed. The battery tool changes the displayed percentage, simulates charging or unplugging and restores the real value at any time. The lower left monitor is display only and passes touches through, refreshing CPU, GPU, frame rate, memory and temperature every second in five layouts with adjustable opacity. Background clean ends hidden processes, and the whitelist is immune to both cleaning and overlay recall. Advanced items include locking maximum CPU and GPU frequency, fixed performance, disabling thermal control, blur off, Vulkan, do not keep activities, page cache drop, DEX precompile and restore all. Vendor pages cover vivo, OPPO, Xiaomi and Honor. System actions run through Shizuku or root and report honestly when not authorised.</string>
+    <string name="plugin5_features_body">Mode: Performance / Balance / Cemetery / Power saving, performance and balance only one
+More Optimization: WiFi Upgrade, Enhance Touching Pro, Activate Scene, Animated finely 0.000 - 10.00
+Electro-magic: Slider to display, restore real power, fake charge / false charge
+Global monitoring: Lower left corner suspended, touch penetrating, 1 second refreshing CPU / GPU / frame rate / memory / temperature curve
+Backstage and suspended windows: mandatory backstage clearance (hidden backstage also clear), recovery of all non-white lists for floating windows, sharing of white lists
+Advanced performance: CPU/GPU lock to the highest frequency, fixed performance mode, untying, closing fuzzy, Vulkan, unreserved activity, clean-up process, clean-up of pages, pre-compilation of DEX, restoration of all
+Brand exclusive: vivo / iQOO, OPPO / 1+ / True Me, Mi / Red Rice, Glory
+Permission: Shizuku needs to be installed and activated and then authorized in the plugin; No, Shizuku tried, root, neither read. Page Noodles.</string>
+    <string name="plugin4_name">Multi-Language Translator</string>
+    <string name="plugin4_desc">Translate world languages, dialects and classical Chinese, multiple targets at once, 4096 probed channels, offline models and whole TXT files.</string>
+    <string name="plugin4_desc_long">Source language is detected automatically or chosen by country and language; several targets can be selected and each result is shown on its own card. The list covers ISO languages, regional variants, Chinese dialects and classical Chinese, and unsupported minor languages fall back to the nearest common one with a note on the card. Online translation carries 4096 channels, probes them concurrently and uses the fastest first, stepping down on failure. Offline models can be downloaded for use without a network, with an option to prefer local when online. Import a TXT file to translate the whole text; results are written beside the original with a suffix, one file per target.</string>
+    <string name="plugin4_features_body">Global language: ISO language + national area variant, all Chinese and English names searched
+In Chinese and Chinese: Tsang, Tsang, Tsang, Tsang, Tsang, Tsang, Ksing, Tsang, Tsang, Tsang, Tsang, Tsang, Tsang, Tsang.
+Multi-target translation: multiple languages at a time, individual card output, copyable separately
+4096 Networking Channels: Start and transmit speeds, sort by time, use the fastest first and automatically replace the next
+Offline translation: downloading local models by language, offline; Whether to give priority to local manual switching when connected
+Sequencing: processing simple sentences by the main action/principal order of the target language, with long sentences handed over to the engine
+TXT Import Export: Read the full text, translate it to the original directory, file name and   translation result
+Translator source: Directly networked translation / local translation in line 4
+No account number requested, no file uploaded, translation text sent to selected translation channel only</string>
+    <string name="plugin6_name">Metal Detector</string>
+    <string name="plugin6_desc">Real magnetometer metal detection: figure eight calibration, tilt and motion rejection, three alert levels, adaptive threshold, logs and CSV or JSON export.</string>
+    <string name="plugin6_desc_long">Reads the three axis magnetometer, accelerometer and gyroscope. After about two seconds still it calibrates a baseline and then computes field strength and delta in real time. Three consecutive samples above the threshold are required before a hit, which triggers a tone, vibration, screen flash and a curve marker. Tilting or moving fast suppresses alerts. Figure eight calibration captures hard iron offset and is reused next time. It offers three alert levels, adaptive noise threshold, baseline tracking, peak and hit counts, 30 second and 5 minute curve windows, pause, session statistics, a hit timeline, CSV and JSON export, landscape, one hand mode and keep screen on. Devices without a magnetometer or with disturbed accuracy are stated plainly.</string>
+    <string name="plugin6_features_body">Real magnetometer: TYPE MAGNETIC FIELD 3-axis sample, corrected B = √ (x2+y2+z2) with a clear hint without a sensor
+Hard iron calibration: 8 Word rotation capture offsets and retentions, tilt phones are no longer easily misreported
+Tilt/mobile inhibition: Accelerometer + Gyro to detect attitude change and rapid movement, automatic suspension of alarm
+Identification and delay: 3 continuous sampling points were hit above the threshold and dropped back to the threshold of 72 percent below
+Level three alert: close / hit / strong signal, acoustic, vibrating rhythm, screen flashing different
+Self-adaptation thresholds: automatic lifting of dynamic thresholds based on environmental noise to reduce meaningless reporting Police
+Baseline: automatic calibration, calibration zero, automatic baseline tracking
+Curve: 30 seconds / 5 minutes window, suspendable, ultra-threshold point Indicators Red
+Record: Length, number of hits, peak, time of impact Line
+Export: CSV / JSON Export to Plugin Directory
+Interface: main software with light green/dark themes, screens, single-handed mode, frequent screens
+Description: The most sensitive metal (iron/steel/nickel); Non-iron magnets, such as gold/silver/coront/aluminium, do not change static geomagnetics only for recreational and ancillary reference</string>
+    <string name="plugin7_name">Fake Call</string>
+    <string name="plugin7_desc">Simulate a local incoming call through system Telecom: system call screen, ringtone, vibration, spoken lines and call timer, saveable to call log.</string>
+    <string name="plugin7_desc_long">Enter any number and the call is handed to the system phone UI through a PhoneAccount, ringing and vibrating as configured. Answering shows a call timer and speaks your scripted lines with system TTS. With the name left empty, known organisation numbers show the organisation name and ordinary numbers show only the number; a typed name overrides it. The call can be written into the system call log or saved as a contact. It supports answer after five seconds, mute, speaker, immediate or scheduled calls at 10, 30 or 60 seconds, frequent numbers and the last 12 records. It never dials a real line and costs nothing.</string>
+    <string name="plugin7_features_body">Any number: number, +,*, # can be entered, name can be customised
+Call interface: full screen header, name, number, answer / hang-up
+Sound: System bells, circular vibrations, system TTS lines; Could close alone
+Answer: Call time, silence, speaker, end
+Appointments: Immediately / 10 seconds / 30 seconds / 1 minute; Keep page at the front desk during appointment
+Automatic answer: 5 seconds to automatic answer
+Record: Recent 12 local records; Writeable system call records and address caller (recording)
+(b) Competence: vibrating, notification, call records, address records; No calls, no calls.
+Appearance: Light / Dark / Following System
+</string>
+    <string name="plugin8_name">Video Watermark &amp; Moiré Guard</string>
+    <string name="plugin8_desc">Overlay a watermark and a moire pattern on video or images, with live control of position, thickness, opacity, count and blend mode.</string>
+    <string name="plugin8_desc_long">Import a video or image and preview it at its original ratio with full size and duration. The watermark is drawn underneath and the moire pattern above. The watermark supports text, colour, count, size, rotation, opacity, tiled or centred placement, bold and italic, and normal, multiply, screen or overlay blending. The moire layer supports opacity, line thickness, density, full, top, bottom right or centre coverage, colour and blend mode. Everything previews live and is drawn in the same order frame by frame on export; video is re encoded with its original audio kept, images are written as PNG into a dedicated album folder.</string>
+    <string name="plugin8_features_body">Import: Video / Picture, System File Selector, while retaining original size and video Long
+Preview: full image scale, size, video length; Parameter Change Real-time superimpose
+Watermarks (lower layer): text content, quantity, fonts, rotation, transparency, colour, laying/centre/top left/down right, thicker/in italics
+Watermark Overwrite: Normal / Periphery / Filter / Overlay
+Morse (upper layer): Transparency, line fine, density scaling, colour
+Molse cover: full screen / top half / bottom right / middle; Normal / formal stacking / filtering / superstition
+Export: Video-by-frame coding and copying original audio; Picture Output PNG, save to album
+Interface: Master Software Same Green Theme, Light/ Dark/ Following System</string>
+    <string name="plugin_check_update">Check for updates</string>
+    <string name="plugin_check_all">Check all plugins</string>
+    <string name="plugin_update_latest_title">Already up to date</string>
+    <string name="plugin_update_latest_body">Installed %1$s; the bundled latest version is %2$s.</string>
+    <string name="plugin_update_new_title">Update available</string>
+    <string name="plugin_update_new_body">Installed %1$s; the bundled version is %2$s. Download and install the latest package?</string>
+    <string name="plugin_update_newer_body">Installed %1$s; it is newer than the bundled %2$s. Keep the installed version.</string>
+    <string name="plugin_update_not_installed_body">This plugin is not installed yet. The bundled latest version is %1$s. Tap “Download and install” to start.</string>
+    <string name="plugin9_name">Spark Renewal</string>
+    <string name="plugin9_desc">Search a contact by account name and send the streak message automatically on Douyin, Duoshan, QQ, WeChat, Xiaohongshu, Bilibili, Weibo and Kuaishou.</string>
+    <string name="plugin9_desc_long">An accessibility service reads the visible text and positions of the current screen, searches for the contact name you entered, opens the chat and sends the streak message. Several contacts and a daily time can be added, and a foreground service wakes the screen and opens the app when due. Speed can be automatic, slow, standard or fast. A built in profile library records states such as streak alive, about to break, normal chat, emoji panel, dark mode, large text and group chat. You can capture screenshots and view trees as local samples for template or OCR fallback; nothing is uploaded and message bodies are not read. Failures state the reason.</string>
+    <string name="plugin9_features_body">Search by name: Account name → Search result → Chat / Send   Multi-contact: each contact has a daily fixed-time task   more than App: shivering / multiple flash / QQQ / micro-mail / little red book / B station / microblog / fast hand   optional: slow / standard / fast, low memory device automatically slows   local recognition library: spark status, face panel, dark colour, group   privacy: read only current interface controls, do not read chat texts, do not pass on text</string>
+    <string name="plugin10_name">Loud Alarm</string>
+    <string name="plugin10_desc">Full screen alarm at the set time with maximum alarm volume, pulsing dual tone and strong vibration, stopped only by a three second long press, auto stop at ten minutes, plus a test ring.</string>
+    <string name="plugin10_desc_long">At the set time it uses the system alarm audio stream and pushes alarm volume to maximum, layering a pulsing dual tone, strong vibration and screen flashing. The lock screen shows a large clock and the alarm stops only after a three second long press; back and volume keys do nothing. It auto stops after ten minutes by default, selectable as five, ten or fifteen. It supports several alarms, weekdays or custom days, ring once, labels, spoken wake up words, a quick ring in one, five or ten minutes and a ten second test. Exact alarm, full screen notification, battery optimisation and notification permission states are checked and shown honestly.</string>
+    <string name="plugin10_features_body">Argument mode: full alarm volume + pulse doubles + strong shock + fullscreen blinking
+Error-proof: The big button stops at 3 seconds long and returns key/volume key cannot be turned off
+Multiple alarm clocks: single / daily / working day / custom week
+One click: 1 / 5 / 10 minutes later, or fixed time in the morning
+Maximum time: 5 / 10 / 15 minutes, default 10 minutes automatic Stop.
+Voice: Optional TTS Shouting "Get Up"
+Permission check: Accurate alarm clock, full screen notice, battery optimization, notification
+Privacy: only alarm clock settings, unconnected, unread communications CONTENTS</string>
+    <string name="plugin11_name">Wi-Fi Screen Share</string>
+    <string name="plugin11_desc">Share the screen over the same Wi-Fi: browsers watch read only, app viewers can be granted control, and every tap is marked on the host.</string>
+    <string name="plugin11_desc_long">The host captures the screen with MediaProjection and serves HTTP MJPEG on the local network, so any device on the same Wi-Fi can watch in a browser without installing anything. App viewers can send taps and swipes, and the host can grant control to each viewer or to the whole room; gestures run through the host accessibility service. Each viewer tap is marked in a different colour on the host screen. Rooms can be public, password protected or joined by QR code, with the room number and password embedded. Recording and screenshot limits are optional; when disabled, app viewers are blocked with FLAG_SECURE while browsers cannot be forced to block system capture. The desktop side can share a computer screen and allow reverse mouse control after approval, while browsers stay read only.</string>
+    <string name="plugin11_features_body">Same local area network: shared end with HTTP/MJPEG, browser without App read-only viewing
+Room mode: Open / Password / QR code; the QR code carries the room number and password, and viewers can scan it or paste the full link
+Multi-person control: host-by-place authorization, or allowing all App/computer viewers in the room at once (browser never controls)
+Click location: each viewer clicks in different colours on the shared end
+Remote gestures: App view end clicks/slides, shared end-accessible service execution; Unauthorized only show location
+Recording/screening policy: the shared end can close the recording or screening; App Watchend with FLAG SECURE Intercept regular screens/records
+Browser limit: browser read-only, not controlled; System/third-party video cannot be imposed remotely by a shared end
+(a) Reverse sharing: computer-based sharing of computer screens, mobile phones/plating App viewing and reverse control of computers; Browser Only
+Network limits: check the grid segment when joining and the shared end-to-end switch network is automatically disconnected; Other networks are inaccessible.
+Privacy: images are transmitted only within the LAN, without author servers, with permanent notice during sharing</string>
+    <string name="shortcut_download_short">Downloads</string>
+    <string name="shortcut_download_long">Open FurryGameHub Download Center</string>
+    <string name="shortcut_doctor_short">Software self-check</string>
+    <string name="shortcut_doctor_long">Check plugins, privileges and installation packages</string>
+    <string name="shortcut_wifi_short">WIFI Shared Screen</string>
+    <string name="shortcut_wifi_long">Open WIFI shared screen plugin</string>
+    <string name="link_copied">Link copied</string>
+    <string name="plugin12_name">Permission Force</string>
+    <string name="plugin12_desc">Inspect and force allow or deny any app permission with Shizuku and AppOps, including ignored and denied records.</string>
+    <string name="plugin12_desc_long">After connecting Shizuku it lists every app and separates system from user apps. Open any app to see all requested permissions, whether each is currently allowed, whether AppOps is ignored or denied by the system, and the request and denial times. Each item can be force allowed or denied through pm grant, pm revoke and appops set. Signature level and system only permissions that shell cannot grant show the system reason as is. Data stays local.</string>
+    <string name="plugin12_features_body">Apply All List . Apply Icon . System/ General Category . Name and package search
+All applications have been made. AppOps Current Mode. Ignored/rejected
+Time of application and time of refusal -- forced permission -- refusal -- reason for failure.</string>
+    <string name="plugin13_name">Wi-Fi Block</string>
+    <string name="plugin13_desc">Cut the network per app: checked apps lose both Wi-Fi and mobile data while everything else stays online.</string>
+    <string name="plugin13_desc_long">It does not touch the system Wi-Fi switch. Instead a local VPN allow list sends traffic from checked apps into the VPN and drops it, so neither Wi-Fi nor mobile data works, while unchecked apps use the normal network. Apps can be searched, system and user apps are separated, the blocked list can be reviewed and the service started or stopped in one tap. The first start needs system VPN approval. Apps sharing one UID are blocked together.</string>
+    <string name="plugin13_features_body">Application of • System/General Classification • Disconnected screening Select
+Check to break the net One-click start/stop Local VPN allowed list
+Do not change the system WiFi. Do not affect untick applications.</string>
+    <string name="plugin14_name">Close App</string>
+    <string name="plugin14_desc">Disable any app with Shizuku: it cannot launch or run in the background, and dependent permission behaviour stops too, restorable at any time.</string>
+    <string name="plugin14_desc_long">After connecting Shizuku, search and pick any app and choose to disable it: pm disable-user marks it disabled and its processes are force stopped, so the launcher entry, splash, background services, broadcasts and permission behaviour that depends on it all stop. Restoring runs pm enable. System apps can be disabled too, but a custom confirmation first explains the risk to launcher, settings, phone and messaging. Data stays local.</string>
+    <string name="plugin14_features_body">Apply search . User/system classification . Run status tags
+Close all behavior • Forced stop process • Recovery of one key in plugin
+System Application Reconfirmation . Shizuku</string>
+    <string name="plugin_install_downloaded">Local installation package found and opening system installation area Noodles.</string>
+    <string name="plugin_terms_entry">Plugin-specific terms</string>
+
+    <string name="plugin16_name">InkShelf</string>
+    <string name="plugin16_desc">A standalone manga reader with no built in sources: import a local folder or add an index.json repository, four reading modes and JSON backup.</string>
+    <string name="plugin16_desc_long">It ships no sources, sites or repositories. Local reading imports a folder through the system picker and scans images recursively into entries. Online extensions need an index.json repository address that you add yourself; the list is fetched live and shows extension name, package, version, language, rating, icon and signing fingerprint, then the APK is downloaded, its package and signature verified and handed to the system installer; a repository without a fingerprint is clearly marked as not pinning verified. The home page has a continue reading banner, statistics and shortcuts; the shelf supports categories, filters, grid and long press menus; the explore page manages repositories and local sources; the profile page holds history, statistics, updates, JSON backup and settings. The reader offers left right paging, RTL, vertical paging and long strip webtoon, with double tap and pinch zoom, fade transitions, progress saving and reading time. All data stays on device, with no account and no ads.</string>
+    <string name="plugin16_features_body">Local folder import · Repository extension install
+Four reading modes · JSON snapshot · No built-in content</string>
+
+    <string name="plugin17_name">Clearwild Wallpaper</string>
+    <string name="plugin17_desc">Safebooru high resolution anime and Kitsu character wallpapers, separate static and live sections, optional subtle 3D.</string>
+    <string name="plugin17_desc_long">Static wallpapers come only from Safebooru high resolution anime and Kitsu characters, and each page shows only entries actually returned, without a total count. Live wallpapers use free Mixkit loops covering scenery, abstract, water, city and space, caching the 720p clip before playback and falling back to the real cover on failure. Characters and works can be searched, ten images per page with continued paging. Static images load the original file rather than shrinking 1080P to 480P. 3D runs through the live wallpaper service and is capped at five degrees, and only setting a static wallpaper adds no sensor animation. Applying an image always opens the crop page with a screen ratio frame, landscape or portrait switching, pinch zoom and drag.</string>
+    <string name="plugin17_features_body">· Static: Safebooru HD anime + Kitsu characters; only real returned page items, no library total
+· Live: Mixkit free looping clips (nature / abstract / water / city / space), no anime clips
+· Search character/series; 10 per page; page 3 goes straight to page 4; page-turn animation
+· 720p source mp4 is cached before playback; failures fall back to the real cover, not a thumbnail
+· Static wallpaper reads the original image; no 1080p → 480p thumbnail downgrade
+· Image 3D runs in the live service; direct static wallpaper has no sensor animation
+· Discover / Favorites / Settings only; collections removed; single/dual wallpaper and rotation</string>
+
+    <!-- 第十五个插件：开屏广告跳过（补英文，避免 MissingTranslation） -->
+    <string name="plugin15_name">Ad Skip</string>
+    <string name="plugin15_desc">A local VPN blocks ad domains at the DNS stage so splash assets fail to load and apps open straight to the home page, with statistics and logs.</string>
+    <string name="plugin15_desc_long">With the master switch on and VPN allowed, only system DNS queries are routed into the local VPN. A match against public ad and tracking rules returns NXDOMAIN, ad SDKs get no server address, splash assets fail to load and the app opens straight to its home page. Unmatched domains are forwarded normally, and web, video and download traffic never enters the VPN or leaves the device. Rules merge AdGuard, EasyList, EasyPrivacy, 1Hosts, HaGeZi and OISD with about 389 thousand entries after deduplication. It shows query count, blocked count, block rate, saved traffic, run time and full logs, and can use Shizuku to freeze the sensors and location used by shake to jump ads. Only one VPN can run at a time, so it cannot be combined with the Wi-Fi blocking plugin; hard coded domains, direct IP connections or DNS over HTTPS may slip through.</string>
+    <string name="plugin15_features_body">Local VPN · DNS-level blocking · about 389k rules
+In-app logs · blocking ranking · Shizuku shake protection</string>
+    <string name="plugin18_name">Window Lab</string>
+    <string name="plugin18_desc">Lay apps out in your own grid with Shizuku, drag dividers for ratios, and long press a title bar to pop a window out as a floating one.</string>
+    <string name="plugin18_desc_long">Shizuku creates real freeform windows for each app. Grids cover one to three rows by one to four columns with bar, 2x2, 2x3, 3x3 and 3x4 presets. Drag a divider for a custom ratio or switch to 1:1, 2:3, 3:4 or 1:2 in one tap, saved with the layout. Tap a cell to choose an app, long press to clear, and duplicates are skipped. Windows carry the system title bar, corner radius and shadow, and a long press on the top drags one out as a floating window whose content stays clickable after resizing. Each cell width is shown live, with a warning below the 220dp system minimum and a count of windows stretched beyond it. It only asks for app list access and Shizuku.</string>
+    <string name="plugin18_features_body">· Build your own grid: 1–3 rows × 1–4 columns, with horizontal/vertical, 2×2, 2×3, 3×3 and 3×4 presets
+· Drag dividers to change ratios, or tap 1:1, 2:3, 3:4, 1:2; ratios persist with the layout
+· Tap a cell to pick an app, long-press to clear; duplicate packages are skipped
+· Real freeform tasks with system title bars, rounded corners and shadows; long-press the top and drag to float
+· Resizing is left to the system; the plugin never covers windows with a touch layer
+· Live per-cell width warning against Android\'s ~220dp freeform minimum, plus a count of windows the system widened
+· Only package-list and Shizuku permissions; no launcher icon, no recents card, no background service; zh-CN / zh-TW / en</string>
+    <string name="plugin19_name">Zi Hai</string>
+    <string name="plugin19_desc">Offline Chinese characters, idioms, quotations and classical literature: 27,584 characters, 30,929 idioms, 116,796 texts and 13,834 authors.</string>
+    <string name="plugin19_desc_long">It holds 27,584 characters including extension A, 30,929 idioms, 40 short phrases, 222 quotations, 116,796 poems and novels, and 13,834 author collections. Each character has pinyin, radical, stroke count and meaning, with Unihan readings for rare ones. It also covers eight minority scripts and six regional speech groups. Search by glyph, pinyin with optional tones, simplified or traditional form, meaning, author, source, language or region, with matches highlighted. Categories, authors, introduction and languages each have their own entry and full page layout. Search is a single cancelable thread capped at 2,000 results, and long definitions are read on demand. It is fully offline and asks no sensitive permission.</string>
+    <string name="plugin19_features_body">· 27,584 Hanzi: 20,992 Basic + 6,592 Extension A; traditional, variant and simplified forms side by side
+· 30,929 idioms (2/3/4/5+ chars) + 40 short lines, each with pinyin, meaning and type
+· Pinyin, radical, strokes and meaning for every character; rare glyphs carry Unihan readings and a readable note
+· 140 curated entries across 8 ethnic scripts and 6 dialect groups, with region and language labels
+· Search glyph, pinyin (tones optional), meaning, language and region; contiguous first, gapped after, hits in coral
+· Dedicated About page, not a popup; character page supports copy
+· 116,796 poems/classics (Tang poetry, Song ci, Yuan qu, pre-Qin classics, Ming-Qing novels) + 13,834 author collections; every entry keeps author and source, with original notes where available
+· Author index sorted by output; each writer opens a dedicated collection page with works kept together
+· ListView binds visible rows only, drawing as you scroll instead of inflating 135k views
+· Zero sensitive permissions, fully offline, zh-CN / zh-TW / en</string>
+    <string name="clear_search">Clear search</string>
+
+    <string name="plugin20_name">SVG Studio</string>
+    <string name="plugin20_desc">Write SVG over an image base: point by point vector drawing, layer reorder and recolour, export with the image or transparent, plus a 61 entry syntax guide.</string>
+    <string name="plugin20_desc_long">Import an image as the base and the canvas follows its size. Code edits refresh the preview in about 0.3 seconds and keep the previous version on syntax errors. Tags, attribute names, values and comments are colour coded. Pinch zoom, drag, fit and an eyedropper for original pixels are included. Circles, rectangles, lines, text, curves, stars and more insert in one tap, with undo, redo and a mint palette. Vector mode places points, adjusts curve handles and fills regions, then generates the code when switched off. The layer bar lists every layer, switches selection, reorders and recolours directly. Export includes the base image or a transparent pure vector. Projects save independently and drafts recover after a crash. The built in guide has 10 groups and 61 entries with search and copy, and layouts adapt to landscape and portrait.</string>    <string name="plugin20_features_body">· Import an image as base; canvas follows its exact size
+· Vector mode: dashed crosshair extending beyond the canvas, bottom crosshair pad, tap-to-place points
+· Fill toggle from 3 points; select and move each point; left/right curve handles per point, merged into one curve when both ends are on
+· Leaving vector mode writes the shape back as SVG code
+· Import SVG files and create a transparent canvas from their viewBox
+· SVG code layer refreshes about 0.3s after typing; errors keep the last frame
+· Color-coded code: tags, attribute names, values and comments stand out
+· Pinch zoom, pan, one-tap fit; tap the image to eyedrop its real pixel color
+· Insert circle, rect, line, text, curve, solid-center circle, star, blob or arc-side shape; undo/redo; mint palette
+· Export with the base embedded, or without it as vector-only on a transparent background; sharing, saving or opening elsewhere stays complete
+· The sample project ships with the new 1800×1800 three-layer paths, upgrades old samples, and rebuilds nodes from your code when you return to vector mode
+· Layer strip lists every layer: tap to switch, move up or down, change layer colour directly; code follows immediately with a blank line between layers
+· Separate projects with autosave; drafts, switches, exit, crash/power loss recover
+· Separate SVG syntax handbook: 10 groups / 61 entries covering absolute and relative path commands, arcs and fill-rule, color formats and units, dashes/joins/opacity/radial gradients, use/symbol/clipPath/mask/pattern/image/marker/filter, heart/ring/arrow/bubble/pin/wave recipes, fonts/tspan/namespaces; searchable at the top and copyable per card
+· Dedicated landscape two-pane and portrait stacked layouts; three languages
+· Zero sensitive permissions: no storage, camera, location or network; no launcher icon, opened only from the main app</string>
+
+    <string name="plugin21_name">NovelReader</string>
+    <string name="plugin21_desc">A novel reader with local ZIP and TXT import, 14 online libraries of about 180 thousand books, contents, bookmarks, read aloud and eye friendly typesetting.</string>
+    <string name="plugin21_desc_long">Locally it reads ZIP and txt, md, html, xml and json text, splitting Markdown by headings and extracting the body of HTML before splitting. Covers come only from the source or a cover file inside the archive; with none, the block is simply not shown rather than faked. The online library has 14 sources and about 180,505 entries, 102,854 in Chinese, including Daizhige, Project Gutenberg and Chinese web novel corpora, with the catalogue downloaded separately instead of being packed into the APK. Text is fetched per source, multi volume works are joined, and large corpora are read at a byte offset for just the current book. The reader has contents, bookmarks, in chapter search with highlighting, read aloud, font size and line spacing, paper, eye care and night themes, previous and next chapter, progress saving and reading time. It only asks for network access.</string>
+    <string name="plugin21_features_body">· Local ZIP: one .txt per chapter, chapter names from filenames, natural numeric order for Chinese and English
+· Covers: use cover.jpg/png in the ZIP, or replace after import via the system picker; without a cover a typographic colour placeholder is drawn, never an AI image
+· Online library: 14 sources, 180,505 entries, 102,854 Chinese; 15,371 Daizhige entries plus 78,086 Project Gutenberg entries (435 Chinese) plus 87,048 Chinese web-novel records
+· Source filter: all sources / Daizhige whole site / Confucian, Historical, Masters, Collections, Poetry, Arts, I Ching, Medical, Buddhist and Daoist collections, Modern reference and Siku Quanshu / Project Gutenberg
+· Text download: Project Gutenberg uses available mirrors; Daizhige web pages are converted to plain text, and when a landing page is only an introduction the plugin downloads all volumes of the same book and joins them
+· Languages: 15,806 Chinese, 61,786 English, plus French, German, Spanish, Italian, Dutch, Portuguese, Russian, Japanese, Finnish, Hungarian, Swedish, Latin, Catalan and Danish; no Chinese translation is labelled rather than faked
+· No bundled catalogue: the online library is fetched on each visit; when offline it reports failure instead of falling back to an old in-APK catalogue
+· Reader: contents, bookmarks, in-chapter search and highlight, read-aloud, font size/line spacing, paper/eye-care/night, previous/next chapter, scroll progress and reading time
+· Minimal permissions: network only (online shelf and cover download); no storage, camera, location or notifications
+· No launcher icon: opened only from the main app’s plugin page; zh-CN, zh-TW and English UI</string>
+
+    <string name="plugin22_name">EXE Compat</string>
+    <string name="plugin22_desc">Two systems in one app: Windows runs exe files on the native Wine desktop, Linux is a full Ubuntu terminal, and files are shared both ways.</string>
+    <string name="plugin22_desc_long">The app opens on a two system picker. The Windows card hands the screen to the Wine explorer desktop, where wallpaper, windows and context menus are drawn by Wine; the tools page imports exe files, manages containers and shows compatibility reports. The Linux card is a bundled Ubuntu 22.04 arm64 with real bash under proot, where apt installs packages, /mnt/c is the container C drive and /mnt/share is the same folder as C:\Share. The terminal supports ANSI colours, red stderr and semantic colouring, and ships fgh-doctor for apt repair and fgh-mirror for switching mirrors. Cleanup removes minesweeper, winefile, the IE and Media Player shells and their desktop shortcuts. It does not include the original Microsoft Start menu or taskbar; that is the limit of Wine.</string>
+    <string name="plugin22_features_body">· Two-system picker: the Windows card opens the native Wine explorer desktop (wallpaper, windows and context menus all drawn by Wine), the Linux card opens an Ubuntu terminal, switchable at any time
+· Local runtime: built-in Wine, Box64, DXVK/VKD3D and rootfs; no server, no EXE upload
+· Linux subsystem: bundled Ubuntu 22.04 arm64 with real bash under proot, apt installs packages, /mnt/c is the container C drive and /mnt/share is the same folder as C:\Share
+· Import modes: single file, folder, ZIP/7Z/TAR/TAR.GZ/GZ, MSI and MSIX/APPX; multi-select batches for single/ZIP/MSI; folder/archive asks you to choose the launch file manually; container scan can register installed EXEs directly
+· Reliability: cancellable imports, cleanup on failure, free-space checks before copy/extract/move, ZIP-bomb guard, SHA-256 dedupe, atomic records with backup
+· App management: search and ALL/OK/LIMITED/NO filters; rename, launch args, working directory, env vars, screen size, DX wrapper, Box64 preset, re-select container, open containing folder, home-screen shortcut; shows PE version/publisher; container apps are not copied
+· Launch formats: EXE, MSI, BAT, CMD, LNK, SCR, CPL, JAR, PY, PYW, COM, SWF, AIR, VBS, JS, WSF, HTA, PS1
+· Dependency check: reads the PE import table and scans companion DLLs/assets/config; warns when a single-file import may be incomplete
+· Public folder: move each app into its own folder under FurryGameHub/EXE Compat, or keep it private; batch move/restore/clean container copies
+· Progress: counting, copying, extraction, dependency scan, PE version reading, move, container copy and container scan all show a dialog or progress; cancellable
+· Containers and cleanup: remembers a container ID per app; container copies carry a hash marker and are skipped on cache hit; delete/clear also removes container copies
+· Security note: Wine/Box64 runs arbitrary Windows binaries that can still access the network and container files; import only trusted software
+· Inspection: reads the PE header for x86/x64/ARM64, GUI or console, PE32/PE32+, and scans drivers, anti-cheat, DRM, WebView2 and D3D12
+· One-tap launch: creates a 1280×720 “EXE Compat” container, copies to drive_c/Program Files/EXECompat and starts the program
+· Compatible: 32/64-bit Win32 desktop tools and offline portable apps; visual novels, Galgame and DRM-free 2D games; light DirectX 9/10/11 2D/3D; older office, reading, image, archive and conversion tools; small tools that need no kernel driver, calculators and dictionaries; a few .NET Framework tools with Wine Mono (medium success rate)
+· Limited: DirectX 12 through VKD3D; light Unity/Unreal titles; apps that depend on IE, WebView2 or an old browser engine; complex installers, multi-process launchers and auto-updaters; high-resolution 3D and heavy games; apps that need specific fonts, codecs or external plugins
+· Unsupported: kernel drivers, antivirus, firewalls, system services and low-level registry tools; online games with EAC, BattlEye or Vanguard; hardware dongles and Denuvo/SecuROM/StarForce DRM; UWP/Microsoft Store apps and Windows system components; 16-bit DOS, non-PE and native ARM64 Windows programs; anything needing Hyper-V, WSL, VMware, CUDA or ROCm; programs that require macOS, Linux or dedicated hardware
+· Settings: “Show desktop icon” and “Run in background” are off by default; the first rootfs setup still needs one pass through the engine page
+· Three languages: Simplified Chinese, Traditional Chinese and English; same signing key as the main app and no access to main-app data\n· 1.4.0009: import mutex, batch stop/confirm, SAF restore rollback, unique folder names, mixed-type dispatch, multi-file sharing and more MIME types, Users scan, per-file space guard.\n· 1.4.0010: multi-select batch delete/container/rename, folder queue, JSON record restore, Start Menu LNK scan, PE certificate table, post-MSI scan, missing-record cleanup.</string>
+
+    <string name="plugin23_name">Mini Tools</string>
+    <string name="plugin23_desc">7,223 offline tools in 51 categories: text encoding conversion, JSON, CSV and table conversion, hashing, compression, image conversion and currency rates.</string>
+    <string name="plugin23_desc_long">It covers 51 categories and 7,223 tools, including text processing, encoding conversion, JSON, CSV, XML, Markdown and table conversion, hashing and checksums, GZIP and ZIP, Base64 and hex, file identification and statistics, image format conversion and two way conversion between 40 currencies. Pick a file or paste content directly, and save any result as a file. Categories, search, page transitions and result cards are all included, and every calculation runs locally without a network.</string>
+    <string name="plugin23_features_body">· 7,223 tools in 51 categories, three bottom tabs: Recent / All + categories / Starred
+· 85 file converters: pick a file to change encoding, line endings, table format, hashes, GZIP or ZIP, and export
+· 23 image converters: PNG / JPG / WEBP, resize, rotate, flip, greyscale, square crop, thumbnail, dominant colour
+· 1,560 currency pairs over 40 currencies with reference rates refreshed online
+· File fields double as text boxes: paste instead of picking, and typed results save out as files
+· Export results can be saved or shared straight into another app
+· Animation: pages and layouts fade up, spheres enter one by one, nav icon scales, result cards fade in
+· Three switchable layouts: spheres (40 px balls, centred name underneath, wrapped) / list / two-column cards
+· Memory mode: each tab remembers its scroll position for each layout, across tool pages and restarts
+· Paper white plus mint, light and dark, no neon and no cyberpunk</string>
+
+    <string name="plugin24_name">MC Skin Studio</string>
+    <string name="plugin24_desc">A Minecraft skin editor: 3D preview on the left, pixel painting on the right, with labelled body regions and both skin layers.</string>
+    <string name="plugin24_desc_long">A landscape studio. On the left, a real OpenGL block-model preview: whole character or a single part (head, body, arms, legs), front, back, left, right and top views, base layer, overlay or both, with slim or classic arms detected from the skin. On the right, the pixel canvas: the grid count equals the project tier, every region is labelled with the body part it belongs to, and the overlay uses a second outline colour. Eight edge sizes: 16, 32, 60, 64, 128, 256, 512 and 1024, so the canvas grid and the exported pixels match the tier, cells stay hard-edged and neighbouring colours never bleed. Brush 1 to 16 pixels with eraser, bucket, eyedropper, mirror and undo/redo; create several projects, duplicate the current one, or convert a small tier to a larger one; double two-finger tap to undo, pinch to zoom, twist to rotate. Importing an image builds a canvas of that image\'s edge length instead of scaling it down. Export PNG to the gallery or share it; the workspace saves itself.</string>
+    <string name="plugin24_features_body">· 3D preview on the left: real block model, both layers, transparent overlay reveals the base layer
+· Whole character or one part at a time: head, body, arms and legs, with the camera centring on that part
+· Views: front, back, left, right and top in one tap, plus drag to orbit and pinch to zoom
+· Layers: both / base only / overlay only; arms: classic or slim, detected from the skin by default
+· The model uses light and dark cells to separate the layers, so it never reads as one flat plane
+· Painting on the right: the grid count equals the project tier, every face has region lines and a body-part label, and the overlay uses a second outline colour
+· Tiers: 16 / 32 / 60 / 64 / 128 / 256 / 512 / 1024; the edge length is the grid count
+· Export resolution follows the tier: the PNG has exactly as many pixels as the canvas has cells, with no extra scaling
+· Cells are drawn hard-edged: one cell is one pixel, so neighbouring colours never blur together when zoomed
+· Layer switches decide what you can paint: base only paints the base layer, overlay only paints the overlay, both lets you paint on either
+· Tools: pen, eraser, bucket, eyedropper, mirror, undo, redo, grid toggle, brush 1 to 16 pixels
+· Gestures: double two-finger tap to undo twice, pinch to zoom, twist to rotate the canvas, brush size adjustable at any time
+· Projects: create several, duplicate the current one, and convert a small tier to a larger one (never the other way)
+· Import: builds a canvas of the image\'s own edge length, so a 128 image stays 128 cells instead of being squeezed to 64
+· Export: PNG to the gallery, or share it straight to another app; the workspace saves itself
+· Plain tool-like UI: charcoal, clay orange and sand yellow, square outlines, no gradients and no rounded cards
+· Three languages: Simplified Chinese, Traditional Chinese and English, following the system or switched by hand</string>
+
+</resources>

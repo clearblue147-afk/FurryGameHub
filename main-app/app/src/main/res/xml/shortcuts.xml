@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="download_center"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_plug"
+        android:shortcutShortLabel="@string/shortcut_download_short"
+        android:shortcutLongLabel="@string/shortcut_download_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.clearblue.furrygamehub"
+            android:targetClass="com.clearblue.furrygamehub.ShortcutLaunchActivity">
+            <extra android:name="action" android:value="download" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="doctor"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_settings"
+        android:shortcutShortLabel="@string/shortcut_doctor_short"
+        android:shortcutLongLabel="@string/shortcut_doctor_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.clearblue.furrygamehub"
+            android:targetClass="com.clearblue.furrygamehub.ShortcutLaunchActivity">
+            <extra android:name="action" android:value="doctor" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="wifi_screen"
+        android:enabled="true"
+        android:icon="@drawable/ic_nav_plug"
+        android:shortcutShortLabel="@string/shortcut_wifi_short"
+        android:shortcutLongLabel="@string/shortcut_wifi_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.clearblue.furrygamehub"
+            android:targetClass="com.clearblue.furrygamehub.ShortcutLaunchActivity">
+            <extra android:name="action" android:value="wifi" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,217 @@
+package com.clearblue.furrygamehub;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+/** 纯 framework 的 UI 构造工具（8dp 基准网格、圆角、ripple、最大内容宽度）。 */
+public final class Ui {
+
+    /** 全局字号缩放：由外壳按当前排版比例设置，平板 / 折叠屏下字号略放大。 */
+    private static float SCALE = 1f;
+
+    private Ui() {
+    }
+
+    public static void setScale(float scale) {
+        SCALE = (scale <= 0f) ? 1f : scale;
+    }
+
+    public static float scale() {
+        return SCALE;
+    }
+
+    public static int dp(Context c, float v) {
+        return Math.round(v * c.getResources().getDisplayMetrics().density);
+    }
+
+    public static TextView tv(Context c, CharSequence s, float sp, int color) {
+        return tv(c, s, sp, color, false);
+    }
+
+    public static TextView tv(Context c, CharSequence s, float sp, int color, boolean bold) {
+        TextView t = new TextView(c);
+        t.setText(s);
+        t.setTextSize(sp * SCALE);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.create(t.getTypeface(), Typeface.BOLD));
+        return t;
+    }
+
+    public static LinearLayout col(Context c) {
+        LinearLayout l = new LinearLayout(c);
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
+    }
+
+    public static LinearLayout row(Context c) {
+        LinearLayout l = new LinearLayout(c);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        return l;
+    }
+
+    public static GradientDrawable bg(Context c, int color, float radiusDp) {
+        if (GlassStyle.shouldGlass(c, color, radiusDp)) {
+            return GlassStyle.fill(c, color, radiusDp);
+        }
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.RECTANGLE);
+        d.setColor(color);
+        d.setCornerRadius(dp(c, radiusDp));
+        return d;
+    }
+
+    public static GradientDrawable bgStroke(Context c, int color, float radiusDp, int strokeColor, float strokeDp) {
+        GradientDrawable d = bg(c, color, radiusDp);
+        if (GlassStyle.shouldGlass(c, color, radiusDp)) {
+            d.setStroke(Math.max(1, dp(c, 1)),
+                    GlassStyle.dark(c) ? 0x42FFFFFF : 0x8CFFFFFF);
+        } else {
+            d.setStroke(Math.max(1, dp(c, strokeDp)), strokeColor);
+        }
+        return d;
+    }
+
+    public static Drawable ripple(Context c, Drawable content, int rippleColor) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            /* 必须给 mask：没有 mask 的 ripple 是无边界的，会从触点一直扩到整块最远角，冒出一个大圆 */
+            GradientDrawable mask = new GradientDrawable();
+            mask.setColor(0xFFFFFFFF);
+            mask.setCornerRadius(dp(c, 10));
+            return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
+        }
+        return content;
+    }
+
+    /**
+     * 按压底色：按下去才浮出一层浅色，松手立刻消失，形状是跟着控件走的圆角块，不会扩成大圆。
+     * 适合纯文字行这种「平时没有底色」的条目。
+     */
+    public static Drawable pressTint(Context c, float radiusDp, int tint) {
+        int r = dp(c, radiusDp);
+        GradientDrawable normal = new GradientDrawable();
+        normal.setColor(0x00000000);
+        normal.setCornerRadius(r);
+        GradientDrawable pressed = new GradientDrawable();
+        pressed.setColor(tint);
+        pressed.setCornerRadius(r);
+        StateListDrawable sl = new StateListDrawable();
+        sl.addState(new int[]{android.R.attr.state_pressed}, pressed);
+        sl.addState(new int[0], normal);
+        return sl;
+    }
+
+    public static void pad(View v, Context c, float l, float t, float r, float b) {
+        v.setPadding(dp(c, l), dp(c, t), dp(c, r), dp(c, b));
+    }
+
+    public static void lp(View v, int w, int h) {
+        v.setLayoutParams(new LinearLayout.LayoutParams(w, h));
+    }
+
+    public static void lp(View v, int w, int h, float weight) {
+        v.setLayoutParams(new LinearLayout.LayoutParams(w, h, weight));
+    }
+
+    public static View spacer(Context c, float hDp) {
+        View v = new View(c);
+        v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, hDp)));
+        return v;
+    }
+
+    public static View hspacer(Context c, float wDp) {
+        View v = new View(c);
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(c, wDp), 1));
+        return v;
+    }
+
+    public static View divider(Context c, Palette p) {
+        View v = new View(c);
+        v.setBackgroundColor(p.divider);
+        v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(c, 1))));
+        return v;
+    }
+
+    /**
+     * 图标资源 id 缓存：13k 条应用库滚动时，getIdentifier 的字符串查表是明显热点。
+     * 资源 id 在进程内稳定，按资源名缓存即可；未命中才查询一次。
+     */
+    private static final java.util.HashMap<String, Integer> DRAWABLE_IDS =
+            new java.util.HashMap<String, Integer>();
+
+    public static int drawable(Context c, String name) {
+        if (name == null || name.length() == 0) return R.drawable.ic_generic_50;
+        synchronized (DRAWABLE_IDS) {
+            Integer cached = DRAWABLE_IDS.get(name);
+            if (cached != null) return cached;
+            int id = c.getResources().getIdentifier(name, "drawable", c.getPackageName());
+            if (id == 0) id = R.drawable.ic_generic_50;
+            DRAWABLE_IDS.put(name, id);
+            return id;
+        }
+    }
+
+    /**
+     * 整行可点区域：叠加 ripple 并按需补一层抬升底色。
+     * 控件若已有底色（例如分类片的选中色）则保留该底色，不再覆盖成通用底色——
+     * 否则选中片上「浅色字 + 被覆盖成浅色底」会看不见文字。已是 ripple 的不重复叠加。
+     */
+    public static void clickable(Context c, View v, Palette p, float radiusDp) {
+        Drawable base = v.getBackground();
+        if (GlassStyle.on(c)) {
+            /* 液态玻璃不使用水面涟漪：按下去是轻微缩小 + 提亮，松手用 iOS 弹性回位。 */
+            if (base instanceof RippleDrawable) base = null;
+            if (base == null) base = GlassStyle.row(c, p.primary);
+            v.setBackground(base);
+            v.setClickable(true);
+            v.setFocusable(true);
+            glassPress(c, v);
+            return;
+        }
+        if (base instanceof RippleDrawable) return;
+        if (base == null) base = bg(c, p.raised(), radiusDp);
+        v.setBackground(ripple(c, base, p.dark ? 0x33FFFFFF : 0x3316B98C));
+        v.setClickable(true);
+        v.setFocusable(true);
+    }
+
+    /** iOS 式按压：轻微缩小 + 跟手高光 + 朝手指方向让一点；松手弹回原位。 */
+    public static void glassPress(Context c, View v) {
+        if (!GlassStyle.on(c)) return;
+        GlassTouch.install(v);
+    }
+
+    /** 列表行的底色：不把行标记为可点，点击交给列表自身处理（否则列表吸不到点击）。 */
+    public static void rowSurface(Context c, View v, Palette p, float radiusDp) {
+        v.setBackground(bg(c, p.surface, radiusDp));
+    }
+
+    /** 列表自身的按压涟漪：作为列表 selector 使用，不改变每一行的底色。 */
+    public static Drawable pressRipple(Context c, Palette p, float radiusDp) {
+        return ripple(c, bg(c, 0x00000000, radiusDp), p.dark ? 0x33FFFFFF : 0x3316B98C);
+    }
+
+    public static ScrollView scroll(Context c) {
+        ScrollView s = new ScrollView(c);
+        s.setFillViewport(true);
+        return s;
+    }
+
+    /** 列表行：图标(可选) + 标题 + 副信息，高度按内容自适应但不小于 72dp。 */
+    public static int rowMinHeight(Context c, boolean twoLine) {
+        return dp(c, twoLine ? 76 : 60);
+    }
+}

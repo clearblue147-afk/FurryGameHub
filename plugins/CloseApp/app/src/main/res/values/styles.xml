@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PF.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fm_bg_light</item>
+        <item name="android:statusBarColor">@color/fm_bg_light</item>
+        <item name="android:navigationBarColor">@color/fm_bg_light</item>
+        <item name="android:colorPrimary">@color/fm_primary</item>
+        <item name="android:colorAccent">@color/fm_primary</item>
+        <item name="android:textColorPrimary">#000000</item>
+        <item name="android:textColorSecondary">#5A6B66</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

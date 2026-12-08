@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.perfboost'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.perfboost"
+        minSdk 24
+        targetSdk 34
+        versionCode 27
+        versionName "1.5.0024"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/perf-release.jks")
+            storePassword "perf2026"
+            keyAlias "perfboost"
+            keyPassword "perf2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ["META-INF/*.kotlin_module"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

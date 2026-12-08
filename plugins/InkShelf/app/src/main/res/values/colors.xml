@@ -1,0 +1,10 @@
+<resources>
+    <color name="ink_bg">#F2FBF8</color>
+    <color name="ink_primary">#16B98C</color>
+    <color name="ink_dialog">#FFFFFFFF</color>
+    <color name="ink_sheet">#FF11161A</color>
+    <color name="ink_text">#FF0B1A16</color>
+    <color name="ink_text_sub">#FF5A6B66</color>
+    <color name="ink_sheet_text">#FFF4FFFB</color>
+    <color name="ink_sheet_sub">#FF9FB6AE</color>
+</resources>

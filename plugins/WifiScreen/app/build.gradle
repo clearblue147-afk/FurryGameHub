@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.wifiscreen'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.wifiscreen"
+        minSdk 24
+        targetSdk 34
+        versionCode 9
+        versionName "1.5.0006"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/wifiscreen-release.jks")
+            storePassword "wifiscreen2026"
+            keyAlias "wifiscreen"
+            keyPassword "wifiscreen2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies {
+    implementation files('libs/zxing-core-3.5.3.jar')
+}

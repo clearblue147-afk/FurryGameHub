@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <!-- 浏览与整理存储上的文件：新系统用「管理所有文件」授权，旧系统用读写权限 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.FM.Light"
+        android:allowBackup="true"
+        android:requestLegacyExternalStorage="true"
+        android:hardwareAccelerated="true"
+        android:usesCleartextTraffic="true">
+
+        <!-- 没有 LAUNCHER 分类：插件不在桌面显示，只能由主软件按组件名跳转启动 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".EditorActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ImageActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" />
+
+        <!-- 分享时把单个文件只读地交给别的应用，不导出目录 -->
+        <provider
+            android:name=".FmProvider"
+            android:authorities="com.clearblue.filemanager.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <activity android:name=".ToolsActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".AnalyzerActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".SearchActivity" android:exported="false" android:theme="@style/Theme.FM.Light" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".DualPaneActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".GalleryActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".AppsActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".WebServerActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".PlayerActivity" android:exported="false" android:theme="@style/Theme.FM.Light" android:configChanges="orientation|keyboardHidden|screenSize"/>
+        <activity android:name=".HexActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".ArchiveActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".RemoteActivity" android:exported="false" android:theme="@style/Theme.FM.Light" android:windowSoftInputMode="adjustResize"/>
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <activity android:name=".ShizukuExplorerActivity" android:exported="false" android:theme="@style/Theme.FM.Light"/>
+        <activity android:name=".HtmlActivity" android:exported="false" android:theme="@style/Theme.FM.Light" android:configChanges="orientation|keyboardHidden|screenSize"/>
+    </application>
+</manifest>

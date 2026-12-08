@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="execompat_name">EXE Compat</string>
+    <string name="execompat_bg_channel">EXE Compat background</string>
+    <string name="execompat_bg_title">EXE Compat</string>
+    <string name="execompat_bg_text">Background display is on</string>
+</resources>

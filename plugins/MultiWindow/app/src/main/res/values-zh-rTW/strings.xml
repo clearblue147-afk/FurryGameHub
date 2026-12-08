@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">多窗工坊</string>
+    <string name="eyebrow">MINT WINDOW LAB · 18</string>
+    <string name="hero_title">多窗工坊</string>
+    <string name="hero_sub">把手機切成你自己的桌面。每一格，都是一個真正能點、能滑、能縮放的應用視窗。</string>
+    <string name="hero_tag">獨立視窗 · 自由分割 · 隨手懸浮</string>
+
+    <string name="shizuku_title">Shizuku 橋接</string>
+    <string name="shizuku_on">已連線，可以鋪開視窗</string>
+    <string name="shizuku_off">未連線。先啟動 Shizuku 服務，再回來授權。</string>
+    <string name="shizuku_checking">正在檢測…</string>
+    <string name="shizuku_btn">去授權</string>
+    <string name="shizuku_retry">重新檢測</string>
+    <string name="shizuku_open">開啟 Shizuku</string>
+    <string name="shizuku_help">只在按下「鋪開」時執行 freeform 指令。不會開機自啟，不建立常駐服務，也不顯示在最近任務裡。</string>
+    <string name="shizuku_missing">未安裝 Shizuku。它負責把視窗指令交給系統，不需要 Root。</string>
+
+    <string name="canvas_title">分割畫布</string>
+    <string name="canvas_hint">點格子換應用 · 長按格子清空</string>
+    <string name="canvas_empty">+ 選擇應用</string>
+    <string name="canvas_cell">格</string>
+    <string name="rows_label">橫線 · 行</string>
+    <string name="cols_label">豎線 · 列</string>
+    <string name="minus">−</string>
+    <string name="plus">+</string>
+    <string name="preset_left_right">左右</string>
+    <string name="preset_top_bottom">上下</string>
+    <string name="preset_three_col">三欄</string>
+    <string name="preset_four">四格</string>
+    <string name="preset_six">六格</string>
+    <string name="preset_nine">九格</string>
+    <string name="preset_custom">自訂</string>
+    <string name="layout_meta">%1$d 行 × %2$d 列 · %3$d 個視窗</string>
+    <string name="layout_narrow">每格約 %1$d dp，低於系統 220 dp 最小寬度。
+視窗會被撐開並疊壓；建議減少欄數或橫屏。</string>
+    <string name="layout_ok">每格約 %1$d dp，處於系統可用的自由視窗範圍。</string>
+
+    <string name="apps_title">視窗內容</string>
+    <string name="apps_sub">按格子順序選擇；還沒選的格子會在鋪開時跳過。</string>
+    <string name="apps_pick">選擇視窗應用</string>
+    <string name="apps_search">搜尋應用名稱</string>
+    <string name="apps_count">共 %1$d 個可開啟應用</string>
+    <string name="apps_none">沒有符合的應用</string>
+    <string name="apps_clear">清空這個格子</string>
+    <string name="apps_cancel">取消</string>
+    <string name="apps_system">系統應用</string>
+    <string name="apps_user">已安裝應用</string>
+
+    <string name="start">鋪開全部視窗</string>
+    <string name="starting">正在鋪開 %1$d 個視窗…</string>
+    <string name="started">已鋪開 %1$d 個視窗</string>
+    <string name="start_partial">已鋪開 %1$d / %2$d 個視窗；其餘被系統拒絕。</string>
+    <string name="start_none">先給至少一個格子選應用。</string>
+    <string name="start_no_shell">Shizuku 還沒授權，無法執行視窗指令。</string>
+    <string name="start_busy">正在鋪開，請稍候。</string>
+    <string name="running">目前佈局：%1$d 個視窗</string>
+    <string name="close_all">關閉全部視窗</string>
+    <string name="closing">正在關閉視窗…</string>
+    <string name="closed">已關閉本次鋪開的視窗</string>
+
+    <string name="float_title">拖一下就懸浮</string>
+    <string name="float_body">長按視窗頂部的系統標題欄，拖到別處會變成自由懸浮視窗。每個視窗上方還有一顆薄荷移動點，右下角有縮放點；即使系統標題欄不可拖動，也能直接拖動或縮放，裡面的內容仍然可以點擊。</string>
+    <string name="perm_title">權限說明</string>
+    <string name="perm_body">只宣告三項：讀取已安裝應用列表（選視窗內容）、Shizuku 授權（執行視窗指令）、懸浮視窗（顯示移動點和縮放點）。沒有儲存、定位、通訊錄、相機、麥克風、通知或無障礙權限。</string>
+    <string name="foot">本外掛不會在桌面出現圖示，也不會常駐後台；入口只在主軟體外掛頁。</string>
+
+    <string name="err_prefix">執行失敗：</string>
+    <string name="cmd_empty">Shizuku 沒有回傳結果</string>
+    <string name="freeform_off">系統沒有開啟自由視窗支援；已嘗試開啟，請再按一次。</string>
+    <string name="task_not_found">應用已啟動，但沒有找到它的任務編號</string>
+    <string name="resize_failed">視窗已啟動，但系統拒絕調整邊界</string>
+    <string name="preset_twelve">3 × 4</string>
+    <string name="dock_hint">先點格子選應用，再鋪開</string>
+    <string name="apps_loading">正在讀取應用…</string>
+    <string name="restart_note">為保證每格邊界準確，鋪開時會重啟所選應用；未儲存的輸入可能遺失。</string>
+    <string name="start_clamped">%1$d 個視窗被系統最小尺寸撐開，已自動挪回螢幕內；可能疊壓，橫屏或減少列數會更整齊。</string>
+    <string name="picker_cell">第 %1$d 格</string>
+    <string name="ratio_drag">拖動分割線</string>
+    <string name="ratio_done">完成調比例</string>
+    <string name="ratio_reset">均分</string>
+    <string name="ratio_col">豎 %1$s</string>
+    <string name="ratio_row">橫 %1$s</string>
+    <string name="overlay_need">需要懸浮視窗權限才能顯示移動點和縮放點；正在開啟系統設定。</string>
+    <string name="ratio_hint">開啟後，拖動畫布上的虛線分割線即可改變視窗比例。</string>
+</resources>

@@ -1,0 +1,448 @@
+package com.inkshelf.core.ui;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** 墨阁 Compose 页面的三语词典，和主界面的 Tr 共用同一套语言偏好。 */
+public final class InkTr {
+    private static final Map<String,String> EN = new HashMap<String,String>();
+    private static final Map<String,String> TW = new HashMap<String,String>();
+    private static final List<String> KEYS = new ArrayList<String>();
+    private static final Map<Character,Character> TW_CHAR = new HashMap<Character,Character>();
+    private static volatile String lang = "";
+    private static final String TW_FROM = "与个为书于从仓会传关内几务单历参发号后图块复头实层属广库应开强当录径户托扩扫择据数无时显机权条来构标检没浅点热独现画码础签简纯纹线组绑结统继续缓节装观视觉计记许设试详语请读败账费踪转载输还这连选里钟长门间阁阅随隶韩页项须题验";
+    private static final String TW_TO = "與個爲書於從倉會傳關內幾務單歷參發號後圖塊復頭實層屬廣庫應開強當錄徑戶託擴掃擇據數無時顯機權條來構標檢沒淺點熱獨現畫碼礎籤簡純紋線組綁結統繼續緩節裝觀視覺計記許設試詳語請讀敗賬費蹤轉載輸還這連選裏鍾長門間閣閱隨隸韓頁項須題驗";
+
+    static {
+        init0();
+        init1();
+        init2();
+        init3();
+        for (int i=0;i<TW_FROM.length();i++) TW_CHAR.put(TW_FROM.charAt(i), TW_TO.charAt(i));
+        for (String k: TW.keySet()) if (k.length()>1) KEYS.add(k);
+        Collections.sort(KEYS, new Comparator<String>() { public int compare(String a,String b) { return b.length()-a.length(); } });
+    }
+
+    private static void init0() {
+        EN.put("页", "Page");
+        EN.put(" 页", " pages");
+        EN.put("中文", "Chinese");
+        EN.put("书签", "Bookmarks");
+        EN.put("俄语", "Russian");
+        EN.put("全部", "All");
+        EN.put("外观", "Appearance");
+        EN.put("德语", "German");
+        EN.put("搜索", "Search");
+        EN.put("日语", "Japanese");
+        EN.put("最新", "Latest");
+        EN.put("本周", "This week");
+        EN.put("本月", "This month");
+        EN.put("法语", "French");
+        EN.put("泰语", "Thai");
+        EN.put("浅色", "Light");
+        EN.put("深色", "Dark");
+        EN.put("清空", "Clear");
+        EN.put("简介", "Synopsis");
+        EN.put("纯黑", "Pure black");
+        EN.put("英文", "English");
+        EN.put("设置", "Settings");
+        EN.put("详情", "Details");
+        EN.put("跳转", "Jump");
+        EN.put("重扫", "Reclean");
+        EN.put("韩语", "Korean");
+        EN.put("上一页", "Previous");
+        EN.put("下一页", "Next");
+        EN.put("作者：", "Author:");
+        EN.put("印尼语", "Indonesian");
+        EN.put("按图源", "By Diagram Source");
+        EN.put("越南语", "Vietnamese");
+        EN.put("从头开始", "Start over");
+        EN.put("关于墨阁", "About the ink.");
+        EN.put("在线搜索", "Online search");
+        EN.put("意大利语", "Italian");
+        EN.put("扩展宿主", "Expand host");
+        EN.put("按本排行", "Line by Book");
+        EN.put("检查更新", "Check for updates");
+        EN.put("章节目录", "Chapter Directory");
+        EN.put("继续阅读", "Continue reading");
+        EN.put("葡萄牙语", "Portuguese");
+        EN.put("西班牙语", "Spanish");
+        EN.put("跟随系统", "Follow system");
+        EN.put("连续阅读", "Continuous reading");
+        EN.put("重新扫描", "Rescan");
+        EN.put("重置统计", "Reset stats");
+        EN.put("阅读历史", "Read History");
+        EN.put("阅读统计", "Reading stats");
+        EN.put("阿拉伯语", "Arabic");
+        EN.put(" · 已读", "• Read");
+        EN.put(" · 第 ", "• Paragraph");
+        EN.put(" 章 · ", "Chapter .");
+        EN.put("在线地址：", "Online address:");
+        EN.put("本地路径：", "Local path:");
+        EN.put("正在加载…", "Loading…");
+        EN.put("还没有书签", "No bookmarks.");
+        EN.put("还没有结果", "No results yet");
+        EN.put("最近 7 天", "Last 7 days");
+        EN.put("缓存全部章节", "Cache all chapters");
+        EN.put(" · 继续阅读", "• Continue reading");
+        EN.put("$min 分钟", "$min minutes");
+        EN.put("还没有阅读记录", "No reading records yet.");
+        EN.put("这本还没有章节", "There's no chapter here.");
+        EN.put("还没有已加载的扩展", "No extended loaded yet");
+        EN.put("输入标题，留空看热门", "Enter the title, leave the door open.");
+        EN.put("还没有图源阅读数据。", "No map source reading data available.");
+        EN.put("选择 APK 试加载", "Select AAK to try loading");
+        EN.put("墨阁 InkShelf", "InkShelf");
+        EN.put("本周 / 本月 / 连续", "This week / This month / Continuous");
+        EN.put("AniList 追踪 · ", "Anilist, track.");
+        EN.put("绑定 AniList 追踪", "Tie AniList Track");
+        EN.put("还没有按本阅读时长。翻几页再回来。", "It's not as long as it looks. Turn back a few pages.");
+        EN.put("${data.streakDays} 天", "Oh, my God.");
+        EN.put("v$version · 独立、单机、无广告、无账号", "v$version . Independence, single machine, no advertisement, no account number");
+        EN.put("阅读器右上角点「书签」，会把当前章节和页码记录在这里。", "Reader does a \"bookmark\" at the top right corner, which records the current chapter and page number here.");
+        EN.put("${min / 60} 小时 ${min % 60} 分", "Hours  min %6");
+        EN.put("InkColors 未提供，请在外层包 InkTheme", "InkColors is not available. Pack in the outer layer");
+        EN.put("打开任意本地条目后，这里会按时间显示。历史只在本机，不会上传。", "When any local entry is opened, it is shown here on time. History is only on this machine, not uploaded.");
+        EN.put("内容由 MangaDex 公共 API 提供，墨阁不内置任何漫画。", "The content is provided by MangaDex Public API, which contains no cartoons.");
+        EN.put("第 ${data.page} / ${data.totalPages} 页", "Pages");
+        EN.put("本应用与 Mihon、Tachiyomi 官方无任何隶属或授权关系，不是其官方版本。\n\n", "This application has no official affiliation or authorization with Mihon, Tachiyomi, nor is it an official version of it.");
+        EN.put("本应用不提供、不托管、不分发任何漫画内容；所有内容均来自用户自行添加的本地文件或在线源。\n\n", "The application does not provide, host or distribute any cartoon content; all content is from local files or online sources that users add to themselves.");
+        EN.put("本应用完全免费、无广告、无账号、无服务器上传，书架、历史、统计与追踪 Token 全部只保存在本机。\n\n", "This application is completely free of charge, without advertising, without account numbers, without server uploading, with the bookcase, history, statistics and tracking, all of which Token saves on this machine.");
+        EN.put("扩展安装需要系统允许“安装未知应用”。仓库未提供指纹时，墨阁只能校验 APK 自身信息，无法做来源强绑定。\n\n", "The extension installation requires the system to allow \" installation of unknown applications \" . When the warehouse does not provide fingerprints, the ink can only verify APK's own information and cannot be forced to bind.");
+        EN.put("累计阅读时长 · 已读 ${data.chapters} 次 · 书架 ${data.libraryCount} 本", "cumulative reading time ${data.chaps}");
+        EN.put("开源许可：Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0", "Open Source Licence: Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0");
+        EN.put("墨阁（InkShelf）是一款独立的开源漫画阅读客户端，功能设计参考了开源项目 Mihon（Apache-2.0）与 Tachiyomi。\n\n", "InkShelf is an independent, open-source comic-book-reading client whose functional design refers to open-source projects Mihon (Apache-2.0) and Tachiyomi.");
+        EN.put("本应用使用 Apache-2.0 许可。界面与视觉为本项目独立实现；未直接复用 Mihon/Tachiyomi 的图标、截图、文案或配色。\n\n", "This application uses the Apache-2.0 license. The interface and vision are independent for the project; the icon, screenshot, script or colour of Mihon/Tachiyomi is not directly reused.");
+        EN.put("当前 $version：已接入 Compose 基础组件与多模块结构；MangaDex 为源码移植内置源，其他 Mihon 扩展仍需逐个移植，不能直接装载任意 APK。", "Current $version: has access to Compose basic components and multimodule structures; MangaDex is the internal source of the source port, and other Mihon extensions still need to be carried individually and cannot be loaded directly with any APK.");
+        EN.put("先用系统安装器安装 Tachiyomi/Mihon 扩展 APK，或点“选择 APK 试加载”直接从文件加载。扩展必须有 tachiyomi.extension.class 元数据。", "Install the Tachiyomi/ Mihon extension AAK first, or dot \"Select AAPK Test Load\" directly from the file. The extension must have meta-yomi.extension.class metadata.");
+        EN.put("宿主 API + 独立 DexClassLoader；已装 ${data.installedCount} 个扩展，加载 ${data.sourceCount} 个源，失败 ${data.failedCount} 个。", "Host API + Independent DexClassLoader; loaded with ${data.InstalledCount} Extensions, loaded with ${data.sourceCount} Source, failed ${data.failedCount}");
+        EN.put("頁", "Page");
+        EN.put(" 頁", "Page");
+        EN.put("俄語", "Russian");
+        EN.put("外觀", "Look");
+        EN.put("德語", "German");
+        EN.put("搜尋", "Search");
+        EN.put("日語", "Japanese");
+        EN.put("書籤", "Bookmark");
+    }
+    private static void init1() {
+        EN.put("本週", "This week");
+        EN.put("法語", "French");
+        EN.put("泰語", "Thai");
+        EN.put("淺色", "Light");
+        EN.put("簡介", "Brief");
+        EN.put("純黑", "Pure black.");
+        EN.put("設定", "Settings");
+        EN.put("詳情", "Details");
+        EN.put("跳轉", "Jump");
+        EN.put("重掃", "Reclean");
+        EN.put("韓語", "Korean");
+        EN.put("上一頁", "Prev");
+        EN.put("下一頁", "Next");
+        EN.put("印尼語", "Indonesian");
+        EN.put("按圖源", "By Diagram Source");
+        EN.put("越南語", "Vietnamese");
+        EN.put("從頭開始", "Start from the beginning.");
+        EN.put("檢查更新", "Check for updates");
+        EN.put("章節目錄", "Chapter List");
+        EN.put("線上搜尋", "Online Search");
+        EN.put("繼續閱讀", "Keep reading.");
+        EN.put("義大利語", "Italian");
+        EN.put("葡萄牙語", "Portuguese");
+        EN.put("西班牙語", "Spanish");
+        EN.put("跟隨系統", "Follow the system");
+        EN.put("連續閱讀", "Continuous reading");
+        EN.put("重新掃描", "Rescan.");
+        EN.put("重置統計", "Reset Statistics");
+        EN.put("閱讀歷史", "Read history");
+        EN.put("閱讀統計", "Read Statistics");
+        EN.put("關於墨閣", "About the ink.");
+        EN.put("阿拉伯語", "Arabic");
+        EN.put(" · 已讀", "• Read");
+        EN.put("本地路徑：", "Local path:");
+        EN.put("正在載入…", "Loading...");
+        EN.put("線上地址：", "Online address:");
+        EN.put("還沒有書籤", "No bookmarks.");
+        EN.put("還沒有結果", "Not yet.");
+        EN.put("快取全部章節", "Cache All Chapters");
+        EN.put("擴充套件宿主", "Expand Package Host");
+        EN.put(" · 繼續閱讀", "• Continue reading");
+        EN.put("$min 分鐘", "$min minutes");
+        EN.put("這本還沒有章節", "There's no chapter yet.");
+        EN.put("還沒有閱讀記錄", "I haven't read the record yet.");
+        EN.put("輸入標題，留空看熱門", "Enter the title, leave the door open.");
+        EN.put("選擇 APK 試載入", "Select APK to try load");
+        EN.put("還沒有圖源閱讀資料。", "There are no graphics to read.");
+        EN.put("墨閣 InkShelf", "InkShelf");
+        EN.put("還沒有已載入的擴充套件", "No expanded packages loaded yet");
+        EN.put("本週 / 本月 / 連續", "This week / This month /");
+        EN.put("AniList 追蹤 · ", "Anilist, track.");
+        EN.put("繫結 AniList 追蹤", "Tie AniList Tracking");
+        EN.put("书架\\s*(\\d+)\\s*本", "Bookcase* (\\d+)\\s*");
+        EN.put("已读\\s*(\\d+)\\s*次", "Read \\s* (\\d+)\\s* times");
+        EN.put("還沒有按本閱讀時長。翻幾頁再回來。", "It's not as long as you read it. Go back a few pages.");
+        EN.put("(\\d+)\\s*章\\s*·\\s*(\\d+)\\s*页", "(\\d+) \\s* Chapter \\s* \\s* (\\d+) \\s* Page");
+        EN.put("v$version · 獨立、單機、無廣告、無賬號", "v$version. Independence, single, no commercial, no account number");
+        EN.put("第\\s*(\\d+)\\s*/\\s*(\\d+)\\s*页", "Page \\s* (\\d+)*/s* (\\d+)\\s*");
+        EN.put("閱讀器右上角點「書籤」，會把當前章節和頁碼記錄在這裡。", "Reader's top right corner \"bookmark\" will record the previous section and page numbers here.");
+        EN.put("${min / 60} 小時 ${min % 60} 分", "Hours  min %6 minutes");
+        EN.put("InkColors 未提供，請在外層包 InkTheme", "InkColors is not available, please pack on the outside");
+        EN.put("開啟任意本地條目後，這裡會按時間顯示。歷史只在本機，不會上傳。", "Any local entry will be shown here by time. History is only here, not uploaded.");
+        EN.put("內容由 MangaDex 公共 API 提供，墨閣不內建任何漫畫。", "The content is provided by MangaDex Public API, which does not build any comics.");
+        EN.put("第 ${data.page} / ${data.totalPages} 頁", "Page / $ {data.pages}");
+        EN.put("本應用與 Mihon、Tachiyomi 官方無任何隸屬或授權關係，不是其官方版本。\n\n", "This application is not an official version of Mihon, Tachiyomi, nor is it owned or licensed.");
+        EN.put("本應用不提供、不託管、不分發任何漫畫內容；所有內容均來自使用者自行新增的本地檔案或線上源。\n\n", "It is not intended to be available, it is not intended, and it does not contain any comic book content; all of the content comes from local files or online sources that the user has added.");
+        EN.put("累计阅读时长\\s*·\\s*已读\\s*(\\d+)\\s*次\\s*·\\s*书架\\s*(\\d+)\\s*本", "Cumulative reading time \\s*.\\s* (\\d+) \\s* times \\s*s* Bookcase \\s* (\\d+)\\s* Ben.");
+        EN.put("本應用完全免費、無廣告、無賬號、無伺服器上傳，書架、歷史、統計與追蹤 Token 全部只儲存在本機。\n\n", "The application is fully free of charge, without advertising, without account numbers, without server uploading, and all bookcases, history, statistics and tracking Token are stored on its own.");
+        EN.put("擴充套件安裝需要系統允許“安裝未知應用”。倉庫未提供指紋時，墨閣只能校驗 APK 自身資訊，無法做來源強繫結。\n\n", "The installation of an expanded package requires the system to allow the installation of an unknown application. When the warehouse did not provide fingerprints, the ink could only test the AAK's own information and not be able to form strong links.");
+        EN.put("累計閱讀時長 · 已讀 ${data.chapters} 次 · 書架 ${data.libraryCount} 本", "Repeated reading time");
+        EN.put("開源許可：Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0", "Open Source Permission: Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0");
+        EN.put("墨閣（InkShelf）是一款獨立的開源漫畫閱讀客戶端，功能設計參考了開源專案 Mihon（Apache-2.0）與 Tachiyomi。\n\n", "InkShelf is a stand-alone, open-source comic-reading client with functional design references to open-source project Mihon (Apache-2.0) and Tachiyomi.");
+        EN.put("本應用使用 Apache-2.0 許可。介面與視覺為本專案獨立實現；未直接複用 Mihon/Tachiyomi 的圖示、截圖、文案或配色。\n\n", "This application is licensed by Apache-2.0. The interface and vision are independent of the project; no icons, screenshots, scripts or colours directly used in Mihon/Tachiyomi.");
+        EN.put("當前 $version：已接入 Compose 基礎元件與多模組結構；MangaDex 為原始碼移植內建源，其他 Mihon 擴充套件仍需逐個移植，不能直接裝載任意 APK。", "Current $version: Accessed to Compose Base Component and Multimodule Structures; MangaDex is the root source for source port, and other Mihon extensions still need to be port-by-port and cannot directly load any APK.");
+        EN.put("先用系統安裝器安裝 Tachiyomi/Mihon 擴充套件 APK，或點“選擇 APK 試載入”直接從檔案載入。擴充套件必須有 tachiyomi.extension.class 後設資料。", "Install the Tachiyomi/ Mihon extension AAPK first with the system installer, or dot \"Select AAPK Load\" to load directly from the file. The extension package must have post-tachiyomi.extension.class data.");
+        EN.put("宿主 API + 獨立 DexClassLoader；已裝 ${data.installedCount} 個擴充套件，載入 ${data.sourceCount} 個源，失敗 ${data.failedCount} 個。", "Host API + Independent DexClassLoader; loaded with ${data.InstalledCount} extended package, loaded with ${data.sourceCount} source, failed ${data.failedCount}");
+        EN.put("与个为书于从仓会传关内几务单历参发号后图块复头实层属广库应开强当录径户托扩扫择据数无时显机权条来构标检没浅点热独现画码础签简纯纹线组绑结统继续缓节装观视觉计记许设试详语请读败账费踪转载输还这连选里钟长门间阁阅随隶韩页项须题验", "A large library with a cross-section of drawings after the book's entry number from the warehouse will be set up as a stop-and-go machine bar for recording the number of log-on home-to-house scavengers, to construct a simple-printed liner to screen for the absence of a shallow hot print code, and continue to set up a slow-down visual chart to recaptulate the lost account and to follow the Korean page. Check");
+        EN.put("與個爲書於從倉會傳關內幾務單歷參發號後圖塊復頭實層屬廣庫應開強當錄徑戶託擴掃擇據數無時顯機權條來構標檢沒淺點熱獨現畫碼礎籤簡純紋線組綁結統繼續緩節裝觀視覺計記許設試詳語請讀敗賬費蹤轉載輸還這連選裏鍾長門間閣閱隨隸韓頁項須題驗", "The recapture of the building's database, which is the book used to transfer a number of business history references from the warehouse, should open up a user-source extension of the list of time-screeching rights to mark the absence of a light-hot, print-in-the-speech line that continues to allow the visual security system to screen for details to be used to transfer the cost of a read-deficit transfer to return this link to the President of the General Assembly for a follow-on Korean page.");
+        TW.put("页", "頁");
+        TW.put(" 页", " 頁");
+        TW.put("中文", "中文");
+        TW.put("书签", "書籤");
+        TW.put("俄语", "俄語");
+        TW.put("全部", "全部");
+        TW.put("外观", "外觀");
+        TW.put("德语", "德語");
+        TW.put("搜索", "搜尋");
+        TW.put("日语", "日語");
+        TW.put("最新", "最新");
+        TW.put("本周", "本週");
+        TW.put("本月", "本月");
+        TW.put("法语", "法語");
+        TW.put("泰语", "泰語");
+        TW.put("浅色", "淺色");
+        TW.put("深色", "深色");
+        TW.put("清空", "清空");
+        TW.put("简介", "簡介");
+        TW.put("纯黑", "純黑");
+        TW.put("英文", "英文");
+        TW.put("设置", "設定");
+    }
+    private static void init2() {
+        TW.put("详情", "詳情");
+        TW.put("跳转", "跳轉");
+        TW.put("重扫", "重掃");
+        TW.put("韩语", "韓語");
+        TW.put("上一页", "上一頁");
+        TW.put("下一页", "下一頁");
+        TW.put("作者：", "作者：");
+        TW.put("印尼语", "印尼語");
+        TW.put("按图源", "按圖源");
+        TW.put("越南语", "越南語");
+        TW.put("从头开始", "從頭開始");
+        TW.put("关于墨阁", "關於墨閣");
+        TW.put("在线搜索", "線上搜尋");
+        TW.put("意大利语", "義大利語");
+        TW.put("扩展宿主", "擴充套件宿主");
+        TW.put("按本排行", "按本排行");
+        TW.put("检查更新", "檢查更新");
+        TW.put("章节目录", "章節目錄");
+        TW.put("继续阅读", "繼續閱讀");
+        TW.put("葡萄牙语", "葡萄牙語");
+        TW.put("西班牙语", "西班牙語");
+        TW.put("跟随系统", "跟隨系統");
+        TW.put("连续阅读", "連續閱讀");
+        TW.put("重新扫描", "重新掃描");
+        TW.put("重置统计", "重置統計");
+        TW.put("阅读历史", "閱讀歷史");
+        TW.put("阅读统计", "閱讀統計");
+        TW.put("阿拉伯语", "阿拉伯語");
+        TW.put(" · 已读", " · 已讀");
+        TW.put(" · 第 ", " · 第 ");
+        TW.put(" 章 · ", " 章 · ");
+        TW.put("在线地址：", "線上地址：");
+        TW.put("本地路径：", "本地路徑：");
+        TW.put("正在加载…", "正在載入…");
+        TW.put("还没有书签", "還沒有書籤");
+        TW.put("还没有结果", "還沒有結果");
+        TW.put("最近 7 天", "最近 7 天");
+        TW.put("缓存全部章节", "快取全部章節");
+        TW.put(" · 继续阅读", " · 繼續閱讀");
+        TW.put("$min 分钟", "$min 分鐘");
+        TW.put("还没有阅读记录", "還沒有閱讀記錄");
+        TW.put("这本还没有章节", "這本還沒有章節");
+        TW.put("还没有已加载的扩展", "還沒有已載入的擴充套件");
+        TW.put("输入标题，留空看热门", "輸入標題，留空看熱門");
+        TW.put("还没有图源阅读数据。", "還沒有圖源閱讀資料。");
+        TW.put("选择 APK 试加载", "選擇 APK 試載入");
+        TW.put("墨阁 InkShelf", "墨閣 InkShelf");
+        TW.put("本周 / 本月 / 连续", "本週 / 本月 / 連續");
+        TW.put("AniList 追踪 · ", "AniList 追蹤 · ");
+        TW.put("绑定 AniList 追踪", "繫結 AniList 追蹤");
+        TW.put("还没有按本阅读时长。翻几页再回来。", "還沒有按本閱讀時長。翻幾頁再回來。");
+        TW.put("${data.streakDays} 天", "${data.streakDays} 天");
+        TW.put("v$version · 独立、单机、无广告、无账号", "v$version · 獨立、單機、無廣告、無賬號");
+        TW.put("阅读器右上角点「书签」，会把当前章节和页码记录在这里。", "閱讀器右上角點「書籤」，會把當前章節和頁碼記錄在這裡。");
+        TW.put("${min / 60} 小时 ${min % 60} 分", "${min / 60} 小時 ${min % 60} 分");
+        TW.put("InkColors 未提供，请在外层包 InkTheme", "InkColors 未提供，請在外層包 InkTheme");
+        TW.put("打开任意本地条目后，这里会按时间显示。历史只在本机，不会上传。", "開啟任意本地條目後，這裡會按時間顯示。歷史只在本機，不會上傳。");
+        TW.put("内容由 MangaDex 公共 API 提供，墨阁不内置任何漫画。", "內容由 MangaDex 公共 API 提供，墨閣不內建任何漫畫。");
+        TW.put("第 ${data.page} / ${data.totalPages} 页", "第 ${data.page} / ${data.totalPages} 頁");
+        TW.put("本应用与 Mihon、Tachiyomi 官方无任何隶属或授权关系，不是其官方版本。\n\n", "本應用與 Mihon、Tachiyomi 官方無任何隸屬或授權關係，不是其官方版本。\n\n");
+        TW.put("本应用不提供、不托管、不分发任何漫画内容；所有内容均来自用户自行添加的本地文件或在线源。\n\n", "本應用不提供、不託管、不分發任何漫畫內容；所有內容均來自使用者自行新增的本地檔案或線上源。\n\n");
+        TW.put("本应用完全免费、无广告、无账号、无服务器上传，书架、历史、统计与追踪 Token 全部只保存在本机。\n\n", "本應用完全免費、無廣告、無賬號、無伺服器上傳，書架、歷史、統計與追蹤 Token 全部只儲存在本機。\n\n");
+        TW.put("扩展安装需要系统允许“安装未知应用”。仓库未提供指纹时，墨阁只能校验 APK 自身信息，无法做来源强绑定。\n\n", "擴充套件安裝需要系統允許“安裝未知應用”。倉庫未提供指紋時，墨閣只能校驗 APK 自身資訊，無法做來源強繫結。\n\n");
+        TW.put("累计阅读时长 · 已读 ${data.chapters} 次 · 书架 ${data.libraryCount} 本", "累計閱讀時長 · 已讀 ${data.chapters} 次 · 書架 ${data.libraryCount} 本");
+        TW.put("开源许可：Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0", "開源許可：Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0");
+        TW.put("墨阁（InkShelf）是一款独立的开源漫画阅读客户端，功能设计参考了开源项目 Mihon（Apache-2.0）与 Tachiyomi。\n\n", "墨閣（InkShelf）是一款獨立的開源漫畫閱讀客戶端，功能設計參考了開源專案 Mihon（Apache-2.0）與 Tachiyomi。\n\n");
+        TW.put("本应用使用 Apache-2.0 许可。界面与视觉为本项目独立实现；未直接复用 Mihon/Tachiyomi 的图标、截图、文案或配色。\n\n", "本應用使用 Apache-2.0 許可。介面與視覺為本專案獨立實現；未直接複用 Mihon/Tachiyomi 的圖示、截圖、文案或配色。\n\n");
+        TW.put("当前 $version：已接入 Compose 基础组件与多模块结构；MangaDex 为源码移植内置源，其他 Mihon 扩展仍需逐个移植，不能直接装载任意 APK。", "當前 $version：已接入 Compose 基礎元件與多模組結構；MangaDex 為原始碼移植內建源，其他 Mihon 擴充套件仍需逐個移植，不能直接裝載任意 APK。");
+        TW.put("先用系统安装器安装 Tachiyomi/Mihon 扩展 APK，或点“选择 APK 试加载”直接从文件加载。扩展必须有 tachiyomi.extension.class 元数据。", "先用系統安裝器安裝 Tachiyomi/Mihon 擴充套件 APK，或點“選擇 APK 試載入”直接從檔案載入。擴充套件必須有 tachiyomi.extension.class 後設資料。");
+        TW.put("宿主 API + 独立 DexClassLoader；已装 ${data.installedCount} 个扩展，加载 ${data.sourceCount} 个源，失败 ${data.failedCount} 个。", "宿主 API + 獨立 DexClassLoader；已裝 ${data.installedCount} 個擴充套件，載入 ${data.sourceCount} 個源，失敗 ${data.failedCount} 個。");
+        TW.put("頁", "頁");
+        TW.put(" 頁", " 頁");
+        TW.put("俄語", "俄語");
+        TW.put("外觀", "外觀");
+        TW.put("德語", "德語");
+        TW.put("搜尋", "搜尋");
+        TW.put("日語", "日語");
+        TW.put("書籤", "書籤");
+        TW.put("本週", "本週");
+        TW.put("法語", "法語");
+        TW.put("泰語", "泰語");
+        TW.put("淺色", "淺色");
+        TW.put("簡介", "簡介");
+        TW.put("純黑", "純黑");
+        TW.put("設定", "設定");
+        TW.put("詳情", "詳情");
+        TW.put("跳轉", "跳轉");
+        TW.put("重掃", "重掃");
+        TW.put("韓語", "韓語");
+        TW.put("上一頁", "上一頁");
+        TW.put("下一頁", "下一頁");
+        TW.put("印尼語", "印尼語");
+        TW.put("按圖源", "按圖源");
+        TW.put("越南語", "越南語");
+        TW.put("從頭開始", "從頭開始");
+        TW.put("檢查更新", "檢查更新");
+        TW.put("章節目錄", "章節目錄");
+        TW.put("線上搜尋", "線上搜尋");
+        TW.put("繼續閱讀", "繼續閱讀");
+        TW.put("義大利語", "義大利語");
+    }
+    private static void init3() {
+        TW.put("葡萄牙語", "葡萄牙語");
+        TW.put("西班牙語", "西班牙語");
+        TW.put("跟隨系統", "跟隨系統");
+        TW.put("連續閱讀", "連續閱讀");
+        TW.put("重新掃描", "重新掃描");
+        TW.put("重置統計", "重置統計");
+        TW.put("閱讀歷史", "閱讀歷史");
+        TW.put("閱讀統計", "閱讀統計");
+        TW.put("關於墨閣", "關於墨閣");
+        TW.put("阿拉伯語", "阿拉伯語");
+        TW.put(" · 已讀", " · 已讀");
+        TW.put("本地路徑：", "本地路徑：");
+        TW.put("正在載入…", "正在載入…");
+        TW.put("線上地址：", "線上地址：");
+        TW.put("還沒有書籤", "還沒有書籤");
+        TW.put("還沒有結果", "還沒有結果");
+        TW.put("快取全部章節", "快取全部章節");
+        TW.put("擴充套件宿主", "擴充套件宿主");
+        TW.put(" · 繼續閱讀", " · 繼續閱讀");
+        TW.put("$min 分鐘", "$min 分鐘");
+        TW.put("這本還沒有章節", "這本還沒有章節");
+        TW.put("還沒有閱讀記錄", "還沒有閱讀記錄");
+        TW.put("輸入標題，留空看熱門", "輸入標題，留空看熱門");
+        TW.put("選擇 APK 試載入", "選擇 APK 試載入");
+        TW.put("還沒有圖源閱讀資料。", "還沒有圖源閱讀資料。");
+        TW.put("墨閣 InkShelf", "墨閣 InkShelf");
+        TW.put("還沒有已載入的擴充套件", "還沒有已載入的擴充套件");
+        TW.put("本週 / 本月 / 連續", "本週 / 本月 / 連續");
+        TW.put("AniList 追蹤 · ", "AniList 追蹤 · ");
+        TW.put("繫結 AniList 追蹤", "繫結 AniList 追蹤");
+        TW.put("书架\\s*(\\d+)\\s*本", "書架\\s*(\\d+)\\s*本");
+        TW.put("已读\\s*(\\d+)\\s*次", "已讀\\s*(\\d+)\\s*次");
+        TW.put("還沒有按本閱讀時長。翻幾頁再回來。", "還沒有按本閱讀時長。翻幾頁再回來。");
+        TW.put("(\\d+)\\s*章\\s*·\\s*(\\d+)\\s*页", "(\\d+)\\s*章\\s*·\\s*(\\d+)\\s*頁");
+        TW.put("v$version · 獨立、單機、無廣告、無賬號", "v$version · 獨立、單機、無廣告、無賬號");
+        TW.put("第\\s*(\\d+)\\s*/\\s*(\\d+)\\s*页", "第\\s*(\\d+)\\s*/\\s*(\\d+)\\s*頁");
+        TW.put("閱讀器右上角點「書籤」，會把當前章節和頁碼記錄在這裡。", "閱讀器右上角點「書籤」，會把當前章節和頁碼記錄在這裡。");
+        TW.put("${min / 60} 小時 ${min % 60} 分", "${min / 60} 小時 ${min % 60} 分");
+        TW.put("InkColors 未提供，請在外層包 InkTheme", "InkColors 未提供，請在外層包 InkTheme");
+        TW.put("開啟任意本地條目後，這裡會按時間顯示。歷史只在本機，不會上傳。", "開啟任意本地條目後，這裡會按時間顯示。歷史只在本機，不會上傳。");
+        TW.put("內容由 MangaDex 公共 API 提供，墨閣不內建任何漫畫。", "內容由 MangaDex 公共 API 提供，墨閣不內建任何漫畫。");
+        TW.put("第 ${data.page} / ${data.totalPages} 頁", "第 ${data.page} / ${data.totalPages} 頁");
+        TW.put("本應用與 Mihon、Tachiyomi 官方無任何隸屬或授權關係，不是其官方版本。\n\n", "本應用與 Mihon、Tachiyomi 官方無任何隸屬或授權關係，不是其官方版本。\n\n");
+        TW.put("本應用不提供、不託管、不分發任何漫畫內容；所有內容均來自使用者自行新增的本地檔案或線上源。\n\n", "本應用不提供、不託管、不分發任何漫畫內容；所有內容均來自使用者自行新增的本地檔案或線上源。\n\n");
+        TW.put("累计阅读时长\\s*·\\s*已读\\s*(\\d+)\\s*次\\s*·\\s*书架\\s*(\\d+)\\s*本", "累計閱讀時長\\s*·\\s*已讀\\s*(\\d+)\\s*次\\s*·\\s*書架\\s*(\\d+)\\s*本");
+        TW.put("本應用完全免費、無廣告、無賬號、無伺服器上傳，書架、歷史、統計與追蹤 Token 全部只儲存在本機。\n\n", "本應用完全免費、無廣告、無賬號、無伺服器上傳，書架、歷史、統計與追蹤 Token 全部只儲存在本機。\n\n");
+        TW.put("擴充套件安裝需要系統允許“安裝未知應用”。倉庫未提供指紋時，墨閣只能校驗 APK 自身資訊，無法做來源強繫結。\n\n", "擴充套件安裝需要系統允許“安裝未知應用”。倉庫未提供指紋時，墨閣只能校驗 APK 自身資訊，無法做來源強繫結。\n\n");
+        TW.put("累計閱讀時長 · 已讀 ${data.chapters} 次 · 書架 ${data.libraryCount} 本", "累計閱讀時長 · 已讀 ${data.chapters} 次 · 書架 ${data.libraryCount} 本");
+        TW.put("開源許可：Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0", "開源許可：Apache License 2.0\nhttps://www.apache.org/licenses/LICENSE-2.0");
+        TW.put("墨閣（InkShelf）是一款獨立的開源漫畫閱讀客戶端，功能設計參考了開源專案 Mihon（Apache-2.0）與 Tachiyomi。\n\n", "墨閣（InkShelf）是一款獨立的開源漫畫閱讀客戶端，功能設計參考了開源專案 Mihon（Apache-2.0）與 Tachiyomi。\n\n");
+        TW.put("本應用使用 Apache-2.0 許可。介面與視覺為本專案獨立實現；未直接複用 Mihon/Tachiyomi 的圖示、截圖、文案或配色。\n\n", "本應用使用 Apache-2.0 許可。介面與視覺為本專案獨立實現；未直接複用 Mihon/Tachiyomi 的圖示、截圖、文案或配色。\n\n");
+        TW.put("當前 $version：已接入 Compose 基礎元件與多模組結構；MangaDex 為原始碼移植內建源，其他 Mihon 擴充套件仍需逐個移植，不能直接裝載任意 APK。", "當前 $version：已接入 Compose 基礎元件與多模組結構；MangaDex 為原始碼移植內建源，其他 Mihon 擴充套件仍需逐個移植，不能直接裝載任意 APK。");
+        TW.put("先用系統安裝器安裝 Tachiyomi/Mihon 擴充套件 APK，或點“選擇 APK 試載入”直接從檔案載入。擴充套件必須有 tachiyomi.extension.class 後設資料。", "先用系統安裝器安裝 Tachiyomi/Mihon 擴充套件 APK，或點“選擇 APK 試載入”直接從檔案載入。擴充套件必須有 tachiyomi.extension.class 後設資料。");
+        TW.put("宿主 API + 獨立 DexClassLoader；已裝 ${data.installedCount} 個擴充套件，載入 ${data.sourceCount} 個源，失敗 ${data.failedCount} 個。", "宿主 API + 獨立 DexClassLoader；已裝 ${data.installedCount} 個擴充套件，載入 ${data.sourceCount} 個源，失敗 ${data.failedCount} 個。");
+        TW.put("与个为书于从仓会传关内几务单历参发号后图块复头实层属广库应开强当录径户托扩扫择据数无时显机权条来构标检没浅点热独现画码础签简纯纹线组绑结统继续缓节装观视觉计记许设试详语请读败账费踪转载输还这连选里钟长门间阁阅随隶韩页项须题验", "與個為書於從倉會傳關內幾務單歷參發號後圖塊復頭實層屬廣庫應開強當錄徑戶託擴掃擇據數無時顯機權條來構標檢沒淺點熱獨現畫碼礎籤簡純紋線組綁結統繼續緩節裝觀視覺計記許設試詳語請讀敗賬費蹤轉載輸還這連選裡鍾長門間閣閱隨隸韓頁項須題驗");
+        TW.put("與個爲書於從倉會傳關內幾務單歷參發號後圖塊復頭實層屬廣庫應開強當錄徑戶託擴掃擇據數無時顯機權條來構標檢沒淺點熱獨現畫碼礎籤簡純紋線組綁結統繼續緩節裝觀視覺計記許設試詳語請讀敗賬費蹤轉載輸還這連選裏鍾長門間閣閱隨隸韓頁項須題驗", "與個為書於從倉會傳關內幾務單歷參發號後圖塊復頭實層屬廣庫應開強當錄徑戶託擴掃擇據數無時顯機權條來構標檢沒淺點熱獨現畫碼礎籤簡純紋線組綁結統繼續緩節裝觀視覺計記許設試詳語請讀敗賬費蹤轉載輸還這連選裡鍾長門間閣閱隨隸韓頁項須題驗");
+    }
+
+    private InkTr() {}
+    public static void setLanguage(String code) { lang = code == null ? "" : code; }
+
+    private static int index() {
+        String code = lang;
+        if (code.length()==0) {
+            Locale l = Locale.getDefault();
+            if ("en".equals(l.getLanguage())) return 2;
+            if ("zh".equals(l.getLanguage())) {
+                String c = l.getCountry();
+                if ("TW".equals(c)||"HK".equals(c)||"MO".equals(c)) return 1;
+            }
+            return 0;
+        }
+        if ("en".equals(code)) return 2;
+        if ("zh-TW".equals(code)) return 1;
+        return 0;
+    }
+
+    public static String t(String s) {
+        if (s == null || s.length()==0) return s;
+        int idx=index();
+        if (idx==0) return s;
+        String v = (idx==1?TW:EN).get(s);
+        if (v!=null) return v;
+        if (idx==2) {
+            s = patterns(s);
+            return subst(s, EN, TW_CHAR, false);
+        }
+        return subst(s, TW, TW_CHAR, true);
+    }
+
+    private static String patterns(String s) {
+        s = s.replaceAll("第\\s*(\\d+)\\s*/\\s*(\\d+)\\s*页", "Page $1 / $2");
+        s = s.replaceAll("(\\d+)\\s*章\\s*·\\s*(\\d+)\\s*页", "$1 chapters · $2 pages");
+        s = s.replaceAll("累计阅读时长\\s*·\\s*已读\\s*(\\d+)\\s*次\\s*·\\s*书架\\s*(\\d+)\\s*本", "Total reading time · $1 reads · $2 books");
+        s = s.replaceAll("已读\\s*(\\d+)\\s*次", "$1 reads");
+        s = s.replaceAll("书架\\s*(\\d+)\\s*本", "$1 books");
+        return s;
+    }
+
+    private static String subst(String s, Map<String,String> map, Map<Character,Character> chars, boolean tw) {
+        StringBuilder out=new StringBuilder(s.length()+8);
+        int i=0;
+        while (i<s.length()) {
+            String hit=null;
+            for (String k: KEYS) if (s.startsWith(k,i)) { hit=k; break; }
+            if (hit!=null) { out.append(map.get(hit)); i+=hit.length(); }
+            else { char c=s.charAt(i); Character t=tw?chars.get(c):null; out.append(t==null?c:t); i++; }
+        }
+        return out.toString();
+    }
+}

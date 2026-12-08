@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Window Lab</string>
+    <string name="eyebrow">MINT WINDOW LAB · 18</string>
+    <string name="hero_title">Window Lab</string>
+    <string name="hero_sub">Turn your phone into your own desktop. Every cell is a real, tappable, scrollable, resizable app window.</string>
+    <string name="hero_tag">REAL TASKS · FREE GRID · DRAG TO FLOAT</string>
+
+    <string name="shizuku_title">Shizuku bridge</string>
+    <string name="shizuku_on">Connected. Ready to lay out windows.</string>
+    <string name="shizuku_off">Not connected. Start the Shizuku service, then grant access here.</string>
+    <string name="shizuku_checking">Checking…</string>
+    <string name="shizuku_btn">Grant access</string>
+    <string name="shizuku_retry">Check again</string>
+    <string name="shizuku_open">Open Shizuku</string>
+    <string name="shizuku_help">Freeform commands run only when you tap “Lay out”. No boot service, no persistent process, no recents card.</string>
+    <string name="shizuku_missing">Shizuku is not installed. It hands window commands to the system; root is not required.</string>
+
+    <string name="canvas_title">Split canvas</string>
+    <string name="canvas_hint">Tap a cell to choose · long-press to clear</string>
+    <string name="canvas_empty">+ choose app</string>
+    <string name="canvas_cell">CELL</string>
+    <string name="rows_label">ROWS</string>
+    <string name="cols_label">COLS</string>
+    <string name="minus">−</string>
+    <string name="plus">+</string>
+    <string name="preset_left_right">L / R</string>
+    <string name="preset_top_bottom">T / B</string>
+    <string name="preset_three_col">3 cols</string>
+    <string name="preset_four">2 × 2</string>
+    <string name="preset_six">2 × 3</string>
+    <string name="preset_nine">3 × 3</string>
+    <string name="preset_custom">Custom</string>
+    <string name="layout_meta">%1$d rows × %2$d cols · %3$d windows</string>
+    <string name="layout_narrow">Each cell is about %1$d dp, below Android\'s 220 dp freeform minimum.
+Windows will be widened and overlap; use fewer columns or landscape.</string>
+    <string name="layout_ok">Each cell is about %1$d dp, inside the system freeform range.</string>
+
+    <string name="apps_title">Window contents</string>
+    <string name="apps_sub">Choose in cell order. Empty cells are skipped when laying out.</string>
+    <string name="apps_pick">Choose an app</string>
+    <string name="apps_search">Search app name</string>
+    <string name="apps_count">%1$d launchable apps</string>
+    <string name="apps_none">No matching apps</string>
+    <string name="apps_clear">Clear this cell</string>
+    <string name="apps_cancel">Cancel</string>
+    <string name="apps_system">System app</string>
+    <string name="apps_user">Installed app</string>
+
+    <string name="start">Lay out all windows</string>
+    <string name="starting">Laying out %1$d windows…</string>
+    <string name="started">%1$d windows are open</string>
+    <string name="start_partial">%1$d of %2$d windows opened; the rest were refused by the system.</string>
+    <string name="start_none">Choose an app for at least one cell first.</string>
+    <string name="start_no_shell">Shizuku is not authorized, so window commands cannot run.</string>
+    <string name="start_busy">Already laying out. Please wait.</string>
+    <string name="running">Current layout: %1$d windows</string>
+    <string name="close_all">Close all windows</string>
+    <string name="closing">Closing windows…</string>
+    <string name="closed">Closed the windows from this layout</string>
+
+    <string name="float_title">Drag to float</string>
+    <string name="float_body">Long-press a window’s system title bar and drag it away to float. Each window also gets a mint move dot on top and a resize dot at the corner, so you can drag or resize even when the ROM hides the system handles. Content stays tappable.</string>
+    <string name="perm_title">Permissions</string>
+    <string name="perm_body">Only three: read the installed app list (to pick window contents), Shizuku access (to run window commands) and display over other apps (for the move and resize dots). No storage, location, contacts, camera, microphone, notifications or accessibility.</string>
+    <string name="foot">This plugin has no launcher icon and no background service. Its only entry is the main app’s plugin page.</string>
+
+    <string name="err_prefix">Failed: </string>
+    <string name="cmd_empty">Shizuku returned nothing</string>
+    <string name="freeform_off">Freeform support is off. The plugin tried to enable it; tap again.</string>
+    <string name="task_not_found">The app started, but its task id was not found</string>
+    <string name="resize_failed">The window started, but the system refused the bounds</string>
+    <string name="preset_twelve">3 × 4</string>
+    <string name="dock_hint">Pick apps in the grid, then lay out</string>
+    <string name="apps_loading">Loading apps…</string>
+    <string name="restart_note">To lock each cell’s bounds, apps are restarted when laid out; unsaved input may be lost.</string>
+    <string name="start_clamped">%1$d windows were widened to the system minimum and moved back on screen; they may overlap. Landscape or fewer columns is cleaner.</string>
+    <string name="picker_cell">Cell %1$d</string>
+    <string name="ratio_drag">Drag dividers</string>
+    <string name="ratio_done">Done adjusting</string>
+    <string name="ratio_reset">Equal</string>
+    <string name="ratio_col">COL %1$s</string>
+    <string name="ratio_row">ROW %1$s</string>
+    <string name="overlay_need">Display-over-other-apps access is needed for the move and resize dots. Opening system settings.</string>
+    <string name="ratio_hint">When on, drag the dashed dividers on the canvas to change window proportions.</string>
+</resources>

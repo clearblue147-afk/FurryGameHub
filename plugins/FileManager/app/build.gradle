@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.clearblue.filemanager'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.clearblue.filemanager"
+        minSdk 24
+        targetSdk 34
+        multiDexEnabled true
+        versionCode 19
+        versionName "1.5.0015"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/fm-release.jks")
+            storePassword "filemgr2026"
+            keyAlias "filemanager"
+            keyPassword "filemgr2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ["META-INF/*.kotlin_module"]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.github.junrar:junrar:7.5.5'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'org.apache.commons:commons-compress:1.26.2'
+    implementation 'org.tukaani:xz:1.9'
+    implementation 'commons-net:commons-net:3.11.1'
+    implementation 'com.github.mwiede:jsch:0.2.20'
+    implementation 'eu.agno3.jcifs:jcifs-ng:2.1.10'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

@@ -1,0 +1,685 @@
+package com.clearblue.dynamicisland;
+
+import android.content.Context;
+import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** 插件三语运行时词典：简中原文 -> 英文 / 繁体。只翻译含汉字的界面文案。 */
+public final class Tr {
+    private static final Map<String, String> EN = new HashMap<String, String>();
+    private static final Map<String, String> TW = new HashMap<String, String>();
+    private static final List<String> EN_KEYS = new ArrayList<String>();
+    private static final List<String> TW_KEYS = new ArrayList<String>();
+    private static final Map<Character, Character> TW_CHAR = new HashMap<Character, Character>();
+    private static final Map<String, String> CACHE = new HashMap<String, String>();
+    private static final String TW_FROM = "与两个临为义乐于仅从会体余侧儿关内刘删别务动压发变台号后听启图圆块声处备复实宽对导层属岛并应开弹当录态总悬扫扰护拦挂换据数断无时显暂机权条来标栏检残没渐满灵点热状现电画监盘码碍签简红约纸经结给络绝统继绪续维缩网胶节获蓝观视览计认让许设诊词试话详语请读谁调败贴赞转软轻载边运还这进连选里钟钮销键长门闭队随静页顶须预频颗题颜飞饱驻";
+    private static final String TW_TO = "與兩個臨爲義樂於僅從會體餘側兒關內劉刪別務動壓發變臺號後聽啓圖圓塊聲處備復實寬對導層屬島並應開彈當錄態總懸掃擾護攔掛換據數斷無時顯暫機權條來標欄檢殘沒漸滿靈點熱狀現電畫監盤碼礙籤簡紅約紙經結給絡絕統繼緒續維縮網膠節獲藍觀視覽計認讓許設診詞試話詳語請讀誰調敗貼贊轉軟輕載邊運還這進連選裏鍾鈕銷鍵長門閉隊隨靜頁頂須預頻顆題顏飛飽駐";
+
+    static {
+        init0();
+        init1();
+        init2();
+        init3();
+        for (int i = 0; i < TW_FROM.length(); i++) TW_CHAR.put(TW_FROM.charAt(i), TW_TO.charAt(i));
+        sortKeys(EN_KEYS, EN);
+        sortKeys(TW_KEYS, TW);
+    }
+
+    private static void init0() {
+        EN.put("分", "min");
+        EN.put("秒", "sec");
+        EN.put(" 个", " ");
+        EN.put(" 分", " min");
+        EN.put(" 条", " items");
+        EN.put("主色", "Main colour");
+        EN.put("亮度", "Brightness");
+        EN.put("任务", "Tasks");
+        EN.put("关闭", "Close");
+        EN.put("刷新", "Refresh");
+        EN.put("勿扰", "Don't disturb.");
+        EN.put("取消", "Cancel");
+        EN.put("圆角", "Round corner");
+        EN.put("墨黑", "Ink");
+        EN.put("媒体", "Media");
+        EN.put("定位", "Positioning");
+        EN.put("导航", "Navigation");
+        EN.put("小时", "Hours");
+        EN.put("就绪", "Ready");
+        EN.put("录音", "Sound recordings");
+        EN.put("手电", "The flashlight.");
+        EN.put("打开", "Open");
+        EN.put("投屏", "Slide");
+        EN.put("拒绝", "Reject");
+        EN.put("挂断", "Hang up.");
+        EN.put("接听", "Answer.");
+        EN.put("撤销", "Undo");
+        EN.put("播放", "Play");
+        EN.put("收起", "Put it away.");
+        EN.put("方角", "Angle");
+        EN.put("明度", "Brightness");
+        EN.put("暂停", "Pause");
+        EN.put("暖橙", "A warm orange.");
+        EN.put("未接", "Not answered");
+        EN.put("未知", "Unknown");
+        EN.put("来电", "Call.");
+        EN.put("清掉", "Clear it.");
+        EN.put("热点", "Hot.");
+        EN.put("秒表", "Watch");
+        EN.put("简体", "Yes");
+        EN.put("系统", "System");
+        EN.put("紫藤", "Yuto.");
+        EN.put("繁體", "Bulk");
+        EN.put("约 ", "Approximately");
+        EN.put("继续", "Continue");
+        EN.put("维护", "Maintenance");
+        EN.put("胶囊", "The capsule.");
+        EN.put("至 ", "to");
+        EN.put("色相", "Colour");
+        EN.put("莓红", "Berry.");
+        EN.put("蓝牙", "Bluetooth");
+        EN.put("蔚蓝", "Blue");
+        EN.put("薄荷", "Mint");
+        EN.put("计时", "Time");
+        EN.put("进度", "Progress");
+        EN.put("连接", "Connection");
+        EN.put("通知", "Notifications");
+        EN.put("长期", "Long term");
+        EN.put("队列", "Line");
+        EN.put("静音", "Mute");
+        EN.put("音量", "Volume");
+        EN.put("颜色", "Colour");
+        EN.put(" 分钟", "min");
+        EN.put(" 暂停", "Pause");
+        EN.put("上一首", "Previous");
+        EN.put("下一首", "Next");
+        EN.put("下载 ", "Download");
+        EN.put("仅本次", "Only this time.");
+        EN.put("任务页", "Task Page");
+        EN.put("倒计时", "Countdown");
+        EN.put("剪贴板", "Clipboard");
+        EN.put("压缩中", "Compressing");
+        EN.put("去查看", "Check it out.");
+        EN.put("处理中", "Processing");
+        EN.put("媒体页", "Media Pages");
+        EN.put("已取消", "Cancelled");
+        EN.put("已开启", "Enabled");
+        EN.put("已挂断", "Suspended");
+        EN.put("已授权", "Authorized");
+        EN.put("已结束", "Closed");
+        EN.put("当前色", "Current Colour");
+        EN.put("提示音", "Beep");
+        EN.put("播放页", "Play Page");
+        EN.put("新通知", "New announcement");
+        EN.put("未开启", "Unopened");
+        EN.put("未授权", "Unauthorized");
+        EN.put("灵动岛", "Dynamic Island");
+        EN.put("电量 ", "Electricity");
+        EN.put("秒表 ", "Watch");
+        EN.put("第二色", "Second colour");
+        EN.put("耳机 ", "Headphones");
+        EN.put("计时器", "Timer");
+        EN.put("进度页", "Progress Page");
+        EN.put("连接 ", "Connection");
+        EN.put("通知页", "Announcements Page");
+        EN.put("通话中", "On call.");
+        EN.put("音乐 ", "Music");
+        EN.put("颜色盘", "Colour Disk");
+        EN.put("饱和度", "Saturation");
+        EN.put(" 个应用", "Application");
+        EN.put(" 小时 ", "Hours");
+        EN.put(" 播放中", "Playing");
+        EN.put("上下位置", "Top-down position");
+        EN.put("停止计时", "Stop timing");
+        EN.put("全部停止", "Stop All");
+        EN.put("关闭计时", "Close Time");
+        EN.put("加密网络", "Encryption Network");
+        EN.put("回到通话", "Get back to the phone.");
+        EN.put("字体描边", "Fontside");
+        EN.put("实时活动", "Real-time activities");
+        EN.put("实时预览", "Real time preview");
+        EN.put("导出日志", "Export Log");
+        EN.put("封面配色", "Cover Coloring");
+        EN.put("已授权 ", "Authorized");
+        EN.put("已清理 ", "Cleared");
+        EN.put("已连接：", "Connected:");
+        EN.put("开放网络", "Open Network");
+        EN.put("形状主题", "Shape Theme");
+        EN.put("快捷开关", "Shortcut Switches");
+        EN.put("打开应用", "Open Application");
+        EN.put("最近调用", "Recent Call");
+        EN.put("来自插件", "From Plugin");
+        EN.put("正在下载", "Downloading");
+        EN.put("正在充电", "Charging");
+        EN.put("正在呼叫", "Calling");
+        EN.put("正在来电", "I'm calling.");
+        EN.put("流量节省", "Flow savings");
+        EN.put("深色模式", "Dark Mode");
+        EN.put("渐变底色", "Gradient Background");
+        EN.put("点空白处", "Space");
+        EN.put("电话状态", "Phone Status");
+        EN.put("省电模式", "Power-saving mode");
+        EN.put("移动数据", "Move Data");
+        EN.put("系统下载", "System Download");
+        EN.put("自动亮度", "Auto Brightness");
+        EN.put("自动同步", "Automatic Sync");
+        EN.put("自动旋转", "Auto rotation");
+        EN.put("蓝牙设备", "Bluetooth Devices");
+        EN.put("视频通话", "Video calls");
+        EN.put("计时结束", "The clock is over.");
+    }
+
+    private static void init1() {
+        EN.put("语音通话", "Voice call.");
+        EN.put("长期允许", "Long-term allowed");
+        EN.put("飞行模式", "Flight mode");
+        EN.put(" · 约 ", "• The Convention");
+        EN.put(" 分钟计时", "Minutes time");
+        EN.put("‹ 详情页", "• Detailed pages");
+        EN.put("不透明度 ", "Opacity");
+        EN.put("充满 · ", "Full...");
+        EN.put("充电与电量", "Charge & Volume");
+        EN.put("尺寸与外观", "Size and Appearance");
+        EN.put("已导出到 ", "Exported to");
+        EN.put("当前状态：", "Current status:");
+        EN.put("播放/暂停", "Play/Pause");
+        EN.put("显示灵动岛", "Show Vibrant Island");
+        EN.put("最近更新：", "Latest update:");
+        EN.put("正在连接 ", "Connecting");
+        EN.put("正在配对 ", "Matching");
+        EN.put("灵动岛授权", "Vibrator Island authorization.");
+        EN.put("蓝牙已开启", "Bluetooth is on.");
+        EN.put("蓝牙未开启", "Bluetooth not open");
+        EN.put("诊断与日志", "Diagnosis and Log");
+        EN.put("还没有数据", "No data yet.");
+        EN.put("通知使用权", "Notice of right of use");
+        EN.put("需要的权限", "Permission required");
+        EN.put("＋1 分钟", "+1 min");
+        EN.put("   信号 ", "Signal");
+        EN.put(" / 会话 ", "/ Session");
+        EN.put(" / 计时 ", "/ Time");
+        EN.put(" / 通知 ", "/ Notification");
+        EN.put("一键清理日志", "One key cleanup log");
+        EN.put("先把蓝牙打开", "Open the blue teeth first.");
+        EN.put("左右图标对调", "Left-and-right icon alignment");
+        EN.put("恢复默认外观", "Restore Default Appearance");
+        EN.put("拦截系统通知", "Interception system notification");
+        EN.put("没有蓝牙权限", "No Bluetooth Permissions");
+        EN.put("灵动岛音量条", "Animated Island Volume Bar");
+        EN.put("灵动岛音量键", "Animated Island Volume Key");
+        EN.put("背景不透明度", "Background opacity");
+        EN.put("自动（胶囊）", "Automatic (capsule)");
+        EN.put("通知使用权：", "Notice of right of use:");
+        EN.put("音量键监听：", "Volume key listening:");
+        EN.put(" · 悬浮窗：", "• Suspended windows:");
+        EN.put("WiFi 密码", "WiFi Password");
+        EN.put("上下滑动 · ", "Up and down.");
+        EN.put("剩余 %1$s", "Remaining %1 dollars");
+        EN.put("圆角：%1$s", "Round corner: %1 dollars");
+        EN.put("已加 1 分钟", "1 minute added");
+        EN.put("已取消这个计时", "Canceled this timer");
+        EN.put("开启音量键监听", "Turn on the volume key.");
+        EN.put("搜索附近的设备", "Search for nearby devices");
+        EN.put("来自 %1$s", "From %1 Dollars");
+        EN.put("正在播放的音乐", "Music playing");
+        EN.put("活动媒体会话：", "Event Media Session:");
+        EN.put("渐变第二色色盘", "Gradient second colour palette");
+        EN.put("灵动岛正在运行", "Viagra is running.");
+        EN.put("密码至少 8 位", "Password at least 8 bits");
+        EN.put("打开系统蓝牙设置", "Open System Bluetooth Settings");
+        EN.put("秒表已暂停/继续", "Timewatch paused/continue");
+        EN.put("音量键监听已开启", "Volume button is on.");
+        EN.put("开始 5 分钟计时", "Five minutes.");
+        EN.put("悬浮胶囊必须的权限", "The suspension capsule must be authorized.");
+        EN.put("显示在其他应用上层", "Show upper layers in other applications");
+        EN.put("还没有应用获得授权", "No application authorized.");
+        EN.put("向左滑，或点右边按钮", "Slide left, or point right button");
+        EN.put("宽度：%1$d dp", "Width: %1 dp");
+        EN.put("展开和收起时轻轻一声", "Let's go. Let's go.");
+        EN.put("现在没有正在走的计时", "There's no clock running now.");
+        EN.put("高度：%1$d dp", "Height: %1 dp");
+        EN.put("%1$s · 正在播放", "%1 dollars.");
+        EN.put("主色到第二色的斜向渐变", "Gradient gradient from main to second colour");
+        EN.put("动画速度：%1$d%%", "Animation speed: %1 $d%");
+        EN.put("当前没有连接 WiFi", "No connection currently available WiFi");
+        EN.put("当前电量 %1$d%%", "Current electricity %1 d%");
+        EN.put("在岛上轻点可回到通话界面", "Lighten up on the island and get back to the line. Noodles.");
+        EN.put("打开系统 WiFi 设置", "Open System WiFi Settings");
+        EN.put("有电话打进来，接听或挂断", "There's a call coming in. Answer or hang up.");
+        EN.put("比如 ClearBlue", "Like ClearBrue.");
+        EN.put("没有残留日志，目录已清理", "No residue log. Directory cleared.");
+        EN.put("插件 · 顶部悬浮实时信息", "Plugin . Top suspended real-time information");
+        EN.put("无内容后收起：%1$d 秒", "Thrust without content: %1$ds");
+        EN.put("有音乐时用封面主色给岛上色", "When there's music, use the cover to paint the island.");
+        EN.put("深色壁纸上文字加一圈淡描边", "The text on the dark wallpaper and a loop to the side.");
+        EN.put("还没有日志，先用一会儿再导", "There's no log yet. We'll use it for a while.");
+        EN.put("配对失败，去系统蓝牙页试试", "The pair failed. Try the system bluetooth page.");
+        EN.put(" 个日志文件，日志目录已删除", "Log file, log directory deleted");
+        EN.put("岛上签名（展开时显示在角落）", "Signing on the island (showed in corner)");
+        EN.put("常驻前台服务需要它来显示通知", "The permanent desk service needs it to show the announcement.");
+        EN.put("把岛上的左右两个按钮位置互换", "Swap the right and left buttons on the island.");
+        EN.put("插上电源时显示电量与充电进度", "Show power and charge progress when plugging in power");
+        EN.put("正在搜索，附近设备会出现在下面", "Searching. The nearby equipment will be down there.");
+        EN.put("用来读最新通知与正在播放的音乐", "To read the latest announcements and the music being played");
+        EN.put("看门狗：条目块未挂上，恢复主岛", "Watchdogs: unmounted entry block to restore main island");
+        EN.put("」请求使用灵动岛的以下页面：\n\n", "* Please use the following page on Visible Island:");
+        EN.put("（开了才会在按音量键时弹音量条）", "It's the only way to hit a volume bar.");
+        EN.put("    点一下暂停/继续，长按取消", "Just click a pause/continue, long-press and cancel.");
+        EN.put("已充到 %1$d%%，继续插着就好", "Filled to %1 d%, just keep plugging in.");
+        EN.put("系统限制：去下拉面板里开 WiFi", "System limit: Go down and open the panel, WiFi");
+        EN.put("    点一下 +1 分钟，长按取消", "+1 minute, long press off.");
+        EN.put("在无障碍里找到「灵动岛音量键」并打开", "Find the Vibrator Island Volume Key in barrier-free area and open it.");
+        EN.put("显示歌名与播放控制（需要通知使用权）", "Display song name and play control (need to notify us of right of use)");
+        EN.put("来电时在岛上提示（需要电话状态权限）", "On-island tip on call (call access required)");
+        EN.put("倒计时直接显示在岛上，可暂停或加一分钟", "The countdown is shown directly on the island and can be suspended or added for one minute.");
+        EN.put("手动调色（色相 / 饱和度 / 明度）", "Manually Tuning (chromatography/ saturation/ visibility)");
+        EN.put("授予“修改系统设置”后就能真正调亮度了", "The system setup will be given a real brightening.");
+        EN.put("点这里可以调整位置、尺寸与要显示的活动", "Click here to adjust position, size and activity to display");
+        EN.put("用来判断来电，并让「挂断」真的挂断电话", "It's used to judge the call and to make it really hang up.");
+        EN.put("系统不允许改音量，检查是否被静音策略拦截", "The system won't allow the volume to be changed to check if it's intercepted by silent strategy.");
+        EN.put("可以点下面的按钮进系统 WiFi 页去连。", "You can click the button below into the system.");
+        EN.put("在屏幕顶部常驻一颗悬浮胶囊，随时点开看信息", "Stay at the top of the screen with a suspended capsule.");
+        EN.put("按住色块上下滑：音量块调音量，亮度块调亮度", "Press down on the color block: volume to volume, brightness to size");
+        EN.put("还没有已配对的设备，进系统蓝牙页搜索并配对。", "No matching equipment is available, and the system bluetooth pages are searched and paired.");
+        EN.put("这个系统不支持直接连，已打开 WiFi 设置", "This system does not support direct connection, open WiFi settings");
+        EN.put("系统没有把扫描结果交给这个应用（需要定位权限），", "The system did not hand over the scan results to this application (requires locator access) and the system did not release the results to this application.");
+        EN.put("这个播放器没有向系统开放点赞接口，点了也没地方落", "This player didn't open up the system a little bit of a compliment.");
+        EN.put("这个播放器没有把歌词交给系统，所以这里显示不了歌词", "This player didn't turn the lyrics over to the system, so it doesn't show them here.");
+        EN.put("把最新一条通知顶上来，可打开或清掉（需要通知使用权）", "Up top of the latest notice, open or clear (requires notice of right of use)");
+        EN.put("这个开关系统不开放给第三方，已经打开对应的系统开关页", "The switch system is closed to third parties. Page");
+        EN.put("点某一行就能去申请；缺哪个就只用不了对应的那一条活动。", "A single line of application could be applied; any missing item would not be used for the corresponding activity.");
+        EN.put("要有「接听/挂断电话」权限才能真的挂断，去设置里给一下", "If you need \"listen/ hang up\" access, you'll have to go to the setup for one. Down");
+        EN.put("来消息时先由灵动岛接住，系统通知栏那条撤掉；撤不掉就放行", "We'll pick it up at Viagra Island, drop the system notice board.");
+        EN.put("点一下这一段试试：会按你选的尺寸、圆角与颜色长开／收回。", "Click this part: it will be extended/recovered by the size, round angle and colour you choose.");
+        EN.put("自定义主色 / 渐变第二色（#RRGGBB，留空用预设）", "Custom main colour/ gradient second colour (#RRRGGBB, leave empty preset)");
+        EN.put("往下挪一点就能躲开刘海、挖孔与状态栏图标。拖动后立刻生效。", "If you move a bit down, you can avoid Liu Sea, dig holes and state bars. Effective immediately after drag.");
+        EN.put("没给权限，WiFi 名字和蓝牙列表会读不到；可以去设置里再开", "Without permission, WiFi's name and Bluetooth list will not be read; you can open it in the settings.");
+        EN.put("只用来监听音量键，按一下时在屏幕上显示音量条；不读取屏幕内容。", "Use only to listen to the volume keys, and to press and display the volume bars on the screen; the contents of the screen are not read.");
+        EN.put("别的应用要用任务页时，会先弹授权页；这里能看到谁被授权，也能撤销。", "When other applications use the task page, the authorized page is first played; who is authorized can be seen here and can be withdrawn.");
+        EN.put("按音量键时在屏幕侧边显示一条临时音量条。只监听音量键，不读取任何界面内容。", "When you press the volume key, you display a temporary volume bar on the side of the screen. Only listens to volume keys and does not read any interface content.");
+        EN.put("\n\n允许后会发一个只属于它的令牌，它只能更新自己的页面，不能改岛的其他设置。", "Allows you to send an token that belongs only to it, which can only update your own page and cannot change other settings on the island.");
+        EN.put("还没有「显示在其他应用上层」权限，灵动岛显示不出来。请到系统设置里给「灵动岛」打开这个开关。", "There is no \"showing other applications\" access, and it's not possible to show it. Please go to the system setup and open this switch for \"Spirit Island\".");
+        EN.put("日常日志对这个软件基本用不上，入口已经去掉。下面这个按钮会删掉残留的日志文件，并把日志目录一起清掉。", "The day-to-day logs are hardly useful for this software, and the entrance has been removed. This button below removes the remaining log files and clears the log directory together.");
+        EN.put("没有新内容时，岛会先收成一颗小球，再向上滑出屏幕；来新消息会从上方滑下来并放大到内容大小。设为 0 表示不自动收起。", "In the absence of new content, the island will harvest a small ball and slide up the screen; new news will slide down from above and zoom in on the content. Set 0 to mean that it is not automatically collected.");
+        EN.put("灵动岛的设置、颜色与开关都只存在本插件里，与主软件互不相通。关闭总开关后悬浮胶囊会立即消失，重新打开即恢复原来的位置与尺寸。", "The configurations, colours and switches of the Spirit Island are only in this plugin and are not connected to the main software. The suspension capsule immediately disappears when the total switch is closed, and re-opens the original position and size.");
+        TW.put("分", "分");
+        TW.put("秒", "秒");
+        TW.put(" 个", " 個");
+        TW.put(" 分", " 分");
+        TW.put(" 条", " 條");
+        TW.put("主色", "主色");
+        TW.put("亮度", "亮度");
+        TW.put("任务", "任務");
+    }
+
+    private static void init2() {
+        TW.put("关闭", "關閉");
+        TW.put("刷新", "重新整理");
+        TW.put("勿扰", "勿擾");
+        TW.put("取消", "取消");
+        TW.put("圆角", "圓角");
+        TW.put("墨黑", "墨黑");
+        TW.put("媒体", "媒體");
+        TW.put("定位", "定位");
+        TW.put("导航", "導航");
+        TW.put("小时", "小時");
+        TW.put("就绪", "就緒");
+        TW.put("录音", "錄音");
+        TW.put("手电", "手電");
+        TW.put("打开", "開啟");
+        TW.put("投屏", "投屏");
+        TW.put("拒绝", "拒絕");
+        TW.put("挂断", "結束通話");
+        TW.put("接听", "接聽");
+        TW.put("撤销", "撤銷");
+        TW.put("播放", "播放");
+        TW.put("收起", "收起");
+        TW.put("方角", "方角");
+        TW.put("明度", "明度");
+        TW.put("暂停", "暫停");
+        TW.put("暖橙", "暖橙");
+        TW.put("未接", "未接");
+        TW.put("未知", "未知");
+        TW.put("来电", "來電");
+        TW.put("清掉", "清掉");
+        TW.put("热点", "熱點");
+        TW.put("秒表", "秒錶");
+        TW.put("简体", "簡體");
+        TW.put("系统", "系統");
+        TW.put("紫藤", "紫藤");
+        TW.put("繁體", "繁體");
+        TW.put("约 ", "約 ");
+        TW.put("继续", "繼續");
+        TW.put("维护", "維護");
+        TW.put("胶囊", "膠囊");
+        TW.put("至 ", "至 ");
+        TW.put("色相", "色相");
+        TW.put("莓红", "莓紅");
+        TW.put("蓝牙", "藍芽");
+        TW.put("蔚蓝", "蔚藍");
+        TW.put("薄荷", "薄荷");
+        TW.put("计时", "計時");
+        TW.put("进度", "進度");
+        TW.put("连接", "連線");
+        TW.put("通知", "通知");
+        TW.put("长期", "長期");
+        TW.put("队列", "佇列");
+        TW.put("静音", "靜音");
+        TW.put("音量", "音量");
+        TW.put("颜色", "顏色");
+        TW.put(" 分钟", " 分鐘");
+        TW.put(" 暂停", " 暫停");
+        TW.put("上一首", "上一首");
+        TW.put("下一首", "下一首");
+        TW.put("下载 ", "下載 ");
+        TW.put("仅本次", "僅本次");
+        TW.put("任务页", "任務頁");
+        TW.put("倒计时", "倒計時");
+        TW.put("剪贴板", "剪貼簿");
+        TW.put("压缩中", "壓縮中");
+        TW.put("去查看", "去檢視");
+        TW.put("处理中", "處理中");
+        TW.put("媒体页", "媒體頁");
+        TW.put("已取消", "已取消");
+        TW.put("已开启", "已開啟");
+        TW.put("已挂断", "已結束通話");
+        TW.put("已授权", "已授權");
+        TW.put("已结束", "已結束");
+        TW.put("当前色", "當前色");
+        TW.put("提示音", "提示音");
+        TW.put("播放页", "播放頁");
+        TW.put("新通知", "新通知");
+        TW.put("未开启", "未開啟");
+        TW.put("未授权", "未授權");
+        TW.put("灵动岛", "靈動島");
+        TW.put("电量 ", "電量 ");
+        TW.put("秒表 ", "秒錶 ");
+        TW.put("第二色", "第二色");
+        TW.put("耳机 ", "耳機 ");
+        TW.put("计时器", "計時器");
+        TW.put("进度页", "進度頁");
+        TW.put("连接 ", "連線 ");
+        TW.put("通知页", "通知頁");
+        TW.put("通话中", "通話中");
+        TW.put("音乐 ", "音樂 ");
+        TW.put("颜色盘", "顏色盤");
+        TW.put("饱和度", "飽和度");
+        TW.put(" 个应用", " 個應用");
+        TW.put(" 小时 ", " 小時 ");
+        TW.put(" 播放中", " 播放中");
+        TW.put("上下位置", "上下位置");
+        TW.put("停止计时", "停止計時");
+        TW.put("全部停止", "全部停止");
+        TW.put("关闭计时", "關閉計時");
+        TW.put("加密网络", "加密網路");
+        TW.put("回到通话", "回到通話");
+        TW.put("字体描边", "字型描邊");
+        TW.put("实时活动", "實時活動");
+        TW.put("实时预览", "實時預覽");
+        TW.put("导出日志", "匯出日誌");
+        TW.put("封面配色", "封面配色");
+        TW.put("已授权 ", "已授權 ");
+        TW.put("已清理 ", "已清理 ");
+        TW.put("已连接：", "已連線：");
+        TW.put("开放网络", "開放網路");
+        TW.put("形状主题", "形狀主題");
+        TW.put("快捷开关", "快捷開關");
+        TW.put("打开应用", "開啟應用");
+        TW.put("最近调用", "最近呼叫");
+        TW.put("来自插件", "來自外掛");
+        TW.put("正在下载", "正在下載");
+        TW.put("正在充电", "正在充電");
+        TW.put("正在呼叫", "正在呼叫");
+        TW.put("正在来电", "正在來電");
+        TW.put("流量节省", "流量節省");
+        TW.put("深色模式", "深色模式");
+        TW.put("渐变底色", "漸變底色");
+        TW.put("点空白处", "點空白處");
+        TW.put("电话状态", "電話狀態");
+        TW.put("省电模式", "省電模式");
+        TW.put("移动数据", "移動資料");
+        TW.put("系统下载", "系統下載");
+        TW.put("自动亮度", "自動亮度");
+        TW.put("自动同步", "自動同步");
+        TW.put("自动旋转", "自動旋轉");
+        TW.put("蓝牙设备", "藍芽裝置");
+        TW.put("视频通话", "視訊通話");
+        TW.put("计时结束", "計時結束");
+        TW.put("语音通话", "語音通話");
+        TW.put("长期允许", "長期允許");
+        TW.put("飞行模式", "飛航模式");
+        TW.put(" · 约 ", " · 約 ");
+        TW.put(" 分钟计时", " 分鐘計時");
+        TW.put("‹ 详情页", "‹ 詳情頁");
+        TW.put("不透明度 ", "不透明度 ");
+        TW.put("充满 · ", "充滿 · ");
+    }
+
+    private static void init3() {
+        TW.put("充电与电量", "充電與電量");
+        TW.put("尺寸与外观", "尺寸與外觀");
+        TW.put("已导出到 ", "已匯出到 ");
+        TW.put("当前状态：", "當前狀態：");
+        TW.put("播放/暂停", "播放/暫停");
+        TW.put("显示灵动岛", "顯示靈動島");
+        TW.put("最近更新：", "最近更新：");
+        TW.put("正在连接 ", "正在連線 ");
+        TW.put("正在配对 ", "正在配對 ");
+        TW.put("灵动岛授权", "靈動島授權");
+        TW.put("蓝牙已开启", "藍芽已開啟");
+        TW.put("蓝牙未开启", "藍芽未開啟");
+        TW.put("诊断与日志", "診斷與日誌");
+        TW.put("还没有数据", "還沒有資料");
+        TW.put("通知使用权", "通知使用權");
+        TW.put("需要的权限", "需要的許可權");
+        TW.put("＋1 分钟", "＋1 分鐘");
+        TW.put("   信号 ", "   訊號 ");
+        TW.put(" / 会话 ", " / 會話 ");
+        TW.put(" / 计时 ", " / 計時 ");
+        TW.put(" / 通知 ", " / 通知 ");
+        TW.put("一键清理日志", "一鍵清理日誌");
+        TW.put("先把蓝牙打开", "先把藍芽開啟");
+        TW.put("左右图标对调", "左右圖示對調");
+        TW.put("恢复默认外观", "恢復預設外觀");
+        TW.put("拦截系统通知", "攔截系統通知");
+        TW.put("没有蓝牙权限", "沒有藍芽許可權");
+        TW.put("灵动岛音量条", "靈動島音量條");
+        TW.put("灵动岛音量键", "靈動島音量鍵");
+        TW.put("背景不透明度", "背景不透明度");
+        TW.put("自动（胶囊）", "自動（膠囊）");
+        TW.put("通知使用权：", "通知使用權：");
+        TW.put("音量键监听：", "音量鍵監聽：");
+        TW.put(" · 悬浮窗：", " · 懸浮窗：");
+        TW.put("WiFi 密码", "WiFi 密碼");
+        TW.put("上下滑动 · ", "上下滑動 · ");
+        TW.put("剩余 %1$s", "剩餘 %1$s");
+        TW.put("圆角：%1$s", "圓角：%1$s");
+        TW.put("已加 1 分钟", "已加 1 分鐘");
+        TW.put("已取消这个计时", "已取消這個計時");
+        TW.put("开启音量键监听", "開啟音量鍵監聽");
+        TW.put("搜索附近的设备", "搜尋附近的裝置");
+        TW.put("来自 %1$s", "來自 %1$s");
+        TW.put("正在播放的音乐", "正在播放的音樂");
+        TW.put("活动媒体会话：", "活動媒體會話：");
+        TW.put("渐变第二色色盘", "漸變第二色色盤");
+        TW.put("灵动岛正在运行", "靈動島正在執行");
+        TW.put("密码至少 8 位", "密碼至少 8 位");
+        TW.put("打开系统蓝牙设置", "開啟系統藍芽設定");
+        TW.put("秒表已暂停/继续", "秒錶已暫停/繼續");
+        TW.put("音量键监听已开启", "音量鍵監聽已開啟");
+        TW.put("开始 5 分钟计时", "開始 5 分鐘計時");
+        TW.put("悬浮胶囊必须的权限", "懸浮膠囊必須的許可權");
+        TW.put("显示在其他应用上层", "顯示在其他應用上層");
+        TW.put("还没有应用获得授权", "還沒有應用獲得授權");
+        TW.put("向左滑，或点右边按钮", "向左滑，或點右邊按鈕");
+        TW.put("宽度：%1$d dp", "寬度：%1$d dp");
+        TW.put("展开和收起时轻轻一声", "展開和收起時輕輕一聲");
+        TW.put("现在没有正在走的计时", "現在沒有正在走的計時");
+        TW.put("高度：%1$d dp", "高度：%1$d dp");
+        TW.put("%1$s · 正在播放", "%1$s · 正在播放");
+        TW.put("主色到第二色的斜向渐变", "主色到第二色的斜向漸變");
+        TW.put("动画速度：%1$d%%", "動畫速度：%1$d%%");
+        TW.put("当前没有连接 WiFi", "當前沒有連線 WiFi");
+        TW.put("当前电量 %1$d%%", "當前電量 %1$d%%");
+        TW.put("在岛上轻点可回到通话界面", "在島上輕點可回到通話介面");
+        TW.put("打开系统 WiFi 设置", "開啟系統 WiFi 設定");
+        TW.put("有电话打进来，接听或挂断", "有電話打進來，接聽或結束通話");
+        TW.put("比如 ClearBlue", "比如 ClearBlue");
+        TW.put("没有残留日志，目录已清理", "沒有殘留日誌，目錄已清理");
+        TW.put("插件 · 顶部悬浮实时信息", "外掛 · 頂部懸浮實時資訊");
+        TW.put("无内容后收起：%1$d 秒", "無內容後收起：%1$d 秒");
+        TW.put("有音乐时用封面主色给岛上色", "有音樂時用封面主色給島上色");
+        TW.put("深色壁纸上文字加一圈淡描边", "深色桌布上文字加一圈淡描邊");
+        TW.put("还没有日志，先用一会儿再导", "還沒有日誌，先用一會兒再導");
+        TW.put("配对失败，去系统蓝牙页试试", "配對失敗，去系統藍芽頁試試");
+        TW.put(" 个日志文件，日志目录已删除", " 個日誌檔案，日誌目錄已刪除");
+        TW.put("岛上签名（展开时显示在角落）", "島上簽名（展開時顯示在角落）");
+        TW.put("常驻前台服务需要它来显示通知", "常駐前臺服務需要它來顯示通知");
+        TW.put("把岛上的左右两个按钮位置互换", "把島上的左右兩個按鈕位置互換");
+        TW.put("插上电源时显示电量与充电进度", "插上電源時顯示電量與充電進度");
+        TW.put("正在搜索，附近设备会出现在下面", "正在搜尋，附近裝置會出現在下面");
+        TW.put("用来读最新通知与正在播放的音乐", "用來讀最新通知與正在播放的音樂");
+        TW.put("看门狗：条目块未挂上，恢复主岛", "看門狗：條目塊未掛上，恢復主島");
+        TW.put("」请求使用灵动岛的以下页面：\n\n", "」請求使用靈動島的以下頁面：\n\n");
+        TW.put("（开了才会在按音量键时弹音量条）", "（開了才會在按音量鍵時彈音量條）");
+        TW.put("    点一下暂停/继续，长按取消", "    點一下暫停/繼續，長按取消");
+        TW.put("已充到 %1$d%%，继续插着就好", "已充到 %1$d%%，繼續插著就好");
+        TW.put("系统限制：去下拉面板里开 WiFi", "系統限制：去下拉麵板裡開 WiFi");
+        TW.put("    点一下 +1 分钟，长按取消", "    點一下 +1 分鐘，長按取消");
+        TW.put("在无障碍里找到「灵动岛音量键」并打开", "在無障礙裡找到「靈動島音量鍵」並開啟");
+        TW.put("显示歌名与播放控制（需要通知使用权）", "顯示歌名與播放控制（需要通知使用權）");
+        TW.put("来电时在岛上提示（需要电话状态权限）", "來電時在島上提示（需要電話狀態許可權）");
+        TW.put("倒计时直接显示在岛上，可暂停或加一分钟", "倒計時直接顯示在島上，可暫停或加一分鐘");
+        TW.put("手动调色（色相 / 饱和度 / 明度）", "手動調色（色相 / 飽和度 / 明度）");
+        TW.put("授予“修改系统设置”后就能真正调亮度了", "授予“修改系統設定”後就能真正調亮度了");
+        TW.put("点这里可以调整位置、尺寸与要显示的活动", "點這裡可以調整位置、尺寸與要顯示的活動");
+        TW.put("用来判断来电，并让「挂断」真的挂断电话", "用來判斷來電，並讓「結束通話」真的結束通話電話");
+        TW.put("系统不允许改音量，检查是否被静音策略拦截", "系統不允許改音量，檢查是否被靜音策略攔截");
+        TW.put("可以点下面的按钮进系统 WiFi 页去连。", "可以點下面的按鈕進系統 WiFi 頁去連。");
+        TW.put("在屏幕顶部常驻一颗悬浮胶囊，随时点开看信息", "在螢幕頂部常駐一顆懸浮膠囊，隨時點開看資訊");
+        TW.put("按住色块上下滑：音量块调音量，亮度块调亮度", "按住色塊上下滑：音量塊調音量，亮度塊調亮度");
+        TW.put("还没有已配对的设备，进系统蓝牙页搜索并配对。", "還沒有已配對的裝置，進系統藍芽頁搜尋並配對。");
+        TW.put("这个系统不支持直接连，已打开 WiFi 设置", "這個系統不支援直接連，已開啟 WiFi 設定");
+        TW.put("系统没有把扫描结果交给这个应用（需要定位权限），", "系統沒有把掃描結果交給這個應用（需要定位許可權），");
+        TW.put("这个播放器没有向系统开放点赞接口，点了也没地方落", "這個播放器沒有向系統開放點贊介面，點了也沒地方落");
+        TW.put("这个播放器没有把歌词交给系统，所以这里显示不了歌词", "這個播放器沒有把歌詞交給系統，所以這裡顯示不了歌詞");
+        TW.put("把最新一条通知顶上来，可打开或清掉（需要通知使用权）", "把最新一條通知頂上來，可開啟或清掉（需要通知使用權）");
+        TW.put("这个开关系统不开放给第三方，已经打开对应的系统开关页", "這個開關係統不開放給第三方，已經開啟對應的系統開關頁");
+        TW.put("点某一行就能去申请；缺哪个就只用不了对应的那一条活动。", "點某一行就能去申請；缺哪個就只用不了對應的那一條活動。");
+        TW.put("要有「接听/挂断电话」权限才能真的挂断，去设置里给一下", "要有「接聽/結束通話電話」許可權才能真的結束通話，去設定裡給一下");
+        TW.put("来消息时先由灵动岛接住，系统通知栏那条撤掉；撤不掉就放行", "來訊息時先由靈動島接住，系統通知欄那條撤掉；撤不掉就放行");
+        TW.put("点一下这一段试试：会按你选的尺寸、圆角与颜色长开／收回。", "點一下這一段試試：會按你選的尺寸、圓角與顏色長開／收回。");
+        TW.put("自定义主色 / 渐变第二色（#RRGGBB，留空用预设）", "自定義主色 / 漸變第二色（#RRGGBB，留空用預設）");
+        TW.put("往下挪一点就能躲开刘海、挖孔与状态栏图标。拖动后立刻生效。", "往下挪一點就能躲開劉海、挖孔與狀態列圖示。拖動後立刻生效。");
+        TW.put("没给权限，WiFi 名字和蓝牙列表会读不到；可以去设置里再开", "沒給許可權，WiFi 名字和藍芽列表會讀不到；可以去設定裡再開");
+        TW.put("只用来监听音量键，按一下时在屏幕上显示音量条；不读取屏幕内容。", "只用來監聽音量鍵，按一下時在螢幕上顯示音量條；不讀取螢幕內容。");
+        TW.put("别的应用要用任务页时，会先弹授权页；这里能看到谁被授权，也能撤销。", "別的應用要用任務頁時，會先彈授權頁；這裡能看到誰被授權，也能撤銷。");
+        TW.put("按音量键时在屏幕侧边显示一条临时音量条。只监听音量键，不读取任何界面内容。", "按音量鍵時在螢幕側邊顯示一條臨時音量條。只監聽音量鍵，不讀取任何介面內容。");
+        TW.put("\n\n允许后会发一个只属于它的令牌，它只能更新自己的页面，不能改岛的其他设置。", "\n\n允許後會發一個只屬於它的令牌，它只能更新自己的頁面，不能改島的其他設定。");
+        TW.put("还没有「显示在其他应用上层」权限，灵动岛显示不出来。请到系统设置里给「灵动岛」打开这个开关。", "還沒有「顯示在其他應用上層」許可權，靈動島顯示不出來。請到系統設定裡給「靈動島」開啟這個開關。");
+        TW.put("日常日志对这个软件基本用不上，入口已经去掉。下面这个按钮会删掉残留的日志文件，并把日志目录一起清掉。", "日常日誌對這個軟體基本用不上，入口已經去掉。下面這個按鈕會刪掉殘留的日誌檔案，並把日誌目錄一起清掉。");
+        TW.put("没有新内容时，岛会先收成一颗小球，再向上滑出屏幕；来新消息会从上方滑下来并放大到内容大小。设为 0 表示不自动收起。", "沒有新內容時，島會先收成一顆小球，再向上滑出螢幕；來新訊息會從上方滑下來並放大到內容大小。設為 0 表示不自動收起。");
+        TW.put("灵动岛的设置、颜色与开关都只存在本插件里，与主软件互不相通。关闭总开关后悬浮胶囊会立即消失，重新打开即恢复原来的位置与尺寸。", "靈動島的設定、顏色與開關都只存在本外掛裡，與主軟體互不相通。關閉總開關後懸浮膠囊會立即消失，重新開啟即恢復原來的位置與尺寸。");
+    }
+
+    private Tr() {}
+
+    private static void sortKeys(List<String> out, Map<String, String> map) {
+        for (String k : map.keySet()) if (k != null && k.length() > 1) out.add(k);
+        Collections.sort(out, new Comparator<String>() {
+            @Override public int compare(String a, String b) { return b.length() - a.length(); }
+        });
+    }
+
+    private static boolean hasHan(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c >= 0x4E00 && c <= 0x9FFF) return true;
+        }
+        return false;
+    }
+
+    public static CharSequence t(Context c, CharSequence text) {
+        if (text == null) return null;
+        String s = text.toString();
+        int lang = LocaleHelper.langIndex(c);
+        if (lang == 0 || s.length() == 0 || !hasHan(s)) return text;
+        String key = (lang == 1 ? "t" : "e") + s;
+        String hit = CACHE.get(key);
+        if (hit != null) return hit;
+        if (CACHE.size() > 1200) CACHE.clear();
+        String out = lang == 1 ? tw(s) : en(s);
+        CACHE.put(key, out);
+        return out;
+    }
+
+    public static String s(Context c, String text) {
+        if (text == null) return null;
+        return t(c, text).toString();
+    }
+
+    public static Toast toast(Context c, CharSequence text, int duration) {
+        return Toast.makeText(c, t(c, text), duration);
+    }
+
+    public static Toast toast(Context c, int resId, int duration) {
+        return Toast.makeText(c, t(c, c.getString(resId)), duration);
+    }
+
+    private static String en(String s) {
+        String v = EN.get(s);
+        if (v != null) return v;
+        s = patterns(s);
+        return subst(s, EN, EN_KEYS, null);
+    }
+
+    private static String tw(String s) {
+        String v = TW.get(s);
+        if (v != null) return v;
+        return subst(s, TW, TW_KEYS, TW_CHAR);
+    }
+
+    /** 常见“数字 + 量词”状态句，词典碎片拼出来容易别扭，先整体处理。 */
+    private static String patterns(String s) {
+        s = s.replaceAll("已选\\s*(\\d+)\\s*项", "Selected $1 items");
+        s = s.replaceAll("共\\s*(\\d+)\\s*项", "$1 items");
+        s = s.replaceAll("找到\\s*(\\d+)\\s*个", "$1 found");
+        s = s.replaceAll("已选\\s*(\\d+)\\s*个", "Selected $1");
+        s = s.replaceAll("第\\s*(\\d+)\\s*项", "Item $1");
+        s = s.replaceAll("(\\d+)\\s*个文件", "$1 files");
+        s = s.replaceAll("(\\d+)\\s*条", "$1 items");
+        s = s.replaceAll("(\\d+)\\s*项", "$1 items");
+        s = s.replaceAll("(\\d+)\\s*秒", "$1 sec");
+        s = s.replaceAll("(\\d+)\\s*分钟", "$1 min");
+        s = s.replaceAll("(\\d+)\\s*小时", "$1 h");
+        return s;
+    }
+
+    private static String subst(String s, Map<String, String> map, List<String> keys,
+                                Map<Character, Character> chars) {
+        StringBuilder out = new StringBuilder(s.length() + 8);
+        int i = 0;
+        while (i < s.length()) {
+            String hit = null;
+            for (int j = 0; j < keys.size(); j++) {
+                String k = keys.get(j);
+                if (k.length() <= s.length() - i && s.startsWith(k, i)) { hit = k; break; }
+            }
+            if (hit != null) {
+                out.append(map.get(hit));
+                i += hit.length();
+            } else {
+                char c = s.charAt(i);
+                Character tc = chars == null ? null : chars.get(c);
+                out.append(tc == null ? c : tc.charValue());
+                i++;
+            }
+        }
+        return out.toString();
+    }
+}

@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.clearblue.adskip'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.clearblue.adskip"
+        minSdk 24
+        targetSdk 34
+        versionCode 17
+        versionName "1.5.0015"
+    }
+    signingConfigs {
+        release {
+            storeFile file("../keystore/adskip-release.jks")
+            storePassword "adskip2026"
+            keyAlias "adskip"
+            keyPassword "adskip2026"
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    packaging { resources { excludes += ['META-INF/*.kotlin_module'] } }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'dev.rikka.shizuku:aidl:13.1.5'
+}

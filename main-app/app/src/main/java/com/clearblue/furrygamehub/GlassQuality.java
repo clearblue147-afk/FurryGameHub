@@ -1,0 +1,70 @@
+package com.clearblue.furrygamehub;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/** 液态玻璃画质档位：流畅 / 标准 / 极致 / 实验级。只影响玻璃材质，不改薄荷。 */
+final class GlassQuality {
+    static final int SMOOTH = 0;
+    static final int STANDARD = 1;
+    static final int ULTRA = 2;
+    /** 第四档：实验级，给愿意用性能换更强折射的机器。 */
+    static final int EXPERIMENTAL = 3;
+    private static final String PREF = "glass_quality";
+
+    private GlassQuality() {}
+
+    static int get(Context c) {
+        int def = STANDARD;
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager)
+                    c.getSystemService(Context.ACTIVITY_SERVICE);
+            if (am != null && am.isLowRamDevice()) def = SMOOTH;
+        } catch (Throwable ignored) {
+        }
+        int v = c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE).getInt(PREF, def);
+        return Math.max(SMOOTH, Math.min(EXPERIMENTAL, v));
+    }
+
+    static void set(Context c, int v) {
+        SharedPreferences.Editor e = c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE).edit();
+        e.putInt(PREF, Math.max(SMOOTH, Math.min(EXPERIMENTAL, v))).apply();
+    }
+
+    static String label(Context c) {
+        int lang = LocaleHelper.langIndex(c);
+        int v = get(c);
+        if (lang == 2) return v == SMOOTH ? "Smooth" : v == ULTRA ? "Ultra" : v == EXPERIMENTAL ? "Experimental" : "Standard";
+        if (lang == 1) return v == SMOOTH ? "流暢" : v == ULTRA ? "極致" : v == EXPERIMENTAL ? "實驗級" : "標準";
+        return v == SMOOTH ? "流畅" : v == ULTRA ? "极致" : v == EXPERIMENTAL ? "实验级" : "标准";
+    }
+
+    static String[] labels(Context c) {
+        int lang = LocaleHelper.langIndex(c);
+        if (lang == 2) return new String[]{"Smooth", "Standard", "Ultra", "Experimental"};
+        if (lang == 1) return new String[]{"流暢", "標準", "極致", "實驗級"};
+        return new String[]{"流畅", "标准", "极致", "实验级"};
+    }
+
+    static String[] details(Context c) {
+        int lang = LocaleHelper.langIndex(c);
+        if (lang == 2) return new String[]{
+                "Lower glass sampling cost; always real-time, for older phones.",
+                "Current balance of detail and smoothness.",
+                "Full-resolution glass sampling and stronger lens; best look, more GPU/CPU.",
+                "Experimental: every frame at full resolution with an extra-strong lens and live nav/page layers. Highest quality, highest battery and heat; use only on a fast phone."
+        };
+        if (lang == 1) return new String[]{
+                "降低玻璃取樣成本，仍保持即時渲染，適合舊機。",
+                "目前這版的細節與流暢度平衡。",
+                "全解析度玻璃取樣、更強透鏡，視覺最好但更吃效能。",
+                "實驗級：每幀全解析度、再加強透鏡與導航/頁面實時層；畫質最高，也最耗電發熱，只建議高性能機開啟。"
+        };
+        return new String[]{
+                "降低玻璃采样成本，仍保持实时渲染，适合旧机。",
+                "现在这版的细节与流畅度平衡。",
+                "全分辨率玻璃采样、更强透镜，视觉最好但更吃性能。",
+                "实验级：每帧全分辨率、再加强透镜与导航/页面实时层；画质最高，也最耗电发热，只建议高性能机开启。"
+        };
+    }
+}

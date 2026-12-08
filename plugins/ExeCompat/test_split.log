@@ -1,0 +1,51 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (8.4.2) was tested up to compileSdk = 34.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 36.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 36 is available.
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preArm64ReleaseBuild UP-TO-DATE
+> Task :app:javaPreCompileArm64Release UP-TO-DATE
+> Task :app:checkArm64ReleaseAarMetadata UP-TO-DATE
+> Task :app:generateArm64ReleaseResValues UP-TO-DATE
+> Task :app:mapArm64ReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateArm64ReleaseResources UP-TO-DATE
+> Task :app:mergeArm64ReleaseResources UP-TO-DATE
+> Task :app:createArm64ReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksArm64Release UP-TO-DATE
+> Task :app:processArm64ReleaseMainManifest UP-TO-DATE
+> Task :app:processArm64ReleaseManifest UP-TO-DATE
+> Task :app:processArm64ReleaseManifestForPackage UP-TO-DATE
+> Task :app:processArm64ReleaseResources UP-TO-DATE
+> Task :app:compileArm64ReleaseJavaWithJavac UP-TO-DATE
+> Task :app:bundleArm64ReleaseClassesToRuntimeJar
+> Task :app:bundleArm64ReleaseClassesToCompileJar
+> Task :app:preArm64ReleaseUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileArm64ReleaseUnitTest
+> Task :app:compileArm64ReleaseUnitTestJavaWithJavac
+> Task :app:processArm64ReleaseJavaRes NO-SOURCE
+> Task :app:processArm64ReleaseUnitTestJavaRes
+> Task :app:testArm64ReleaseUnitTest
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateArm64ReleaseLintReportModel
+> Task :app:generateArm64ReleaseUnitTestLintModel
+> Task :app:lintAnalyzeArm64Release
+> Task :app:lintAnalyzeArm64ReleaseUnitTest
+
+> Task :app:lintReportArm64Release
+Wrote HTML report to file:///home/user/Doubao/chats/38452604581173762/work/plugin/ExeCompat/app/build/reports/lint-results-arm64Release.html
+
+> Task :app:lintArm64Release
+
+BUILD SUCCESSFUL in 2m 16s
+26 actionable tasks: 12 executed, 14 up-to-date

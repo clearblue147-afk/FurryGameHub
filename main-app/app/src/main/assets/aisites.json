@@ -1,0 +1,692 @@
+[
+ {
+  "name": "ChatGPT（OpenAI）",
+  "fields": {
+   "官网": "https://openai.com",
+   "网页在线聊": "https://chatgpt.com",
+   "官方下载页": "https://openai.com/chatgpt/download/"
+  },
+  "raw": [
+   "ChatGPT（OpenAI）",
+   "官网：https://openai.com",
+   "网页在线聊：https://chatgpt.com",
+   "官方下载页：https://openai.com/chatgpt/download/"
+  ],
+  "icon": "01_ChatGPT",
+  "iconRes": "ic_ai_chatgpt",
+  "avatarRes": "av_01_gpt",
+  "desc": "OpenAI 的对话式 AI 助手，支持网页端与官方客户端",
+  "desc_en": "OpenAI Dialogue AI Assistant to support web-based and official clients End",
+  "desc_tw": "OpenAI 的對話式 AI 助手，支援網頁端與官方客戶端"
+ },
+ {
+  "name": "Claude（Anthropic）",
+  "fields": {
+   "官网": "https://www.anthropic.com",
+   "网页在线聊": "https://claude.ai",
+   "官方下载页": "https://claude.ai/download"
+  },
+  "raw": [
+   "Claude（Anthropic）",
+   "官网：https://www.anthropic.com",
+   "网页在线聊：https://claude.ai",
+   "官方下载页：https://claude.ai/download"
+  ],
+  "icon": "02_Claude",
+  "iconRes": "ic_ai_claude",
+  "avatarRes": "av_02_claude",
+  "desc": "Anthropic 的对话助手，长文本理解与写作见长",
+  "desc_en": "Anthropic Dialogue Assistant, long text understanding and long writing",
+  "desc_tw": "Anthropic 的對話助手，長文字理解與寫作見長"
+ },
+ {
+  "name": "Gemini（Google）",
+  "fields": {
+   "官网": "https://gemini.google.com",
+   "网页在线聊": "https://gemini.google.com",
+   "官方下载页": "https://gemini.google.com/app（移动端在Google Play / App Store搜索Gemini）"
+  },
+  "raw": [
+   "Gemini（Google）",
+   "官网：https://gemini.google.com",
+   "网页在线聊：https://gemini.google.com",
+   "官方下载页：https://gemini.google.com/app（移动端在Google Play / App Store搜索Gemini）"
+  ],
+  "icon": "03_Gemini",
+  "iconRes": "ic_ai_gemini",
+  "avatarRes": "av_04_gemini",
+  "desc": "谷歌的多模态 AI 助手，网页与移动端均可使用",
+  "desc_en": "Google multi-modular AI assistant, both web page and mobile",
+  "desc_tw": "谷歌的多模態 AI 助手，網頁與移動端均可使用"
+ },
+ {
+  "name": "Mistral AI",
+  "fields": {
+   "官网": "https://mistral.ai",
+   "网页在线聊": "https://chat.mistral.ai",
+   "官方下载页": "无独立客户端下载",
+   "模型权重HuggingFace": "https://huggingface.co/mistralai"
+  },
+  "raw": [
+   "Mistral AI",
+   "官网：https://mistral.ai",
+   "网页在线聊：https://chat.mistral.ai",
+   "官方下载页：无独立客户端下载",
+   "模型权重HuggingFace：https://huggingface.co/mistralai"
+  ],
+  "icon": "04_Mistral",
+  "iconRes": "ic_ai_mistral",
+  "avatarRes": "av_05_mistral",
+  "desc": "法国 Mistral AI 的对话入口，同时开放模型权重",
+  "desc_en": "Dialogue portal for the French Mistral AI with open model weights",
+  "desc_tw": "法國 Mistral AI 的對話入口，同時開放模型權重"
+ },
+ {
+  "name": "Meta Llama（Meta）",
+  "fields": {
+   "官网": "https://ai.meta.com",
+   "网页在线聊": "https://www.llama.com/playground",
+   "官方下载页": "https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+  },
+  "raw": [
+   "Meta Llama（Meta）",
+   "官网：https://ai.meta.com",
+   "网页在线聊：https://www.llama.com/playground",
+   "官方下载页：https://ai.meta.com/resources/models-and-libraries/llama-downloads/"
+  ],
+  "icon": "05_Llama",
+  "iconRes": "ic_ai_llama",
+  "avatarRes": "av_08_llama",
+  "desc": "Meta 的开源大模型系列，提供在线体验与权重下载",
+  "desc_en": "Meta 's Open Source Large Model Series, providing online experience and weight Load",
+  "desc_tw": "Meta 的開源大模型系列，提供線上體驗與權重下載"
+ },
+ {
+  "name": "Perplexity",
+  "fields": {
+   "官网": "https://www.perplexity.ai",
+   "网页在线聊": "https://www.perplexity.ai",
+   "官方下载页": "https://www.perplexity.ai/download"
+  },
+  "raw": [
+   "Perplexity",
+   "官网：https://www.perplexity.ai",
+   "网页在线聊：https://www.perplexity.ai",
+   "官方下载页：https://www.perplexity.ai/download"
+  ],
+  "icon": "06_Perplexity",
+  "iconRes": "ic_ai_perplexity",
+  "avatarRes": null,
+  "desc": "以联网检索为核心的问答搜索工具，附官方客户端",
+  "desc_en": "A question and answer search tool with a web-based search at its core, with an official client",
+  "desc_tw": "以聯網檢索為核心的問答搜尋工具，附官方客戶端"
+ },
+ {
+  "name": "DeepSeek（深度求索）",
+  "fields": {
+   "官网": "https://www.deepseek.com",
+   "网页在线聊": "https://chat.deepseek.com",
+   "官方下载页": "https://www.deepseek.com/download"
+  },
+  "raw": [
+   "DeepSeek（深度求索）",
+   "官网：https://www.deepseek.com",
+   "网页在线聊：https://chat.deepseek.com",
+   "官方下载页：https://www.deepseek.com/download"
+  ],
+  "icon": "07_DeepSeek",
+  "iconRes": "ic_ai_deepseek",
+  "avatarRes": "av_03_deepseek",
+  "desc": "深度求索的对话与推理模型，含网页与下载入口",
+  "desc_en": "Dialogue and reasoning models for in-depth inquiries, including web pages and download portals",
+  "desc_tw": "深度求索的對話與推理模型，含網頁與下載入口"
+ },
+ {
+  "name": "Sakana Chat（Sakana AI 日本）",
+  "fields": {
+   "官网": "https://sakana.ai",
+   "网页在线聊": "https://chat.sakana.ai",
+   "官方下载页": "无独立客户端",
+   "开源模型权重 HuggingFace": "https://huggingface.co/sakana-ai"
+  },
+  "raw": [
+   "Sakana Chat（Sakana AI 日本）",
+   "官网：https://sakana.ai",
+   "网页在线聊：https://chat.sakana.ai",
+   "官方下载页：无独立客户端",
+   "开源模型权重 HuggingFace：https://huggingface.co/sakana-ai"
+  ],
+  "icon": "17_Sakana",
+  "iconRes": "ic_ai_sakana",
+  "avatarRes": null,
+  "desc": "日本 Sakana AI 的对话入口，并开源模型权重",
+  "desc_en": "Japan Sakana AI dialogue portal with open source model weights",
+  "desc_tw": "日本 Sakana AI 的對話入口，並開源模型權重"
+ },
+ {
+  "name": "Ensu（Ente本地离线AI）",
+  "fields": {
+   "官网": "https://ente.com/ensu",
+   "网页在线聊": "https://ensu.ente.com",
+   "官方下载页": "https://ente.com/ensu（Windows/Mac/Linux/安卓/iOS安装包）"
+  },
+  "raw": [
+   "Ensu（Ente本地离线AI）",
+   "官网：https://ente.com/ensu",
+   "网页在线聊：https://ensu.ente.com",
+   "官方下载页：https://ente.com/ensu（Windows/Mac/Linux/安卓/iOS安装包）"
+  ],
+  "icon": "18_Ente",
+  "iconRes": "ic_ai_ente",
+  "avatarRes": null,
+  "desc": "本地离线运行的 AI 客户端，覆盖桌面与移动端",
+  "desc_en": "Local offline AI client to overwrite desktop and move",
+  "desc_tw": "本地離線執行的 AI 客戶端，覆蓋桌面與移動端"
+ },
+ {
+  "name": "Jan（本地离线开源AI客户端）",
+  "fields": {
+   "官网": "https://jan.ai",
+   "网页在线聊": "无独立网页对话端",
+   "官方下载页": "https://jan.ai/download"
+  },
+  "raw": [
+   "Jan（本地离线开源AI客户端）",
+   "官网：https://jan.ai",
+   "网页在线聊：无独立网页对话端",
+   "官方下载页：https://jan.ai/download"
+  ],
+  "icon": "19_Jan",
+  "iconRes": "ic_ai_jan",
+  "avatarRes": null,
+  "desc": "开源本地 AI 客户端，可在本机运行模型",
+  "desc_en": "Open Source Local AI Client, run model on this machine",
+  "desc_tw": "開源本地 AI 客戶端，可在本機執行模型"
+ },
+ {
+  "name": "Ollama（本地模型运行工具）",
+  "fields": {
+   "官网": "https://ollama.com",
+   "网页在线聊": "无内置网页聊天（需搭配OpenWebUI）",
+   "官方下载页": "https://ollama.com/download",
+   "模型权重": "https://huggingface.co"
+  },
+  "raw": [
+   "Ollama（本地模型运行工具）",
+   "官网：https://ollama.com",
+   "网页在线聊：无内置网页聊天（需搭配OpenWebUI）",
+   "官方下载页：https://ollama.com/download",
+   "模型权重：https://huggingface.co"
+  ],
+  "icon": "20_Ollama",
+  "iconRes": "ic_ai_ollama",
+  "avatarRes": null,
+  "desc": "在本机运行开源模型的工具，常搭配可视化前端使用",
+  "desc_en": "Tools to run open source models on this machine, often with visual frontend",
+  "desc_tw": "在本機執行開源模型的工具，常搭配視覺化前端使用"
+ },
+ {
+  "name": "TeenyTiny AI（复古微型模型）",
+  "fields": {
+   "官网": "https://teenytiny.ai",
+   "网页在线聊": "https://teenytiny.ai",
+   "官方下载页": "无客户端，API在线调用"
+  },
+  "raw": [
+   "TeenyTiny AI（复古微型模型）",
+   "官网：https://teenytiny.ai",
+   "网页在线聊：https://teenytiny.ai",
+   "官方下载页：无客户端，API在线调用"
+  ],
+  "icon": null,
+  "iconRes": null,
+  "avatarRes": null,
+  "desc": "轻量复古风格的微型模型在线体验",
+  "desc_en": "Online experience with light retrograde micromodels",
+  "desc_tw": "輕量復古風格的微型模型線上體驗"
+ },
+ {
+  "name": "Open WebUI（自托管AI聊天前端）",
+  "fields": {
+   "官网": "https://openwebui.com",
+   "网页在线聊": "本地部署后网页访问",
+   "官方下载页": "https://github.com/open-webui/open-webui（Docker/安装包）"
+  },
+  "raw": [
+   "Open WebUI（自托管AI聊天前端）",
+   "官网：https://openwebui.com",
+   "网页在线聊：本地部署后网页访问",
+   "官方下载页：https://github.com/open-webui/open-webui（Docker/安装包）"
+  ],
+  "icon": "22_OpenWebUI",
+  "iconRes": "ic_ai_openwebui",
+  "avatarRes": null,
+  "desc": "自托管聊天前端，可接入本地或远端模型",
+  "desc_en": "Host chat frontend with access to local or remote models",
+  "desc_tw": "自託管聊天前端，可接入本地或遠端模型"
+ },
+ {
+  "name": "LobeChat（LobeHub，开源多模型网页UI）",
+  "fields": {
+   "官网": "https://lobehub.com",
+   "网页在线聊": "https://chat.lobehub.com",
+   "官方下载页": "无客户端，网页使用，源码GitHub"
+  },
+  "raw": [
+   "LobeChat（LobeHub，开源多模型网页UI）",
+   "官网：https://lobehub.com",
+   "网页在线聊：https://chat.lobehub.com",
+   "官方下载页：无客户端，网页使用，源码GitHub"
+  ],
+  "icon": "23_LobeChat",
+  "iconRes": "ic_ai_lobechat",
+  "avatarRes": null,
+  "desc": "开源多模型聊天界面，网页即可使用",
+  "desc_en": "Open source multi-model chat interface available on the web page",
+  "desc_tw": "開源多模型聊天介面，網頁即可使用"
+ },
+ {
+  "name": "LibreChat",
+  "fields": {
+   "官网": "https://librechat.ai",
+   "网页在线聊": "本地部署网页端",
+   "官方下载页": "https://github.com/danny-avila/LibreChat"
+  },
+  "raw": [
+   "LibreChat",
+   "官网：https://librechat.ai",
+   "网页在线聊：本地部署网页端",
+   "官方下载页：https://github.com/danny-avila/LibreChat"
+  ],
+  "icon": "24_LibreChat",
+  "iconRes": "ic_ai_librechat",
+  "avatarRes": null,
+  "desc": "开源聊天前端，可自行部署并接入多种模型",
+  "desc_en": "Open-source chat frontend with self-deployment and access to multiple models",
+  "desc_tw": "開源聊天前端，可自行部署並接入多種模型"
+ },
+ {
+  "name": "AnythingLLM（文档RAG本地AI）",
+  "fields": {
+   "官网": "https://anythingllm.com",
+   "网页在线聊": "部署后本地网页",
+   "官方下载页": "https://anythingllm.com/download"
+  },
+  "raw": [
+   "AnythingLLM（文档RAG本地AI）",
+   "官网：https://anythingllm.com",
+   "网页在线聊：部署后本地网页",
+   "官方下载页：https://anythingllm.com/download"
+  ],
+  "icon": "25_AnythingLLM",
+  "iconRes": "ic_ai_anythingllm",
+  "avatarRes": null,
+  "desc": "面向文档问答的本地 AI 工具，支持知识库",
+  "desc_en": "Local AI tool for document questions and answers to support knowledge Library",
+  "desc_tw": "面向文件問答的本地 AI 工具，支援知識庫"
+ },
+ {
+  "name": "Locally AI（手机端本地LLM）",
+  "fields": {
+   "官网": "https://locallyai.app",
+   "网页在线聊": "无网页端",
+   "官方下载页": "https://locallyai.app（iOS）"
+  },
+  "raw": [
+   "Locally AI（手机端本地LLM）",
+   "官网：https://locallyai.app",
+   "网页在线聊：无网页端",
+   "官方下载页：https://locallyai.app（iOS）"
+  ],
+  "icon": "26_LocallyAI",
+  "iconRes": "ic_ai_locallyai",
+  "avatarRes": null,
+  "desc": "手机端本地运行大模型的客户端",
+  "desc_en": "Client for mobile phone end local running large models",
+  "desc_tw": "手機端本地執行大模型的客戶端"
+ },
+ {
+  "name": "Kimi（月之暗面）",
+  "fields": {
+   "官网": "https://kimi.moonshot.cn",
+   "网页在线聊": "https://kimi.moonshot.cn",
+   "官方下载页": "https://kimi.moonshot.cn/download"
+  },
+  "raw": [
+   "Kimi（月之暗面）",
+   "官网：https://kimi.moonshot.cn",
+   "网页在线聊：https://kimi.moonshot.cn",
+   "官方下载页：https://kimi.moonshot.cn/download"
+  ],
+  "icon": "08_Kimi",
+  "iconRes": "ic_ai_kimi",
+  "avatarRes": "av_11_kimi",
+  "desc": "月之暗面的长文本对话助手",
+  "desc_en": "Long Text Dialogue Assistant on the Dark Side of the Moon",
+  "desc_tw": "月之暗面的長文字對話助手"
+ },
+ {
+  "name": "通义千问（阿里）",
+  "fields": {
+   "官网": "https://tongyi.aliyun.com",
+   "网页在线聊": "https://tongyi.aliyun.com/qianwen",
+   "官方下载页": "https://tongyi.aliyun.com/download"
+  },
+  "raw": [
+   "通义千问（阿里）",
+   "官网：https://tongyi.aliyun.com",
+   "网页在线聊：https://tongyi.aliyun.com/qianwen",
+   "官方下载页：https://tongyi.aliyun.com/download"
+  ],
+  "icon": "09_Tongyi",
+  "iconRes": "ic_ai_tongyi",
+  "avatarRes": "av_06",
+  "desc": "阿里的对话与多模态模型，含网页与客户端",
+  "desc_en": "Ali ' s dialogue and multi-modular model, including web pages and client",
+  "desc_tw": "阿里的對話與多模態模型，含網頁與客戶端"
+ },
+ {
+  "name": "文心一言（百度）",
+  "fields": {
+   "官网": "https://yiyan.baidu.com",
+   "网页在线聊": "https://yiyan.baidu.com",
+   "官方下载页": "https://yiyan.baidu.com/download"
+  },
+  "raw": [
+   "文心一言（百度）",
+   "官网：https://yiyan.baidu.com",
+   "网页在线聊：https://yiyan.baidu.com",
+   "官方下载页：https://yiyan.baidu.com/download"
+  ],
+  "icon": "10_Wenxin",
+  "iconRes": "ic_ai_wenxin",
+  "avatarRes": null,
+  "desc": "百度的对话助手，支持网页与移动端",
+  "desc_en": "100-degree dialogue assistant, support web pages and mobile",
+  "desc_tw": "百度的對話助手，支援網頁與移動端"
+ },
+ {
+  "name": "智谱清言（智谱AI）",
+  "fields": {
+   "官网": "https://www.bigmodel.cn",
+   "网页在线聊": "https://chatglm.cn",
+   "官方下载页": "https://chatglm.cn/download"
+  },
+  "raw": [
+   "智谱清言（智谱AI）",
+   "官网：https://www.bigmodel.cn",
+   "网页在线聊：https://chatglm.cn",
+   "官方下载页：https://chatglm.cn/download"
+  ],
+  "icon": "11_Zhipu",
+  "iconRes": "ic_ai_zhipu",
+  "avatarRes": "av_10_glm",
+  "desc": "智谱 AI 的对话助手（GLM 系列）",
+  "desc_en": "Dialogue assistant (GLM series)",
+  "desc_tw": "智譜 AI 的對話助手（GLM 系列）"
+ },
+ {
+  "name": "讯飞星火（科大讯飞）",
+  "fields": {
+   "官网": "https://www.xfyun.cn",
+   "网页在线聊": "https://xinghuo.xfyun.cn",
+   "官方下载页": "https://www.xfyun.cn/sdk/download"
+  },
+  "raw": [
+   "讯飞星火（科大讯飞）",
+   "官网：https://www.xfyun.cn",
+   "网页在线聊：https://xinghuo.xfyun.cn",
+   "官方下载页：https://www.xfyun.cn/sdk/download"
+  ],
+  "icon": "12_Xunfei",
+  "iconRes": "ic_ai_xunfei",
+  "avatarRes": null,
+  "desc": "科大讯飞的对话助手，覆盖网页与客户端",
+  "desc_en": "Dialogue assistant for CID flying, covering web pages and clients",
+  "desc_tw": "科大訊飛的對話助手，覆蓋網頁與客戶端"
+ },
+ {
+  "name": "混元助手（腾讯）",
+  "fields": {
+   "官网": "https://hunyuan.tencent.com",
+   "网页在线聊": "https://hunyuan.tencent.com",
+   "官方下载页": "应用商店搜索“混元助手”，网页端无独立下载页面"
+  },
+  "raw": [
+   "混元助手（腾讯）",
+   "官网：https://hunyuan.tencent.com",
+   "网页在线聊：https://hunyuan.tencent.com",
+   "官方下载页：应用商店搜索“混元助手”，网页端无独立下载页面"
+  ],
+  "icon": "13_Hunyuan",
+  "iconRes": "ic_ai_hunyuan",
+  "avatarRes": "av_09",
+  "desc": "腾讯的对话助手，含网页与移动端入口",
+  "desc_en": "Interlocution assistant, including web pages and mobile entrances",
+  "desc_tw": "騰訊的對話助手，含網頁與移動端入口"
+ },
+ {
+  "name": "百川大模型（百川智能）",
+  "fields": {
+   "官网": "https://www.baichuan-ai.com",
+   "网页在线聊": "https://chat.baichuan-ai.com",
+   "官方下载页": "无独立客户端",
+   "开源权重HuggingFace": "https://huggingface.co/baichuan-inc"
+  },
+  "raw": [
+   "百川大模型（百川智能）",
+   "官网：https://www.baichuan-ai.com",
+   "网页在线聊：https://chat.baichuan-ai.com",
+   "官方下载页：无独立客户端",
+   "开源权重HuggingFace：https://huggingface.co/baichuan-inc"
+  ],
+  "icon": "14_Baichuan",
+  "iconRes": "ic_ai_baichuan",
+  "avatarRes": null,
+  "desc": "百川智能的对话与开放平台入口",
+  "desc_en": "Weikawa Smart Dialogue and Open Platform portal",
+  "desc_tw": "百川智慧的對話與開放平臺入口"
+ },
+ {
+  "name": "豆包（字节跳动）",
+  "fields": {
+   "官网": "https://www.doubao.com",
+   "网页在线聊": "https://www.doubao.com/chat",
+   "官方下载页": "https://www.doubao.com/download"
+  },
+  "raw": [
+   "豆包（字节跳动）",
+   "官网：https://www.doubao.com",
+   "网页在线聊：https://www.doubao.com/chat",
+   "官方下载页：https://www.doubao.com/download"
+  ],
+  "icon": "15_Doubao",
+  "iconRes": "ic_ai_doubao",
+  "avatarRes": "av_07_seed",
+  "desc": "字节跳动的对话助手，网页与 App 均可使用",
+  "desc_en": "Byte beat dialogue assistant, web page and App",
+  "desc_tw": "位元組跳動的對話助手，網頁與 App 均可使用"
+ },
+ {
+  "name": "零一万物（Yi大模型）",
+  "fields": {
+   "官网": "https://www.lingyiwanwu.com",
+   "网页在线聊": "https://chat.lingyiwanwu.com",
+   "官方下载页": "无独立客户端",
+   "开源权重HuggingFace": "https://huggingface.co/01-ai"
+  },
+  "raw": [
+   "零一万物（Yi大模型）",
+   "官网：https://www.lingyiwanwu.com",
+   "网页在线聊：https://chat.lingyiwanwu.com",
+   "官方下载页：无独立客户端",
+   "开源权重HuggingFace：https://huggingface.co/01-ai"
+  ],
+  "icon": "16_Lingyi",
+  "iconRes": "ic_ai_lingyi",
+  "avatarRes": null,
+  "desc": "零一万物的对话助手与模型入口",
+  "desc_en": "A dialogue assistant and model portal.",
+  "desc_tw": "零一萬物的對話助手與模型入口"
+ },
+ {
+  "name": "海螺AI（MiniMax）",
+  "fields": {
+   "官网": "https://www.minimaxi.com",
+   "网页在线聊": "https://hailuoai.com",
+   "官方下载页": "网页端为主，移动端应用商店搜索海螺AI"
+  },
+  "raw": [
+   "海螺AI（MiniMax）",
+   "官网：https://www.minimaxi.com",
+   "网页在线聊：https://hailuoai.com",
+   "官方下载页：网页端为主，移动端应用商店搜索海螺AI"
+  ],
+  "icon": "27_Hailuo",
+  "iconRes": "ic_ai_hailuo",
+  "avatarRes": "av_13_minimax",
+  "desc": "MiniMax 的对话与创作助手",
+  "desc_en": "Mini Max Dialogue and Creative Assistant",
+  "desc_tw": "MiniMax 的對話與創作助手"
+ },
+ {
+  "name": "秘塔搜索（Metaso）",
+  "fields": {
+   "官网": "https://metaso.cn",
+   "网页在线聊": "https://metaso.cn",
+   "官方下载页": "无独立客户端，网页使用"
+  },
+  "raw": [
+   "秘塔搜索（Metaso）",
+   "官网：https://metaso.cn",
+   "网页在线聊：https://metaso.cn",
+   "官方下载页：无独立客户端，网页使用"
+  ],
+  "icon": "28_Metaso",
+  "iconRes": "ic_ai_metaso",
+  "avatarRes": null,
+  "desc": "面向中文的 AI 搜索与问答工具",
+  "desc_en": "AI search and question tool for Chinese",
+  "desc_tw": "面向中文的 AI 搜尋與問答工具"
+ },
+ {
+  "name": "360智脑",
+  "fields": {
+   "官网": "https://ai.360.cn",
+   "网页在线聊": "https://chat.360.com/chat",
+   "官方下载页": "网页端为主，移动端应用商店搜索360智脑"
+  },
+  "raw": [
+   "360智脑",
+   "官网：https://ai.360.cn",
+   "网页在线聊：https://chat.360.com/chat",
+   "官方下载页：网页端为主，移动端应用商店搜索360智脑"
+  ],
+  "icon": "29_360Zhineng",
+  "iconRes": "ic_ai_360zhineng",
+  "avatarRes": null,
+  "desc": "360 的对话助手，网页端可直接使用",
+  "desc_en": "360 Dialogue Assistant, directly available on the web page",
+  "desc_tw": "360 的對話助手，網頁端可直接使用"
+ },
+ {
+  "name": "星河易创",
+  "fields": {
+   "官网": "https://ai.easyaigx.com",
+   "网页在线聊": "https://ai.easyaigx.com",
+   "官方下载页": "网页一站式平台，无独立客户端"
+  },
+  "raw": [
+   "星河易创",
+   "官网：https://ai.easyaigx.com",
+   "网页在线聊：https://ai.easyaigx.com",
+   "官方下载页：网页一站式平台，无独立客户端"
+  ],
+  "icon": null,
+  "iconRes": null,
+  "avatarRes": null,
+  "desc": "以官网为入口的 AI 服务，具体能力以官网介绍为准",
+  "desc_en": "AI service, accessible to the official network, according to the official network",
+  "desc_tw": "以官網為入口的 AI 服務，具體能力以官網介紹為準"
+ },
+ {
+  "name": "Cherry Studio（多模型桌面客户端）",
+  "fields": {
+   "官网": "https://cherrystudio.ai",
+   "网页在线聊": "无网页对话",
+   "官方下载页": "https://cherrystudio.ai/download"
+  },
+  "raw": [
+   "Cherry Studio（多模型桌面客户端）",
+   "官网：https://cherrystudio.ai",
+   "网页在线聊：无网页对话",
+   "官方下载页：https://cherrystudio.ai/download"
+  ],
+  "icon": "31_CherryStudio",
+  "iconRes": "ic_ai_cherrystudio",
+  "avatarRes": null,
+  "desc": "多模型桌面客户端，可管理多个模型与对话",
+  "desc_en": "Multi-model desktop client to manage multiple models and dialogues",
+  "desc_tw": "多模型桌面客戶端，可管理多個模型與對話"
+ },
+ {
+  "name": "Chatbox AI",
+  "fields": {
+   "官网": "https://chatboxai.app",
+   "网页在线聊": "https://web.chatboxai.app",
+   "官方下载页": "https://chatboxai.app/zh/download"
+  },
+  "raw": [
+   "Chatbox AI",
+   "官网：https://chatboxai.app",
+   "网页在线聊：https://web.chatboxai.app",
+   "官方下载页：https://chatboxai.app/zh/download"
+  ],
+  "icon": "32_Chatbox",
+  "iconRes": "ic_ai_chatbox",
+  "avatarRes": null,
+  "desc": "桌面与移动端的通用 AI 对话客户端",
+  "desc_en": "A common AI dialogue client for desktop and mobile",
+  "desc_tw": "桌面與移動端的通用 AI 對話客戶端"
+ },
+ {
+  "name": "问小白",
+  "fields": {
+   "官网": "https://www.wenxiaobai.com",
+   "网页在线聊": "https://www.wenxiaobai.com/chat/tourist",
+   "官方下载页": "网页端为主"
+  },
+  "raw": [
+   "问小白",
+   "官网：https://www.wenxiaobai.com",
+   "网页在线聊：https://www.wenxiaobai.com/chat/tourist",
+   "官方下载页：网页端为主"
+  ],
+  "icon": "33_Wenxiaobai",
+  "iconRes": "ic_ai_wenxiaobai",
+  "avatarRes": null,
+  "desc": "面向中文用户的问答助手",
+  "desc_en": "Questions and answers for Chinese users",
+  "desc_tw": "面向中文使用者的問答助手"
+ },
+ {
+  "name": "Talai",
+  "fields": {
+   "官网": "https://www.taalai.cn",
+   "网页在线聊": "https://www.taalai.cn",
+   "官方下载页": "https://www.taalai.cn（PC/移动端下载）"
+  },
+  "raw": [
+   "Talai",
+   "官网：https://www.taalai.cn",
+   "网页在线聊：https://www.taalai.cn",
+   "官方下载页：https://www.taalai.cn（PC/移动端下载）"
+  ],
+  "icon": "34_Talai",
+  "iconRes": "ic_ai_talai",
+  "avatarRes": null,
+  "desc": "轻量 AI 对话工具，网页端即可使用",
+  "desc_en": "A light AI dialogue tool, which can be used by the end of the web page",
+  "desc_tw": "輕量 AI 對話工具，網頁端即可使用"
+ }
+]

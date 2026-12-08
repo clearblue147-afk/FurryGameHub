@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">多窗工坊</string>
+    <string name="eyebrow">MINT WINDOW LAB · 18</string>
+    <string name="hero_title">多窗工坊</string>
+    <string name="hero_sub">把手机切成你自己的桌面。每一格，都是一个真正能点、能滑、能缩放的应用窗口。</string>
+    <string name="hero_tag">独立窗口 · 自由分屏 · 随手悬浮</string>
+
+    <string name="shizuku_title">Shizuku 桥接</string>
+    <string name="shizuku_on">已连接，可以铺开窗口</string>
+    <string name="shizuku_off">未连接。先启动 Shizuku 服务，再回来授权。</string>
+    <string name="shizuku_checking">正在检测…</string>
+    <string name="shizuku_btn">去授权</string>
+    <string name="shizuku_retry">重新检测</string>
+    <string name="shizuku_open">打开 Shizuku</string>
+    <string name="shizuku_help">只在按下“铺开”时执行 freeform 命令。不会开机自启，不建常驻服务，也不显示在最近任务里。</string>
+    <string name="shizuku_missing">未安装 Shizuku。它负责把窗口命令交给系统，不需要 Root。</string>
+
+    <string name="canvas_title">分屏画布</string>
+    <string name="canvas_hint">点格子换应用 · 长按格子清空</string>
+    <string name="canvas_empty">+ 选择应用</string>
+    <string name="canvas_cell">格</string>
+    <string name="rows_label">横线 · 行</string>
+    <string name="cols_label">竖线 · 列</string>
+    <string name="minus">−</string>
+    <string name="plus">+</string>
+    <string name="preset_left_right">左右</string>
+    <string name="preset_top_bottom">上下</string>
+    <string name="preset_three_col">三栏</string>
+    <string name="preset_four">四格</string>
+    <string name="preset_six">六格</string>
+    <string name="preset_nine">九格</string>
+    <string name="preset_custom">自定义</string>
+    <string name="layout_meta">%1$d 行 × %2$d 列 · %3$d 个窗口</string>
+    <string name="layout_narrow">每格约 %1$d dp，低于系统 220 dp 最小宽度。
+窗口会被撑开并叠压；建议减少列数或横屏。</string>
+    <string name="layout_ok">每格约 %1$d dp，处于系统可用的自由窗口范围。</string>
+
+    <string name="apps_title">窗口内容</string>
+    <string name="apps_sub">按格子顺序选择；还没选的格子会在铺开时跳过。</string>
+    <string name="apps_pick">选择窗口应用</string>
+    <string name="apps_search">搜索应用名称</string>
+    <string name="apps_count">共 %1$d 个可打开应用</string>
+    <string name="apps_none">没有匹配的应用</string>
+    <string name="apps_clear">清空这个格子</string>
+    <string name="apps_cancel">取消</string>
+    <string name="apps_system">系统应用</string>
+    <string name="apps_user">已安装应用</string>
+
+    <string name="start">铺开全部窗口</string>
+    <string name="starting">正在铺开 %1$d 个窗口…</string>
+    <string name="started">已铺开 %1$d 个窗口</string>
+    <string name="start_partial">已铺开 %1$d / %2$d 个窗口；其余被系统拒绝。</string>
+    <string name="start_none">先给至少一个格子选应用。</string>
+    <string name="start_no_shell">Shizuku 还没授权，无法执行窗口命令。</string>
+    <string name="start_busy">正在铺开，请稍候。</string>
+    <string name="running">当前布局：%1$d 个窗口</string>
+    <string name="close_all">关闭全部窗口</string>
+    <string name="closing">正在关闭窗口…</string>
+    <string name="closed">已关闭本次铺开的窗口</string>
+
+    <string name="float_title">拖一下就悬浮</string>
+    <string name="float_body">长按窗口顶部的系统标题栏，拖到别处会变成自由悬浮窗。每个窗口上方还有一颗薄荷移动点，右下角有缩放点；即使系统标题栏不可拖动，也能直接拖动或缩放，里面的内容仍然可以点击。</string>
+    <string name="perm_title">权限说明</string>
+    <string name="perm_body">只声明三项：读取已安装应用列表（选窗口内容）、Shizuku 授权（执行窗口命令）、悬浮窗（显示移动点和缩放点）。没有存储、定位、通讯录、相机、麦克风、通知或无障碍权限。</string>
+    <string name="foot">本插件不会在桌面出现图标，也不会常驻后台；入口只在主软件插件页。</string>
+
+    <string name="err_prefix">执行失败：</string>
+    <string name="cmd_empty">Shizuku 没有返回结果</string>
+    <string name="freeform_off">系统没有开启自由窗口支持；已尝试打开，请再按一次。</string>
+    <string name="task_not_found">应用已启动，但没有找到它的任务编号</string>
+    <string name="resize_failed">窗口已启动，但系统拒绝调整边界</string>
+    <string name="preset_twelve">3 × 4</string>
+    <string name="dock_hint">先点格子选应用，再铺开</string>
+    <string name="apps_loading">正在读取应用…</string>
+    <string name="restart_note">为保证每格边界准确，铺开时会重启所选应用；未保存的输入可能丢失。</string>
+    <string name="start_clamped">%1$d 个窗口被系统最小尺寸撑开，已自动挪回屏幕内；可能叠压，横屏或减少列数会更整齐。</string>
+    <string name="picker_cell">第 %1$d 格</string>
+    <string name="ratio_drag">拖动分割线</string>
+    <string name="ratio_done">完成调比例</string>
+    <string name="ratio_reset">均分</string>
+    <string name="ratio_col">竖 %1$s</string>
+    <string name="ratio_row">横 %1$s</string>
+    <string name="overlay_need">需要悬浮窗权限才能显示移动点和缩放点；正在打开系统设置。</string>
+    <string name="ratio_hint">打开后，拖动画布上的虚线分割线即可改变窗口比例。</string>
+</resources>

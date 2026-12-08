@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">视频音频提取器</string>
+    <string name="plugin_subtitle">视频音频提取器 · 附属插件</string>
+
+    <!-- 顶栏状态 -->
+    <string name="status_ready">就绪</string>
+    <string name="status_loaded">已载入</string>
+    <string name="status_decoding">解码中</string>
+    <string name="status_empty">未载入</string>
+
+    <!-- 标签 -->
+    <string name="tab_extract">音频提取</string>
+    <string name="tab_edit">多轨编辑</string>
+    <string name="tab_export">导出</string>
+
+    <!-- 源文件 / 提取 -->
+    <string name="section_source">源文件</string>
+    <string name="pick_file">选择音视频文件</string>
+    <string name="no_file">还没有选择文件</string>
+    <string name="cur_file">当前文件</string>
+    <string name="src_info">采样率 %1$d Hz · %2$s · 时长 %3$s</string>
+    <string name="ch_mono">单声道</string>
+    <string name="ch_stereo">立体声</string>
+    <string name="section_extract">提取</string>
+    <string name="extract_state">最近一次提取</string>
+    <string name="extract_none">还没有提取</string>
+    <string name="extract_state_value">已提取：%1$s（时长 %2$s）</string>
+    <string name="btn_extract">提取音频到工作区</string>
+    <string name="extract_hint">提取后会切到「多轨编辑」，可以直接在波形上做淡入淡出、静音、补全等处理，再在「导出」里写出文件。</string>
+
+    <!-- 波形与播放 -->
+    <string name="section_waveform">波形</string>
+    <string name="wave_empty">先在「音频提取」里选择文件</string>
+    <string name="wave_hint">灰＝原始、主色＝处理结果｜拖动波形拉出选区、点一下定位播放头｜「视角」条拖两端横向拉长、拖中间平移｜「进度」条可精确跳转，放大后能在同一小段反复细调。</string>
+    <string name="selection_label">选区</string>
+    <string name="selection_none">整段</string>
+    <string name="selection_range">%1$s – %2$s</string>
+
+    <!-- 工具面板 -->
+    <string name="section_tools">工具</string>
+    <string name="group_selection">选区操作</string>
+    <string name="group_auto_fill">缺损补全（自动）</string>
+    <string name="op_fade_in">淡入</string>
+    <string name="op_fade_out">淡出</string>
+    <string name="op_silence">静音</string>
+    <string name="op_fill">补全</string>
+    <string name="label_duration">时长</string>
+    <string name="label_gain">增益</string>
+    <string name="label_threshold">阈值</string>
+    <string name="label_min">最短</string>
+    <string name="unit_sec">秒</string>
+    <string name="btn_apply">应用</string>
+    <string name="btn_detect_fill">检测静音并补全</string>
+    <string name="btn_trim_edges">去掉首尾静音</string>
+    <string name="tools_hint">淡入 / 淡出 / 静音 / 补全都作用于选区，没有选区时作用于整段；「去除选中」把这一段真正删掉，「裁剪保留选中」只留下这一段——两者都会让被裁掉的部分不再显示。每一步都能点「撤回」退回去。</string>
+
+    <!-- 关键帧 -->
+    <string name="section_keys">关键帧与曲线</string>
+    <string name="add_key">增加关键帧</string>
+    <string name="key_time">位置（毫秒）</string>
+    <string name="key_gain">音量</string>
+    <string name="key_curve">曲线</string>
+    <string name="keyframe_none">还没有关键帧（不加也可以直接导出）</string>
+    <string name="keyframe_item">%1$d ms · 音量 %2$s · %3$s</string>
+    <string name="btn_apply_keys">应用关键帧</string>
+    <string name="keys_hint">关键帧改动后点「应用关键帧」才会写进修后的波形；导出写出的就是这份波形。</string>
+    <string name="curve_linear">线性</string>
+    <string name="curve_ease_in">缓入</string>
+    <string name="curve_ease_out">缓出</string>
+    <string name="curve_ease_in_out">缓入缓出</string>
+    <string name="curve_exp">指数</string>
+    <string name="curve_smooth">平滑</string>
+    <string name="curve_custom">自定义曲线</string>
+    <string name="custom_four_hint">自定义曲线：x1, y1, x2, y2 四个 0-1 数值</string>
+
+    <!-- 当前参数 -->
+    <string name="section_params">当前参数</string>
+    <string name="param_fade_in">淡入</string>
+    <string name="param_fade_out">淡出</string>
+    <string name="param_gain">增益</string>
+    <string name="param_threshold">静音阈值</string>
+    <string name="param_min">最短静音</string>
+    <string name="param_muted">已静音</string>
+    <string name="param_filled">已补全</string>
+    <string name="param_trimmed">已去首尾静音</string>
+    <string name="param_keys">关键帧</string>
+    <string name="param_length">时长</string>
+    <string name="param_peak">峰值</string>
+    <string name="value_none">未使用</string>
+    <string name="keys_count">%1$d 条</string>
+    <string name="keys_applied">已应用</string>
+    <string name="keys_pending">待应用</string>
+    <string name="value_segments">%1$d 段</string>
+    <string name="btn_reset">重置为原始</string>
+
+    <!-- 最近操作 -->
+    <string name="section_status">最近操作</string>
+    <string name="status_idle">还没有执行操作；灰色是原始波形，主色是处理后的波形。</string>
+    <string name="status_gain">已应用：增益 ×%1$s，峰值 %2$s</string>
+    <string name="status_fade_in">已应用：淡入 %1$s 秒</string>
+    <string name="status_fade_out">已应用：淡出 %1$s 秒</string>
+    <string name="status_muted">已静音 %1$d 段</string>
+    <string name="status_filled">已补全 %1$d 段</string>
+    <string name="status_detected">检测到 %1$d 段短静音，已补全</string>
+    <string name="status_detected_none">全段没有需要补全的短静音</string>
+    <string name="status_trimmed">已去掉首尾静音 %1$s 秒</string>
+    <string name="status_trim_none">首尾没有检测到静音</string>
+    <string name="status_keys">已把 %1$d 个关键帧写入波形</string>
+    <string name="status_reset">已恢复到原始波形</string>
+    <string name="status_cleared">已取消选区</string>
+    <string name="status_selected">已选择 %1$s – %2$s</string>
+    <string name="status_need_audio">先在「音频提取」里选择文件，并点「提取音频到工作区」</string>
+    <string name="status_need_selection">先在波形上拖动选出一段，再执行该操作</string>
+    <string name="status_prepare">正在准备播放处理后的音频…</string>
+    <string name="status_playing">正在播放处理后的音频</string>
+    <string name="status_stopped">已停止播放</string>
+    <string name="status_play_failed">播放失败，请重试</string>
+    <string name="btn_play">播放</string>
+    <string name="btn_stop">停止</string>
+
+    <string name="export_report_written">已写出 %1$d 个文件</string>
+    <string name="export_report_none">没有写出文件</string>
+    <string name="reason_no_encoder">%1$d 个格式本机没有编码器</string>
+    <string name="reason_need_endpoint">%1$d 个格式要联网转码，还没填云端转码地址</string>
+    <string name="reason_offline">%1$d 个格式要联网，当前没有网络</string>
+    <string name="reason_network">%1$d 个格式联网转码失败</string>
+    <string name="reason_io">%1$d 个格式写入失败</string>
+    <string name="label_target_dir">指定目录</string>
+    <string name="label_active_dir">实际使用</string>
+    <string name="dir_fallback_hint">这台设备不让直接写指定的公共目录，已先落在「实际使用」的位置；授予「所有文件访问」权限后会自动切回指定目录。</string>
+    <string name="label_cloud_endpoint">云端转码地址</string>
+    <string name="cloud_endpoint_none">未配置（MP3 等需要联网的格式要填）</string>
+    <string name="cloud_endpoint_title">云端转码地址</string>
+    <string name="cloud_endpoint_hint">填写可用的转码服务地址（http/https）。导出会 POST 一份 WAV 字节并带上 X-Target-Format 头，响应体即为转码后的文件。留空表示不使用联网转码。</string>
+    <string name="cloud_endpoint_bad">地址要以 http:// 或 https:// 开头</string>
+
+    <string name="section_tracks">轨道</string>
+    <string name="track_current">当前素材</string>
+    <string name="track_second">第二轨</string>
+    <string name="track_none">还没有导入</string>
+    <string name="btn_merge_track">合并第二轨（再导入一段音频或视频）</string>
+    <string name="btn_merge_into_workspace">合并到工作区（第二轨）</string>
+    <string name="param_tracks">已合并素材</string>
+    <string name="value_tracks">%1$d 段</string>
+    <string name="status_merged">已把「%1$s」合并进来，合并后 %2$s</string>
+    <string name="status_merge_failed">合并失败，请换一个文件试试</string>
+    <string name="track_hint">合并会把两段叠在重合的部分（音量取平均，不削波），较长的一段多出来的部分原样保留；采样率与声道自动对齐。合并这一步也能用「撤回」退回去。</string>
+
+    <string name="op_remove">去除选中</string>
+    <string name="op_crop">裁剪保留选中</string>
+    <string name="btn_undo">撤回</string>
+    <string name="param_undo">可撤回</string>
+    <string name="param_removed">已去除</string>
+    <string name="param_cropped">已裁剪</string>
+    <string name="value_steps">%1$d 步</string>
+    <string name="status_undo">已撤回上一操作，还剩 %1$d 步</string>
+    <string name="status_undo_none">没有可撤回的操作</string>
+    <string name="status_removed">已去除选中 %1$s 秒，这一段不再出现在波形与导出里</string>
+    <string name="status_cropped">已裁剪：只保留 %1$s，其余不再显示</string>
+
+    <string name="label_view">视角</string>
+    <string name="label_progress">进度</string>
+    <string name="unit_zoom">倍</string>
+    <string name="btn_zoom_in">放大</string>
+    <string name="btn_zoom_out">缩小</string>
+    <string name="btn_fit">整段显示</string>
+    <string name="follow_center">居中跟随</string>
+    <string name="param_zoom">显示倍数</string>
+    <string name="param_window">显示区间</string>
+    <string name="status_zoom">已放大到 %1$s 倍，显示 %2$s</string>
+    <string name="status_fit">已切回整段显示</string>
+    <string name="status_follow">播放时视角跟随播放头：%1$s</string>
+    <string name="status_seek">播放位置已跳到 %1$s</string>
+
+    <!-- 导出 -->
+    <string name="section_export">导出格式（可多选）</string>
+    <string name="export_pick">选择导出格式</string>
+    <string name="export_selected">已选 %1$d 种格式</string>
+    <string name="export_multi_hint">可同时勾选多种格式，导出时一次写出。</string>
+    <string name="export_now">导出所选格式</string>
+    <string name="export_done">已导出 %1$d 个文件</string>
+    <string name="export_none">先选择至少一种格式</string>
+    <string name="export_no_audio">还没有载入音频</string>
+    <string name="exporting">正在导出…</string>
+    <string name="export_failed">导出失败</string>
+    <string name="last_export">最近导出</string>
+    <string name="export_none_yet">还没有导出</string>
+    <string name="export_files_hint">文件落在下面的「导出目录」里，点目录行可以复制路径。</string>
+
+    <!-- 目录与更多 -->
+    <string name="section_actions">目录与更多</string>
+    <string name="export_dir">导出目录</string>
+    <string name="log_dir">日志目录</string>
+    <string name="action_copy_path">复制目录路径</string>
+    <string name="copied">已复制</string>
+    <string name="no_link">没有可打开的链接</string>
+    <string name="settings">设置</string>
+    <string name="loading_audio">正在解码音频…</string>
+    <string name="load_failed">解码失败，请换一个文件试试</string>
+    <string name="hint_number">请输入有效数值</string>
+    <string name="remove">删除</string>
+
+    <!-- 设置 -->
+    <string name="settings_theme">主题</string>
+    <string name="settings_font">字号</string>
+    <string name="settings_anim">动画速度</string>
+    <string name="theme_auto">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="font_small">小</string>
+    <string name="font_normal">标准</string>
+    <string name="font_large">大</string>
+    <string name="font_xlarge">特大</string>
+    <string name="anim_off">关闭</string>
+    <string name="anim_normal">标准</string>
+    <string name="anim_fast">快</string>
+    <string name="anim_slow">慢</string>
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+
+    <string name="section_about">说明</string>
+    <string name="about_body">本插件与主软件界面风格一致，但使用自己的一套设置与存储：偏好存在 vae_prefs，日志与导出音频落在共用主目录 FurryGameHub 下以插件自身名字命名的子目录里，与主软件互不读写。</string>
+    <string name="exit_message">再按一次返回键退出插件</string>
+
+    <!-- 其它入口仍在用的旧文案 -->
+    <string name="state_on">开</string>
+    <string name="state_off">关</string>
+</resources>

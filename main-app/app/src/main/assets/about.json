@@ -1,0 +1,3947 @@
+{
+ "works": [
+  {
+   "name": "Minecraft 辅助",
+   "desc": "Minecraft 游戏辅助工具（网页版）",
+   "link": "https://4m6m3nea2zm65.doubaoapps.com/app/app_17fb5wdp6wz",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "Minecraft 遊戲輔助工具（網頁版）",
+   "desc_en": "Minecraft Game Aid (web version)"
+  },
+  {
+   "name": "七宗罪 VS 七美德",
+   "desc": "网页互动小游戏",
+   "link": "https://jbzfn556v9.coze.site/",
+   "links": [],
+   "group": "games",
+   "desc_tw": "網頁互動小遊戲",
+   "desc_en": "Web Interactive Game"
+  },
+  {
+   "name": "闲出蛋打卡",
+   "desc": "每日休闲，点一下就打卡",
+   "link": "https://4m83ccn3sjwqt.doubaoapps.com/app/app_17frm9r430e",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "每日休閒，點一下就打卡",
+   "desc_en": "It's a day off."
+  },
+  {
+   "name": "全球企业 100 强排行榜",
+   "desc": "全球各类企业排行榜，目前已收录 1162 个企业，数据均来自互联网 · 未有冒犯",
+   "link": "https://4m83ccn3sjwqt.doubaoapps.com/app/app_17ft96zpzg5",
+   "links": [],
+   "group": "ranks",
+   "desc_tw": "全球各類企業排行榜，目前已收錄 1162 個企業，資料均來自網際網路 · 未有冒犯",
+   "desc_en": "A global ranking of enterprises of all types has been recorded for 1,162 businesses, all of which are based on the Internet."
+  },
+  {
+   "name": "全球手机 · 平板 · 笔记本排行榜v 全球各类手机（含老年机）、平板、笔记本、智能手表品牌排行",
+   "desc": "",
+   "link": "https://4m6m3nea2zm65.doubaoapps.com/app/app_17fuvjp0j30",
+   "links": [],
+   "group": "ranks"
+  },
+  {
+   "name": "全球社交与视频软件排行榜",
+   "desc": "收录了 531 款，若无法访问，请及时联系我",
+   "link": "https://gwt7gbkvx5.page.coze.site/",
+   "links": [],
+   "group": "ranks",
+   "desc_tw": "收錄了 531 款，若無法訪問，請及時聯絡我",
+   "desc_en": "531. Call me if you can't get access."
+  },
+  {
+   "name": "函数显示器",
+   "desc": "你拿它画画都行",
+   "link": "https://wxgzz6msj2.coze.site/",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "你拿它畫畫都行",
+   "desc_en": "You can paint with it."
+  },
+  {
+   "name": "自拟拼图",
+   "desc": "上传自己喜欢的图片，将它变为拼图拼起来吧",
+   "link": "https://4m9xc2ft8xnyu.doubao.link/app/app_17g7rmfjhxh",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "上傳自己喜歡的圖片，將它變為拼圖拼起來吧",
+   "desc_en": "Upload your favorite picture and put it together."
+  },
+  {
+   "name": "全球跑分榜数据",
+   "desc": "非官方认证，请自行辨别，仅提供娱乐价值",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17ga2pttfxr",
+   "links": [],
+   "group": "ranks",
+   "desc_tw": "非官方認證，請自行辨別，僅提供娛樂價值",
+   "desc_en": "Unofficial accreditation, please identify yourself and provide only recreational value"
+  },
+  {
+   "name": "网盘名录 · 全部网盘服务",
+   "desc": "信息内容仅供参考，请以官方为准",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gdutcu1jp",
+   "links": [],
+   "group": "ranks",
+   "desc_tw": "資訊內容僅供參考，請以官方為準",
+   "desc_en": "For information only, please refer to the official"
+  },
+  {
+   "name": "随机",
+   "desc": "能不能打开看命",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gem2jznw8",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "能不能開啟看命",
+   "desc_en": "Can you open your eyes?"
+  },
+  {
+   "name": "万能工具箱",
+   "desc": "毫无用处的万能工具箱",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gkpbgkt8r",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "毫無用處的萬能工具箱",
+   "desc_en": "A useless toolbox."
+  },
+  {
+   "name": "简 · 繁 · 文 互转",
+   "desc": "换转换，转来转去",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gkvpemak0简 · 繁 · 文 互转",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "換轉換，轉來轉去",
+   "desc_en": "Switch it. Turn it around."
+  },
+  {
+   "name": "2D物理碰撞实验",
+   "desc": "多种参数可改更多玩法待开发",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17g895x80y4",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "多種引數可改更多玩法待開發",
+   "desc_en": "Multiple parameters can change more games to be developed"
+  },
+  {
+   "name": "Mandelbulb · SDF Raymarcher",
+   "desc": "手机性能好的加载越流畅",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gkycesuyk",
+   "links": [],
+   "group": "render",
+   "desc_tw": "手機效能好的載入越流暢",
+   "desc_en": "It's getting better and better."
+  },
+  {
+   "name": "赛博命运占卜机",
+   "desc": "我不行了",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gkyuy9duy",
+   "links": [],
+   "group": "games",
+   "desc_tw": "我不行了",
+   "desc_en": "I can't."
+  },
+  {
+   "name": "纯数学3D粒子引力星系模拟器",
+   "desc": "好玩",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gkypd4nu8",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "好玩",
+   "desc_en": "Fun."
+  },
+  {
+   "name": "NS-FLUID · WebGL 交互式流体力学模拟",
+   "desc": "这个也好玩",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gm0z5yexu",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "這個也好玩",
+   "desc_en": "It's funny too."
+  },
+  {
+   "name": "多算法寻路 · 动态可视化工具",
+   "desc": "迷宫生存依旧是个谜纯噪点算法然后强行搞一条路",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gkyjbcxda",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "迷宮生存依舊是個謎純噪點演算法然後強行搞一條路",
+   "desc_en": "The maze survives and is still a pure noise algorithm and then force a path."
+  },
+  {
+   "name": "毒舌番茄钟",
+   "desc": "我不用，你们用",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gkzg519pt",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "我不用，你們用",
+   "desc_en": "I don't need it. You use it."
+  },
+  {
+   "name": "赛博培养皿 · 人工生命模拟器",
+   "desc": "好玩赛博斗蛐蛐",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gkzu9ah36",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "好玩賽博鬥蛐蛐",
+   "desc_en": "It's a fun game."
+  },
+  {
+   "name": "Gray-Scott 反应扩散模拟器 · WebGL2",
+   "desc": "恐慎入，有密集恐惧症的尽量不要来玩",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gm0bqxxzz",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "恐慎入，有密集恐懼症的儘量不要來玩",
+   "desc_en": "Don't play with me when I'm afraid."
+  },
+  {
+   "name": "百万级别物理粒子烟花系统",
+   "desc": "手机性能不好的，千万不要瞎改粒子数量，否后果自负",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gm0bszcr4",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "手機效能不好的，千萬不要瞎改粒子數量，否後果自負",
+   "desc_en": "Don't change the number of particles."
+  },
+  {
+   "name": "程序化3D星球生成器 · 史诗重构版",
+   "desc": "毒蘑菇我都能打开动两下，这个连动都动不了",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gm0dj0tc9",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "毒蘑菇我都能開啟動兩下，這個連動都動不了",
+   "desc_en": "I can open the mushrooms twice. I can't even move them."
+  },
+  {
+   "name": "程序化3D迷宫 · Raycasting 演示",
+   "desc": "记得拿电脑玩手机玩不了，或者是手机连接键盘鼠标",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmej1jnnt",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "記得拿電腦玩手機玩不了，或者是手機連線鍵盤滑鼠",
+   "desc_en": "You can't play with your computer, or you can't play with your phone. Indicators"
+  },
+  {
+   "name": "2D纺织材料力学形变与软体物理仿真",
+   "desc": "点击位置跟实际点击位置可能有偏差，但能玩对能玩就行对",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmekpg53y",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "點選位置跟實際點選位置可能有偏差，但能玩對能玩就行對",
+   "desc_en": "There may be a deviation between the click position and the actual click position, but just play right."
+  },
+  {
+   "name": "Audio Reactor · 动态音频频谱与3D粒子可视化",
+   "desc": "目前纯摆设，后面修复",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmesa0xjx",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "目前純擺設，後面修復",
+   "desc_en": "It's in the back."
+  },
+  {
+   "name": "无限峡谷 · 程序化3d地形",
+   "desc": "需要连接键盘，鼠标或者是用电脑访问，当然手机强行玩的话也可以，后面会跟毒蘑菇一样改成测试手机和电脑性能的",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmeqa0ewe",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "需要連線鍵盤，滑鼠或者是用電腦訪問，當然手機強行玩的話也可以，後面會跟毒蘑菇一樣改成測試手機和電腦效能的",
+   "desc_en": "You need to connect to the keyboard, the mouse, or access to a computer, or, of course, a cell phone."
+  },
+  {
+   "name": "3d粒子文字变形引擎",
+   "desc": "感觉还行，后期会优化",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmes2ecks",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "感覺還行，後期會最佳化",
+   "desc_en": "It's okay. It'll be fine."
+  },
+  {
+   "name": "霓虹流体 ·",
+   "desc": "GPU Navier-Stokes 烟雾模拟  跟流体很像，但又不一样",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmg1k1937",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "GPU Navier-Stokes 煙霧模擬  跟流體很像，但又不一樣",
+   "desc_en": "GPU Navier-Stokes smoke simulations are similar to fluids, but different."
+  },
+  {
+   "name": "赛博音乐键盘",
+   "desc": "好玩",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmf0a7vvn",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "好玩",
+   "desc_en": "Fun."
+  },
+  {
+   "name": "3D晶体生长 · 全局光线追踪模拟器",
+   "desc": "对于我这个设备来说有点小卡",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmgcp8c4e",
+   "links": [],
+   "group": "render",
+   "desc_tw": "對於我這個裝置來說有點小卡",
+   "desc_en": "It's a little small for my equipment."
+  },
+  {
+   "name": "落沙物理沙盒 · Falling Sand",
+   "desc": "好玩",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmw48m5za",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "好玩",
+   "desc_en": "Fun."
+  },
+  {
+   "name": "康威生命游戏 · 自定义规则",
+   "desc": "挺好玩",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn564xqdt",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "挺好玩",
+   "desc_en": "It was fun."
+  },
+  {
+   "name": "汉诺塔 · 递归算法演示",
+   "desc": "好玩，好玩",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn102u9kj",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "好玩，好玩",
+   "desc_en": "Fun, fun."
+  },
+  {
+   "name": "Boids 群体行为模拟 · 人工生命",
+   "desc": "唉好玩",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmvkfk806",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "唉好玩",
+   "desc_en": "That's funny."
+  },
+  {
+   "name": "双摆混沌系统 · 蝴蝶效应可视化",
+   "desc": "还行",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn1hvve8f",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "還行",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "画家算法 vs Z-Buffer 深度缓冲可视化",
+   "desc": "转圈圈",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn0r4rhf7",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "轉圈圈",
+   "desc_en": "Circle"
+  },
+  {
+   "name": "蚂蚁寻路",
+   "desc": "嗯对",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn0tzvcp2",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯對",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "音频合成与FFT波纹频谱可视化",
+   "desc": "依旧好玩",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn0g6zhtt",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "依舊好玩",
+   "desc_en": "Still fun."
+  },
+  {
+   "name": "页面置换算法可视化对比",
+   "desc": "好像没啥用嗯对",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmzajcfd8",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "好像沒啥用嗯對",
+   "desc_en": "It doesn't seem to be working."
+  },
+  {
+   "name": "TCP三次握手与四次挥手可视化",
+   "desc": "阿巴阿巴",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmxxnr4rb",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "阿巴阿巴",
+   "desc_en": "Aba Abba"
+  },
+  {
+   "name": "迷宫生成算法可视化对比",
+   "desc": "好像有点用，但又好像没用",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn2b756a5",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "好像有點用，但又好像沒用",
+   "desc_en": "It seems useful, but it doesn't seem useful."
+  },
+  {
+   "name": "字符串匹配 · 暴力 VS KMP可视化对比",
+   "desc": "嗯，有用，不多",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmvmb84h7",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯，有用，不多",
+   "desc_en": "Yeah, it worked. Not much."
+  },
+  {
+   "name": "OS · SIM-操作系统并发模型与死机可视化",
+   "desc": "纯展示了",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmz8cq2cp",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "純展示了",
+   "desc_en": "It's pure."
+  },
+  {
+   "name": "RSA非对称加密 · 可视化实验台",
+   "desc": "嗯，有用，但不懂的会觉得很没用",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn0291r1q",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯，有用，但不懂的會覺得很沒用",
+   "desc_en": "Yeah, it's working, but it's not working."
+  },
+  {
+   "name": "TreeViz 动态二叉搜索树可视化",
+   "desc": "嗯对",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmz8tgp2w",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯對",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "排序算法动画对比",
+   "desc": "冒泡排序好慢",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gmuy65e8n",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "氣泡排序好慢",
+   "desc_en": "It's too slow to sort."
+  },
+  {
+   "name": "遗传算法避障小车",
+   "desc": "没弄好",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn08ej7wj",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "沒弄好",
+   "desc_en": "It's not working."
+  },
+  {
+   "name": "B+树与磁盘IO索引可视化 · Order=4",
+   "desc": "嗯，有用，又没用",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gn1kb3uns",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯，有用，又沒用",
+   "desc_en": "Well, it works. It doesn't work."
+  },
+  {
+   "name": "3D动态网络拓扑 · 数据流星图",
+   "desc": "嗯，对，就单纯看着",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpx823vny",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "嗯，對，就單純看著",
+   "desc_en": "Yeah, yeah, just watching."
+  },
+  {
+   "name": "2D图灵斑图 · 反映扩散与动态分形画板",
+   "desc": "想知道什么样自己打开看，我不想写了",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq1w6vjjr",
+   "links": [],
+   "group": "render",
+   "desc_tw": "想知道什麼樣自己開啟看，我不想寫了",
+   "desc_en": "I don't want to write anymore."
+  },
+  {
+   "name": "3D机械臂反向运动学 · FABRIK目标追踪",
+   "desc": "摸鱼中",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq1m8sb91",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "摸魚中",
+   "desc_en": "In touch."
+  },
+  {
+   "name": "2.5D光线投射宫引擎",
+   "desc": "好像做过",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq2y2z4z5",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "好像做過",
+   "desc_en": "I think I did."
+  },
+  {
+   "name": "赛博空间折叠 · 无线隧道",
+   "desc": "不要看太久",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq14nwm5v",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "不要看太久",
+   "desc_en": "Don't look too long."
+  },
+  {
+   "name": "3D动态等面值",
+   "desc": "偷懒，名字不写全",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3dwvhsr",
+   "links": [],
+   "group": "render",
+   "desc_tw": "偷懶，名字不寫全",
+   "desc_en": "You're lazy. You don't write your name."
+  },
+  {
+   "name": "双星系统与拉格朗日点 · 轨道力学模拟",
+   "desc": "还行",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq38yng42",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "還行",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "绳索物理切割",
+   "desc": "还挺好玩",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpzymy58b",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "還挺好玩",
+   "desc_en": "It was fun."
+  },
+  {
+   "name": "橡塑装备生成器",
+   "desc": "嗯，对",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq1gaapb7",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "嗯，對",
+   "desc_en": "Yeah, right."
+  },
+  {
+   "name": "2D刚体物理碰撞与弹射沙盒",
+   "desc": "好玩，如果你在其他页面输入东西的话，他也会停在你的键盘上面哦关闭键盘就会掉下去",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq0p3ye2k",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "好玩，如果你在其他頁面輸入東西的話，他也會停在你的鍵盤上面哦關閉鍵盤就會掉下去",
+   "desc_en": "That's funny. If you type something on the other page, he'll stop on your keyboard."
+  },
+  {
+   "name": "3D陨石撞击 · 地形动态破坏",
+   "desc": "修了一下，可以正常玩儿的唉",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq0ambaut",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "修了一下，可以正常玩兒的唉",
+   "desc_en": "It'll be fun."
+  },
+  {
+   "name": "3D极限几何变形 · 粒子重构引擎",
+   "desc": "嗯对",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpzymyavj",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "嗯對",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "四维正多细胞投影渲染",
+   "desc": "看多了容易有点迷糊",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpxfvs2vc",
+   "links": [],
+   "group": "render",
+   "desc_tw": "看多了容易有點迷糊",
+   "desc_en": "Seeing too much is a bit confusing."
+  },
+  {
+   "name": "3D · PSO粒子群优可视化",
+   "desc": "还挺好玩，虽然玩不了多久",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3aap8p6",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "還挺好玩，雖然玩不了多久",
+   "desc_en": "It's fun, but it won't take long."
+  },
+  {
+   "name": "机械臂实验室",
+   "desc": "不想把名字写全，太长了",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq2t26tpg",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "不想把名字寫全，太長了",
+   "desc_en": "I don't want to write all my names. It's too long."
+  },
+  {
+   "name": "MANDELBROT 无限缩放",
+   "desc": "不要解除自动分辨率否则越放大越卡",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq48ap17h",
+   "links": [],
+   "group": "render",
+   "desc_tw": "不要解除自動解析度否則越放大越卡",
+   "desc_en": "Do not remove automatic resolution or zoom in."
+  },
+  {
+   "name": "史瓦西黑洞 · 引力透镜与吸积盘",
+   "desc": "有点小卡，但不是我专门弄的那个黑洞",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3um9dnw",
+   "links": [],
+   "group": "render",
+   "desc_tw": "有點小卡，但不是我專門弄的那個黑洞",
+   "desc_en": "It's a bit of a card, but it's not the black hole I'm specializing in."
+  },
+  {
+   "name": "3D生命游戏 · 体积元胞自动机",
+   "desc": "嗯又怎么样",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq2paf4wt",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯又怎麼樣",
+   "desc_en": "So what?"
+  },
+  {
+   "name": "赛博都市",
+   "desc": "嗯，对，纯看",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq30vmdv0",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "嗯，對，純看",
+   "desc_en": "Yeah, yeah."
+  },
+  {
+   "name": "极光磁力线流体模拟",
+   "desc": "名字依旧不全，但我不想写全",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq32b67cj",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "名字依舊不全，但我不想寫全",
+   "desc_en": "I still don't have a full name, but I don't want to write it all."
+  },
+  {
+   "name": "水银流体模拟",
+   "desc": "嗯，对",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq47mey2u",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "嗯，對",
+   "desc_en": "Yeah, right."
+  },
+  {
+   "name": "3D Boids群体智能模拟",
+   "desc": "还行",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3e294ks",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "還行",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "2D热传导方程 · 动态温度场模拟",
+   "desc": "还行",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3zb1cu5",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "還行",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "2D城市交通流线动态沙盘",
+   "desc": "可以自定义，但目前只能横竖可以到场外",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq4qjh1bf",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "可以自定義，但目前只能橫豎可以到場外",
+   "desc_en": "It's self-defined, but it's only available on foot. Outside"
+  },
+  {
+   "name": "2.5D战争迷雾 · 可见性多边形",
+   "desc": "会画画并且看得懂的人可有福了",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq4qh72b8",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "會畫畫並且看得懂的人可有福了",
+   "desc_en": "Blessed are those who paint and understand."
+  },
+  {
+   "name": "3D体积元胞自动机 · 三维生命游戏",
+   "desc": "我感觉做过",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq18d0p6r",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "我感覺做過",
+   "desc_en": "I feel like I did."
+  },
+  {
+   "name": "像素平台 · 2D物理引擎",
+   "desc": "挺好玩",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq37ywqu3",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "挺好玩",
+   "desc_en": "It was fun."
+  },
+  {
+   "name": "3D体积云光线步进",
+   "desc": "小卡",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq0ke3r3w",
+   "links": [],
+   "group": "render",
+   "desc_tw": "小卡",
+   "desc_en": "Cass."
+  },
+  {
+   "name": "2D刚体破碎沙盒",
+   "desc": "心情不好，点击网站，全部砸碎",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpznhfe60",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "心情不好，點選網站，全部砸碎",
+   "desc_en": "You're in a bad mood. Click on the website, smash it all."
+  },
+  {
+   "name": "空间殖民神经元生长模拟",
+   "desc": "一旦生长变太阳哈，太亮了",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq2txq8t7",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "一旦生長變太陽哈，太亮了",
+   "desc_en": "It's too bright."
+  },
+  {
+   "name": "洛伦兹吸引子模拟",
+   "desc": "进去之后记得调设置，否则太亮",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq1k1nrss",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "進去之後記得調設定，否則太亮",
+   "desc_en": "When you get in there, make sure it's set, or it's too bright."
+  },
+  {
+   "name": "3D程序化地牢生成 · BSP漫游",
+   "desc": "记得手机连接键盘鼠标，电脑直接玩即可",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq38jqbqm",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "記得手機連線鍵盤滑鼠，電腦直接玩即可",
+   "desc_en": "Remember to connect your cell phone to the keyboard mouse."
+  },
+  {
+   "name": "赛博音波矩阵",
+   "desc": "还行",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq335nf20",
+   "links": [
+    "https://aka.doubaocdn.com/s/m0dOey5ZBY",
+    "https://split-precog-4mj4gpa.shipstatic.com"
+   ],
+   "group": "sim",
+   "desc_tw": "還行",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "软体物理沙盒 · 质点弹簧模型",
+   "desc": "好玩，只不过弹簧刚度不要拉满，要不然会爆炸的",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3e5zdg1",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "好玩，只不過彈簧剛度不要拉滿，要不然會爆炸的",
+   "desc_en": "It's funny, it's just that the springs don't get full, or they'll explode."
+  },
+  {
+   "name": "车辆运动学",
+   "desc": "依旧名字不写全awa",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq180sv5r",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "依舊名字不寫全awa",
+   "desc_en": "Still don't write the whole name."
+  },
+  {
+   "name": "球面重力漫步",
+   "desc": "飞起来",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpx8abuxx",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "飛起來",
+   "desc_en": "Fly!"
+  },
+  {
+   "name": "3D L-System 分形树",
+   "desc": "",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gpva7sfup",
+   "links": [],
+   "group": "render"
+  },
+  {
+   "name": "3D SPH流体沙盒",
+   "desc": "还行",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gqapj2ng1",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "還行",
+   "desc_en": "Yeah."
+  },
+  {
+   "name": "3D布料模拟",
+   "desc": "嘿嘿",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3hmjk1t",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "嘿嘿",
+   "desc_en": "Hey. Hey."
+  },
+  {
+   "name": "3D路径追踪渲染器",
+   "desc": "可以自定义搭建场景，后面会添加更多类型的东西",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq0aehxtc",
+   "links": [],
+   "group": "render",
+   "desc_tw": "可以自定義搭建場景，後面會新增更多型別的東西",
+   "desc_en": "You can customize the setup, and then you can add more things."
+  },
+  {
+   "name": "激光光学与光路追踪沙盒",
+   "desc": "玩着玩着玩的",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq2w684zk",
+   "links": [],
+   "group": "render",
+   "desc_tw": "玩著玩著玩的",
+   "desc_en": "Play and play."
+  },
+  {
+   "name": "四叉树空间划分与几何碰撞检测",
+   "desc": "好玩",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grs60bb22",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "好玩",
+   "desc_en": "Fun."
+  },
+  {
+   "name": "3D泊松盘采样 · 程序化信息",
+   "desc": "转圈圈，巴阿巴",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq38rg4ze",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "轉圈圈，巴阿巴",
+   "desc_en": "Turn around, Baab."
+  },
+  {
+   "name": "手写栈式虚拟机",
+   "desc": "嗯...",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grrnndcx1",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯...",
+   "desc_en": "Well..."
+  },
+  {
+   "name": "3D N体引力星系碰撞模拟",
+   "desc": "这么地吧",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3zxb394",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "這麼地吧",
+   "desc_en": "Let's do this."
+  },
+  {
+   "name": "GPU 软件渲染器",
+   "desc": "不要瞎改设置，不要瞎改，否则会陨落的",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grq659et0",
+   "links": [],
+   "group": "render",
+   "desc_tw": "不要瞎改設定，不要瞎改，否則會隕落的",
+   "desc_en": "Don't change the set. Don't change the set, or it'll fall."
+  },
+  {
+   "name": "哈夫曼编码与数据压缩可视化",
+   "desc": "啊阿巴阿巴",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grqdc0uxj",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "啊阿巴阿巴",
+   "desc_en": "Aba Abba."
+  },
+  {
+   "name": "正则引擎 · NFA/DFA 自动机可视化",
+   "desc": "不想写，不想写",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grpf1dna9",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "不想寫，不想寫",
+   "desc_en": "I don't want to write."
+  },
+  {
+   "name": "赛博废土生存终端",
+   "desc": "好玩，但我不想写简介",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grqcmuecw",
+   "links": [],
+   "group": "games",
+   "desc_tw": "好玩，但我不想寫簡介",
+   "desc_en": "It's funny, but I don't want to write about it."
+  },
+  {
+   "name": "RSA大整数运算与加密控制台",
+   "desc": "阿巴阿巴",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grseywa75",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "阿巴阿巴",
+   "desc_en": "Aba Abba"
+  },
+  {
+   "name": "手写CNN数字识别",
+   "desc": "嗯，对",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grq6mspxv",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯，對",
+   "desc_en": "Yeah, right."
+  },
+  {
+   "name": "数字信号调试与QAM星座图模拟",
+   "desc": "阿巴阿巴",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grnbda2zf",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "阿巴阿巴",
+   "desc_en": "Aba Abba"
+  },
+  {
+   "name": "赛博密码机 · 盲文解密",
+   "desc": "嗯，对",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grpnupp5m",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "嗯，對",
+   "desc_en": "Yeah, right."
+  },
+  {
+   "name": "密码学跑马灯与废话生成器",
+   "desc": "没用又是没用",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grqvv828p",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "沒用又是沒用",
+   "desc_en": "It's useless and useless."
+  },
+  {
+   "name": "CPU纯手写3D路径追踪渲染器",
+   "desc": "好像做过类似的了",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grn9e116v",
+   "links": [],
+   "group": "render",
+   "desc_tw": "好像做過類似的了",
+   "desc_en": "I think I've done something like that."
+  },
+  {
+   "name": "抽象键盘侠语录生成器",
+   "desc": "好像有点用",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grnaqdzqx",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "好像有點用",
+   "desc_en": "It seems to be working."
+  },
+  {
+   "name": "莫名其妙的网站",
+   "desc": "嗯，好像确实挺莫名其妙的",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grnaqqhtg",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "嗯，好像確實挺莫名其妙的",
+   "desc_en": "Yeah, it's kind of weird."
+  },
+  {
+   "name": "Emoji盲文强迫症对齐画板",
+   "desc": "用字符画画",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grqgqd0g9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "用字元畫畫",
+   "desc_en": "Draw with characters"
+  },
+  {
+   "name": "Brainfuck沙盒",
+   "desc": "Hello World!",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grrngvju3",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "Hello World!",
+   "desc_en": "Hello World!"
+  },
+  {
+   "name": "LZW无损压缩 · 手写可视化控制台",
+   "desc": "嗯...行",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grpukp3c0",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "嗯...行",
+   "desc_en": "Yeah, okay."
+  },
+  {
+   "name": "赛博玄学求签 · 发疯语录",
+   "desc": "摇一摇，摇一摇，看看能做到什么呢",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grph9y5c7",
+   "links": [],
+   "group": "games",
+   "desc_tw": "搖一搖，搖一搖，看看能做到什麼呢",
+   "desc_en": "Shake, shake, see what you can do."
+  },
+  {
+   "name": "极客键盘交响乐",
+   "desc": "可以查看自己最快手速",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grnb8b8be",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "可以檢視自己最快手速",
+   "desc_en": "You can see your speed."
+  },
+  {
+   "name": "赛博极速赛道",
+   "desc": "跑啊跑",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17gq3dsmpm6",
+   "links": [],
+   "group": "games",
+   "desc_tw": "跑啊跑",
+   "desc_en": "Run! Run! Run!"
+  },
+  {
+   "name": "潮间带手册",
+   "desc": "嗯，对",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17hh24pexry",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "嗯，對",
+   "desc_en": "Yeah, right."
+  },
+  {
+   "name": "这是一个网站",
+   "desc": "这是一个网站",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17hh1ffm66a",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "這是一個網站",
+   "desc_en": "It's a website."
+  },
+  {
+   "name": "相对论光行差与多普勒效应可视化",
+   "desc": "有意义又无意义",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17grpnhp9b6",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "有意義又無意義",
+   "desc_en": "Meaningless and meaningless."
+  },
+  {
+   "name": "WiFi快传",
+   "desc": "在局域网中多设备互传文件",
+   "link": "https://4makxfhc47pv4.doubao.link/app/app_17hz3ggmq1z",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "在區域網中多裝置互傳檔案",
+   "desc_en": "Multiple device transfer files in local area networks"
+  },
+  {
+   "name": "落沙物理沙盒",
+   "desc": "好像做过，只不过这个好像更全一些",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmw48m5za",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "好像做過，只不過這個好像更全一些",
+   "desc_en": "I think I've done it, but this one seems more complete."
+  },
+  {
+   "name": "3D魔方模拟",
+   "desc": "魔方对",
+   "link": "https://4m6m3nea2zm65.doubao.link/app/app_17gmxyaykd7",
+   "links": [],
+   "group": "render",
+   "desc_tw": "魔方對",
+   "desc_en": "The Cube."
+  },
+  {
+   "name": "大数竞速",
+   "desc": "可以自定义，并且尽量还原，如果没还原可以投稿",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17hq50vczsw",
+   "links": [],
+   "group": "games",
+   "desc_tw": "可以自定義，並且儘量還原，如果沒還原可以投稿",
+   "desc_en": "It can be customised and returned as far as possible if it is not returned."
+  },
+  {
+   "name": "数码档案库",
+   "desc": "挺多的",
+   "link": "https://4m83ccn3sjwqt.doubao.link/app/app_17gt3e58nfv",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "挺多的",
+   "desc_en": "A lot."
+  },
+  {
+   "name": "化学反应配平与3D分子实验室",
+   "desc": "输入化学方程式自动判断并配平，分步讲解每个元素的原子数核对，配平后用可旋转缩放的球棍模型看分子结构，内置10个示例与19种物种结构。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j621qr8pa",
+   "links": [],
+   "group": "render",
+   "desc_tw": "輸入化學方程式自動判斷並配平，分步講解每個元素的原子數核對，配平後用可旋轉縮放的球棍模型看分子結構，內建10個示例與19種物種結構。",
+   "desc_en": "Enter the chemical equation to automatically judge and level, step by step to reconcile the atoms of each element, and then look at the molecular structure using a revolving zoo model, with 10 examples and 19 species."
+  },
+  {
+   "name": "3D元素周期表电子云探索器",
+   "desc": "前36号元素按类别上色，点开看名称、电子排布与用途，粒子动画模拟电子云，可旋转缩放、搜索筛选，也能切回2D周期表。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zw2j8c6",
+   "links": [],
+   "group": "render",
+   "desc_tw": "前36號元素按類別上色，點開看名稱、電子排布與用途，粒子動畫類比電子雲，可旋轉縮放、搜尋篩選，也能切回2D週期表。",
+   "desc_en": "The first 36 elements, coloured by category, point to name, electronic canvassing and use, particle animation simulated electronic clouds, rotated zooms, searched and screened, and cut back to the 2D cycle table."
+  },
+  {
+   "name": "月相潮汐与观星计划器",
+   "desc": "选日期和城市，用内置近似公式算月相、高低潮时间与月升月落，给出当晚观星评分和建议时段，数据标注为近似娱乐参考。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j64f39axz",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "選日期和城市，用內建近似公式算月相、高低潮時間與月升月落，給出當晚觀星評分和建議時段，資料標註為近似娛樂參考。",
+   "desc_en": "Dates and cities are selected using a built-in approximation formula for the month, the high tide and the moon rise, giving the night viewer ratings and suggested time periods, and the data are indicated as approximate entertainment references."
+  },
+  {
+   "name": "汉字笔顺与结构拆解动画台",
+   "desc": "输入汉字逐笔演示笔顺，同步拆解部首与结构类型（左右/上下/包围），支持慢速、正常、快速与暂停重播，内置30个常用字。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yzymfjq",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "輸入漢字逐筆演示筆順，同步拆解部首與結構型別（左右/上下/包圍），支援慢速、正常、快速與暫停重播，內建30個常用字。",
+   "desc_en": "Enter a Chinese script-by-word presentation to synchronize the dismantling of the head and structure type (right and left/up/down/crowd), to support slow, normal, fast and pause playback, with 30 commonly used words."
+  },
+  {
+   "name": "二维码艺术化与容错实验",
+   "desc": "输入文本生成二维码，可调容错等级L/M/Q/H、前景背景色、圆点样式，用遮挡滑块实测还能不能扫，支持导出PNG。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yvz04pk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "輸入文字生成二維碼，可調容錯等級L/M/Q/H、前景背景色、圓點樣式，用遮擋滑塊實測還能不能掃，支援匯出PNG。",
+   "desc_en": "Enter the text to generate a 2-D code that allows the error-grade L/M/Q/H, the foreground background colour, the dot style, the ability to sweep with a block to support the export of PNG."
+  },
+  {
+   "name": "色盲模拟与无障碍配色审查器",
+   "desc": "输入前景色和背景色实时算对比度，判断是否满足WCAG AA/AAA，模拟红绿、蓝黄、全色盲三种视角并给出配色改法。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zj46h3u",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "輸入前景色和背景色實時算對比度，判斷是否滿足WCAG AA/AAA，模擬紅綠、藍黃、全色盲三種視角並給出配色改法。",
+   "desc_en": "Enter a real-time comparison of the foreground and background colours to determine whether WCAG AA/AAA is satisfied, simulate the three angles of red and green, blue and yellow, full-colour blind, and give a colour modification."
+  },
+  {
+   "name": "图片转像素画与十字绣图纸",
+   "desc": "上传图片转成像素画，可调像素块大小、颜色数量与网格，切换十字绣模式查看色号和行列编号，支持下载PNG。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqvqd8a",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "上傳圖片轉成畫素畫，可調畫素塊大小、顏色數量與網格，切換十字繡模式檢視色號和行列編號，支援下載PNG。",
+   "desc_en": "Upload pictures into pixels to adjust the size of pixel blocks, the number of colours and the grid, toggle the cross embroidery mode to see colour numbers and row numbers, and to support downloading PNG."
+  },
+  {
+   "name": "五度圈和弦进行生成器",
+   "desc": "圆形五度圈选12个调，按流行、抒情、爵士等风格生成4或8小节和弦进行，用Web Audio直接试听播放。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqvp3xc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "圓形五度圈選12個調，按流行、抒情、爵士等風格生成4或8小節和絃進行，用Web Audio直接試聽播放。",
+   "desc_en": "The five-degree circle selects 12 tunes, producing 4 or 8 bars and strings in popular, lyric, jazz, etc., and playing directly with Web Audio."
+  },
+  {
+   "name": "口琴与陶笛指法学习器",
+   "desc": "选乐器与调性看音阶指法图，点音符就高亮对应孔位并发出该音，跟练模式随机出题判断指法并计分。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yrt9fkz",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "選樂器與調性看音階指法圖，點音符就高亮對應孔位併發出該音，跟練模式隨機出題判斷指法並計分。",
+   "desc_en": "Select the instrument and tune to see the stylogram, and the note points to the high pointer and to give the sound, and to practice the pattern randomly to judge and score."
+  },
+  {
+   "name": "数字电路逻辑门沙盒",
+   "desc": "拖拽开关、与/或/非/异或门和灯泡并连线，实时模拟高低电平点亮灯泡，错误连线有提示，可保存为本地JSON。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5ywrdav2",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "拖拽開關、與/或/非/異或門和燈泡並連線，實時模擬高低電平點亮燈泡，錯誤連線有提示，可儲存為本地JSON。",
+   "desc_en": "Drag and drag switches, connected to/or non/other than/other or door and light bulbs, and real-time simulation of high- and low-level light bulbs, with hints of an error connection, to preserve as local JSON."
+  },
+  {
+   "name": "化学分子3D模型查看器",
+   "desc": "内置15个常见分子，球棍模型可旋转缩放与自动旋转，按CPK标准配色并有元素图例、分子式和性能模式。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j68rvrs6s",
+   "links": [],
+   "group": "render",
+   "desc_tw": "內建15個常見分子，球棍模型可旋轉縮放與自動旋轉，按CPK標準配色並有元素圖例、分子式和效能模式。",
+   "desc_en": "It contains 15 common molecules, which can be scaled and rotated automatically, coloured to the CPK standard with elemental illustrations, molecular formulas and performance patterns."
+  },
+  {
+   "name": "菜谱营养搭配随机生成器",
+   "desc": "按餐次、口味、忌口随机配一餐，给出菜名、主要食材、简易做法与蛋白质/蔬菜/主食占比，可收藏到本地。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yt6j0pj",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按餐次、口味、忌口隨機配一餐，給出菜名、主要食材、簡易做法與蛋白質/蔬菜/主食佔比，可收藏到本地。",
+   "desc_en": "A random meal by meal, taste and mouth, giving the name of the dish, the main food items, and the ratio of simple practices to proteins/vegetables/principal food, can be collected locally."
+  },
+  {
+   "name": "成语接龙AI对战",
+   "desc": "输入成语与AI接龙，内置361条成语拼音首尾库，30秒回合倒计时、提示与计分，AI不重复用词。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zu5n1aa",
+   "links": [],
+   "group": "games",
+   "desc_tw": "輸入成語與AI接龍，內建361條成語拼音首尾庫，30秒回合倒計時、提示與計分，AI不重複用詞。",
+   "desc_en": "Enter the expression and the AI relay, which contains 361 words into the tail library, 30 seconds to count, hint and score, and AI does not repeat words."
+  },
+  {
+   "name": "中文字谜拆字拼图",
+   "desc": "把偏旁部件拼回目标汉字，内置20个谜题涵盖五种合体结构，答对后讲字义和部首，拼合成功有动画反馈。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zw2jewf",
+   "links": [],
+   "group": "games",
+   "desc_tw": "把偏旁部件拼回目標漢字，內建20個謎題涵蓋五種合體結構，答對後講字義和部首，拼合成功有動畫反饋。",
+   "desc_en": "Spelling sided parts back to the target Han, with 20 puzzles covering the five contour structures, meaning and head after the answer, with animated feedback for the combination successfully."
+  },
+  {
+   "name": "世界时区会议规划器",
+   "desc": "添加多个城市，24小时时间轴展示各地当地时间，按工作、休息、深夜着色，拖动滑块即看对应时刻并给出最佳时段。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j621qrdew",
+   "links": [],
+   "group": "render",
+   "desc_tw": "新增多個城市，24小時時間軸展示各地當地時間，按工作、休息、深夜著色，拖動滑塊即看對應時刻並給出最佳時段。",
+   "desc_en": "Add more than one city, with a 24-hour time axis showing local time, by working, resting, and coloring late at night, dragging slides to the corresponding moment and giving the best time."
+  },
+  {
+   "name": "密码强度与泄露风险可视化",
+   "desc": "全部在本地分析长度、字符类型与常见模式，五维雷达加进度条看强度，比对内置弱密码库并给改进建议。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5z0j7pv1",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "全部在本地分析長度、字元型別與常見模式，五維雷達加進度條看強度，比對內建弱密碼庫並給改進建議。",
+   "desc_en": "All local analyses of length, character type and common pattern, 5-D radar plus progress strips, with a weak password library and suggestions for improvement."
+  },
+  {
+   "name": "语音音高与音准训练器",
+   "desc": "麦克风实时检测基频，曲线和音分指针显示音高，与目标音比对提示偏高偏低，可调灵敏度并试听目标音。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zgqyv07",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "麥克風實時檢測基頻，曲線和音分指標顯示音高，與目標音比對提示偏高偏低，可調靈敏度並試聽目標音。",
+   "desc_en": "The microphone detects the base frequency in real time, the curve and the sound pointer displays a high sound, is low relative to the target pointer, is sensitive and tries the target sound."
+  },
+  {
+   "name": "手语字母学习卡",
+   "desc": "26个字母手形用代码绘制，翻卡看手形要点和记忆提示，测验模式看手形选字母并计分。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5wuaq1xh",
+   "links": [],
+   "group": "games",
+   "desc_tw": "26個字母手形用程式碼繪製，翻卡看手形要點和記憶提示，測驗模式看手形選字母並計分。",
+   "desc_en": "Twenty-six alphabets are coded, flip cards look at handpoints and memory tips, and test modes look at hand-picked letters and score points."
+  },
+  {
+   "name": "数独生成与解题步骤可视化",
+   "desc": "生成唯一解数独，填数冲突实时高亮，提示给出依据，回溯解题步骤可逐步演示并暂停。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yuq0jzj",
+   "links": [],
+   "group": "games",
+   "desc_tw": "生成唯一解數獨，填數衝突實時高亮，提示給出依據，回溯解題步驟可逐步演示並暫停。",
+   "desc_en": "Generates a unique number of desolators, filled in conflicts that are highlighted in real time, prompts the basis for backtracking steps to be gradually demonstrated and suspended."
+  },
+  {
+   "name": "情绪天气日记与可视化",
+   "desc": "每天选一种情绪天气写一句日记存本地，30天日历热力图看变化，配统计卡片和随机暖心提示。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yyz9gfy",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "每天選一種情緒天氣寫一句日記存本地，30天日曆熱力圖看變化，配統計卡片和隨機暖心提示。",
+   "desc_en": "Selecting an emotional weather to write a local diary, 30 days of calendar heat tries to see changes, with statistical cards and random warmth tips."
+  },
+  {
+   "name": "手冲咖啡冲煮参数与风味轮计算器",
+   "desc": "六项参数联动算粉水比与萃取时间，八维风味轮判酸甜苦并给调整建议",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zu5pn1x",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "六項引數聯動算粉水比與萃取時間，八維風味輪判酸甜苦並給調整建議",
+   "desc_en": "Six parameters to calculate the powder water ratio and extraction time, eight-dimensional wind wheeling for sour sweetness and suggestions for adjustments"
+  },
+  {
+   "name": "鸡尾酒与无酒精特调配比可视化",
+   "desc": "20 款配方分层杯身加比例条，可切无酒精模式、自定义用量、随机特调",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600rxns5",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "20 款配方分層杯身加比例條，可切無酒精模式、自定義用量、隨機特調",
+   "desc_en": "20 stratification cups with proportional bars to remove alcohol-free patterns, custom usage, random ad hoc"
+  },
+  {
+   "name": "家庭收纳空间俯视规划器",
+   "desc": "三房型网格拖拽家具，旋转缩放删除，实时算占用率并提示重叠",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yya2ppj",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "三房型網格拖拽傢俱，旋轉縮放刪除，實時算佔用率並提示重疊",
+   "desc_en": "Three-bedroom grid towed furniture, rotation scaling removed, real-time occupancy rates calculated and indications of overlap"
+  },
+  {
+   "name": "植物养护浇水与光照日历",
+   "desc": "10 种植物养护建档，30 天日历标记浇水施肥避光，打卡自动顺延",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yr48m6c",
+   "links": [],
+   "group": "games",
+   "desc_tw": "10 種植物養護建檔，30 天日曆標記澆水施肥避光，打卡自動順延",
+   "desc_en": "10 Plant conservation package, 30-day calendar mark-up fertilizing to avoid light and automatic pass-through"
+  },
+  {
+   "name": "宠物年龄换算与喂食计划卡",
+   "desc": "猫狗年龄换算人类岁数，估算每日喂食量与饮水，生成可保存计划卡",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zuaykj1",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "貓狗年齡換算人類歲數，估算每日餵食量與飲水，生成可儲存計劃卡",
+   "desc_en": "The age of cats and dogs translates into human years, estimates daily feeding and drinking water, and produces a preservation plan card"
+  },
+  {
+   "name": "旅行行李清单打包优化器",
+   "desc": "按天数天气出行类型生成分类清单，勾选实时统计重量体积与超额",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yr48rns",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按天數天氣出行型別生成分類清單，勾選實時統計重量體積與超額",
+   "desc_en": "Generate a list of categories by weather travel type in days, ticking real-time measurements of weight size and excess"
+  },
+  {
+   "name": "地铁线路换乘路径可视化",
+   "desc": "5 线 31 站算换乘最少方案，图上高亮路径、标换乘站与分段说明",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zu5ppuk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "5 線 31 站算換乘最少方案，圖上高亮路徑、標換乘站與分段說明",
+   "desc_en": "Line 31 Station multiplication minimum scenario with highlighted paths, markers and sub-descriptions"
+  },
+  {
+   "name": "冰箱食材保质期管理与菜谱推荐",
+   "desc": "临期四色排序筛选，20 道菜按现有食材匹配，标出已有与缺少配料",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zu5prks",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "臨期四色排序篩選，20 道菜按現有食材匹配，標出已有與缺少配料",
+   "desc_en": "Final four-colour screening, 20 dishes matching the available foods, indicating existing and missing ingredients"
+  },
+  {
+   "name": "电影分镜脚本板",
+   "desc": "分镜卡含画框预览与台词音效，拖拽排序、统计总时长、导出清单",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j67st2k0b",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "分鏡卡含畫框預覽與臺詞音效，拖拽排序、統計總時長、匯出清單",
+   "desc_en": "The lens card contains a preview of the frame and the sound of the line, drag and drag, count the total time, export list"
+  },
+  {
+   "name": "播客脚本时间轴规划器",
+   "desc": "段落按时长比例铺时间轴，超时标红，占比统计，导出脚本大纲",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yuq0vax",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "段落按時長比例鋪時間軸，超時標紅，佔比統計，匯出指令碼大綱",
+   "desc_en": "The paragraph spreads the time axis on time, the time mark is red, the ratio is statistical, and the script outline is exported"
+  },
+  {
+   "name": "渐变调色板生成与 CSS 导出",
+   "desc": "多节点渐变实时预览，随机协调配色、锁定颜色、一键复制 CSS",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zwf191k",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "多節點漸變實時預覽，隨機協調配色、鎖定顏色、一鍵複製 CSS",
+   "desc_en": "Multi-node gradient real-time preview, randomly coordinated colours, locked colours, copying CSS"
+  },
+  {
+   "name": "字体配对与排版比例尺预览器",
+   "desc": "字体组合加比例尺行高字距调节，实时排版预览，深浅色切换导出 CSS",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yz5euh6",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "字型組合加比例尺行高字距調節，實時排版預覽，深淺色切換匯出 CSS",
+   "desc_en": "Font combination and scale line high-spacing, real-time layout preview, dark light colour toggle export CSS"
+  },
+  {
+   "name": "SVG 图标路径描边动画预览器",
+   "desc": "12 个图标可调时长延迟缓动循环，生成描边关键帧 CSS 可复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60e2x0t3",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "12 個圖示可調時長延遲緩動迴圈，生成描邊關鍵幀 CSS 可複製",
+   "desc_en": "12 icons can be adjusted for long delays in slow-moving cycles, generating key frames for mapping and CSS can be replicated"
+  },
+  {
+   "name": "简历 ATS 关键词密度检查器",
+   "desc": "纯本地统计关键词覆盖率与密度，标缺失词与堆砌词并给改进建议",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j621tbz12",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "純本地統計關鍵詞覆蓋率與密度，標缺失詞與堆砌詞並給改進建議",
+   "desc_en": "Coverage and density of purely local statistical keywords, missing and stacked words and suggestions for improvement"
+  },
+  {
+   "name": "会议议程看板与发言计时",
+   "desc": "议程卡计时暂停跳过完成，超时提醒，统计用时并导出纪要大纲",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5z05gms9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "議程卡計時暫停跳過完成，超時提醒，統計用時並匯出紀要大綱",
+   "desc_en": "Pause skipping completion of agenda card count, timeout alarm, statistical time and export summary outline"
+  },
+  {
+   "name": "间隔重复记忆卡片生成器",
+   "desc": "正反面卡片四档评分，按间隔算法排下次复习，队列进度与到期统计",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zyejhsu",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "正反面卡片四檔評分，按間隔演算法排下次複習，佇列進度與到期統計",
+   "desc_en": "Rating of the fourth set of negative cards, next review by spacing, Queue progress and maturity statistics"
+  },
+  {
+   "name": "错题本与知识点关联图",
+   "desc": "错题打标签生成关联图谱，节点可拖拽，点节点筛题，管理掌握状态",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j65n4k27w",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "錯題打標籤生成關聯圖譜，節點可拖拽，點節點篩題，管理掌握狀態",
+   "desc_en": "Mischaracterize labels to generate associated maps, drag nodes, sift nodes, manage mastery"
+  },
+  {
+   "name": "物理单位换算与量纲检查器",
+   "desc": "14 类物理量全单位换算，复合单位验量纲一致性并给公式",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6891vbfh",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "14 類物理量全單位換算，複合單位驗量綱一致性並給公式",
+   "desc_en": "14 Total physical volume units converted, composite units tested for consistency and formulae"
+  },
+  {
+   "name": "星座连线与星空旋转图",
+   "desc": "12 星座星点连线，拖拽旋转缩放自动旋转，点选看季节与神话",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zxz9wnj",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "12 星座星點連線，拖拽旋轉縮放自動旋轉，點選看季節與神話",
+   "desc_en": "12 Constellation Point Connecting, Drag-and-Stand-Step Automatic Rotation, Click on Seasons and Myths"
+  },
+  {
+   "name": "地质年代时间轴与生物演化浏览",
+   "desc": "4 宙 12 纪可缩放时间轴，37 条事件按演化灭绝气候筛选定位",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yzgkdq2",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "4 宙 12 紀可縮放時間軸，37 條事件按演化滅絕氣候篩選定位",
+   "desc_en": "4 Zimbabwe 12 Zero scalable time axis, 37 events positioned by evolutionary extinction climate screening"
+  },
+  {
+   "name": "模块化减法合成器 Patch 连线",
+   "desc": "复古合成器面板：OSC/FILTER/ENV/LFO/REVERB/OUT 六个模块，拖彩色线缆真实接信号链，旋钮调音、屏幕与电脑键盘演奏，Patch 存本地",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j63wzh4v3",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "復古合成器面板：OSC/FILTER/ENV/LFO/REVERB/OUT 六個模組，拖彩色線纜真實接訊號鏈，旋鈕調音、螢幕與電腦鍵盤演奏，Patch 存本地",
+   "desc_en": "Retrospect synthesis panel: OSC/FILTER/ENV/LFO/REVERB/OUT six modules, drag colour cables for real connection, spin buttons, screens and computer keyboard playing, Patch local"
+  },
+  {
+   "name": "天气图标 SVG 动画生成器",
+   "desc": "10 种天气动画模板，调色板、速度、线宽、背景实时预览，一键复制 SVG 或 HTML+CSS 代码",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqvqsd6",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "10 種天氣動畫模板，調色盤、速度、線寬、背景實時預覽，一鍵複製 SVG 或 HTML+CSS 程式碼",
+   "desc_en": "10 weather animation templates, palette, speed, width, background preview in real time, one key to copy SVG or HTML+CS Code"
+  },
+  {
+   "name": "艾森豪威尔矩阵任务看板",
+   "desc": "四象限任务卡拖拽（鼠标与触摸长按都支持），可编辑勾选完成，各象限计数与完成率统计，自动存本地",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zuj271k",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "四象限任務卡拖拽（滑鼠與觸控長按都支援），可編輯勾選完成，各象限計數與完成率統計，自動存本地",
+   "desc_en": "Quadrant taskcard drag (both mouse and touch long by press) can be edited to be finished, each quadrant count and completion rate count automatically stored locally"
+  },
+  {
+   "name": "低多边形图片生成器",
+   "desc": "上传图片本地做三角剖分转低多边形艺术图，可调网格密度、色相偏移、网格线，导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yv269et",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "上傳圖片本地做三角剖分轉低多邊形藝術圖，可調網格密度、色相偏移、網格線，匯出 PNG",
+   "desc_en": "Upload pictures locally to triangulate low polygonal art, adjust grid density, colour shift, grid lines, export PNG"
+  },
+  {
+   "name": "折纸步骤 3D 动画演示",
+   "desc": "8 个折纸作品的 3D 分步演示，可拖动旋转视角、播放暂停、上一步下一步，附折痕虚线与文字说明",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j609f7tbg",
+   "links": [],
+   "group": "render",
+   "desc_tw": "8 個摺紙作品的 3D 分步演示，可拖動旋轉視角、播放暫停、上一步下一步，附摺痕虛線與文字說明",
+   "desc_en": "8 3D step-by-step presentation of paper pieces to drag rotation views, playtime, step-by-step with crease lines and text description"
+  },
+  {
+   "name": "五子棋 AI 对战",
+   "desc": "15×15 木纹棋盘，评分算法 AI 可选难度与先后手，判五连胜负，支持悔棋、重开与比分统计",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600r57xa",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "15×15 木紋棋盤，評分演算法 AI 可選難度與先後手，判五連勝負，支援悔棋、重開與比分統計",
+   "desc_en": "15x15 woodboard, rating algorithm, AI, picks the odds, wins the game, supports repentant, re-opens the score."
+  },
+  {
+   "name": "飞花令诗词对战",
+   "desc": "200+ 句诗库、12 个令字，与 AI 轮流接句，30 秒倒计时、连对加分、提示与结算",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zw4hcr6",
+   "links": [],
+   "group": "games",
+   "desc_tw": "200+ 句詩庫、12 個令字，與 AI 輪流接句，30 秒倒計時、連對加分、提示與結算",
+   "desc_en": "200 + verse library, 12 commands, turn to AI, 30 seconds countdown, plus points, tips and settlements"
+  },
+  {
+   "name": "中国朝代时间轴",
+   "desc": "20 个朝代横向时间轴，可缩放拖动，六个标签筛事件、搜索朝代，点选查看都城与大事",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j65670y6g",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "20 個朝代橫向時間軸，可縮放拖動，六個標籤篩事件、搜尋朝代，點選檢視都城與大事",
+   "desc_en": "20 trans-generational horizontal time axes, scalable and dragable, 6 label sifting events, search for the dynasty, and click on the capital and events"
+  },
+  {
+   "name": "世界国旗记忆测验",
+   "desc": "60 国旗帜全部内联 SVG 绘制，两种题型四选一，10 题一轮，记录连对与最高分",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j63jwkvac",
+   "links": [],
+   "group": "games",
+   "desc_tw": "60 國旗幟全部內聯 SVG 繪製，兩種題型四選一，10 題一輪，記錄連對與最高分",
+   "desc_en": "60 National Flags All-Inline SVG Draws, two-problem four-by-one, 10-round, record pairs and top scores"
+  },
+  {
+   "name": "多布局打字练习",
+   "desc": "QWERTY/Dvorak/Colemak 三种虚拟键盘，高亮下一键，实时算 WPM、准确率与错误键",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zcvy87f",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "QWERTY/Dvorak/Colemak 三種虛擬鍵盤，高亮下一鍵，實時算 WPM、準確率與錯誤鍵",
+   "desc_en": "QWERTY/Dvorak/Colemak three virtual keyboards, highlight next key, real time WPM, accuracy and error keys"
+  },
+  {
+   "name": "Git 分支合并可视化",
+   "desc": "提交图实时绘制，可提交、建分支、切换、合并、变基、回退，每步配中文解释，另有三个预设场景",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600arsr7",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "提交圖實時繪製，可提交、建分支、切換、合併、變基、回退，每步配中文解釋，另有三個預設場景",
+   "desc_en": "Submit drawings in real time, to submit, build branches, switch, merge, transform, reverse and explain in Chinese each step, with three preset scenarios"
+  },
+  {
+   "name": "HTTP 请求响应可视化",
+   "desc": "选方法填 URL 与请求头，分 DNS/TCP/发送/服务器/返回五步演示，展示请求与响应报文和状态码",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j601vffum",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "選方法填 URL 與請求頭，分 DNS/TCP/傳送/伺服器/返回五步演示，展示請求與響應報文和狀態碼",
+   "desc_en": "Select the method to fill URLs and request headers in the DNS/TCP/Sender/Returner/Returner 5-step presentation showing the request and response message and status Code"
+  },
+  {
+   "name": "DNS 解析过程可视化",
+   "desc": "7 节点拓扑按步点亮，从浏览器缓存到权威服务器的完整解析，支持单步与自动播放、暂停、返回 IP 与耗时",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zuj28ym",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "7 節點拓撲按步點亮，從瀏覽器快取到權威伺服器的完整解析，支援單步與自動播放、暫停、返回 IP 與耗時",
+   "desc_en": "7 Node Pop-Up Steplight, Cache-to-Completion of Authority Servers, Support for One Step and Autoplay, Pause, Return IP and Time"
+  },
+  {
+   "name": "古典密码加解密工作台",
+   "desc": "凯撒、维吉尼亚、栅栏、摩斯、培根五种算法，实时出结果并展示移位表与分组推导",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5z9wwpwn",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "凱撒、維吉尼亞、柵欄、摩斯、培根五種演算法，實時出結果並展示移位表與分組推導",
+   "desc_en": "Five algorithms, Caesar, Virginia, fence, Moose, Bacon, produce results in real time and display migration tables and group extrapolations"
+  },
+  {
+   "name": "数桥谜题生成器",
+   "desc": "自动生成 7×7/9×9/11×11 数桥，点岛加单桥或双桥，实时校验度数、交叉与连通，带提示和答案",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zyxe8pr",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "自動生成 7×7/9×9/11×11 數橋，點島加單橋或雙橋，實時校驗度數、交叉與連通，帶提示和答案",
+   "desc_en": "Automatically generate 7x7/9x9/11x11 bridges, point island plus one or two bridges, real-time validation of degrees, cross-connection, hints and answers"
+  },
+  {
+   "name": "扫雷小游戏",
+   "desc": "初级到高级三档，首点必安全、空白自动扩散、右键或长按插旗、双击快开，带计时与剩余雷数",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j62g3uxd0",
+   "links": [],
+   "group": "games",
+   "desc_tw": "初級到高階三檔，首點必安全、空白自動擴散、右鍵或長按插旗、雙擊快開，帶計時與剩餘雷數",
+   "desc_en": "Primary to advanced level three, first point secure, blank automatic spread, right or long press flag, double click fast, timed and remaining mines"
+  },
+  {
+   "name": "弹幕文字墙生成器",
+   "desc": "多行文案变右向左滚动的弹幕墙，可调速度、字号、密度、透明度与颜色，支持暂停、全屏和导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60bjv087",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "多行文案變右向左滾動的彈幕牆，可調速度、字號、密度、透明度與顏色，支援暫停、全屏和匯出 PNG",
+   "desc_en": "Multitext to right-scrolling of the bullet screen wall, adjustable speed, font, density, transparency and colour to support pause, full screen and export PNG"
+  },
+  {
+   "name": "歌词排版海报生成器",
+   "desc": "五套模板、竖版与方版两种版面，输歌名歌词实时排版，文字过多自动缩放，可导出高清 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j65671112",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "五套模板、豎版與方版兩種版面，輸歌名歌詞實時排版，文字過多自動縮放，可匯出高畫質 PNG",
+   "desc_en": "Five sets of templates, verticals and squares, real-time layout of song titles, too much automatic scaling of text to export high-resolution PNG"
+  },
+  {
+   "name": "条形码生成器",
+   "desc": "Code 128 与 EAN-13 本地编码，调条宽条高字号实时出码，导出 PNG/SVG，校验位错误有提示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yrtyanb",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "Code 128 與 EAN-13 本地編碼，調條寬條高字號實時出碼，匯出 PNG/SVG，校驗位錯誤有提示",
+   "desc_en": "Code 128 Local Encoding with EAN-13, transphrase high-numbered in real time, export PNG/SVG, check position error hint"
+  },
+  {
+   "name": "随机分组抽奖转盘",
+   "desc": "名单随机平均分组，Canvas 转盘抽奖带缓动旋转，已抽不重复，可复制结果与重置奖池",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60bjv168",
+   "links": [],
+   "group": "games",
+   "desc_tw": "名單隨機平均分組，Canvas 轉盤抽獎帶緩動旋轉，已抽不重複，可複製結果與重置獎池",
+   "desc_en": "The random average grouping of the list, the Canvas spinr belt, is slow, is non-duplicable and can be copied and replaced Ji."
+  },
+  {
+   "name": "五线谱识谱练习器",
+   "desc": "高音/低音谱号随机出题，选音名判对错并播放真实音高，含升降号进阶与连对计分。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6248pv0u",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "高音/低音譜號隨機出題，選音名判對錯並播放真實音高，含升降號進階與連對計分。",
+   "desc_en": "A high/low-score spectrometer is randomly selected, the sound is correctly judged and the real sound is played high, with ascend/down steps and chain scores."
+  },
+  {
+   "name": "二十四点算术挑战",
+   "desc": "四张数字卡组算式凑 24，实时校验合法性，内置求解器给提示，带计时计分。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zwn8w8u",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "四張數字卡組算式湊 24，實時校驗合法性，內建求解器給提示，帶計時計分。",
+   "desc_en": "Four digital card compositing 24, real-time validation, internal solver alerts, time-counting points."
+  },
+  {
+   "name": "七巧板拼图游戏",
+   "desc": "七块拼块可拖拽旋转翻转，10 个目标轮廓，接近自动吸附，支持双指旋转。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6a4513hf",
+   "links": [],
+   "group": "games",
+   "desc_tw": "七塊拼塊可拖拽旋轉翻轉，10 個目標輪廓，接近自動吸附，支援雙指旋轉。",
+   "desc_en": "Seven pieces can drag and flip, 10 target contours close to automatic adsorption, supporting double-finger rotation."
+  },
+  {
+   "name": "黑白棋 AI 对战",
+   "desc": "8×8 经典翻转规则，合法落点提示与两级 AI，可悔棋、重开、切难度。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5ze21xky",
+   "links": [],
+   "group": "games",
+   "desc_tw": "8×8 經典翻轉規則，合法落點提示與兩級 AI，可悔棋、重開、切難度。",
+   "desc_en": "8x8 classic flip rule, legal drop pointer and two-tier AI, retrogressive, re-opening, difficult."
+  },
+  {
+   "name": "记忆翻牌配对游戏",
+   "desc": "4×4/6×6 翻牌配对，计步计时与三星评价，动画流畅且防连点。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j609bq6hh",
+   "links": [],
+   "group": "games",
+   "desc_tw": "4×4/6×6 翻牌配對，計步計時與三星評價，動畫流暢且防連點。",
+   "desc_en": "4x4/6x6 flip pairs, step-times and triple-star evaluations, animation flow and incoherence."
+  },
+  {
+   "name": "数织 Nonogram 谜题生成器",
+   "desc": "自动生成 10×10/15×15 可解谜题，三态标记、逐步提示与答案查看。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j610e6xf6",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "自動生成 10×10/15×15 可解謎題，三態標記、逐步提示與答案檢視。",
+   "desc_en": "Automatically generate 10x10/15x15 solves puzzles, tri-state tags, step-by-step tips and answers."
+  },
+  {
+   "name": "颜色混合调色模拟",
+   "desc": "基础颜料按比例减色混合，实时给 HEX/RGB/CMYK 与配方，可命名保存。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yydqgk3",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "基礎顏料按比例減色混合，實時給 HEX/RGB/CMYK 與配方，可命名儲存。",
+   "desc_en": "The base pigment is proportionally coloured and mixed in real time to HEX/RGB/CMYK and formulations, and can be named for saving."
+  },
+  {
+   "name": "人体骨骼互动学习图",
+   "desc": "SVG 骨骼 23 处可点，名称/数量/功能/口诀，支持搜索、标签与测验。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zwn8x9s",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "SVG 骨骼 23 處可點，名稱/數量/功能/口訣，支援搜尋、標籤與測驗。",
+   "desc_en": "SVG skeletal 23 points, name/quantity/function/phrase, to support search, tag and testing."
+  },
+  {
+   "name": "生物细胞结构3D探索",
+   "desc": "纯 Canvas 伪 3D，动物/植物细胞可旋转缩放，点细胞器看功能说明。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqvf6fu",
+   "links": [],
+   "group": "render",
+   "desc_tw": "純 Canvas 偽 3D，動物/植物細胞可旋轉縮放，點細胞器看功能說明。",
+   "desc_en": "Pure Canvas pseudo 3D, animal/vegetal cells can be rotated to scale, and point cells can see functional descriptions."
+  },
+  {
+   "name": "世界地图国家拼图",
+   "desc": "六大洲 42 国简化轮廓拖拽吸附，显示国名，带提示与计时。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600sep3b",
+   "links": [],
+   "group": "games",
+   "desc_tw": "六大洲 42 國簡化輪廓拖拽吸附，顯示國名，帶提示與計時。",
+   "desc_en": "Six continents 42 countries have simplified contours tow-sorption, showing country names, hints and timing."
+  },
+  {
+   "name": "概率分布抽样实验",
+   "desc": "二项/正态/泊松参数联动绘图，抽样实验验证中心极限定理。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j61nt4nem",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "二項/正態/泊松引數聯動繪圖，抽樣實驗驗證中心極限定理。",
+   "desc_en": "Two/normal/pollone parameters are associated, and sampling laboratory validation centres are highly restrictive."
+  },
+  {
+   "name": "哈希表操作可视化",
+   "desc": "11 桶插入查找删除，链地址法/线性探测分步动画，负载因子与日志。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zyk22gp",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "11 桶插入查詢刪除，鏈地址法/線性探測分步動畫，負載因子與日誌。",
+   "desc_en": "11 The drums insert search deletion, chain address method/linear detection step animation, load factor and log."
+  },
+  {
+   "name": "恩尼格玛密码机模拟",
+   "desc": "三转子+环设置+插线板，逐字母路径高亮，加密解密可完整还原。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zw5emdb",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "三轉子+環設定+插線板，逐字母路徑高亮，加密解密可完整還原。",
+   "desc_en": "Three rotor + ring setting + plug-in panel with a high-profile alphanumeric path, which can be decrypted in full."
+  },
+  {
+   "name": "健身动作计时记录",
+   "desc": "动作库与自定义，组数/次数/休息配置，休息提示音与历史记录。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j601vnwgc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "動作庫與自定義，組數/次數/休息配置，休息提示音與歷史記錄。",
+   "desc_en": "The action library and custom, group/number/rest configuration, rest tone and history."
+  },
+  {
+   "name": "睡眠周期计算器",
+   "desc": "按起床或入睡时间算 90 分钟周期推荐，跨日正确，附睡眠建议。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yzh1hw9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按起床或入睡時間算 90 分鐘週期推薦，跨日正確，附睡眠建議。",
+   "desc_en": "90-minute periodic recommendation, correct across the sun, sleep advice."
+  },
+  {
+   "name": "呼吸训练与冥想引导",
+   "desc": "4-7-8/箱式/腹式节奏，圆环动画引导，背景白噪音可开关。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j64u04q2g",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "4-7-8/箱式/腹式節奏，圓環動畫引導，背景白噪音可開關。",
+   "desc_en": "4-7-8/box/bone rhythm, animate the ring guide, background white noise switchable."
+  },
+  {
+   "name": "习惯追踪热力图",
+   "desc": "12 周 GitHub 式热力图，连续天数与完成率，打卡动画与本地保存。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5wuat94c",
+   "links": [],
+   "group": "games",
+   "desc_tw": "12 周 GitHub 式熱力圖，連續天數與完成率，打卡動畫與本地儲存。",
+   "desc_en": "12 Week GitHub heat attempts, consecutive days and completion rates, card animation and local preservation."
+  },
+  {
+   "name": "咖啡拉花图案生成器",
+   "desc": "五种参数化拉花图案与注入动画，滑块调节，可下载 PNG。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600r69px",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "五種引數化拉花圖案與注入動畫，滑塊調節，可下載 PNG。",
+   "desc_en": "Five Parametric La Fleur Patterns and Injection Animation, Slider Control, downloadable PNG."
+  },
+  {
+   "name": "五线谱转简谱工具",
+   "desc": "录入音符同步出五线谱与简谱，调号换算、播放光标与文本导出。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60c74fsm",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "錄入音符同步出五線譜與簡譜，調號換算、播放游標與文字匯出。",
+   "desc_en": "Record the notes to synchronize the five-line spectra and the short spectra, convert the numbers, play the cursor and export the text."
+  },
+  {
+   "name": "化学实验室安全标识学习卡",
+   "desc": "11 个手绘 GHS 标识卡，含含义/防护/实例，翻卡学习与随机测验。",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yydqjfn",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "11 個手繪 GHS 標識卡，含含義/防護/例項，翻卡學習與隨機測驗。",
+   "desc_en": "11 GHS identification cards with meaning/protection/examples, flipcard learning and random testing."
+  },
+  {
+   "name": "日语五十音听写训练器",
+   "desc": "听音写平假名或片假名，范围与罗马音提示可切，答错立即给出正确答案",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j703n8c28",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "聽音寫平假名或片假名，範圍與羅馬音提示可切，答錯立即給出正確答案",
+   "desc_en": "Acoustic pseudonyms or pseudonyms, range and romanic hints, and give the right answer immediately if you're wrong"
+  },
+  {
+   "name": "韩语谚文字母拼读练习",
+   "desc": "辅音元音点选拼成谚文音节，朗读发音，附四选一听音测验",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70mffcdy",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "子音母音點選拼成諺文音節，朗讀發音，附四選一聽音測驗",
+   "desc_en": "Acoustic sound points are spelt out into a proverbial syllable, pronunciation, and a four-choice hearing test"
+  },
+  {
+   "name": "法语动词变位闪卡",
+   "desc": "常用法语动词三时态随机出题，翻卡学习加测验，带特殊字符键盘",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7056q4n8",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "常用法語動詞三時態隨機出題，翻卡學習加測驗，帶特殊字元鍵盤",
+   "desc_en": "Common French verbs with 3-temporal random questions, flipcards, test, special character keyboard"
+  },
+  {
+   "name": "英语不规则动词测验",
+   "desc": "100 个不规则动词三态互填，选择与拼写双模式，错题可重练",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6z6t93j9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "100 個不規則動詞三態互填，選擇與拼寫雙模式，錯題可重練",
+   "desc_en": "100 irregular verbs triple-filling, choice of double mode and spelling, reworkable"
+  },
+  {
+   "name": "国际音标口型学习器",
+   "desc": "44 张音标卡配唇舌位剖面图，点击发声，听音辨标测验计分",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zt6k15h",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "44 張音標卡配唇舌位剖面圖，點選發聲，聽音辨標測驗計分",
+   "desc_en": "44 soundcards with tongue profile, click sound, listen to sound-resolution testometers min"
+  },
+  {
+   "name": "英文连笔字练习纸生成",
+   "desc": "输入句子生成四线三格描红纸，字号行距浓度可调并导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70d9ydsf",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "輸入句子生成四線三格描紅紙，字號行距濃度可調並匯出 PNG",
+   "desc_en": "Enter sentence to generate a four-line, three-gauge red paper with a font line spacing concentration to adjust and export PNG"
+  },
+  {
+   "name": "毛笔基本笔画动画",
+   "desc": "横竖撇捺等八种笔画逐笔动画，演示起行收笔并配要点卡",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7070b2d2",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "橫豎撇捺等八種筆畫逐筆動畫，演示起行收筆並配要點卡",
+   "desc_en": "Eight kinds of drawings, one by one, to show you how to get your hands on it. Cut."
+  },
+  {
+   "name": "篆刻印章设计与预览",
+   "desc": "1-4 字篆刻印章，选印形朱白文与传统布局，实时预览可下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zqvpv0u",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "1-4 字篆刻印章，選印形朱白文與傳統佈局，實時預覽可下載",
+   "desc_en": "1-4 Script Seal, selected Zhubian and traditional layout, real time preview available for download"
+  },
+  {
+   "name": "剪纸对称图案生成器",
+   "desc": "手绘或选形状生成左右上下与旋转对称的团花剪纸图案",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70jxjn2a",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "手繪或選形狀生成左右上下與旋轉對稱的團花剪紙圖案",
+   "desc_en": "Hand-painting or selecting shapes to generate crop cutting patterns that are symmetrical of upper and lower, upper and rotational"
+  },
+  {
+   "name": "纸飞机空气动力模拟",
+   "desc": "三种纸飞机调机翼重量与力度，模拟轨迹并对比距离滞空",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zq4jh4r",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "三種紙飛機調機翼重量與力度，模擬軌跡並對比距離滯空",
+   "desc_en": "Three paper planes adjust wings weight and strength, simulate orbital trajectory and distance lag"
+  },
+  {
+   "name": "风筝设计与风力模拟",
+   "desc": "选风筝形状尾翼与风速，模拟飘动并判断能否起飞",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6ztxb7gs",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "選風箏形狀尾翼與風速，模擬飄動並判斷能否起飛",
+   "desc_en": "Select kite shape tail and wind speed, simulate drift and determine if you can take off."
+  },
+  {
+   "name": "纸桥承重结构实验",
+   "desc": "三种桥型拖拽搭支撑连杆，按简化力学算变形与最大承重",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j703z7p8a",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "三種橋型拖拽搭支撐連桿，按簡化力學算變形與最大承重",
+   "desc_en": "Three bridge drag-and-stuff support poles, deformation and maximum load by simplified mechanics"
+  },
+  {
+   "name": "鲁班锁 3D 拆解",
+   "desc": "六根榫卯鲁班锁 3D 可旋转抽出，自动演示加组装挑战",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6z5u4eg6",
+   "links": [],
+   "group": "render",
+   "desc_tw": "六根榫卯魯班鎖 3D 可旋轉抽出，自動演示加組裝挑戰",
+   "desc_en": "Six dyspane locks, 3D, rotated, automatic demonstration and assembly challenge."
+  },
+  {
+   "name": "九连环解法动画",
+   "desc": "点击环上下按规则判合法，自动演示九连环 341 步解法",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70847dfr",
+   "links": [],
+   "group": "games",
+   "desc_tw": "點選環上下按規則判合法，自動演示九連環 341 步解法",
+   "desc_en": "Click the ring to lawful by rule. Automatically demonstrate the nine chain 341 step. French"
+  },
+  {
+   "name": "华容道滑块拼图",
+   "desc": "经典横刀立马华容道，拖拽移动曹操出关，带提示计时",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7096mp9q",
+   "links": [],
+   "group": "games",
+   "desc_tw": "經典橫刀立馬華容道，拖拽移動曹操出關，帶提示計時",
+   "desc_en": "It's a classic crossword that drags Cao Cao out of the gate with hints."
+  },
+  {
+   "name": "独立钻石棋",
+   "desc": "33 孔十字棋盘跳吃，悔棋与最佳成绩，剩一子获胜",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70d3s6my",
+   "links": [],
+   "group": "games",
+   "desc_tw": "33 孔十字棋盤跳吃，悔棋與最佳成績，剩一子獲勝",
+   "desc_en": "33 Kong Crusades, Revenges and Best scores. One son wins."
+  },
+  {
+   "name": "围棋入门规则互动",
+   "desc": "9×9 棋盘讲气提子禁入点打劫与数子，每个知识点配练习",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70sw2qnn",
+   "links": [],
+   "group": "games",
+   "desc_tw": "9×9 棋盤講氣提子禁入點打劫與數子，每個知識點配練習",
+   "desc_en": "9x9 Chessboard talks about the no-go-point robbery and number, each knowledge point with practice"
+  },
+  {
+   "name": "国际象棋残局练习",
+   "desc": "十个国际象棋经典残局，合法走法高亮，分级提示与悔棋",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6z95ravv",
+   "links": [],
+   "group": "games",
+   "desc_tw": "十個國際象棋經典殘局，合法走法高亮，分級提示與悔棋",
+   "desc_en": "It's a classic game of chess. It's legal."
+  },
+  {
+   "name": "中国象棋残局练习",
+   "desc": "八局中国象棋绝杀残局，点选走子，逐步提示与步数评价",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6ztx1abb",
+   "links": [],
+   "group": "games",
+   "desc_tw": "八局中國象棋絕殺殘局，點選走子，逐步提示與步數評價",
+   "desc_en": "Eight games of China Chess to kill the dead, pick the steps, step by step, step by step."
+  },
+  {
+   "name": "大富翁式理财游戏",
+   "desc": "2-4 人掷骰走格，储蓄投资抉择，回合末按总资产排名",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6ytzmadm",
+   "links": [],
+   "group": "ranks",
+   "desc_tw": "2-4 人擲骰走格，儲蓄投資抉擇，回合末按總資產排名",
+   "desc_en": "2-4 rollers, savings investment choices, total assets ranking at the end of the round"
+  },
+  {
+   "name": "虚拟股票K线模拟交易",
+   "desc": "随机 K 线行情模拟买卖，实时持仓与资产曲线，仅虚拟数据",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70nn2s5d",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "隨機 K 線行情模擬買賣，實時持倉與資產曲線，僅虛擬資料",
+   "desc_en": "Random K lineline simulation, real-time hold and asset curve, virtual data only"
+  },
+  {
+   "name": "复利计算与时间线",
+   "desc": "四种复利频率算终值，面积图对比单利与复利增长",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zz86z73",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "四種複利頻率算終值，面積圖對比單利與複利增長",
+   "desc_en": "Four compound frequencies are final, and the area map compares the single and compound increase"
+  },
+  {
+   "name": "房贷等额本息对比",
+   "desc": "等额本息与等额本金月供对比，含年年还款计划表",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j708p182y",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "等額本息與等額本金月供對比，含年年還款計劃表",
+   "desc_en": "Equivalent principal and equivalent principal months, including annual repayment schedule"
+  },
+  {
+   "name": "汇率换算旅行预算",
+   "desc": "多币种换算旅行预算，按五类开销比例分配并记消费",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70533qr8",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "多幣種換算旅行預算，按五類開銷比例分配並記消費",
+   "desc_en": "Multi-currency translation of travel budgets, distributed in proportion to five categories of expenditure and recorded as consumption"
+  },
+  {
+   "name": "AA制分账计算器",
+   "desc": "录入垫付金额算应补应退，给出最少笔数的转账方案",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6z5zmuja",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "錄入墊付金額算應補應退，給出最少筆數的轉賬方案",
+   "desc_en": "The amount of the advance is to be deducted and a minimum amount is to be paid for the transfer."
+  },
+  {
+   "name": "简化个税估算器",
+   "desc": "按七级累进税率算月年个税与税后收入，图示收入构成",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7050pkmq",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按七級累進稅率算月年個稅與稅後收入，圖示收入構成",
+   "desc_en": "Annual and post-tax income at a progressive rate of seven, showing income composition"
+  },
+  {
+   "name": "收据排版生成器",
+   "desc": "填写商品条目自动算税费总计，生成热敏纸收据可导出",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zpqwzrp",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "填寫商品條目自動算稅費總計，生成熱敏紙收據可匯出",
+   "desc_en": "Automatically calculates the total amount of taxes and charges by filling in a commodity entry, generating heat-sensitive paper receipts for export"
+  },
+  {
+   "name": "名片设计器",
+   "desc": "四套名片模板多配色横竖版，实时预览并导出高清图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zgeas8j",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "四套名片模板多配色橫豎版，實時預覽並匯出高畫質圖",
+   "desc_en": "Four business card templates multi-colored vertical, real-time preview and export high-resolution Figure"
+  },
+  {
+   "name": "海报网格布局生成器",
+   "desc": "调行列间距与模块比例生成 Grid 线框，可复制 CSS 代码",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70k5mda8",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "調行列間距與模組比例生成 Grid 線框，可複製 CSS 程式碼",
+   "desc_en": "Generate a Grid line frame to copy CSS code"
+  },
+  {
+   "name": "作品集排版设计器",
+   "desc": "作品增删与单列双列瀑布流切换，导出可复用 HTML 结构",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zqhd5pa",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "作品增刪與單列雙列瀑布流切換，匯出可複用 HTML 結構",
+   "desc_en": "Adds to deletes to a single column of double-column waterfalls to export reusable HTML structures"
+  },
+  {
+   "name": "摄影曝光三角模拟器",
+   "desc": "光圈快门 ISO 联动算曝光值，示意景深噪点与画面明暗",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j708u06kw",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "光圈快門 ISO 聯動算曝光值，示意景深噪點與畫面明暗",
+   "desc_en": "Aperture Quick Door ISO Linked to calculate exposure values, signal depth noises and dark images"
+  },
+  {
+   "name": "构图辅助线生成器",
+   "desc": "上传照片叠加五种构图辅助线，调透明度并导出图片",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zv1nkac",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "上傳照片疊加五種構圖輔助線，調透明度並匯出圖片",
+   "desc_en": "Upload photo stacks with five diagram guides, make it transparent and export pictures"
+  },
+  {
+   "name": "色彩情绪板生成器",
+   "desc": "按情绪关键词生成协调配色与渐变，锁定色块并保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7062j0rg",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按情緒關鍵詞生成協調配色與漸變，鎖定色塊並儲存",
+   "desc_en": "Generate coordinated colours and gradients by emotional keywords, lock the colour blocks and save them"
+  },
+  {
+   "name": "电影色调风格预览器",
+   "desc": "六种电影调色预设实时预览，强度可调并导出成品图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zbpmdrf",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "六種電影調色預設實時預覽，強度可調並匯出成品圖",
+   "desc_en": "Six movie colour presets for real-time previews, which can adjust the intensity and export the finished product Figure"
+  },
+  {
+   "name": "音频波形标记工具",
+   "desc": "解码音频绘制波形，点选打时间标记并导出标记文本",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j709jg1er",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "解碼音訊繪製波形，點選打時間標記並匯出標記文字",
+   "desc_en": "Decoding audio drawing waves, ticking time tags and exporting tag text"
+  },
+  {
+   "name": "播客响度检查器",
+   "desc": "分析音频响度峰值与动态范围，对照播客标准给建议",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70nyvfyc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "分析音訊響度峰值與動態範圍，對照播客標準給建議",
+   "desc_en": "Analysis of audio peaks and dynamic ranges and recommendations against podcast standards"
+  },
+  {
+   "name": "视频字幕时间轴编辑器",
+   "desc": "字幕块在时间轴上拖拽调起止，校验格式并导出 SRT",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70qzuvsk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "字幕塊在時間軸上拖拽調起止，校驗格式並匯出 SRT",
+   "desc_en": "Subtitle block drags up and down the axle, validates format and exports SRT"
+  },
+  {
+   "name": "GIF帧预览与速度调节",
+   "desc": "解析 GIF 每帧缩略图，调速度循环倒放并导出帧序列",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6yu8rjfs",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "解析 GIF 每幀縮圖，調速度迴圈倒放並匯出幀序列",
+   "desc_en": "Parsing GIF/ frame thumbnails, rewinding the velocity and exporting the frame sequence"
+  },
+  {
+   "name": "图片批量重命名规则",
+   "desc": "设置前缀序号日期与替换规则，预览批量改名并导出脚本",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6z6k0znv",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "設定字首序號日期與替換規則，預覽批次改名並匯出指令碼",
+   "desc_en": "Set prefix date and replacement rules, preview batch name changes and export scripts"
+  },
+  {
+   "name": "EXIF信息与地图定位",
+   "desc": "本地解析相机参数与 GPS 坐标，不上传图片不联网",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70bg7ap9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "本地解析相機引數與 GPS 座標，不上傳圖片不聯網",
+   "desc_en": "Local Parsing Camera Parameters with GPS Coordinates. No images passed Network"
+  },
+  {
+   "name": "文件哈希校验工具",
+   "desc": "计算 MD5 与 SHA 系列哈希，可与已知值比对校验",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zcyv378",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "計算 MD5 與 SHA 系列雜湊，可與已知值比對校驗",
+   "desc_en": "Calculating MD5 and SHA series Hash, matching known values Check"
+  },
+  {
+   "name": "JSON树形查看器",
+   "desc": "大 JSON 折叠树展示，搜索键名并复制 JSONPath",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70hyxaqk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "大 JSON 摺疊樹展示，搜尋鍵名並複製 JSONPath",
+   "desc_en": "Big JSON Collapse Tree Show, Search for Keyname and Copy JSONPath"
+  },
+  {
+   "name": "Cron表达式生成器",
+   "desc": "表单搭出 Cron 表达式，中文解释并列出未来五次执行",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j702u2wyr",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "表單搭出 Cron 表示式，中文解釋並列出未來五次執行",
+   "desc_en": "Form takes out the Cron expression, explains in Chinese and lists the next five implementations"
+  },
+  {
+   "name": "颜色格式转换器",
+   "desc": "HEX RGB HSL CMYK 四格式互转，取色器与一键复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zsaqq29",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "HEX RGB HSL CMYK 四格式互轉，取色器與一鍵複製",
+   "desc_en": "HEX RGB HSL CMYK Four-Foreign Swap, Duplicate Colours with One Key"
+  },
+  {
+   "name": "字节单位换算器",
+   "desc": "字节单位双进制换算，附照片歌曲视频等直观对比",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70fe2j9c",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "位元組單位雙進位制換算，附照片歌曲影片等直觀對比",
+   "desc_en": "Double-digit conversion in byte, visual comparison with video of photo songs"
+  },
+  {
+   "name": "数字键盘盲打训练",
+   "desc": "随机数字串与算式，虚拟键盘高亮并统计速度准确率",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zmd6gjz",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "隨機數字串與算式，虛擬鍵盤高亮並統計速度準確率",
+   "desc_en": "Random numerical string and algorithm, virtual keyboard high and measured speed accuracy"
+  },
+  {
+   "name": "手写签名设计器",
+   "desc": "鼠标手指书写签名，调笔锋粗细，透明底 PNG 可导出",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70k1zay6",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "滑鼠手指書寫簽名，調筆鋒粗細，透明底 PNG 可匯出",
+   "desc_en": "Mouse finger written for signature, tweaked and transparent PNG export"
+  },
+  {
+   "name": "迷宫笔控游戏",
+   "desc": "随机迷宫带球闯关，碰壁扣时，提示可短暂显示路径",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70dffrwr",
+   "links": [],
+   "group": "games",
+   "desc_tw": "隨機迷宮帶球闖關，碰壁扣時，提示可短暫顯示路徑",
+   "desc_en": "Random labyrinth ball break-in, and when you touch the button, hint to show the path briefly."
+  },
+  {
+   "name": "弹珠台物理小游戏",
+   "desc": "挡板弹珠撞靶得分，三球制与最高分记录，复古街机",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70buqdgh",
+   "links": [],
+   "group": "games",
+   "desc_tw": "擋板彈珠撞靶得分，三球制與最高分記錄，復古街機",
+   "desc_en": "Scrambling goal, three-ball and top score, retro."
+  },
+  {
+   "name": "节奏节拍器与训练",
+   "desc": "BPM 与拍号可调节拍器，训练模式统计点击偏差与准确率",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zn0hyxm",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "BPM 與拍號可調節拍器，訓練模式統計點選偏差與準確率",
+   "desc_en": "BPM calibrater, training mode statistical bias and accuracy rate"
+  },
+  {
+   "name": "推箱子关卡编辑器",
+   "desc": "五关推箱子，附关卡编辑器与撤销、步数统计",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60329n0q",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "五關推箱子，附關卡編輯器與撤銷、步數統計",
+   "desc_en": "Five push boxes with level editor and withdrawal, step count"
+  },
+  {
+   "name": "2048合成实验室",
+   "desc": "4×4/5×5 合成棋盘，含撤销与随机障碍模式",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j61z04mz0",
+   "links": [],
+   "group": "games",
+   "desc_tw": "4×4/5×5 合成棋盤，含撤銷與隨機障礙模式",
+   "desc_en": "4x4/5x5 Synthetic Chessboard with Undo and Random Disorder Mode"
+  },
+  {
+   "name": "俄罗斯方块变体",
+   "desc": "霓虹俄罗斯方块，含暂存、下一块与重力反转",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60cbwfvv",
+   "links": [],
+   "group": "games",
+   "desc_tw": "霓虹俄羅斯方塊，含暫存、下一塊與重力反轉",
+   "desc_en": "Neon, Russian square, with temporary storage, next piece in reverse with gravity."
+  },
+  {
+   "name": "贪吃蛇AI演示",
+   "desc": "BFS/A* 自动寻路贪吃蛇，可切手动并显示路径",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zuhrvkx",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "BFS/A* 自動尋路貪吃蛇，可切手動並顯示路徑",
+   "desc_en": "BFS/A* Auto-discovery snakes that can cut and show paths manually"
+  },
+  {
+   "name": "打砖块物理版",
+   "desc": "多球多道具的打砖块，三关卡与最高分记录",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60sxvr0f",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "多球多道具的打磚塊，三關卡與最高分記錄",
+   "desc_en": "Multiball multi-channel bricks, three levels and top score."
+  },
+  {
+   "name": "乒乓AI对战",
+   "desc": "左右挡板对战 AI，三档难度与 7/11 分赛制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6083fpe6",
+   "links": [],
+   "group": "games",
+   "desc_tw": "左右擋板對戰 AI，三檔難度與 7/11 分賽制",
+   "desc_en": "Left-to-right block versus right-to-right, AI, third-level difficulty versus 7/11"
+  },
+  {
+   "name": "飞机大战射击",
+   "desc": "自动射击躲敌机，粒子爆炸与难度递增",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j648966ss",
+   "links": [],
+   "group": "render",
+   "desc_tw": "自動射擊躲敵機，粒子爆炸與難度遞增",
+   "desc_en": "Automatic fire escape aircraft, particle explosions and increasing difficulty."
+  },
+  {
+   "name": "平台跳跃关卡",
+   "desc": "三关平台跳跃，含移动平台、尖刺与金币",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6008xsjs",
+   "links": [],
+   "group": "games",
+   "desc_tw": "三關平臺跳躍，含移動平臺、尖刺與金幣",
+   "desc_en": "Triple platform jumps, with moving platforms, thorns and gold coins."
+  },
+  {
+   "name": "跑酷反应训练",
+   "desc": "一键跳跃躲障碍，视差城市背景与最高纪录",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zz8qv4u",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "一鍵跳躍躲障礙，視差城市背景與最高紀錄",
+   "desc_en": "One-key jump-and-dive barrier."
+  },
+  {
+   "name": "海战棋对战",
+   "desc": "10×10 布阵对战 AI，含追猎难度与沉船判定",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zyuzrbz",
+   "links": [],
+   "group": "games",
+   "desc_tw": "10×10 佈陣對戰 AI，含追獵難度與沉船判定",
+   "desc_en": "10 x 10 for battle. AI, including hunting difficulty and shipwreck determination."
+  },
+  {
+   "name": "Mastermind猜颜色",
+   "desc": "四位颜色密码，黑白反馈十轮推理",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zyt1czu",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "四位顏色密碼，黑白反饋十輪推理",
+   "desc_en": "Four-digit colour code, black and white feedback, ten rounds of reasoning."
+  },
+  {
+   "name": "猜单词Wordle",
+   "desc": "五字母单词六次机会，绿黄灰反馈与键盘",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j602s8xse",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "五字母單詞六次機會，綠黃灰反饋與鍵盤",
+   "desc_en": "Six opportunities for a five-letter word, green yellow ash feedback and keyboard"
+  },
+  {
+   "name": "看图猜成语",
+   "desc": "30 道图形成语题，判分、提示与释义",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zyjmw90",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "30 道圖形成語題，判分、提示與釋義",
+   "desc_en": "30 Thesis of the chart, rating, hint and interpretation"
+  },
+  {
+   "name": "你画我猜本地版",
+   "desc": "同屏轮流出题绘画，倒计时与回合计分",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600anzm6",
+   "links": [],
+   "group": "games",
+   "desc_tw": "同屏輪流出題繪畫，倒計時與回合計分",
+   "desc_en": "The same screen turns on the drawings, the countdown and the back. min"
+  },
+  {
+   "name": "谁是卧底词语板",
+   "desc": "随机发牌的身份卡，逐人查看后自动隐藏",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zuht8rq",
+   "links": [],
+   "group": "games",
+   "desc_tw": "隨機發牌的身份卡，逐人檢視後自動隱藏",
+   "desc_en": "Deal card cards randomly and automatically hide them when viewed"
+  },
+  {
+   "name": "桌游计分板",
+   "desc": "2-8 人多轮记分，实时排名与撤销上一轮",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zweesy9",
+   "links": [],
+   "group": "ranks",
+   "desc_tw": "2-8 人多輪記分，實時排名與撤銷上一輪",
+   "desc_en": "2-8 multiple scoring, real time ranking and cancellation of previous round"
+  },
+  {
+   "name": "骰子概率实验室",
+   "desc": "骰子模拟对照理论分布，均值与直方图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yxp9yza",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "骰子模擬對照理論分佈，均值與直方圖",
+   "desc_en": "Dice Simulation Contrast Theory Distribution, Mean to Histogram"
+  },
+  {
+   "name": "21点策略练习",
+   "desc": "简化 21 点对庄，每局给出基本策略建议",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yr419b5",
+   "links": [],
+   "group": "games",
+   "desc_tw": "簡化 21 點對莊，每局給出基本策略建議",
+   "desc_en": "Simplify 21 points and each bureau gives basic policy advice"
+  },
+  {
+   "name": "德州扑克胜率估算",
+   "desc": "选牌后蒙特卡洛模拟胜率与平局率",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yskmc8h",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "選牌後蒙特卡洛模擬勝率與平局率",
+   "desc_en": "After the game, Monte Carlo simulates the odds and the odds."
+  },
+  {
+   "name": "麻将听牌练习",
+   "desc": "随机 13 张手牌，出牌即算听牌与剩余张数",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j621qrm0m",
+   "links": [],
+   "group": "games",
+   "desc_tw": "隨機 13 張手牌，出牌即算聽牌與剩餘張數",
+   "desc_en": "Random 13 hand cards, cards, cards and the rest."
+  },
+  {
+   "name": "桥牌叫牌学习",
+   "desc": "13 张手牌点力统计，叫牌建议与解释",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqv41t3",
+   "links": [],
+   "group": "games",
+   "desc_tw": "13 張手牌點力統計，叫牌建議與解釋",
+   "desc_en": "Thirteen handpoints, advice and explanation."
+  },
+  {
+   "name": "将棋走法学习",
+   "desc": "9×9 棋盘合法走法高亮，含走法测验",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j63jv86ut",
+   "links": [],
+   "group": "games",
+   "desc_tw": "9×9 棋盤合法走法高亮，含走法測驗",
+   "desc_en": "9x9 Legitimacy of the board, brightness of the walk."
+  },
+  {
+   "name": "韩国象棋学习",
+   "desc": "韩式棋盘走法演示，规则卡与残局练习",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j63wzp6et",
+   "links": [],
+   "group": "games",
+   "desc_tw": "韓式棋盤走法演示，規則卡與殘局練習",
+   "desc_en": "A Korean board walker, a rule card and a game."
+  },
+  {
+   "name": "双陆棋概率",
+   "desc": "掷骰后列出走法与概率，可自动对局演示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zytf648",
+   "links": [],
+   "group": "games",
+   "desc_tw": "擲骰後列出走法與機率，可自動對局演示",
+   "desc_en": "Roll the dice, list the walking methods and probabilities, and show them the game."
+  },
+  {
+   "name": "蛇梯棋生成器",
+   "desc": "随机蛇梯 10×10 棋盘，2-4 人掷骰竞速",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5z0j8z20",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "隨機蛇梯 10×10 棋盤，2-4 人擲骰競速",
+   "desc_en": "Random Snake Elevator 10x10 Chess Board, 2-4 Dice Racer"
+  },
+  {
+   "name": "拼字游戏辅助",
+   "desc": "手牌字母搜词，按长度分数排序并可复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yuq1sey",
+   "links": [],
+   "group": "games",
+   "desc_tw": "手牌字母搜詞，按長度分數排序並可複製",
+   "desc_en": "Handcard letters search words, sorted by length fractions and can be copied"
+  },
+  {
+   "name": "肯肯谜题生成",
+   "desc": "5×5/6×6 笼子运算谜题，校验与提示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zw5dmeu",
+   "links": [],
+   "group": "games",
+   "desc_tw": "5×5/6×6 籠子運算謎題，校驗與提示",
+   "desc_en": "5x5/6x6 Cage Operations Puzzle, Validation and Tips"
+  },
+  {
+   "name": "数回谜题",
+   "desc": "拖拽画线成单一闭环，数字约束自动校验",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6272syvu",
+   "links": [],
+   "group": "games",
+   "desc_tw": "拖拽畫線成單一閉環，數字約束自動校驗",
+   "desc_en": "Drag and drag drawing lines into a single closed circle with numerical binding automatic verification"
+  },
+  {
+   "name": "数墙谜题",
+   "desc": "格子间画墙满足行列数字，含答案查看",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yydr3b4",
+   "links": [],
+   "group": "games",
+   "desc_tw": "格子間畫牆滿足行列數字，含答案檢視",
+   "desc_en": "Number of rows filled by a wall with answers"
+  },
+  {
+   "name": "逻辑网格谜题",
+   "desc": "人物颜色职业推理，表格标记与矛盾提示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j64f3kuv0",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "人物顏色職業推理，表格標記與矛盾提示",
+   "desc_en": "Personal color professional reasoning, table tags and contradictory tips"
+  },
+  {
+   "name": "八数码求解",
+   "desc": "BFS/A* 自动演示，含步数与搜索节点统计",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zuj2hev",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "BFS/A* 自動演示，含步數與搜尋節點統計",
+   "desc_en": "BFS/A* Auto-demonstration with steps and search nodes"
+  },
+  {
+   "name": "15拼图",
+   "desc": "4×4 滑块拼图，保证可解并支持提示下一步",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zy6jqc3",
+   "links": [],
+   "group": "games",
+   "desc_tw": "4×4 滑塊拼圖，保證可解並支援提示下一步",
+   "desc_en": "4x4 slider puzzle to ensure solvency and support hints for next steps"
+  },
+  {
+   "name": "红黑树可视化",
+   "desc": "插入删除动画展示旋转变色，附操作日志",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600sewhp",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "插入刪除動畫展示旋轉變色，附操作日誌",
+   "desc_en": "Inserts animated display of rotational colours with operation logs"
+  },
+  {
+   "name": "AVL树旋转可视化",
+   "desc": "平衡因子标注与四种旋转单步演示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6076bjtk",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "平衡因子標註與四種旋轉單步演示",
+   "desc_en": "Balance factor label with four rotations one-step demonstration"
+  },
+  {
+   "name": "线段树区间查询",
+   "desc": "建树查询更新全过程高亮与递归展示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60eknvhm",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "建樹查詢更新全過程高亮與遞迴展示",
+   "desc_en": "Create a tree query to update the Highlight and Recursive Show"
+  },
+  {
+   "name": "并查集连通性可视化",
+   "desc": "合并查询树形变化，含路径压缩开关",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600ac72u",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "合併查詢樹形變化，含路徑壓縮開關",
+   "desc_en": "Merge query tree changes, including path compression switches"
+  },
+  {
+   "name": "Dijkstra最短路径",
+   "desc": "带权图逐步松弛，自动播放最短路径",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yvz42f9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "帶權圖逐步鬆弛，自動播放最短路徑",
+   "desc_en": "The right-to-hand map is gradually relaxed and the shortest path is automatically played"
+  },
+  {
+   "name": "最小生成树Kruskal",
+   "desc": "按边权选边，标注成环被拒原因",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zw5arm2",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "按邊權選邊，標註成環被拒原因",
+   "desc_en": "By the margin, the ring is marked as rejected."
+  },
+  {
+   "name": "最大流Ford-Fulkerson",
+   "desc": "寻找增广路径，管道粗细表示流量",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yzh8fbq",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "尋找增廣路徑，管道粗細表示流量",
+   "desc_en": "Look for a wider path. Pipelines mean traffic."
+  },
+  {
+   "name": "旅行商TSP贪心",
+   "desc": "最近邻连线城市，与随机路径对比总距",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600bwb1r",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "最近鄰連線城市，與隨機路徑對比總距",
+   "desc_en": "Recent adjacent cities, total distance compared to random path"
+  },
+  {
+   "name": "0-1背包DP可视化",
+   "desc": "DP 表逐格填充，回溯显示选中物品",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j64u3jqcj",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "DP 表逐格填充，回溯顯示選中物品",
+   "desc_en": "DP Table-by-Segregation Filling with Backtrace to Selected Items"
+  },
+  {
+   "name": "编辑距离可视化",
+   "desc": "DP 填充高亮来源，回溯出编辑操作序列",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j64sv1r28",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "DP 填充高亮來源，回溯出編輯操作序列",
+   "desc_en": "DP Fill Highlight Source Back to Edit Operation Series"
+  },
+  {
+   "name": "最长公共子序列",
+   "desc": "DP 表匹配高亮，回溯出 LCS 字符串",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60mqu9pn",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "DP 表匹配高亮，回溯出 LCS 字串",
+   "desc_en": "DP Tables Match Highlight, Backtrace LCS String"
+  },
+  {
+   "name": "布尔逻辑真值表",
+   "desc": "解析 AND/OR/NOT/XOR 生成真值表",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yrugme6",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "解析 AND/OR/NOT/XOR 生成真值表",
+   "desc_en": "Parsing AND/OR/NOT/XOR Generating Real Value Table"
+  },
+  {
+   "name": "卡诺图化简器",
+   "desc": "3/4 变量圈组，自动给出化简布尔式",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yz6j2ks",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "3/4 變數圈組，自動給出化簡布林式",
+   "desc_en": "3/4 Variable Circles, Auto-Account Simplified Boolean"
+  },
+  {
+   "name": "有限状态机设计器",
+   "desc": "拖拽建状态连线，测试串模拟判定",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yygxgju",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "拖拽建狀態連線，測試串模擬判定",
+   "desc_en": "Drag to build state connection, test string simulation"
+  },
+  {
+   "name": "图灵机模拟器",
+   "desc": "纸带读写头单步执行，可编辑规则",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60mncqnj",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "紙帶讀寫頭單步執行，可編輯規則",
+   "desc_en": "Paper belt reading and writing head-steps, editable rules"
+  },
+  {
+   "name": "排序网络可视化",
+   "desc": "比较器网络逐步交换，终态验证有序",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5xxr4ann",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "比較器網路逐步交換，終態驗證有序",
+   "desc_en": "The comparator network is gradually exchanged, and final certification is orderly."
+  },
+  {
+   "name": "简易词法分析器",
+   "desc": "类 C 代码切分 Token 表格并高亮",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zub9r5f",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "類 C 程式碼切分 Token 表格並高亮",
+   "desc_en": "Class C Code Cut Token Tables Highlight"
+  },
+  {
+   "name": "表达式语法树构建",
+   "desc": "解析算术式绘树，点击节点看子式",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j63jy0r80",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "解析算術式繪樹，點選節點看子式",
+   "desc_en": "Parsing calculator trees, clicking nodes to look at subs"
+  },
+  {
+   "name": "简易表达式解释器",
+   "desc": "逐行执行赋值与四则，变量表与输出",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60q2vxf8",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "逐行執行賦值與四則，變數表與輸出",
+   "desc_en": "Execute the assignive values by line and four, variable tables and outputs"
+  },
+  {
+   "name": "SQL查询构建器",
+   "desc": "下拉选表字段条件，生成并复制 SELECT",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5ysnej9b",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "下拉選表欄位條件，生成並複製 SELECT",
+   "desc_en": "Draw tab field conditions down, generate and copy SELECT"
+  },
+  {
+   "name": "数据库ER图设计器",
+   "desc": "拖拽实体属性关系，SVG 绘 ER 图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zwpsuts",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "拖拽實體屬性關係，SVG 繪 ER 圖",
+   "desc_en": "Drag Entity Properties, SVG Paint ER"
+  },
+  {
+   "name": "关系代数练习",
+   "desc": "随机出选择投影连接题，校验并显结果表",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j63jyndvp",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "隨機出選擇投影連線題，校驗並顯結果表",
+   "desc_en": "Randomly select projectivity, verify and show results"
+  },
+  {
+   "name": "罗马数字转换器",
+   "desc": "1-3999 双向转换，附分步推导解释",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zrfcmy3",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "1-3999 雙向轉換，附分步推導解釋",
+   "desc_en": "1-3999 Two-way conversion with step-drive explanation"
+  },
+  {
+   "name": "进制转换练习",
+   "desc": "二八十十六互转随机题，判分并显过程",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60t39bvu",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "二八十十六互轉隨機題，判分並顯過程",
+   "desc_en": "Twenty-six turn randomly, judge and show the process."
+  },
+  {
+   "name": "世界货币符号学习",
+   "desc": "翻卡认货币符号，测验模式计分",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60sd31y1",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "翻卡認貨幣符號，測驗模式計分",
+   "desc_en": "Turn the card on the currency sign. Test mode scores."
+  },
+  {
+   "name": "世界文字演化时间轴",
+   "desc": "横向时间轴缩放拖动，节点看详解",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5wuc1c26",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "橫向時間軸縮放拖動，節點看詳解",
+   "desc_en": "Horizontal time-axis scaling drag, nodes looking at details"
+  },
+  {
+   "name": "甲骨文识字卡",
+   "desc": "30 个甲骨字形翻卡，可切测验选字",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60e4ctfh",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "30 個甲骨字形翻卡，可切測驗選字",
+   "desc_en": "30 Oracle Tile Cards to be tested"
+  },
+  {
+   "name": "楔形文字入门",
+   "desc": "符号含义翻卡学习，含拼词示例与测验",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5z050dp3",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "符號含義翻卡學習，含拼詞示例與測驗",
+   "desc_en": "Symbolic flipcard learning, with examples and tests of spelling"
+  },
+  {
+   "name": "埃及象形文字卡",
+   "desc": "象形符号与转写翻卡，名字拼写示例",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqx7z7p",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "象形符號與轉寫翻卡，名字拼寫示例",
+   "desc_en": "Pixels and transliteration cards, examples of spelling"
+  },
+  {
+   "name": "玛雅数字转换",
+   "desc": "0-19 点横线数字互转，绘图与随机练习",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zx043vs",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "0-19 點橫線數字互轉，繪圖與隨機練習",
+   "desc_en": "0-19 point-line digital interchange, drawing and random exercise"
+  },
+  {
+   "name": "茶类冲泡参数指南",
+   "desc": "六大茶类水温茶水比与逐泡时间轴",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600qyrh9",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "六大茶類水溫茶水比與逐泡時間軸",
+   "desc_en": "Six teas, warm teas, and blister time. Axis"
+  },
+  {
+   "name": "红酒醒酒时间指南",
+   "desc": "按品种年份酒体估算醒酒与侍酒温度",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j600uj6k4",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按品種年份酒體估算醒酒與侍酒溫度",
+   "desc_en": "Estimating the temperature of sobering wine and waitressing wine by year of variety."
+  },
+  {
+   "name": "面包烘焙比例",
+   "desc": "按烘焙百分比算水盐酵母与总面团",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zy3cuzc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按烘焙百分比算水鹽酵母與總麵糰",
+   "desc_en": "Water salt yeast and total noodles by the percentage baked."
+  },
+  {
+   "name": "披萨配方缩放",
+   "desc": "按尺寸面积缩放面团酱料奶酪用量",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5ysnff9m",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按尺寸面積縮放麵糰醬料乳酪用量",
+   "desc_en": "Noodle sauce cheese by size"
+  },
+  {
+   "name": "寿司醋饭比例",
+   "desc": "按米量算醋糖盐，含酸甜度调节",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5ze27tad",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按米量算醋糖鹽，含酸甜度調節",
+   "desc_en": "Beggar and sugar in rice, adjusted for sour sweetness"
+  },
+  {
+   "name": "火锅蘸料配方",
+   "desc": "五类蘸料比例生成，可调辣咸并保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j61sw12uu",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "五類蘸料比例生成，可調辣鹹並儲存",
+   "desc_en": "Five types of coatings are produced, spicy and preserved"
+  },
+  {
+   "name": "沙拉营养搭配器",
+   "desc": "选食材算热量与三大营养素，雷达图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yz8gcxv",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "選食材算熱量與三大營養素，雷達圖",
+   "desc_en": "Food selection calculates heat and three nutrients, radar maps"
+  },
+  {
+   "name": "便当摆盘网格",
+   "desc": "拖拽食物块摆盘，配色建议并导出图片",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yqydp4s",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "拖拽食物塊擺盤，配色建議並匯出圖片",
+   "desc_en": "Drag food block pallets, color advice and export pictures"
+  },
+  {
+   "name": "衣柜搭配生成",
+   "desc": "录入衣物标签，随机成套并可锁定单品",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5zqm1gtk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "錄入衣物標籤，隨機成套並可鎖定單品",
+   "desc_en": "Record clothes labels, random packages and locking items"
+  },
+  {
+   "name": "鞋码换算器",
+   "desc": "厘米与欧英美日码互转，分男女童鞋",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60tq9zzf",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "釐米與歐英美日碼互轉，分男女童鞋",
+   "desc_en": "Centimetres and Euro-American Japanese code, boys and girls' shoes."
+  },
+  {
+   "name": "窗帘尺寸计算",
+   "desc": "按帘型与褶皱倍数算布料与挂钩位置",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j631p7sa3",
+   "links": [],
+   "group": "physics",
+   "desc_tw": "按簾型與褶皺倍數算布料與掛鉤位置",
+   "desc_en": "Lined and wrinkle multiples to position fabric."
+  },
+  {
+   "name": "墙漆用量计算",
+   "desc": "按房间尺寸遍数估算面漆底漆与费用",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j64f5tpap",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按房間尺寸遍數估算面漆底漆與費用",
+   "desc_en": "Estimating painting and cost by room size"
+  },
+  {
+   "name": "地板铺装计算",
+   "desc": "按规格与损耗率算片数面积，附铺装示意",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j5yw0j3tx",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按規格與損耗率算片數面積，附鋪裝示意",
+   "desc_en": "Calculated area by specification and loss rate, with sheeting"
+  },
+  {
+   "name": "家具尺寸适配",
+   "desc": "俯视图拖拽旋转家具，检查通道与越界",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j68s4vspz",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "俯檢視拖拽旋轉傢俱，檢查通道與越界",
+   "desc_en": "Over the view drags and turns the furniture, checks the tunnel and crosses the border."
+  },
+  {
+   "name": "搬家箱子编号",
+   "desc": "箱号房间清单管理，生成标签并导出",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j65gt5gna",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "箱號房間清單管理，生成標籤並匯出",
+   "desc_en": "Box number room list management, generate labels and export"
+  },
+  {
+   "name": "快递费用估算",
+   "desc": "按地区重量体积估算运费与时效",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j61v9sb3k",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按地區重量體積估算運費與時效",
+   "desc_en": "Estimated freight and time limits by area weight volume"
+  },
+  {
+   "name": "邮票收藏目录",
+   "desc": "邮票卡片目录，搜索筛选与收藏标记",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60f5jwdu",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "郵票卡片目錄，搜尋篩選與收藏標記",
+   "desc_en": "Poster card catalogue, search for filters and collection tags"
+  },
+  {
+   "name": "硬币收藏目录",
+   "desc": "硬币表格卡片双视图，筛选排序导出",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j60f5jtj9",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "硬幣表格卡片雙檢視，篩選排序匯出",
+   "desc_en": "Double view of the coin table card, sorting export"
+  },
+  {
+   "name": "图片压缩器",
+   "desc": "拖拽批量压缩图片，显示压缩前后体积对比，支持逐张与打包下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71s7j8jv",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "拖拽批次壓縮圖片，顯示壓縮前後體積對比，支援逐張與打包下載",
+   "desc_en": "Drag and drag batch compression pictures to show volume comparisons before and after compression, supporting round-up and wrap-up Load"
+  },
+  {
+   "name": "图片九宫格切图",
+   "desc": "一张图按 3×3 或自定义行列切开，实时预览并打包下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j719v7tc6",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "一張圖按 3×3 或自定義行列切開，實時預覽並打包下載",
+   "desc_en": "An image is cut by 3x3 or custom, previewed and packaged in real time Load"
+  },
+  {
+   "name": "图片加水印",
+   "desc": "文字水印可视化调参，实时预览并下载 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71w36g2s",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "文字水印視覺化調參，實時預覽並下載 PNG",
+   "desc_en": "Text watermark visualization, real time preview and download PNG"
+  },
+  {
+   "name": "证件照排版",
+   "desc": "人像裁剪换底色，排进 6 寸相纸网格并下载打印图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71ucrfhq",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "人像裁剪換底色，排進 6 寸相紙網格並下載列印圖",
+   "desc_en": "Man like shears the base colour, moves into a 6-inch phase paper grid and downloads print maps"
+  },
+  {
+   "name": "长图拼接",
+   "desc": "多图拖拽排序，横竖拼接可调间距与底色并导出长图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71hn55cd",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "多圖拖拽排序，橫豎拼接可調間距與底色並匯出長圖",
+   "desc_en": "Multitage drag and drag sort, vertically adjust space and base colour and export long Figure"
+  },
+  {
+   "name": "截图美化",
+   "desc": "截图加圆角阴影渐变底和内边距，带文字说明并导出",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71x6yjvh",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "截圖加圓角陰影漸變底和內邊距，帶文字說明並匯出",
+   "desc_en": "Encapsulation with rounded shadow gradients and inner edges, with text description and export"
+  },
+  {
+   "name": "图片马赛克",
+   "desc": "画笔涂抹打码，块大小与笔粗可调，支持撤销和下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70wx5gtc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "畫筆塗抹打碼，塊大小與筆粗可調，支援撤銷和下載",
+   "desc_en": "Brush-painting, block size and pen thick, support for undoing and downloading"
+  },
+  {
+   "name": "图片取色器",
+   "desc": "指针移动即显示该点 HEX/RGB/HSL，点击复制并留取色历史",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71xdsc1g",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "指標移動即顯示該點 HEX/RGB/HSL，點選複製並留取色歷史",
+   "desc_en": "The pointer moves to show the point HEX/RGB/HSL, click to copy and leave colour history"
+  },
+  {
+   "name": "图片对比滑块",
+   "desc": "左右分割线拖动对比原图与处理图，可交换并导出对比图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71gg2grd",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "左右分割線拖動對比原圖與處理圖，可交換並匯出對比圖",
+   "desc_en": "Drag the original and the treatment chart of the left-and-right split line to exchange and export the contrast Figure"
+  },
+  {
+   "name": "图片圆角边框",
+   "desc": "调圆角半径、边框粗细颜色与阴影，实时预览导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71xrn5h0",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "調圓角半徑、邊框粗細顏色與陰影，實時預覽匯出 PNG",
+   "desc_en": "To rounded radius, rough border colours and shadows, real-time preview export PNG"
+  },
+  {
+   "name": "Markdown 实时预览",
+   "desc": "左写右渲染，支持表格代码块，导出 HTML 并可复制结果",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71cskvy4",
+   "links": [],
+   "group": "render",
+   "desc_tw": "左寫右渲染，支援表格程式碼塊，匯出 HTML 並可複製結果",
+   "desc_en": "Left-hand right rendering, supporting table code blocks, exporting HTML and copying results"
+  },
+  {
+   "name": "代码 Diff 对比",
+   "desc": "粘贴两段文本按行高亮增删改，可切并排或合并视图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71z57qsa",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "貼上兩段文字按行高亮增刪改，可切並排或合併檢視",
+   "desc_en": "Paste two paragraphs of text by line highlight additions and deletions, to separate or merge views"
+  },
+  {
+   "name": "HTML 实体编码转换",
+   "desc": "普通文本与 HTML 实体双向互转，支持命名/十进制/十六进制编码并实时预览复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j6zpcbvzx",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "普通文字與 HTML 實體雙向互轉，支援命名/十進位制/十六進位制編碼並實時預覽複製",
+   "desc_en": "Two-way interaction between normal text and HTML entities to support naming/decimal/hexadecimal encoding and real-time preview copying"
+  },
+  {
+   "name": "URL 编码解码",
+   "desc": "encodeURIComponent 双向转换，完整 URL 解析参数表格可复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71mhqc86",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "encodeURIComponent 雙向轉換，完整 URL 解析參數列格可複製",
+   "desc_en": "EncodeURIComponent two-way conversion, full URL parsing parameter tables can be copied"
+  },
+  {
+   "name": "Base64 编解码",
+   "desc": "文本与 Base64 互转、图片与 Base64 互转，本地预览复制下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71n0frdf",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "文字與 Base64 互轉、圖片與 Base64 互轉，本地預覽複製下載",
+   "desc_en": "Swing between text and Base64, shifting pictures and Base64, local preview copying Load"
+  },
+  {
+   "name": "时间戳转换",
+   "desc": "秒/毫秒自动识别，本地与 UTC 双显示，当前时间戳一键复制与批量多行转换",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71t3h7zc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "秒/毫秒自動識別，本地與 UTC 雙顯示，當前時間戳一鍵複製與批次多行轉換",
+   "desc_en": "Automatic recognition of seconds/ms, local and UTC double display, current time stamping copy and batch multi-line conversion"
+  },
+  {
+   "name": "UUID 生成器",
+   "desc": "v4 UUID 批量生成，大小写与去横线切换，单条与整批复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71vrp6jk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "v4 UUID 批次生成，大小寫與去橫線切換，單條與整批覆制",
+   "desc_en": "v4 UUID batch generation, case and dewire switching, single bar and whole batch copying"
+  },
+  {
+   "name": "占位文本生成器",
+   "desc": "中英双语料占位段落，段落/句数/句长可调，一键复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j723nj1h8",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "中英雙語料佔位段落，段落/句數/句長可調，一鍵複製",
+   "desc_en": "Blanche-based paragraphs in Chinese and English, long and truncable paragraphs/ sentences, copying"
+  },
+  {
+   "name": "CSS 阴影生成器",
+   "desc": "多层阴影可调偏移/模糊/扩散/颜色/透明度与 inset，实时预览并复制 CSS",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71gs0h2c",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "多層陰影可調偏移/模糊/擴散/顏色/透明度與 inset，實時預覽並複製 CSS",
+   "desc_en": "Multilayered shadows can be offset/vergued/spread/colour/transparency and innet, preview and copy CSS in real time"
+  },
+  {
+   "name": "CSS 圆角生成器",
+   "desc": "四角独立调半径，支持八值语法，实时预览并复制 CSS",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72eckyvz",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "四角獨立調半徑，支援八值語法，實時預覽並複製 CSS",
+   "desc_en": "Four-angle independent radius, supporting eight-value syntax, real-time preview and copying CSS"
+  },
+  {
+   "name": "SVG 波浪生成器",
+   "desc": "高度/频率/层数/颜色/透明度可调，实时生成可复制的 SVG 波浪",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72f9f1c1",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "高度/頻率/層數/顏色/透明度可調，實時生成可複製的 SVG 波浪",
+   "desc_en": "Height/frequency/layer/colour/transparency, real time to generate replicable SVG waves"
+  },
+  {
+   "name": "SVG Blob 生成器",
+   "desc": "随机生成有机 blob，复杂度/对比度/颜色可调，复制路径与 SVG 并可下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71c9gkvw",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "隨機生成有機 blob，複雜度/對比度/顏色可調，複製路徑與 SVG 並可下載",
+   "desc_en": "Randomly generate organic blobs, complex/comparable/colourable, copy paths with SVG and downloadable"
+  },
+  {
+   "name": "噪声纹理生成器",
+   "desc": "可调颗粒大小、密度、颜色与透明度的噪点瓦片，下载 PNG 并复制 CSS 背景方案",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j719xsaea",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "可調顆粒大小、密度、顏色與透明度的噪點瓦片，下載 PNG 並複製 CSS 背景方案",
+   "desc_en": "Noise wafers that adjust particle size, density, colour and transparency, download PNG and copy CSS background scheme"
+  },
+  {
+   "name": "故障艺术字生成器",
+   "desc": "文字输入与 RGB 分离/扫描线/抖动/切片强度调节，Canvas 实时预览并下载 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7210whbc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "文字輸入與 RGB 分離/掃描線/抖動/切片強度調節，Canvas 實時預覽並下載 PNG",
+   "desc_en": "Text input adjusted to RGB separation/scan/diverse/slice strength, Canvas preview and download PNG in real time"
+  },
+  {
+   "name": "像素纹理生成器",
+   "desc": "棋盘/砖块/圆点/斜纹图案，像素大小与颜色间距可调，实时平铺预览并下载无缝纹理 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71xu3rh2",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "棋盤/磚塊/圓點/斜紋圖案，畫素大小與顏色間距可調，實時平鋪預覽並下載無縫紋理 PNG",
+   "desc_en": "Chessboard/brick/dot/slash pattern, adjustable pixel size and colour spacing, real-time smooth preview and download seamless texture PNG"
+  },
+  {
+   "name": "鼓机节拍编辑器",
+   "desc": "8 轨 16 步鼓点编排，BPM/音量可调，三套预设节奏，Web Audio 合成",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71add6qp",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "8 軌 16 步鼓點編排，BPM/音量可調，三套預設節奏，Web Audio 合成",
+   "desc_en": "Track 8 16 Step Drum Arranged BPM/Voice Momentation, 3 sets of preset rhythms, Web Audio Synthesis"
+  },
+  {
+   "name": "白噪音混音器",
+   "desc": "六条噪声合成音轨独立混音，定时停止，本地保存混音预设",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j717ugem3",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "六條噪聲合成音軌獨立混音，定時停止，本地儲存混音預設",
+   "desc_en": "Six Synthetic Tracks Independent Mixer, Stop Timed, Local Save Mixer Preset"
+  },
+  {
+   "name": "自然音景生成器",
+   "desc": "森林/海边/夜晚/雨天场景合成，元素比例可调，支持定时关闭",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j70yzynhf",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "森林/海邊/夜晚/雨天場景合成，元素比例可調，支援定時關閉",
+   "desc_en": "Forest/seaside/night/rain sky scene synthesis, element ratio adjustable to support scheduled closure"
+  },
+  {
+   "name": "音效板",
+   "desc": "8 个合成音效可叠加播放，全局音量可调，支持自定义快捷键",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71nqyk7h",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "8 個合成音效可疊加播放，全域性音量可調，支援自定義快捷鍵",
+   "desc_en": "8 synthesizing sound to superimpose, global volume to adjust, and support custom shortcuts"
+  },
+  {
+   "name": "铃声生成器",
+   "desc": "音阶/节奏/音色可选，步骤编排短铃声，播放、随机生成并导出 WAV",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71zm8rr9",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "音階/節奏/音色可選，步驟編排短鈴聲，播放、隨機生成並匯出 WAV",
+   "desc_en": "Syllables/temperatures/syllables, steps for short bells, play, randomly generate and export WAV"
+  },
+  {
+   "name": "阅读进度追踪",
+   "desc": "添加书目并每日更新进度，进度条、剩余页数与预计完成天数统计，本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71r45ne6",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "新增書目並每日更新進度，進度條、剩餘頁數與預計完成天數統計，本地儲存",
+   "desc_en": "Add bibliographies and update progress daily, progress sheets, remaining pages and expected days of completion, local storage"
+  },
+  {
+   "name": "书摘卡片生成器",
+   "desc": "书名/作者/摘录输入，四套模板加底色字体可选，Canvas 自动换行导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71ud6154",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "書名/作者/摘錄輸入，四套模板加底色字型可選，Canvas 自動換行匯出 PNG",
+   "desc_en": "Book name/author/extract input, four sets of background font options, Canvas automatic line breakout for PNG"
+  },
+  {
+   "name": "写作计时器",
+   "desc": "设定时长全屏倒计时并实时统计字数，结束显示写作速度与鼓励语，本地保存历史记录",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72625s37",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "設定時長全屏倒計時並實時統計字數，結束顯示寫作速度與鼓勵語，本地儲存歷史記錄",
+   "desc_en": "Set a full-screen countdown of hours and real-time counting of words, end the display of writing speeds and incentivities, and locally preserve historical records"
+  },
+  {
+   "name": "灵感提示生成器",
+   "desc": "人物/地点/物品/冲突/转折五类词库随机组合，可锁定部分元素再随机并复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72gufe1w",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "人物/地點/物品/衝突/轉折五類詞庫隨機組合，可鎖定部分元素再隨機並複製",
+   "desc_en": "Random combination of person/location/goods/conflict/turn five types of thesaurus, locking in elements and copying"
+  },
+  {
+   "name": "角色名生成器",
+   "desc": "古风/现代/奇幻/科幻四风格加性别倾向，生成姓名称号与人设简介，可本地收藏与复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71z3d2nz",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "古風/現代/奇幻/科幻四風格加性別傾向，生成姓名稱號與人設簡介，可本地收藏與複製",
+   "desc_en": "Acronym/modern/twilight/sci-fiction with gender orientation, generation of names and profiles, local collection and reproduction"
+  },
+  {
+   "name": "情节转折生成器",
+   "desc": "六类题材随机生成三条情节转折，可换一批、收藏与复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7294hwzb",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "六類題材隨機生成三條情節轉折，可換一批、收藏與複製",
+   "desc_en": "The six categories randomly generate three scenarios that can be replaced, collected and replicated"
+  },
+  {
+   "name": "文章结构大纲",
+   "desc": "按文体生成可编辑分段大纲，触摸拖拽排序，导出 TXT 与复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71xnchy3",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "按文體生成可編輯分段大綱，觸控拖拽排序，匯出 TXT 與複製",
+   "desc_en": "Generate editable segment outline by text, touch drag and drag sort, export TXT and copy"
+  },
+  {
+   "name": "润色检查清单",
+   "desc": "定位高亮重复词/长句/被动/模糊词/口头禅并给修改建议",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71qh6j19",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "定位高亮重複詞/長句/被動/模糊詞/口頭禪並給修改建議",
+   "desc_en": "Position high-profile repeat/long sentences/passive/verbals/verbals and suggest changes"
+  },
+  {
+   "name": "押韵词查找器",
+   "desc": "内置韵脚词库，按韵母声调查同韵/近韵词，点击复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72b4rpjh",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "內建韻腳詞庫，按韻母聲調查同韻/近韻詞，點選複製",
+   "desc_en": "Inline hymns collection, investigate homogenous/proximate words, click to copy"
+  },
+  {
+   "name": "同义词替换练习",
+   "desc": "16 道中文同义词选择题，判对错附解析，计分并给出结束总结",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j729g1qbu",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "16 道中文同義詞選擇題，判對錯附解析，計分並給出結束總結",
+   "desc_en": "16 Chinese synonym selection, error resolution, score and final summary"
+  },
+  {
+   "name": "饮水提醒记录",
+   "desc": "目标杯数与提醒间隔可设，点杯打卡、进度环与近 7 天柱状记录，本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j727gwrw0",
+   "links": [],
+   "group": "games",
+   "desc_tw": "目標杯數與提醒間隔可設，點杯打卡、進度環與近 7 天柱狀記錄，本地儲存",
+   "desc_en": "Target cups can be separated from alarms, dial cards, progress rings and close to 7-bit logs, locally stored"
+  },
+  {
+   "name": "久坐提醒计时",
+   "desc": "工作休息时长循环计时，休息时段显示拉伸提示与倒计时，支持暂停重置和 Web Audio 提示音",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71zw5wfs",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "工作休息時長迴圈計時，休息時段顯示拉伸提示與倒計時，支援暫停重置和 Web Audio 提示音",
+   "desc_en": "Looping hours for working breaks, showing stretching tips and countdowns during break periods, and supporting the suspension of resets and Web Auto hints"
+  },
+  {
+   "name": "眼保健操引导",
+   "desc": "四节标准眼保健操跟练，配文字说明、SVG 动画与倒计时，支持暂停跳过并本地保存完成记录",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j728ueams",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "四節標準眼保健操跟練，配文字說明、SVG 動畫與倒計時，支援暫停跳過並本地儲存完成記錄",
+   "desc_en": "Four standard eye health drills, with text description, SVG animations and countdowns, to support the pause and local preservation of completed records"
+  },
+  {
+   "name": "颈肩拉伸计时",
+   "desc": "六组颈肩拉伸动作配内联 SVG 示意与说明，倒计时按顺序播放、暂停、循环",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72bcu576",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "六組頸肩拉伸動作配內聯 SVG 示意與說明，倒計時按順序播放、暫停、迴圈",
+   "desc_en": "Six sets of neck stretching actions with in-link SVG displays and instructions, played sequentially, paused, looped"
+  },
+  {
+   "name": "跑步配速计算",
+   "desc": "距离与用时算配速/时速，预测 5K/10K/半马/全马完赛时间并出逐公里分段表",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71sp77nk",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "距離與用時算配速/時速，預測 5K/10K/半馬/全馬完賽時間並出逐公里分段表",
+   "desc_en": "5K/10K/half-Mart/all-Market completion time and travel to km schedule"
+  },
+  {
+   "name": "骑行功率估算",
+   "desc": "按重力/滚阻/风阻简化模型估算功率与热量，展示计算过程与参数说明",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j717922vh",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按重力/滾阻/風阻簡化模型估算功率與熱量，展示計算過程與引數說明",
+   "desc_en": "Estimation of power and heat by gravity/roll-back/wind-block simplified model, presentation of calculation processes and parameters"
+  },
+  {
+   "name": "游泳配速换算",
+   "desc": "25/50m 池长与距离互算配速总时间，含单程时间、趟数与 50m 分段建议",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71teyp9k",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "25/50m 池長與距離互算配速總時間，含單程時間、趟數與 50m 分段建議",
+   "desc_en": "25/50 m Total time of pool length and distance intervalidation, including one-way time, number of trips and 50m recommendations"
+  },
+  {
+   "name": "瑜伽体式序列编排",
+   "desc": "10 个体式卡片可拖拽排序、逐体式设时长，生成时间轴并按序列播放引导，本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72a5z6q9",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "10 個體式卡片可拖拽排序、逐體式設時長，生成時間軸並按序列播放引導，本地儲存",
+   "desc_en": "10 Individual cards can drag-and-sort, set time frames, generate time axes and play guide by sequence, save locally"
+  },
+  {
+   "name": "卡路里换算器",
+   "desc": "千卡千焦按 4.184 互转，附食物与运动参考值及当前热量等价对照",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72vxx7ud",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "千卡千焦按 4.184 互轉，附食物與運動參考值及當前熱量等價對照",
+   "desc_en": "KKJ is rotated by 4.184 with food and motion reference values and current calorie equivalents"
+  },
+  {
+   "name": "家务轮值表",
+   "desc": "成员与家务按周轮换，拖拽排序、打卡、导出文本并本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j720xux3q",
+   "links": [],
+   "group": "games",
+   "desc_tw": "成員與家務按周輪換，拖拽排序、打卡、匯出文字並本地儲存",
+   "desc_en": "Members rotate with housework on a weekly basis, drag, tick, export text and save locally"
+  },
+  {
+   "name": "购物清单管理",
+   "desc": "商品/数量/分类添加，勾选已购、分类筛选、清空已购、复制清单并本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72b00bu0",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "商品/數量/分類新增，勾選已購、分類篩選、清空已購、複製清單並本地儲存",
+   "desc_en": "Add goods/quantity/classification, ticking, sorting, emptying, copying and local storage"
+  },
+  {
+   "name": "家庭库存管理",
+   "desc": "登记日用品名称/数量/位置/最低库存，低库存高亮优先排序，可增减数量、导出 CSV 并本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j715n9j8u",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "登記日用品名稱/數量/位置/最低庫存，低庫存高亮優先排序，可增減數量、匯出 CSV 並本地儲存",
+   "desc_en": "Registered daily supply name/volume/location/minimum inventory, high priority low inventory, increase/decrease, export CSV and local storage"
+  },
+  {
+   "name": "保修期提醒",
+   "desc": "登记商品名/购买日期/保修月数，自动算到期日与剩余天数，临期过期优先排序，支持搜索、删除、导出 CSV 与本地保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72ehuarb",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "登記商品名/購買日期/保修月數，自動算到期日與剩餘天數，臨期過期優先排序，支援搜尋、刪除、匯出 CSV 與本地儲存",
+   "desc_en": "Number of trade names/purchase date/ warranty months registered, automatic maturity and remaining days, priority ranking of deadlines to support search, deletion, export CSV and local storage"
+  },
+  {
+   "name": "儿童奖励积分表",
+   "desc": "添加孩子与奖励/兑换项目，一键打卡加减分，展示余额与兑换记录，可重置周期",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j714rfrv9",
+   "links": [],
+   "group": "games",
+   "desc_tw": "新增孩子與獎勵/兌換專案，一鍵打卡加減分，展示餘額與兌換記錄，可重置週期",
+   "desc_en": "Add child and reward/exchange items, one-click card plus points, display balance and exchange records, reset cycle"
+  },
+  {
+   "name": "徒步海拔剖面图",
+   "desc": "录入距离与海拔绘制剖面图，计算累计爬升/下降/最大坡度并标注最高点，可导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7232g8gv",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "錄入距離與海拔繪製剖面圖，計算累計爬升/下降/最大坡度並標註最高點，可匯出 PNG",
+   "desc_en": "Record distance and altitude profile to calculate cumulative climb/down/maximum slope and mark highest point to export PNG"
+  },
+  {
+   "name": "露营装备清单",
+   "desc": "按露营类型、天数与季节生成分类装备清单，支持勾选、自定义物品与本地模板保存",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72c7jpnd",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按露營型別、天數與季節生成分類裝備清單，支援勾選、自定義物品與本地模板儲存",
+   "desc_en": "A list of equipment by camp type, number of days and season is generated to support the retention of selected, customized items and local templates"
+  },
+  {
+   "name": "钓鱼天气建议卡",
+   "desc": "按天气、气温、气压、风力、时段与温差规则打分，给出分级建议和注意事项，卡片可导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72fmkt0r",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "按天氣、氣溫、氣壓、風力、時段與溫差規則打分，給出分級建議和注意事項，卡片可匯出 PNG",
+   "desc_en": "Ratings by weather, temperature, air pressure, wind, time and temperature differentials, advice and attention given, and the cards can export PNG"
+  },
+  {
+   "name": "日出日落时间计算",
+   "desc": "14 个中国城市选日期，NOAA 简化公式估算日出日落、昼长与黄金时刻，弧形 SVG 展示轨迹与太阳位置",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72fh381n",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "14 箇中國城市選日期，NOAA 簡化公式估算日出日落、晝長與黃金時刻，弧形 SVG 展示軌跡與太陽位置",
+   "desc_en": "14 Chinese city selection dates, NOAA simplified formula for estimating sunrise, day long and golden moments, arc SVG displays trajectory and sun position"
+  },
+  {
+   "name": "空气质量指数卡",
+   "desc": "六项污染物按 HJ 633-2012 简化分段插值算 IAQI，取最大值定级配色与建议，Canvas 手绘卡片存 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71kw2a1t",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "六項汙染物按 HJ 633-2012 簡化分段插值算 IAQI，取最大值定級配色與建議，Canvas 手繪卡片存 PNG",
+   "desc_en": "Six contaminants are calculated according to HJ 633-2012 simplified segment plug-in IAQI, select maximum value graded colours and recommendations, Canvas hand-drawing card PNG"
+  },
+  {
+   "name": "花粉指数卡",
+   "desc": "季节/天气/花粉类型选档，规则估算风险等级与防护建议，卡片可存本机",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71rd9h63",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "季節/天氣/花粉型別選檔，規則估算風險等級與防護建議，卡片可存本機",
+   "desc_en": "Seasonal/weather/ pollen type slotting, rules for estimating risk levels and protection recommendations, card memory machine"
+  },
+  {
+   "name": "紫外线指数卡",
+   "desc": "UV 指数输入或条件估算，WHO 五级风险、防晒建议与按肤色类型估算晒伤时间，卡片可存本机",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71n1dhv6",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "UV 指數輸入或條件估算，WHO 五級風險、防曬建議與按膚色型別估算曬傷時間，卡片可存本機",
+   "desc_en": "UV index input or condition estimation, WHO Level V risk, sunproof advice and estimate of sunburn time by colour type, card memory machine"
+  },
+  {
+   "name": "透视网格生成器",
+   "desc": "一点/两点/三点透视网格，消失点可拖动、密度与颜色可调，Canvas 实时预览并下载 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j725e4n1b",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "一點/兩點/三點透視網格，消失點可拖動、密度與顏色可調，Canvas 實時預覽並下載 PNG",
+   "desc_en": "One point/two point/three point view grid, drop point drag, density and colour adjustable, Canvas preview and download PNG in real time"
+  },
+  {
+   "name": "人体比例参考图",
+   "desc": "5-9 头身正面人体线稿切换，辅助线与文字标注可开关，Canvas 绘制并下载 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72c3wssf",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "5-9 頭身正面人體線稿切換，輔助線與文字標註可開關，Canvas 繪製並下載 PNG",
+   "desc_en": "5-9 Front-head human draft toggle, guides and text labels to switch, Canvas draws and downloads PNG"
+  },
+  {
+   "name": "漫画分格模板",
+   "desc": "7 套分格布局，格子可填色或放图片，实时预览并导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j715pkdaj",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "7 套分格佈局，格子可填色或放圖片，實時預覽並匯出 PNG",
+   "desc_en": "7 Set of grid layouts, grids to fill or leave pictures, real time preview and export PNG"
+  },
+  {
+   "name": "包装盒展开图",
+   "desc": "输入长宽高选盒型，生成带刀线折线与黏合襟片的展开图，标注尺寸并导出 SVG/PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72h4fs3d",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "輸入長寬高選盒型，生成帶刀線折線與黏合襟片的展開圖，標註尺寸並匯出 SVG/PNG",
+   "desc_en": "Enter a long, wide, high selection box type to generate extension maps with knife wires and sticky sheets, to mark size and export SVG/PNG"
+  },
+  {
+   "name": "纹样平铺生成器",
+   "desc": "在瓷砖内绘制或盖印图形，调旋转镜像间距生成无缝平铺纹样，可下载 PNG 与复制 CSS 背景",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71myjt5j",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "在瓷磚內繪製或蓋印圖形，調旋轉映象間距生成無縫平鋪紋樣，可下載 PNG 與複製 CSS 背景",
+   "desc_en": "Draw or stamp graphics within tiles to rotate mirror space to create seamless textures to download PNG and copy CSS background"
+  },
+  {
+   "name": "曼陀罗绘制器",
+   "desc": "中心对称曼陀罗画布，对称轴数/笔刷/颜色可调，支持镜像反射、撤销清空与 PNG 下载",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71r3ujtm",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "中心對稱曼陀羅畫布，對稱軸數/筆刷/顏色可調，支援映象反射、撤銷清空與 PNG 下載",
+   "desc_en": "Center symmetric Mandoro canvass, symmetrical axes/ brushes/colours adjustable, supporting mirror reflection, emptied and PNG downloads"
+  },
+  {
+   "name": "绳结步骤动画",
+   "desc": "平结/称人结/八字结分步 SVG 图解，箭头标注穿绳方向，支持上一步下一步、播放暂停与速度调节",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72grz1qh",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "平結/稱人結/八字結分步 SVG 圖解，箭頭標註穿繩方向，支援上一步下一步、播放暫停與速度調節",
+   "desc_en": "SVG diagrams, arrows point in the direction of ropes, support the next step, playtime and speed reconciliation"
+  },
+  {
+   "name": "陶艺纹样生成器",
+   "desc": "陶罐轮廓上生成环绕纹样，五种类型、环带密度与重复个数、纹样色陶底色可调，圆柱投影弯曲带明暗，下载 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72gzcmbc",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "陶罐輪廓上生成環繞紋樣，五種型別、環帶密度與重複個數、紋樣色陶底色可調，圓柱投影彎曲帶明暗，下載 PNG",
+   "desc_en": "Generates rounded textures on the contours of pottery, five types, ring density and repetitions, texture base colours can be transmutable, cylindrical slides dark, downloading PNG"
+  },
+  {
+   "name": "成就系统设计器",
+   "desc": "成就名称/描述/内置SVG图标/稀有度/条件配置，卡片列表编辑删除，生成并复制规范 JSON",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72kzew70",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "成就名稱/描述/內建SVG圖示/稀有度/條件配置，卡片列表編輯刪除，生成並複製規範 JSON",
+   "desc_en": "Achievement name/description/inline SVG icon/ rareness/conditional configuration, card list edit to delete, generate and copy specifications for JSON"
+  },
+  {
+   "name": "抽卡概率模拟器",
+   "desc": "单抽概率/保底次数/会话次数参数，蒙特卡洛模拟出货率、平均中位抽数、保底占比与 Canvas 分布直方图",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j727njytw",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "單抽機率/保底次數/會話次數引數，蒙特卡洛模擬出貨率、平均中位抽數、保底佔比與 Canvas 分佈直方圖",
+   "desc_en": "Parameters for single probability/basket number/chamber number, Monte Carlo simulation of delivery rate, average median extraction, bottom ratio and Canvas distribution Figure"
+  },
+  {
+   "name": "技能树编辑器",
+   "desc": "SVG 技能节点与解锁连线，Pointer Events 支持鼠标触摸拖拽，编辑名称/描述/条件，存 JSON 并导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72ncurd0",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "SVG 技能節點與解鎖連線，Pointer Events 支援滑鼠觸控拖拽，編輯名稱/描述/條件，存 JSON 並匯出 PNG",
+   "desc_en": "SVG skill nodes and unlinks, Pointer Evans supports mouse touch drag, edits name/description/conditions, saves JSON and exports PNG"
+  },
+  {
+   "name": "对话树编辑器",
+   "desc": "对话节点与选项分支跳转，BFS 自动分层树形视图，可从起点预览流程并导出文本大纲",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71t2pagn",
+   "links": [],
+   "group": "games",
+   "desc_tw": "對話節點與選項分支跳轉，BFS 自動分層樹形檢視，可從起點預覽流程並匯出文字大綱",
+   "desc_en": "dialogue node and option branch jump, BFS automatic layer tree view, from start preview process and export text outline"
+  },
+  {
+   "name": "CSV 表格查看器",
+   "desc": "粘贴或上传 CSV，解析为可排序筛选分页表格，支持导出 JSON 与复制单元格",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71yq20jy",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "貼上或上傳 CSV，解析為可排序篩選分頁表格，支援匯出 JSON 與複製單元格",
+   "desc_en": "Paste or upload CSV, parsing as sorted filter tabs to support exporting JSON and copying cells"
+  },
+  {
+   "name": "词云生成器",
+   "desc": "文本或词频自动分词统计，螺旋排布不重叠，可调字体配色旋转背景并下载 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72fhx5n0",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "文字或詞頻自動分詞統計，螺旋排布不重疊，可調字型配色旋轉背景並下載 PNG",
+   "desc_en": "Text or word frequency automatic syllable statistics, helixed non-overlay, coloured background and downloading PNG"
+  },
+  {
+   "name": "桑基图生成器",
+   "desc": "边列表输入自动分层，贝塞尔流带绘制流量分配，间距与配色可调，可导出 SVG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71a4y47g",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "邊列表輸入自動分層，貝塞爾流帶繪製流量分配，間距與配色可調，可匯出 SVG",
+   "desc_en": "Edge list input autolevel, Bézier flow belt drawing flow allocation, space and color adjustable, export SVG"
+  },
+  {
+   "name": "旭日图生成器",
+   "desc": "缩进层级数据解析为同心环旭日图，扇区点击下钻，展示占比与层级路径，可导出 SVG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j720mbdvs",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "縮排層級資料解析為同心環旭日圖，扇區點選下鑽，展示佔比與層級路徑，可匯出 SVG",
+   "desc_en": "Indentation level data resolves to a concentric circle map, sector clicks down, shows ratio and level paths, and exports SVG"
+  },
+  {
+   "name": "和弦关系图",
+   "desc": "大调七级和弦进行关系图，点击高亮可连接和弦并用 Web Audio 试听，可选调性、导出 PNG",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72ad4w0g",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "大調七級和絃進行關係圖，點選高亮可連線和絃並用 Web Audio 試聽，可選調性、匯出 PNG",
+   "desc_en": "High-to-high seven-level chord relationship map, click to connect chords and audition in Web Audio, optional, export PNG"
+  },
+  {
+   "name": "IP 子网计算器",
+   "desc": "IPv4 输入 IP 加掩码或 CIDR，算出网络/广播/可用范围/主机数并给 32 位二进制对照，非法输入中文报错",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j722y593e",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "IPv4 輸入 IP 加掩碼或 CIDR，算出網路/廣播/可用範圍/主機數並給 32 位二進位制對照，非法輸入中文報錯",
+   "desc_en": "IPv4 Enter IP mask or CIDR, calculate the number of network/broadcasts/disable ranges/hosts and give 32-bit binary contrasts and illegally enter the Chinese newspaper Wrong."
+  },
+  {
+   "name": "端口查询卡",
+   "desc": "内置 45 个常见端口，按号/名搜索，展示协议用途与安全提示，支持收藏与复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71vetgy5",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "內建 45 個常見埠，按號/名搜尋，展示協議用途與安全提示，支援收藏與複製",
+   "desc_en": "Internal 45 common ports, search by number/name, display protocol usage and security tips to support collection and reproduction"
+  },
+  {
+   "name": "URL 解析器",
+   "desc": "拆解协议/账号密码/主机/端口/路径/查询参数/锚点，参数逐条成表，各部分可复制，非法链接中文报错",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71c1v1r6",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "拆解協議/賬號密碼/主機/埠/路徑/查詢引數/錨點，引數逐條成表，各部分可複製，非法連結中文報錯",
+   "desc_en": "Dismantling protocol/account password/host/port/path/ query parameters/ anchor, item by article, copyable parts, illegal link to Chinese newspaper Wrong."
+  },
+  {
+   "name": "Cookie 查看器",
+   "desc": "粘贴 Cookie/Set-Cookie 字符串解析为键值表格，识别属性，支持搜索、复制与导出 JSON",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71pd29q4",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "貼上 Cookie/Set-Cookie 字串解析為鍵值表格，識別屬性，支援搜尋、複製與匯出 JSON",
+   "desc_en": "Paste Cookie/ Set-Cookie string resolution to key value tables, identify properties, support search, copy and export JSON"
+  },
+  {
+   "name": "HTTP 缓存策略卡",
+   "desc": "强缓存/协商缓存/Cache-Control/ETag 概念卡与真实响应头示例，场景推荐策略加 8 题测验判分",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72c2w6zy",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "強快取/協商快取/Cache-Control/ETag 概念卡與真實響應頭示例，場景推薦策略加 8 題測驗判分",
+   "desc_en": "CacheCache/Consultation Cache-Control/ETag concept card and real response head example, scene recommended strategy plus 8 test min"
+  },
+  {
+   "name": "CDN 节点示意图",
+   "desc": "用户-边缘节点-源站三层拓扑，点击节点看说明，有/无 CDN 两条路径动画与延迟对比",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72fp0ahm",
+   "links": [],
+   "group": "tools",
+   "desc_tw": "使用者-邊緣節點-源站三層拓撲，點選節點看說明，有/無 CDN 兩條路徑動畫與延遲對比",
+   "desc_en": "User - Edge Node - Source Station 3 Layer Up, Click Node to show that there/no CDN two path animations versus delay"
+  },
+  {
+   "name": "负载均衡算法可视化",
+   "desc": "轮询/加权轮询/最少连接/随机四种算法真实实现，请求动画分发到后端并统计累计与活跃连接",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j717w7115",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "輪詢/加權輪詢/最少連線/隨機四種演算法真實實現，請求動畫分發到後端並統計累計與活躍連線",
+   "desc_en": "Round/weight round query/minimum connection/random four algorithms for real realization, request animated distribution to the back end and count cumulative and active connections"
+  },
+  {
+   "name": "进程调度算法对比",
+   "desc": "添加进程到达/执行时间，FCFS/SJF/RR 调度，甘特图与平均等待周转时间，三算法并排对比",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72gh0fnf",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "新增程序到達/執行時間，FCFS/SJF/RR 排程，甘特圖與平均等待週轉時間，三演算法並排對比",
+   "desc_en": "Add process arrival/implementation time, FCFS/SJF/RR schedule, Gantt chart against average waiting time, triple algorithm"
+  },
+  {
+   "name": "内存分页模拟",
+   "desc": "可编辑页表与页大小，输入逻辑地址分步展示页号/偏移/查页表/物理地址拼接，未装入给出缺页提示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72dzeknp",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "可編輯頁表與頁大小，輸入邏輯地址分步展示頁號/偏移/查頁表/實體地址拼接，未裝入給出缺頁提示",
+   "desc_en": "Editable Page Tables to Size of Pages, Enter a logical address step-by-step display page number/discussion/page/physical address combination, not loaded to the vacancy page hint"
+  },
+  {
+   "name": "磁盘调度算法可视化",
+   "desc": "FCFS/SSTF/SCAN/CSCAN 四种算法计算访问序列与寻道距离，SVG 绘制磁头移动轨迹",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72577ns7",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "FCFS/SSTF/SCAN/CSCAN 四種演算法計算訪問序列與尋道距離，SVG 繪製磁頭移動軌跡",
+   "desc_en": "FCFS/SSTF/SCAN/Cscan Four Algorithms Calculating Access Sequences and Paths Distance, SVG Draws Head Move Tracks"
+  },
+  {
+   "name": "死锁检测模拟",
+   "desc": "编辑进程资源请求/分配边，DFS 查找有向环判断死锁，支持逐步演示与环路高亮",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72s8wwvx",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "編輯程序資源請求/分配邊，DFS 查詢有向環判斷死鎖，支援逐步演示與環路高亮",
+   "desc_en": "Edit process resource request/allocation side, DFS search for dead locks in the loop to support step-by-step demonstration and ring highlight"
+  },
+  {
+   "name": "银行家算法模拟",
+   "desc": "1–3 类资源、2–5 进程可编辑 Max/Allocation/Available，安全性检查输出安全序列，逐步展示 Work 与 Finish，支持随机与重置",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72hzgwhh",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "1–3 類資源、2–5 程序可編輯 Max/Allocation/Available，安全性檢查輸出安全序列，逐步展示 Work 與 Finish，支援隨機與重置",
+   "desc_en": "1–3 resources, 2–5 process can edit Max/Allocation/Available, securely check the output security sequence, gradually display Work and Finish to support random and reset"
+  },
+  {
+   "name": "LRU 缓存模拟",
+   "desc": "容量与访问序列可配，槽位可视化命中/未命中/淘汰过程，统计命中率，支持单步与自动播放",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71va8ubw",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "容量與訪問序列可配，槽位視覺化命中/未命中/淘汰過程，統計命中率，支援單步與自動播放",
+   "desc_en": "The capacity can be matched with the access sequence, the slots can be visualized for the hit/not hit/cut out process, the number of hits measured, support for single steps and automatic playback"
+  },
+  {
+   "name": "电梯调度算法可视化",
+   "desc": "FCFS/LOOK/SCAN 三策略模拟，播放移动轨迹，展示停靠顺序与等待时间统计",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72ge7cmr",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "FCFS/LOOK/SCAN 三策略模擬，播放移動軌跡，展示停靠順序與等待時間統計",
+   "desc_en": "FCFS/LOOK/SCAN Three Policy Simulations, Play Mobile Tracks, Show Order of Docking and Waiting Time Statistics"
+  },
+  {
+   "name": "Playfair 密码",
+   "desc": "密钥生成 5×5 矩阵（I/J 合并），逐对演示同行同列矩形规则，支持加密解密与复制",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j703zzh4a",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "金鑰生成 5×5 矩陣（I/J 合併），逐對演示同行同列矩形規則，支援加密解密與複製",
+   "desc_en": "Key generation of 5x5 matrix (I/J merge), one-on-one demonstration of peer rectangle rules to support encrypted decryption and copying"
+  },
+  {
+   "name": "Hill 密码加解密",
+   "desc": "2×2/3×3 密钥矩阵，行列式 mod26 可逆性校验，逐组展示矩阵乘法加密过程并可解密还原",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72shrmqb",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "2×2/3×3 金鑰矩陣，行列式 mod26 可逆性校驗，逐組展示矩陣乘法加密過程並可解密還原",
+   "desc_en": "2x2/3x3 key matrix, columnized mod26 reversible verification, group by group presentation of matrix multiplication encryption process and decryption"
+  },
+  {
+   "name": "ADFGVX 密码演示",
+   "desc": "6×6 Polybius 方阵替换 + 密钥列换位，分步展示替换对与换位网格，输出密文并可解密还原",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j7165ry14",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "6×6 Polybius 方陣替換 + 金鑰列換位，分步展示替換對與換位網格，輸出密文並可解密還原",
+   "desc_en": "6x6 Polybius Square Replacement + Keybar Swap, step by step show replacement pairs and swaps, output the secret text and decrypt it back"
+  },
+  {
+   "name": "Base64 隐写演示",
+   "desc": "图片 Base64 字符索引低位嵌入 UTF-8 文本，可提取隐藏信息并下载携带隐写的图片与文本，附原理与强度提示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j728yhzfz",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "圖片 Base64 字元索引低位嵌入 UTF-8 文字，可提取隱藏資訊並下載攜帶隱寫的圖片與文字，附原理與強度提示",
+   "desc_en": "Picture Base64 character index low-level embedded in UTF-8 text to extract hidden information and download hidden images and text with principles and strength tips"
+  },
+  {
+   "name": "AES 加密演示",
+   "desc": "Web Crypto AES-GCM 加解密，PBKDF2 派生密钥加随机 salt/IV，展示 Base64 封装串，口令错给中文校验失败提示",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72em0uwu",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "Web Crypto AES-GCM 加解密，PBKDF2 派生金鑰加隨機 salt/IV，展示 Base64 封裝串，口令錯給中文校驗失敗提示",
+   "desc_en": "Web Crypto AES-GCM Decrypt, PBKDF2 spin-off key with random salt/ IV, displaying Base64 encapsulation, password error to signal Chinese verification failure"
+  },
+  {
+   "name": "数字签名流程演示",
+   "desc": "Web Crypto 生成 RSA-PSS/ECDSA 密钥对，演示哈希、签名、验签与篡改失败，展示公钥指纹",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j71u31mhp",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "Web Crypto 生成 RSA-PSS/ECDSA 金鑰對，演示雜湊、簽名、驗籤與篡改失敗，展示公鑰指紋",
+   "desc_en": "Web Crypto Generates RSA-PSS/ ECDSA Key pairs, demonstrates Hashi, signs, signatures and tampering failed, and displays public key fingerprints"
+  },
+  {
+   "name": "区块链哈希链演示",
+   "desc": "SHA-256 实时计算区块哈希并链接前一区块，篡改数据后高亮其后全部失效区块，可重置示例",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72f867v5",
+   "links": [],
+   "group": "algo",
+   "desc_tw": "SHA-256 實時計算區塊雜湊並連結前一區塊，篡改資料後高亮其後全部失效區塊，可重置示例",
+   "desc_en": "SHA-256 Real-time calculation of block Hash and links to the previous block, with all invalid blocks highlighted after tampering with the data, with examples reset"
+  },
+  {
+   "name": "太阳系轨道模拟",
+   "desc": "Canvas 俯视八大行星公转，轨道对数压缩、周期按真实比例换算速度，速度/名称/轨道线可开关，点击查看直径/距日/周期/卫星数",
+   "link": "https://4m5sun9manvvx.doubao.link/app/app_17j72hued91",
+   "links": [],
+   "group": "sim",
+   "desc_tw": "Canvas 俯視八大行星公轉，軌道對數壓縮、週期按真實比例換算速度，速度/名稱/軌道線可開關，點選檢視直徑/距日/週期/衛星數",
+   "desc_en": "Canvas overlooking eight planets, with a condensed orbital logarithmic rate of conversion in real proportions, speed/name/orbital line switches, click to see diameter/range/cycle/satellite numbers"
+  }
+ ],
+ "accounts": [
+  {
+   "name": "ClearBlue＝清蓝抖音号：ClearBlue",
+   "desc": "",
+   "link": "https://v.douyin.com/A69fD1qZ4r0/",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "Furry Game Hub 兽游聚集抖音群聊",
+   "desc": "",
+   "link": "https://v.douyin.com/group/423222298570",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "剑客-清蓝小红书号：剑客-清蓝",
+   "desc": "",
+   "link": "https://xhslink.cn/o/3GUzXLpJINb",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "剑客-清蓝B站 · 剑客-清蓝",
+   "desc": "",
+   "link": "https://b23.tv/mx4Mtzd",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "剑客-清蓝今日头条",
+   "desc": "",
+   "link": "https://profile.zjurl.cn/rogue/ugc/profile/?app=news_article&category_new=profile&module_name=Android_tt_url&share_did=MS4wLjACAAAAYvzIjzqjNZjxfHM1b5lm7NlDjJOsWdCbyQp8tOacR0LS_MNoEWgg8LPKdYPWwO6-&share_token=011c24f4-34fe-4481-8297-6776a0936456&share_uid=MS4wLjABAAAAZujzVKYHfnWPD9RxUj3Ft-EVy_xmm5Fn9Q-q39pyYuxcxmBt5fABSXTsQvYuLaVl&timestamp=1791850727&tt_from=copy_link&upstream_biz=Android_url&user_id=2876798254461644&utm_campaign=client_share&utm_medium=toutiao_android&utm_source=copy_link",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "剑客-清蓝西瓜视频",
+   "desc": "",
+   "link": "https://v.douyin.com/45NGOfieoPg/",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "ClearBlue清蓝QQ · ClearBlue清蓝",
+   "desc": "",
+   "link": "https://qm.qq.com/q/V2eYXVWp66",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "Furry Game Hub 兽游聚集QQ 群聊",
+   "desc": "",
+   "link": "https://qun.qq.com/universal-share/share?ac=1&authKey=3abfHCSr%2BfLWJVUh81ACe%2BrJprqsA9ZIucQNdQWy7NUU1bwVBByyuHg7isx7xjAy&busi_data=eyJncm91cENvZGUiOiIxMDczMzY5NzI0IiwidG9rZW4iOiI5TTlwcXF1eWpQTzRucmFLRkpJY3N2bDNyQnBpUHVKSXFuWFBtOXdBL054WXhkRVVjTGJRTnNMRm1qRk9hSWtZIiwidWluIjoiNTUxMzc5ODMxIn0%3D&data=gsOUAMcO_3VrnNOcJ0xSykUTGHp5-H884mAm05oXaguRK2lI7RfUPpkr2kp2ah_2v1z00GU29c4y7erPFqDT7w&svctype=4&tempid=h5_group_info",
+   "links": [],
+   "group": ""
+  },
+  {
+   "name": "FurryGameHub兽游聚集QQ 频道",
+   "desc": "",
+   "link": "https://pd.qq.com/s/wbri7rc?b=9",
+   "links": [],
+   "group": ""
+  }
+ ]
+}
