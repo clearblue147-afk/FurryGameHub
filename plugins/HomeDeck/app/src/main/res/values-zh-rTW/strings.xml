@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">獨立桌面</string>
+
+    <string name="guard_channel">桌面守護</string>
+    <string name="guard_channel_desc">桌面異常時用來通知你</string>
+    <string name="guard_notify_retry">桌面正在嘗試自動恢復，點這裡立即回到桌面</string>
+    <string name="guard_notify_fallback">桌面連續恢復失敗，已退回手機內建桌面；點這裡重新啟用</string>
+
+    <string name="safe_title">桌面已進入安全模式</string>
+    <string name="safe_desc">連續 %1$d 次自動恢復都沒成功，已先退回手機內建桌面，確保你能正常用手機。設定沒有遺失，點下面的按鈕可以重新啟用這套桌面。</string>
+    <string name="safe_reable">重新啟用這套桌面</string>
+    <string name="safe_open_system">開啟手機內建桌面</string>
+
+    <string name="picker_title">應用移動</string>
+    <string name="picker_hint">點一下放進這一頁，再點一下移出；應用原圖示與原桌面位置都不變</string>
+    <string name="picker_done">完成</string>
+    <string name="picker_empty">沒有符合條件的應用</string>
+    <string name="picker_count">這一頁已放 %1$d 個</string>
+    <string name="in_desk">已在桌面</string>
+    <string name="add_to_desk">＋ 加入</string>
+
+    <string name="tile_settings">頁面設定</string>
+    <string name="tile_apps">應用移動</string>
+    <string name="tile_back">回到原桌面</string>
+    <string name="tile_settings_sub">版式與配色</string>
+    <string name="tile_apps_sub">把應用放進來</string>
+    <string name="tile_back_sub">退出這套桌面</string>
+
+    <string name="panel_title">頁面設定</string>
+    <string name="panel_sub">拖動即時生效；可只改這一頁，也可改全部頁</string>
+    <string name="scope_page">本頁</string>
+    <string name="scope_all">全部頁</string>
+    <string name="set_columns">每列圖示數</string>
+    <string name="set_icon">圖示大小</string>
+    <string name="set_radius">圖示圓角</string>
+    <string name="set_label">名稱字號</string>
+    <string name="set_color">配色主題</string>
+    <string name="set_clock">顯示時間</string>
+    <string name="set_motion">減少動效</string>
+    <string name="set_reset">恢復預設外觀</string>
+    <string name="set_done">完成</string>
+    <string name="set_default_home">設為預設桌面</string>
+    <string name="already_default">這套桌面已經是預設桌面了</string>
+
+    <string name="pages_manage">頁面管理</string>
+    <string name="page_n">第 %1$d 頁</string>
+    <string name="page_apps">%1$d 個應用</string>
+    <string name="page_add">新增一頁</string>
+    <string name="page_added">已新增一頁</string>
+    <string name="page_need_one">至少要保留一頁</string>
+
+    <string name="backup_export">匯出設定</string>
+    <string name="backup_import">匯入設定</string>
+    <string name="backup_done">設定已匯出</string>
+    <string name="backup_failed">匯出失敗，換一個位置再試</string>
+    <string name="backup_imported">設定已匯入</string>
+    <string name="backup_bad">這個檔案不是有效的桌面設定</string>
+
+    <string name="search_title">搜尋應用</string>
+    <string name="search_hint">應用名稱或套件名</string>
+
+    <string name="menu_remove">從桌面移出</string>
+    <string name="menu_info">應用資訊</string>
+
+    <string name="moved">已移動到新位置</string>
+    <string name="no_launch">這個應用沒有可開啟的入口</string>
+    <string name="reset_done">已恢復預設外觀</string>
+    <string name="empty_tip">這一頁還沒有應用\n點下方「應用移動」把應用放進來</string>
+    <string name="back_title">回到哪個桌面</string>
+    <string name="back_none">系統裡只有這一套桌面，先安裝一個桌面再切換</string>
+
+    <string name="palette_0">夜闌</string>
+    <string name="palette_1">霧白</string>
+    <string name="palette_2">硯黑</string>
+    <string name="palette_3">靛青</string>
+    <string name="palette_4">赭石</string>
+    <string name="palette_5">苔青</string>
+    <string name="palette_6">櫻灰</string>
+    <string name="palette_7">海鹽</string>
+
+    <string name="folder_default">資料夾</string>
+    <string name="folder_open">開啟資料夾</string>
+    <string name="folder_rename">重新命名資料夾</string>
+    <string name="folder_dissolve">解散資料夾</string>
+    <string name="folder_made">已合併為資料夾</string>
+    <string name="rail_show">右側側邊欄</string>
+    <string name="rail_width">側欄寬度</string>
+    <string name="rail_hint">滑到中間的應用會在桌面上被框住並自動翻到它所在的頁</string>
+
+    <string name="menu_open">開啟</string>
+    <string name="undo_removed">已從桌面移除「%1$s」</string>
+    <string name="undo">復原</string>
+    <string name="folder_remove_item">移出到桌面</string>
+    <string name="folder_rename_short">改名</string>
+    <string name="folder_dissolve_short">解散</string>
+    <string name="rail_empty">桌面還沒有應用</string>
+    <string name="set_orientation">螢幕方向</string>
+    <string name="orient_auto">自動</string>
+    <string name="orient_portrait">直向</string>
+    <string name="orient_landscape">橫向</string>
+    <string name="set_anim_rotate">橫直向切換動畫</string>
+    <string name="set_lock">鎖定桌面（禁止拖動）</string>
+    <string name="desk_locked">桌面已鎖定，請先到設定解鎖</string>
+
+    <string name="drawer_title">全部應用</string>
+    <string name="drawer_hint">點一下直接開啟；長按進入多選，可一次加入多個到目前頁</string>
+    <string name="drawer_done">完成</string>
+    <string name="drawer_add">加入 %1$d 個</string>
+    <string name="drawer_selected">已選 %1$d 個</string>
+    <string name="drawer_added">已加入 %1$d 個</string>
+    <string name="drawer_cancel">取消</string>
+    <string name="drawer_select_all">全選</string>
+    <string name="drawer_empty">沒有找到應用</string>
+    <string name="badge_service">通知角標統計</string>
+    <string name="tile_drawer">全部應用</string>
+    <string name="tile_search">搜尋</string>
+    <string name="menu_up">在側欄裡上移</string>
+    <string name="menu_down">在側欄裡下移</string>
+    <string name="menu_top">置頂</string>
+    <string name="menu_bottom">置底</string>
+    <string name="new_folder">新增資料夾</string>
+    <string name="folder_name_hint">資料夾名稱</string>
+    <string name="profiles">桌面方案</string>
+    <string name="profile_slot">方案 %1$d</string>
+    <string name="profile_save">儲存</string>
+    <string name="profile_load">載入</string>
+    <string name="profile_clear">清除</string>
+    <string name="profile_saved">已儲存目前桌面</string>
+    <string name="profile_loaded">已載入該方案</string>
+    <string name="profile_empty">這個方案還是空的</string>
+    <string name="profile_cleared">已清除該方案</string>
+    <string name="wallpaper">選擇桌布</string>
+    <string name="wallpaper_dim">桌布壓暗</string>
+    <string name="wallpaper_blur">桌布模糊（Android 12+）</string>
+    <string name="wallpaper_remove">移除桌布</string>
+    <string name="badge_toggle">通知角標</string>
+    <string name="badge_permission_title">需要通知使用權</string>
+    <string name="badge_permission_desc">要顯示未讀數量，請在系統設定裡勾選本應用的「通知使用權」，勾完返回即可。</string>
+    <string name="badge_open">去設定</string>
+    <string name="folder_empty">空資料夾，把應用拖進來</string>
+    <string name="filter_hint">在設定裡搜尋</string>
+
+    <string name="widget_pick">新增小工具</string>
+    <string name="widget_remove">移除本頁小工具</string>
+    <string name="widget_none">系統裡沒有可用的小工具</string>
+    <string name="widget_failed">綁定小工具失敗</string>
+    <string name="widget_added">小工具已放到本頁</string>
+    <string name="dock_drawer">底欄顯示「全部應用」</string>
+    <string name="dock_search">底欄顯示「搜尋」</string>
+
+    <string name="menu_rename">重新命名</string>
+    <string name="menu_uninstall">解除安裝</string>
+    <string name="menu_rename_reset">恢復系統名稱</string>
+    <string name="hide_labels">隱藏圖示文字</string>
+    <string name="icon_pack">圖示包</string>
+    <string name="icon_pack_default">系統預設圖示</string>
+    <string name="icon_pack_scanning">正在掃描圖示包…</string>
+    <string name="icon_pack_done">圖示包已套用</string>
+    <string name="icon_pack_default_done">已恢復系統圖示</string>
+
+    <string name="folder_new_sub">新增子資料夾</string>
+
+    <string name="folder_add_short">新增</string>
+    <string name="picker_folder_title">新增應用 · 資料夾</string>
+
+    <string name="page_rename">頁面名稱</string>
+    <string name="picker_already">已在桌面第 %1$d 頁，長按可移除</string>
+    <string name="picker_remove">從桌面移除？</string>
+    <string name="widget_cancel">已取消小工具設定</string>
+
+    <string name="intro_title">歡迎使用獨立桌面</string>
+    <string name="intro_body">· 長按空白：頁面設定、桌布、小工具\n· 下滑到頂：搜尋；內容不足一屏時上滑：全部應用\n· 長按應用：重新命名、解除安裝、排序\n· 右側欄滑動：桌面自動翻頁並框選</string>
+    <string name="intro_ok">開始使用</string>
+    <string name="sort_page">整理目前頁面</string>
+    <string name="sort_done">已依名稱整理</string>
+    <string name="default_apps">加入常用應用</string>
+    <string name="default_apps_added">已加入 %1$d 個常用應用</string>
+    <string name="default_apps_none">常用應用都已經在桌面上了</string>
+
+    <string name="gesture_help">手勢說明</string>
+    <string name="role_title">把獨立桌面設為主畫面？</string>
+    <string name="role_desc">設為預設後，按 Home 鍵會直接回到這套桌面。之後隨時可以在桌面設定裡切回系統桌面。</string>
+    <string name="role_yes">設為預設</string>
+    <string name="role_no">先直接進入</string>
+    <string name="switch_home">切換系統桌面</string>
+    <string name="home_hint">設為預設主畫面</string>
+</resources>

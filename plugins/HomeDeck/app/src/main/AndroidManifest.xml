@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 列出本机已安装应用，用于把应用放进这套桌面 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- 崩溃恢复：每 10 秒尝试重启一次，需要能精确调度 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".HomeDeckApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.HD"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true">
+
+        <!-- 桌面快捷方式：点它进入桌面，也负责在"安全模式"里重新启用桌面 -->
+        <activity
+            android:name=".ShortcutActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.HD"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 真桌面本体：只声明 HOME，不挂 LAUNCHER，避免图标重复 -->
+        <activity
+            android:name=".DesktopActivity"
+            android:screenOrientation="portrait"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:clearTaskOnLaunch="true"
+            android:stateNotNeeded="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AppPickerActivity"
+            android:exported="false"
+            android:label="@string/picker_title"
+            android:theme="@style/Theme.HD.Picker"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" />
+
+        <activity
+            android:name=".DeskToolsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.HD.Float"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".DrawerActivity"
+            android:exported="false"
+            android:label="@string/drawer_title"
+            android:theme="@style/Theme.HD.Picker"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" />
+
+        <!-- 通知角标：需要用户手动授予"通知使用权"，未授权时功能关闭 -->
+        <service
+            android:name=".BadgeService"
+            android:exported="true"
+            android:label="@string/badge_service"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- 独立进程的守护：进程被杀后闹钟把这里拉起来，再尝试重启桌面 -->
+        <receiver
+            android:name=".GuardReceiver"
+            android:exported="false"
+            android:process=":guard">
+            <intent-filter>
+                <action android:name="com.clearblue.homedeck.RETRY" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

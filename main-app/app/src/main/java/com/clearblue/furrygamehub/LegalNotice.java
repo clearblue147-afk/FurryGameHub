@@ -4,19 +4,19 @@ import android.content.Context;
 
 /** 当前版本的更新公告；旧版本公告已从小包内删除，只保留本版。 */
 public final class LegalNotice {
-    private static final String VERSION = "1.5.0459";
+    private static final String VERSION = "1.5.0495";
 
     private LegalNotice() {}
 
     public static String text(Context c) {
         int lang = LocaleHelper.langIndex(c);   // 0 简体 / 1 繁體 / 2 English
         if (lang == 1) {
-            return "這一版在關於頁的官方賬號區補了 X、YouTube、微信和獸頻道：\n\n· 關於頁「官方賬號 / 群聊 / 頻道」新增 X、YouTube、微信與獸頻道：X 與 YouTube 點開直接進主頁，微信點開可複製微信號 Clear_Blue-FGH 或檢視二維碼\n· 獸頻道圖示保留：fursuit.tv/@ClearBlueFGH，點開直接進主頁\n· 關於頁新增 Instagram 與 Facebook 兩個官方賬號，圖示用平台自己的品牌圖標\n· 圖標條改成五行：抖音、QQ、X、YouTube，第 5 格「+N」點一下逐格展開其餘平台，再點收回\n· 微信、獸頻道等其餘圖示同樣用各平台官方圖標，不再手繪\n· 二維碼是原圖裁出來的，只留碼本身，深色模式下也看得清\n· 收藏總頁保留：應用、AI 官網、Furry 站點、網頁分開列，入口在左側側欄和軟體庫頂欄最右一欄\n· 底欄拖動阻力已修：往左或往右拖到底都能落到第一項或最後一項\n\nFurryGameHub 本體 1.5.0459（463）。";
+            return "這一版把協議、開源資訊和原始碼同步重新整理了一遍：\n\n· 協議與條款全量複核：25 個外掛清單補齊，新增「獨立桌面」專項協議；EXE 相容更新到 1.5.0060；應用庫複核為 18,562 條（已審 84 / 未審 18,478）\n· 條款版本升到 2026-12-10.1，本次啟動需要重新確認一次\n· 「開源資訊」頁補齊主軟體功能原始碼索引，外掛改為 25 個完整對照，EXE 相容的實際原始碼包名與入口單獨標明\n· GitHub 倉庫同步主軟體、精簡版和全部 25 個外掛最新原始碼，重寫 README 與 docs/CODE_MAP.md，更新倉庫簡介\n· 更新公告版本號跟隨本次 1.5.0495，不再保留舊版 1.5.0459 的內容\n\nFurryGameHub 本體 1.5.0495（499）。";
         }
         if (lang == 0) {
-            return "这一版在关于页的官方账号区补了 X、YouTube、微信和兽频道：\n\n· 关于页「官方账号 / 群聊 / 频道」新增 X、YouTube、微信与兽频道：X 与 YouTube 点开直接进主页，微信点开可复制微信号 Clear_Blue-FGH 或查看二维码\n· 兽频道图标保留：fursuit.tv/@ClearBlueFGH，点开直接进主页\n· 关于页新增 Instagram 与 Facebook 两个官方账号，图标用平台自己的品牌图标\n· 图标条改成五行：抖音、QQ、X、YouTube，第 5 格「+N」点一下逐格展开其余平台，再点收回\n· 微信、兽频道等其余图标同样用各平台官方图标，不再手绘\n· 二维码是原图裁出来的，只留码本身，深色模式下也看得清\n· 收藏总页保留：应用、AI 官网、Furry 站点、网页分开列，入口在左侧侧栏和软件库顶栏最右一栏\n· 底栏拖动阻力已修：往左或往右拖到底都能落到第一项或最后一项\n\nFurryGameHub 本体 1.5.0459（463）。";
+            return "这一版把协议、开源信息和源码同步重新整理了一遍：\n\n· 协议与条款全量复核：25 个插件清单补齐，新增「独立桌面」专项协议；EXE兼容更新到 1.5.0060；应用库复核为 18,562 条（已审 84 / 未审 18,478）\n· 条款版本升到 2026-12-10.1，本次启动需要重新确认一次\n· 「开源信息」页补齐主软件功能源码索引，插件改为 25 个完整对照，EXE兼容的实际源码包名与入口单独标明\n· GitHub 仓库同步主软件、精简版和全部 25 个插件最新源码，重写 README 与 docs/CODE_MAP.md，更新仓库简介\n· 更新公告版本号跟随本次 1.5.0495，不再保留旧版 1.5.0459 的内容\n\nFurryGameHub 本体 1.5.0495（499）。";
         }
-        return "This build adds X, YouTube, WeChat and Fursuit TV to the official accounts on the About page:\n\n· X and YouTube icons open their profiles directly; the WeChat icon offers copying the ID Clear_Blue-FGH or viewing the QR code\n· The Fursuit TV icon opens fursuit.tv/@ClearBlueFGH directly\n· Instagram and Facebook profiles are added with their official brand icons\n· The icon row now shows Douyin, QQ, X and YouTube, with a +N cell that expands the rest one by one and collapses again on tap\n· WeChat, Fursuit TV, X and YouTube keep their official brand icons\n· The QR image is cropped from the original card so it stays readable in dark mode\n· The favourites page stays: apps, AI sites, Furry sites and web pages, reachable from the left panel and the library header\n· Bottom bar drag now reaches the first and last tab instead of stopping short\n\nFurryGameHub 1.5.0459 (463).";
+        return "This build reworks the agreements, open-source information and source sync:\n\n· Every agreement is reviewed: the list now covers 25 plugins, adds the HomeDeck special agreement, updates EXE Compat to 1.5.0060 and re-checks the 18,562-entry library (84 reviewed / 18,478 unreviewed)\n· The terms version is now 2026-12-10.1, so this launch asks for confirmation once\n· The Open Source page adds a main-app source index, expands the plugin table to all 25 and shows EXE Compat's real source package and entry class\n· The GitHub repo now carries the latest main app, lite build and all 25 plugins, with a rewritten README, docs/CODE_MAP.md and updated repository description\n· The update notice now follows 1.5.0495 instead of keeping the old 1.5.0459 text\n\nFurryGameHub 1.5.0495 (499).";
     }
 
     public static String title(Context c) {

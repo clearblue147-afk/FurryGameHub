@@ -43,6 +43,7 @@
         <package android:name="com.clearblue.novelreader" />
         <package android:name="com.clearblue.minitools" />
         <package android:name="com.clearblue.mcskin" />
+        <package android:name="com.clearblue.homedeck" />
     </queries>
 
     <application
@@ -141,5 +142,6 @@
     <activity android:name=".FghWidgetConfig" android:exported="true" />
     <activity android:name=".BrowserActivity" android:exported="false" />
     <activity android:name=".MaintenanceActivity" android:exported="false" />
+    <activity android:name=".OpenSourceActivity" android:exported="false" />
 </application>
 </manifest>

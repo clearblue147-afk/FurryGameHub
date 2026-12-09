@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HomeDeck</string>
+
+    <string name="guard_channel">Deck guard</string>
+    <string name="guard_channel_desc">Notifies you when the home screen misbehaves</string>
+    <string name="guard_notify_retry">The home screen is trying to recover; tap to return now</string>
+    <string name="guard_notify_fallback">Recovery kept failing, so your built-in launcher is back; tap to re-enable</string>
+
+    <string name="safe_title">Home screen in safe mode</string>
+    <string name="safe_desc">It failed to recover %1$d times in a row, so your built-in launcher was restored first to keep the phone usable. Your settings are intact; the button below brings this deck back.</string>
+    <string name="safe_reable">Re-enable this home screen</string>
+    <string name="safe_open_system">Open the built-in launcher</string>
+
+    <string name="picker_title">Add apps</string>
+    <string name="picker_hint">Tap to add to this page, tap again to remove; the app’s own icon and its place in the old launcher stay unchanged</string>
+    <string name="picker_done">Done</string>
+    <string name="picker_empty">No matching apps</string>
+    <string name="picker_count">%1$d on this page</string>
+    <string name="in_desk">On deck</string>
+    <string name="add_to_desk">＋ Add</string>
+
+    <string name="tile_settings">Page setup</string>
+    <string name="tile_apps">Add apps</string>
+    <string name="tile_back">Back to launcher</string>
+    <string name="tile_settings_sub">Layout &amp; colors</string>
+    <string name="tile_apps_sub">Pick your apps</string>
+    <string name="tile_back_sub">Leave this deck</string>
+
+    <string name="panel_title">Page setup</string>
+    <string name="panel_sub">Changes apply as you drag; edit this page alone or every page</string>
+    <string name="scope_page">This page</string>
+    <string name="scope_all">All pages</string>
+    <string name="set_columns">Icons per row</string>
+    <string name="set_icon">Icon size</string>
+    <string name="set_radius">Icon corner</string>
+    <string name="set_label">Label size</string>
+    <string name="set_color">Palette</string>
+    <string name="set_clock">Show clock</string>
+    <string name="set_motion">Reduce motion</string>
+    <string name="set_reset">Reset appearance</string>
+    <string name="set_done">Done</string>
+    <string name="set_default_home">Set as default home</string>
+    <string name="already_default">This deck is already the default home</string>
+
+    <string name="pages_manage">Manage pages</string>
+    <string name="page_n">Page %1$d</string>
+    <string name="page_apps">%1$d apps</string>
+    <string name="page_add">Add a page</string>
+    <string name="page_added">Page added</string>
+    <string name="page_need_one">Keep at least one page</string>
+
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="backup_done">Configuration exported</string>
+    <string name="backup_failed">Export failed, try another location</string>
+    <string name="backup_imported">Configuration imported</string>
+    <string name="backup_bad">That file is not a valid deck configuration</string>
+
+    <string name="search_title">Search apps</string>
+    <string name="search_hint">App name or package</string>
+
+    <string name="menu_remove">Remove from deck</string>
+    <string name="menu_info">App info</string>
+
+    <string name="moved">Moved to the new spot</string>
+    <string name="no_launch">This app has no launchable entry</string>
+    <string name="reset_done">Appearance reset</string>
+    <string name="empty_tip">Nothing on this page yet\nTap “Add apps” below to bring some in</string>
+    <string name="back_title">Which launcher?</string>
+    <string name="back_none">No other launcher installed on this device</string>
+
+    <string name="palette_0">Nightfall</string>
+    <string name="palette_1">Mist</string>
+    <string name="palette_2">Ink</string>
+    <string name="palette_3">Indigo</string>
+    <string name="palette_4">Umber</string>
+    <string name="palette_5">Moss</string>
+    <string name="palette_6">Blush</string>
+    <string name="palette_7">Brine</string>
+
+    <string name="folder_default">Folder</string>
+    <string name="folder_open">Open folder</string>
+    <string name="folder_rename">Rename folder</string>
+    <string name="folder_dissolve">Ungroup folder</string>
+    <string name="folder_made">Merged into a folder</string>
+    <string name="rail_show">Right rail</string>
+    <string name="rail_width">Rail width</string>
+    <string name="rail_hint">The app at the centre gets framed on the desk and its page is shown</string>
+
+    <string name="menu_open">Open</string>
+    <string name="undo_removed">Removed "%1$s" from the desk</string>
+    <string name="undo">Undo</string>
+    <string name="folder_remove_item">Move out to desk</string>
+    <string name="folder_rename_short">Rename</string>
+    <string name="folder_dissolve_short">Ungroup</string>
+    <string name="rail_empty">No apps on the desk yet</string>
+    <string name="set_orientation">Screen orientation</string>
+    <string name="orient_auto">Auto</string>
+    <string name="orient_portrait">Portrait</string>
+    <string name="orient_landscape">Landscape</string>
+    <string name="set_anim_rotate">Rotation animation</string>
+    <string name="set_lock">Lock desk (no dragging)</string>
+    <string name="desk_locked">Desk is locked, unlock it in settings</string>
+
+    <string name="drawer_title">All apps</string>
+    <string name="drawer_hint">Tap to open; long-press to multi-select and add several to this page</string>
+    <string name="drawer_done">Done</string>
+    <string name="drawer_add">Add %1$d</string>
+    <string name="drawer_selected">%1$d selected</string>
+    <string name="drawer_added">Added %1$d</string>
+    <string name="drawer_cancel">Cancel</string>
+    <string name="drawer_select_all">Select all</string>
+    <string name="drawer_empty">No apps found</string>
+    <string name="badge_service">Notification badges</string>
+    <string name="tile_drawer">All apps</string>
+    <string name="tile_search">Search</string>
+    <string name="menu_up">Move up in rail</string>
+    <string name="menu_down">Move down in rail</string>
+    <string name="menu_top">Move to top</string>
+    <string name="menu_bottom">Move to bottom</string>
+    <string name="new_folder">New folder</string>
+    <string name="folder_name_hint">Folder name</string>
+    <string name="profiles">Desk profiles</string>
+    <string name="profile_slot">Profile %1$d</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_load">Load</string>
+    <string name="profile_clear">Clear</string>
+    <string name="profile_saved">Current desk saved</string>
+    <string name="profile_loaded">Profile loaded</string>
+    <string name="profile_empty">This profile is empty</string>
+    <string name="profile_cleared">Profile cleared</string>
+    <string name="wallpaper">Choose wallpaper</string>
+    <string name="wallpaper_dim">Wallpaper dim</string>
+    <string name="wallpaper_blur">Wallpaper blur (Android 12+)</string>
+    <string name="wallpaper_remove">Remove wallpaper</string>
+    <string name="badge_toggle">Notification badges</string>
+    <string name="badge_permission_title">Notification access needed</string>
+    <string name="badge_permission_desc">To show unread counts, enable notification access for this app in system settings, then come back.</string>
+    <string name="badge_open">Open settings</string>
+    <string name="folder_empty">Empty folder — drop apps in</string>
+    <string name="filter_hint">Search settings</string>
+
+    <string name="widget_pick">Add widget</string>
+    <string name="widget_remove">Remove page widget</string>
+    <string name="widget_none">No widgets available</string>
+    <string name="widget_failed">Could not bind widget</string>
+    <string name="widget_added">Widget added to this page</string>
+    <string name="dock_drawer">Show "All apps" in dock</string>
+    <string name="dock_search">Show "Search" in dock</string>
+
+    <string name="menu_rename">Rename</string>
+    <string name="menu_uninstall">Uninstall</string>
+    <string name="menu_rename_reset">Reset name</string>
+    <string name="hide_labels">Hide icon labels</string>
+    <string name="icon_pack">Icon pack</string>
+    <string name="icon_pack_default">System icons</string>
+    <string name="icon_pack_scanning">Scanning icon packs…</string>
+    <string name="icon_pack_done">Icon pack applied</string>
+    <string name="icon_pack_default_done">System icons restored</string>
+
+    <string name="folder_new_sub">New subfolder</string>
+
+    <string name="folder_add_short">Add</string>
+    <string name="picker_folder_title">Add apps · folder</string>
+
+    <string name="page_rename">Page name</string>
+    <string name="picker_already">Already on desk page %1$d, long-press to remove</string>
+    <string name="picker_remove">Remove from desk?</string>
+    <string name="widget_cancel">Widget setup cancelled</string>
+
+    <string name="intro_title">Welcome to HomeDeck</string>
+    <string name="intro_body">· Long-press blank: page settings, wallpaper, widgets\n· Swipe down at top: search; swipe up when content fits: all apps\n· Long-press an app: rename, uninstall, sort\n· Slide the side rail: desk flips and highlights the app</string>
+    <string name="intro_ok">Start</string>
+    <string name="sort_page">Sort this page</string>
+    <string name="sort_done">Sorted by name</string>
+    <string name="default_apps">Add common apps</string>
+    <string name="default_apps_added">Added %1$d common apps</string>
+    <string name="default_apps_none">Common apps are already on the desk</string>
+
+    <string name="gesture_help">Gesture guide</string>
+    <string name="role_title">Use HomeDeck as your home screen?</string>
+    <string name="role_desc">Set as default: pressing Home returns here. You can switch back to the system launcher anytime in desktop settings.</string>
+    <string name="role_yes">Set as default</string>
+    <string name="role_no">Open without setting</string>
+    <string name="switch_home">Switch system home</string>
+    <string name="home_hint">Set as home screen</string>
+</resources>

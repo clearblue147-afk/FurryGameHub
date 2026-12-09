@@ -22,7 +22,7 @@ import android.widget.TextView;
 public final class TermsGate {
 
     /** 条款版本：内容有实质修改时递增，用户需要重新确认。 */
-    public static final String TERMS_VERSION = "2026-11-26.1";
+    public static final String TERMS_VERSION = "2026-12-10.1";
 
     private TermsGate() {
     }

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 独立桌面：全屏、无标题栏、状态栏与导航栏透明，内容自己绘制 -->
+    <style name="Theme.HD" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <item name="android:colorAccent">#E3B27C</item>
+    </style>
+
+    <style name="Theme.HD.Float" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.HD.Picker" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0D1214</item>
+        <item name="android:statusBarColor">#0D1214</item>
+        <item name="android:navigationBarColor">#0D1214</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#E3B27C</item>
+    </style>
+</resources>

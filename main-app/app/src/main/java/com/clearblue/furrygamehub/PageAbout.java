@@ -389,6 +389,48 @@ public class PageAbout extends FrameLayout {
             col.addView(groupBlock(e.getKey(), e.getValue(), d.works));
         }
 
+        /* 开源信息：在官方账号上面单独一栏，点开是独立整页，列出仓库目录与命名对照。 */
+        col.addView(Ui.spacer(a, 14));
+        Pages.sectionTitle(a, p, col, L10n.tr(a, "开源", "開源", "Open source"));
+        LinearLayout oss = Pages.card(a, p);
+        LinearLayout ossRow = Ui.row(a);
+        ossRow.setPadding(Ui.dp(a, 2), Ui.dp(a, 14), Ui.dp(a, 2), Ui.dp(a, 14));
+        TextView ghBadge = Ui.tv(a, "GH", 11, p.onPrimary, true);
+        ghBadge.setGravity(android.view.Gravity.CENTER);
+        ghBadge.setPadding(Ui.dp(a, 9), Ui.dp(a, 5), Ui.dp(a, 9), Ui.dp(a, 5));
+        ghBadge.setBackground(Ui.bg(a, p.primary, 8));
+        ossRow.addView(ghBadge);
+        ossRow.addView(Ui.hspacer(a, 12));
+
+        LinearLayout ossText = Ui.col(a);
+        ossText.addView(Ui.tv(a, L10n.tr(a, "开源信息 · GitHub 项目库", "開源資訊 · GitHub 專案庫",
+                "Open source · GitHub repository"), 14.5f, p.text, true));
+        TextView ossDesc = Ui.tv(a, L10n.tr(a,
+                "主软件、精简版与 25 个插件的源码目录、文件夹含义与完整路径",
+                "主軟體、精簡版與 25 個外掛的原始碼目錄、資料夾含義與完整路徑",
+                "Folder layout, what each directory holds, and full paths for the main app, lite build and 25 plugins"),
+                12, p.textSub);
+        ossDesc.setMaxLines(2);
+        ossDesc.setEllipsize(TextUtils.TruncateAt.END);
+        ossDesc.setPadding(0, Ui.dp(a, 6), 0, 0);
+        ossText.addView(ossDesc);
+        TextView ossHint = Ui.tv(a, L10n.tr(a, "点击查看完整说明", "點選查看完整說明", "Tap for the full breakdown"),
+                10.8f, p.primary, true);
+        ossHint.setPadding(0, Ui.dp(a, 6), 0, 0);
+        ossText.addView(ossHint);
+        ossRow.addView(ossText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        ossRow.addView(Ui.tv(a, "›", 19, p.primary, true));
+        Ui.clickable(a, ossRow, p, 10);
+        ossRow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                OpenSourceActivity.open(a);
+            }
+        });
+        oss.addView(ossRow);
+        col.addView(oss);
+        col.addView(Ui.spacer(a, 4));
+
         /* 官方账号 / 群聊 / 频道放到页面最下面，按平台分类，只显示横向图标。 */
         col.addView(Ui.spacer(a, 14));
         Pages.sectionTitle(a, p, col, L10n.tr(a, "官方账号 / 群聊 / 频道", "官方帳號 / 群聊 / 頻道", "Official accounts / groups / channels"));

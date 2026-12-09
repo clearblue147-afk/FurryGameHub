@@ -632,4 +632,21 @@ In-app logs · blocking ranking · Shizuku shake protection</string>
 · Plain tool-like UI: charcoal, clay orange and sand yellow, square outlines, no gradients and no rounded cards
 · Three languages: Simplified Chinese, Traditional Chinese and English, following the system or switched by hand</string>
 
+    <string name="plugin25_name">HomeDeck</string>
+    <string name="plugin25_desc">A real home screen that can replace your launcher: multiple pages, per-page palettes and layout, drag-to-reorder icons, search, exportable settings, and automatic crash recovery with a fallback to the built-in launcher.</string>
+    <string name="plugin25_desc_long">After installing, an icon appears in your launcher; tap it to open a brand-new full-screen home, and pick “Always” so the Home key lands here. The deck supports multiple pages swiped horizontally, each with its own palette (Nightfall, Mist, Ink, Indigo, Umber, Moss, Blush, Brine — none of them the old mint default), columns, icon size, corner radius, label size and clock. The setup panel switches between “this page” and “all pages” and applies as you drag. Long-press an icon to lift and reorder it; double-tap empty space to search; manage pages by adding, moving or deleting them. Settings export to JSON and import back, so a new phone keeps everything. Three fixed entries sit at the bottom: Page setup, Add apps, Back to launcher; Add apps only stores package names, leaving the old launcher untouched. Crash guard: on an exception the deck ends its own process, retries recovery every 10 seconds, and after 10 failed attempts disables its home component and falls back to the built-in launcher with a notice; tapping the deck icon re-enables it. No network, no storage permission.</string>
+    <string name="plugin25_features_body">· A real home: can be set as the system launcher, Home key lands here
+· Multiple pages with depth and cross-fading page palettes; the page dot morphs with the scroll
+· Eight independent palettes: Nightfall, Mist, Ink, Indigo, Umber, Moss, Blush, Brine
+· Per-page layout: columns, icon size, corners, label size and clock, for one page or all pages
+· Drag to reorder: long-press lifts the icon, drop saves the new order; dropping on empty space offers remove or app info
+· Search: double-tap empty space, filter by app name or package, tap a result to launch
+· Page manager: add, reorder and delete pages, always keeping at least one
+· Backup: export the configuration as JSON and import it on another device
+· Add apps only stores package names; the old launcher keeps its icons, and uninstalled apps clean up
+· Crash guard: ends its own process, retries every 10 seconds, falls back to the built-in launcher after 10 failures
+· Safe mode: an explainer screen after the fallback, one tap to re-enable, settings preserved
+· Everything stays on the device: no network, no storage permission, no ads\n· Right rail: squeezes the desk instead of covering it, width adjustable; the centred icon gets framed
+· Folders: drop an app on another to merge, open the sheet to rename or ungroup\n· Landscape: the rail moves to the bottom and scrolls sideways, icons turn 90°; orientation can be auto/portrait/landscape
+· Rotation animation: labels fade, icons stack at the top-right, then land one by one — can be turned off</string>
 </resources>

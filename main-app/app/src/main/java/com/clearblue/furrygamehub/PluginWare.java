@@ -31,7 +31,7 @@ import java.util.List;
  */
 public final class PluginWare {
 
-    /** 二十四个插件的签名证书 SHA-256。换签名必须同步改这里，否则下载会被拒。 */
+    /** 二十五个插件的签名证书 SHA-256。换签名必须同步改这里，否则下载会被拒。 */
     private static final java.util.Map<String, String> CERTS = new java.util.HashMap<>();
     static {
         CERTS.put("com.clearblue.dynamicisland",
@@ -82,6 +82,8 @@ public final class PluginWare {
                 "30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6");
         CERTS.put("com.clearblue.mcskin",
                 "8bed6bf03823dfb704a3b98603b1f5b96299dbbdb5b78243454a221a8a124765");
+        CERTS.put("com.clearblue.homedeck",
+                "64c3e85ade64923ef6ea99279117aa43dde5e47f36ea065f91a85c25af966d46");
     }
 
     /** 多数插件使用蓝奏云下载页；EXE兼容直连 CDN，无访问密码。 */
@@ -521,7 +523,6 @@ public final class PluginWare {
             try {
                 Intent i = new Intent(Intent.ACTION_MAIN);
                 i.setComponent(new ComponentName(pkg, activity));
-                i.addCategory(Intent.CATEGORY_DEFAULT);
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 i.putExtra("fgh_lang", LocaleHelper.language(c));
                 c.startActivity(i);
@@ -997,6 +998,20 @@ public final class PluginWare {
             R.string.plugin24_features_body,
             10, "1.5.0010");
 
+    /** 独立桌面：真 HOME 桌面，三个固定入口，参数拖动即时生效。 */
+    public static final Item HOME_DECK = new Item(
+            "homedeck",
+            "com.clearblue.homedeck",
+            "https://aka.doubaocdn.com/s/kGhhO9JR3y",
+            "HomeDeck.apk",
+            R.drawable.ic_plugin_homedeck,
+            R.string.plugin25_name,
+            R.string.plugin25_desc,
+            R.string.plugin25_desc_long,
+            R.string.plugin25_features_body,
+            34, "1.5.0034",
+            "com.clearblue.homedeck.ShortcutActivity");
+
     private static final List<Item> ALL = new ArrayList<Item>();
 
     static {
@@ -1024,6 +1039,7 @@ public final class PluginWare {
         ALL.add(EXE_COMPAT);
         ALL.add(MINI_TOOLS);
         ALL.add(MC_SKIN);
+        ALL.add(HOME_DECK);
     }
 
     private PluginWare() {
