@@ -86,31 +86,34 @@ public final class PluginWare {
                 "64c3e85ade64923ef6ea99279117aa43dde5e47f36ea065f91a85c25af966d46");
     }
 
-    /** 多数插件使用蓝奏云下载页；EXE兼容直连 CDN，无访问密码。 */
-    /** 各插件各自的蓝奏云提取码；EXE 兼容走迅雷分享页，没有提取码。 */
+    /** 下载地址：24 个插件走蓝奏云分享页，EXE兼容走迅雷分享页；直链仍可继续使用。 */
+    /** 各插件对应的蓝奏云提取码；迅雷分享页没有提取码。 */
     private static final java.util.Map<String, String> PASSWORDS = new java.util.HashMap<>();
     static {
-        PASSWORDS.put("adskip", "5ki3");
-        PASSWORDS.put("closeapp", "7iae");
-        PASSWORDS.put("island", "3igj");
-        PASSWORDS.put("fakecall", "5y1o");
-        PASSWORDS.put("files", "ejsj");
-        PASSWORDS.put("furrywall", "eiub");
-        PASSWORDS.put("inkshelf", "3o3e");
-        PASSWORDS.put("loudalarm", "fnbf");
-        PASSWORDS.put("metal", "i54r");
-        PASSWORDS.put("minitools", "29zc");
-        PASSWORDS.put("multiwindow", "7q5h");
-        PASSWORDS.put("novelreader", "3696");
-        PASSWORDS.put("perf", "c2do");
-        PASSWORDS.put("permforce", "9qbj");
-        PASSWORDS.put("spark", "b6tz");
-        PASSWORDS.put("svgstudio", "i0d0");
-        PASSWORDS.put("translator", "3m5z");
-        PASSWORDS.put("video_audio", "hcom");
-        PASSWORDS.put("video_watermark", "3ytj");
-        PASSWORDS.put("wifiblock", "9jtj");
-        PASSWORDS.put("zihai", "4opi");
+        PASSWORDS.put("adskip", "2tfb");
+        PASSWORDS.put("closeapp", "7mn9");
+        PASSWORDS.put("island", "gkyw");
+        PASSWORDS.put("fakecall", "94aw");
+        PASSWORDS.put("files", "3n3f");
+        PASSWORDS.put("furrywall", "2mgo");
+        PASSWORDS.put("inkshelf", "1hni");
+        PASSWORDS.put("loudalarm", "afd0");
+        PASSWORDS.put("metal", "6c6r");
+        PASSWORDS.put("minitools", "789p");
+        PASSWORDS.put("multiwindow", "4c9g");
+        PASSWORDS.put("novelreader", "h8at");
+        PASSWORDS.put("perf", "1px5");
+        PASSWORDS.put("permforce", "7uet");
+        PASSWORDS.put("spark", "i8bn");
+        PASSWORDS.put("svgstudio", "gf3y");
+        PASSWORDS.put("translator", "fnwg");
+        PASSWORDS.put("video_audio", "eo56");
+        PASSWORDS.put("video_watermark", "5p6h");
+        PASSWORDS.put("wifiblock", "3ti4");
+        PASSWORDS.put("zihai", "eigt");
+        PASSWORDS.put("wifiscreen", "e0tn");
+        PASSWORDS.put("mcskin", "81ra");
+        PASSWORDS.put("homedeck", "4dtq");
     }
 
     public static int ipToInt(String ip) {
@@ -252,13 +255,18 @@ public final class PluginWare {
             return c.getString(nameRes);
         }
 
-        /** 有密码的插件走蓝奏云网页；没有密码的插件仍是直链下载。 */
+        /** 有密码的插件走蓝奏云网页；直链插件仍由主软件直接下载。 */
         public String password() {
             return PASSWORDS.get(key);
         }
 
         public boolean needsPassword() {
             return password() != null;
+        }
+
+        /** 直链：不经过蓝奏云/迅雷分享页，主软件可以直接下载 APK。 */
+        public boolean isDirect() {
+            return !isWebOnly();
         }
 
         /** 网盘分享页（迅雷等）：没有直链文件，只能打开页面让用户自己保存。 */
@@ -607,7 +615,7 @@ public final class PluginWare {
 
         /** 下载 → 显示真实进度 → 唤起系统安装界面。 */
         public void downloadThenInstall(final Activity a) {
-            if (needsPassword() || isWebOnly()) {
+            if (!isDirect()) {
                 WebSheet.showWebWithPassword(a, Palette.of(a), name(a), apkUrl, password());
                 return;
             }
@@ -709,7 +717,7 @@ public final class PluginWare {
     public static final Item FURRY_WALL = new Item(
             "furrywall",
             "com.clearblue.furrywall",
-            "https://wwanx.lanzout.com/isxIZ4ipztgd",
+            "https://wwanx.lanzout.com/i7KoD4j9gcja",
             "FurryWall.apk",
             R.drawable.ic_plugin_furrywall,
             R.string.plugin17_name,
@@ -722,7 +730,7 @@ public final class PluginWare {
     public static final Item MULTI_WINDOW = new Item(
             "multiwindow",
             "com.clearblue.multiwindow",
-            "https://wwanx.lanzout.com/i4tSs4ipzule",
+            "https://wwanx.lanzout.com/iIAM24j9gcne",
             "MultiWindow.apk",
             R.drawable.ic_plugin_multiwindow,
             R.string.plugin18_name,
@@ -734,7 +742,7 @@ public final class PluginWare {
     public static final Item ZI_HAI = new Item(
             "zihai",
             "com.clearblue.zihai",
-            "https://wwanx.lanzout.com/iLJkj4iq04qj",
+            "https://wwanx.lanzout.com/i0gQR4j9gj2f",
             "ZiHai.apk",
             R.drawable.ic_plugin_zihai,
             R.string.plugin19_name,
@@ -746,7 +754,7 @@ public final class PluginWare {
     public static final Item VIDEO_AUDIO = new Item(
             "video_audio",
             "com.clearblue.videoaudioextractor",
-            "https://wwanx.lanzout.com/iJAJr4iq001a",
+            "https://wwanx.lanzout.com/ijSnz4j9gg8d",
             "VideoAudioExtractor.apk",
             R.drawable.ic_plugin_audio,
             R.string.plugin_name,
@@ -758,7 +766,7 @@ public final class PluginWare {
     public static final Item FILES = new Item(
             "files",
             "com.clearblue.filemanager",
-            "https://aka.doubaocdn.com/s/reJWuJUJt5",
+            "https://wwanx.lanzout.com/ivLfz4j9gghc",
             "FileManager.apk",
             R.drawable.ic_plugin_files,
             R.string.plugin2_name,
@@ -770,7 +778,7 @@ public final class PluginWare {
     public static final Item ISLAND = new Item(
             "island",
             "com.clearblue.dynamicisland",
-            "https://wwanx.lanzout.com/iXRmC4ipzsyf",
+            "https://wwanx.lanzout.com/iNdXe4j9gfsh",
             "DynamicIsland.apk",
             R.drawable.ic_plugin_island,
             R.string.plugin3_name,
@@ -782,7 +790,7 @@ public final class PluginWare {
     public static final Item TRANSLATOR = new Item(
             "translator",
             "com.clearblue.translator",
-            "https://wwanx.lanzout.com/iImqS4ipzzwf",
+            "https://wwanx.lanzout.com/iC1PH4j9gffe",
             "Translator.apk",
             R.drawable.ic_plugin_translator,
             R.string.plugin4_name,
@@ -794,7 +802,7 @@ public final class PluginWare {
     public static final Item METAL = new Item(
             "metal",
             "com.clearblue.metaldetect",
-            "https://wwanx.lanzout.com/iSVwP4ipzugj",
+            "https://wwanx.lanzout.com/iNKps4j9gfmb",
             "MetalDetect.apk",
             R.drawable.ic_plugin_metal,
             R.string.plugin6_name,
@@ -806,7 +814,7 @@ public final class PluginWare {
     public static final Item PERF = new Item(
             "perf",
             "com.clearblue.perfboost",
-            "https://wwanx.lanzout.com/iL84p4ipzuqj",
+            "https://wwanx.lanzout.com/itu5O4j9ggje",
             "PerformanceBoost.apk",
             R.drawable.ic_plugin_perf,
             R.string.plugin5_name,
@@ -818,7 +826,7 @@ public final class PluginWare {
     public static final Item FAKE_CALL = new Item(
             "fakecall",
             "com.clearblue.fakecall",
-            "https://wwanx.lanzout.com/iFkeY4ipzt0h",
+            "https://wwanx.lanzout.com/iAKG34j9gfla",
             "FakeCall.apk",
             R.drawable.ic_plugin_fakecall,
             R.string.plugin7_name,
@@ -830,7 +838,7 @@ public final class PluginWare {
     public static final Item VIDEO_WATERMARK = new Item(
             "video_watermark",
             "com.clearblue.videowatermark",
-            "https://wwanx.lanzout.com/ikfH44iq002b",
+            "https://wwanx.lanzout.com/iyhzy4j9gg7c",
             "VideoWatermark.apk",
             R.drawable.ic_plugin_videowatermark,
             R.string.plugin8_name,
@@ -842,7 +850,7 @@ public final class PluginWare {
     public static final Item SPARK = new Item(
             "spark",
             "com.clearblue.sparkguard",
-            "https://wwanx.lanzout.com/i3Fq94ipzuve",
+            "https://wwanx.lanzout.com/iMOoV4j9gfkj",
             "SparkGuard.apk",
             R.drawable.ic_plugin_spark,
             R.string.plugin9_name,
@@ -854,7 +862,7 @@ public final class PluginWare {
    public static final Item LOUD_ALARM = new Item(
             "loudalarm",
             "com.clearblue.loudalarm",
-            "https://wwanx.lanzout.com/iqZ0U4ipzucf",
+            "https://wwanx.lanzout.com/ic8Qq4j9ggmh",
             "LoudAlarm.apk",
             R.drawable.ic_plugin_alarm,
             R.string.plugin10_name,
@@ -866,7 +874,7 @@ public final class PluginWare {
     public static final Item WIFI_SCREEN = new Item(
             "wifiscreen",
             "com.clearblue.wifiscreen",
-            "https://aka.doubaocdn.com/s/o8kBpVHjaK",
+            "https://wwanx.lanzout.com/iBCKs4j9gcij",
             "WifiScreen.apk",
             R.drawable.ic_plugin_wifiscreen,
             R.string.plugin11_name,
@@ -878,7 +886,7 @@ public final class PluginWare {
     public static final Item PERM_FORCE = new Item(
             "permforce",
             "com.clearblue.permforce",
-            "https://wwanx.lanzout.com/iOUWd4ipzusb",
+            "https://wwanx.lanzout.com/iLQlh4j9gg6b",
             "PermissionForce.apk",
             R.drawable.ic_plugin_permforce,
             R.string.plugin12_name,
@@ -890,7 +898,7 @@ public final class PluginWare {
     public static final Item CLOSE_APP = new Item(
             "closeapp",
             "com.clearblue.closeapp",
-            "https://wwanx.lanzout.com/igFv34ipzsxe",
+            "https://wwanx.lanzout.com/i7Z6F4j9gfih",
             "CloseApp.apk",
             R.drawable.ic_plugin_closeapp,
             R.string.plugin14_name,
@@ -902,7 +910,7 @@ public final class PluginWare {
     public static final Item WIFI_BLOCK = new Item(
             "wifiblock",
             "com.clearblue.wifiblock",
-            "https://wwanx.lanzout.com/iGBzd4iq004d",
+            "https://wwanx.lanzout.com/idAzI4j9gfhg",
             "WifiBlock.apk",
             R.drawable.ic_plugin_wifiblock,
             R.string.plugin13_name,
@@ -914,7 +922,7 @@ public final class PluginWare {
     public static final Item AD_SKIP = new Item(
             "adskip",
             "com.clearblue.adskip",
-            "https://wwanx.lanzout.com/iahig4ipzssj",
+            "https://wwanx.lanzout.com/i37CM4j9gfrg",
             "AdSkip.apk",
             R.drawable.ic_plugin_adskip,
             R.string.plugin15_name,
@@ -926,7 +934,7 @@ public final class PluginWare {
     public static final Item INKSHELF = new Item(
             "inkshelf",
             "com.inkshelf.reader",
-            "https://wwanx.lanzout.com/iLzIY4ipzu7a",
+            "https://wwanx.lanzout.com/i7gAq4j9gg4j",
             "InkShelf.apk",
             R.drawable.ic_plugin_inkshelf,
             R.string.plugin16_name,
@@ -938,7 +946,7 @@ public final class PluginWare {
     public static final Item SVG_STUDIO = new Item(
             "svgstudio",
             "com.clearblue.svgstudio",
-            "https://wwanx.lanzout.com/igYF64ipzuyh",
+            "https://wwanx.lanzout.com/ioCzB4j9gchi",
             "SvgStudio.apk",
             R.drawable.ic_plugin_svgstudio,
             R.string.plugin20_name,
@@ -950,7 +958,7 @@ public final class PluginWare {
     public static final Item NOVEL_READER = new Item(
             "novelreader",
             "com.clearblue.novelreader",
-            "https://wwanx.lanzout.com/i5O7e4ipzupi",
+            "https://wwanx.lanzout.com/imhhB4j9gg5a",
             "NovelReader.apk",
             R.drawable.ic_plugin_novelreader,
             R.string.plugin21_name,
@@ -962,7 +970,7 @@ public final class PluginWare {
     public static final Item EXE_COMPAT = new Item(
             "execompat",
             "com.clearblue.execompat",
-            "https://pan.xunlei.com/s/VP8BH2lO2vstBcjG7z_Vdiv8A1?pwd=kdmr",
+            "https://pan.xunlei.com/s/VP8VxUEg7zLJwC-mkX4Uft3iA1?pwd=2rfy#",
             "ExeCompat.apk",
             R.drawable.ic_plugin_execompat,
             R.string.plugin22_name,
@@ -976,7 +984,7 @@ public final class PluginWare {
     public static final Item MINI_TOOLS = new Item(
             "minitools",
             "com.clearblue.minitools",
-            "https://wwanx.lanzout.com/i33Qs4ipzukd",
+            "https://wwanx.lanzout.com/iIeTk4j9ggid",
             "MiniTools.apk",
             R.drawable.ic_plugin_minitools,
             R.string.plugin23_name,
@@ -989,7 +997,7 @@ public final class PluginWare {
     public static final Item MC_SKIN = new Item(
             "mcskin",
             "com.clearblue.mcskin",
-            "https://aka.doubaocdn.com/s/hKthntuS90",
+            "https://wwanx.lanzout.com/iyT6N4j9gcfg",
             "MCSkinStudio.apk",
             R.drawable.ic_plugin_mcskin,
             R.string.plugin24_name,
@@ -1002,7 +1010,7 @@ public final class PluginWare {
     public static final Item HOME_DECK = new Item(
             "homedeck",
             "com.clearblue.homedeck",
-            "https://aka.doubaocdn.com/s/kGhhO9JR3y",
+            "https://wwanx.lanzout.com/iZKhl4j9gclc",
             "HomeDeck.apk",
             R.drawable.ic_plugin_homedeck,
             R.string.plugin25_name,

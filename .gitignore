@@ -11,3 +11,5 @@ keystore/
 *.keystore
 # IDE
 .idea/
+
+main-app/mock/

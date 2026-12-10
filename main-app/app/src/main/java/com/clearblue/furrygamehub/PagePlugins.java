@@ -72,14 +72,14 @@ public class PagePlugins extends FrameLayout {
                 a.getString(R.string.plugins_subtitle));
 
         int installedCount = 0;
-        final java.util.ArrayList<PluginWare.Item> updates = new java.util.ArrayList<PluginWare.Item>();
+        final java.util.ArrayList<PluginWare.Item> directUpdates = new java.util.ArrayList<PluginWare.Item>();
         for (PluginWare.Item ware : PluginWare.all()) {
             if (!ware.isInstalled(a)) continue;
             installedCount++;
             PackageInfo info = ware.info(a);
             if (info != null && info.versionCode < ware.latestCode
                     && PluginDoctor.signatureOk(a, ware.pkg)) {
-                updates.add(ware);
+                if (ware.isDirect()) directUpdates.add(ware);
             }
         }
         LinearLayout hero = Pages.card(a, p);
@@ -106,23 +106,23 @@ public class PagePlugins extends FrameLayout {
         col.addView(hero);
         col.addView(Ui.spacer(a, 10));
 
-        if (updates.size() > 1 || PluginBatchInstaller.isRunning()) {
+        if (directUpdates.size() > 1 || PluginBatchInstaller.isRunning()) {
             LinearLayout batch = Pages.card(a, p);
             if (!glass) batch.setBackground(Ui.bg(a, p.surfaceAlt, 18));
             batch.addView(Ui.tv(a, L10n.tr(a, "一键更新", "一鍵更新", "One-tap update"),
                     17, p.text, true));
             batch.addView(Ui.tv(a, L10n.tr(a,
-                    "检测到 " + updates.size() + " 个已安装插件有新版本。全部包先下载完，再逐个打开系统安装界面；装完一个自动继续下一个。",
-                    "偵測到 " + updates.size() + " 個已安裝外掛有新版本。全部包先下載完，再逐個開啟系統安裝介面；裝完一個自動繼續下一個。",
-                    updates.size() + " installed plugin(s) have a newer version. All packages download first, then the installer opens one by one; after one finishes, the next starts automatically."),
+                    "检测到 " + directUpdates.size() + " 个直链更新。全部包先下载完，再逐个打开系统安装界面；装完一个自动继续下一个。",
+                    "偵測到 " + directUpdates.size() + " 個直連更新。全部包先下載完，再逐個開啟系統安裝介面；裝完一個自動繼續下一個。",
+                    directUpdates.size() + " direct-link update(s). All packages download first, then the installer opens one by one; after one finishes, the next starts automatically."),
                     12.5f, p.textSub));
             batch.addView(Ui.spacer(a, 8));
             String label = PluginBatchInstaller.isRunning()
                     ? L10n.tr(a, "批量更新进行中 · 查看进度", "批次更新進行中 · 查看進度", "Batch update running · view status")
-                    : L10n.tr(a, "一键更新 " + updates.size() + " 个插件", "一鍵更新 " + updates.size() + " 個外掛", "Update " + updates.size() + " plugins");
+                    : L10n.tr(a, "一键更新 " + directUpdates.size() + " 个插件", "一鍵更新 " + directUpdates.size() + " 個外掛", "Update " + directUpdates.size() + " plugins");
             LinearLayout go = action(a, p, label, p.primary, new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    PluginBatchInstaller.start(a, updates);
+                    PluginBatchInstaller.start(a, directUpdates);
                 }
             });
             batch.addView(go);

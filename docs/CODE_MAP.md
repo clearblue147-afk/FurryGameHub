@@ -1,12 +1,12 @@
 # 代码与文件对照
 
-本文件说明仓库里的文件分别对应软件中的哪部分功能或样式。路径均相对于仓库根目录，版本以 2026-12-10 的源码为准。
+本文件说明仓库里的文件分别对应软件中的哪部分功能或样式。路径均相对于仓库根目录，版本以 2026-12-11 的源码为准。
 
 ## 1. 顶层目录
 
 | 路径 | 对应内容 |
 |---|---|
-| `main-app/` | 主软件 FurryGameHub 1.5.0495 完整工程，包名 `com.clearblue.furrygamehub` |
+| `main-app/` | 主软件 FurryGameHub 1.5.0496 完整工程，包名 `com.clearblue.furrygamehub` |
 | `lite/` | 精简版 FurryGameHubLite 1.0.0002 完整工程 |
 | `plugins/<目录名>/` | 每个插件的独立 Gradle 工程；目录名就是英文名 |
 | `docs/CODE_MAP.md` | 本文件，源码与功能的对照 |
@@ -127,14 +127,17 @@
 | `<插件>/app/src/main/AndroidManifest.xml` | 权限、服务、Activity、Receiver 与入口声明 |
 | `<插件>/app/build.gradle` | `applicationId`、`versionCode`/`versionName`、compileSdk、签名配置 |
 
-## 7. 本次条款与开源信息更新点
+## 7. 本次条款、下载地址与开源信息更新点
 
 | 位置 | 当前状态 |
 |---|---|
 | `Legal.java` / `LegalTwData.java` / `LegalEnData.java` | 12 组 92 份，三语各 92 份；25 个插件专项协议，新增「独立桌面」 |
-| `TermsGate.java` | `TERMS_VERSION = "2026-12-10.1"` |
-| `TermsGateText.java` | 首次确认页的插件数量改为 25，清单补齐独立桌面、MC 皮肤、字海、SVG、墨卷、EXE 兼容、小功能 |
-| `LegalNotice.java` | 更新公告改为 1.5.0495，写明条款、开源信息与 GitHub 源码同步 |
-| `OpenSourceActivity.java` | 新增主软件功能源码索引；25 个插件补源码入口与实际包名（EXE 兼容为 `com.winlator`） |
+| `TermsGate.java` | `TERMS_VERSION = "2026-12-11.1"` |
+| `TermsGateText.java` | 首次确认页的插件数量改为 25；补充直链/网盘分流与“2 个及以上直链才显示一键更新”的说明 |
+| `LegalNotice.java` | 更新公告改为 1.5.0496，写明插件下载地址、直链/网盘分流、一键更新门控与开源信息 |
+| `OpenSourceActivity.java` | 主软件功能源码索引；25 个插件补源码入口与实际包名（EXE 兼容为 `com.winlator`） |
+| `PluginWare.java` | 25 个插件的新下载页与提取码；`isDirect()` 区分直链/网盘；EXE 兼容为迅雷分享页，其余 24 个为蓝奏云 |
+| `PagePlugins.java` | 一键更新只统计并展示直链更新；少于 2 个直链更新时整块隐藏 |
+| `PluginBatchInstaller.java` | 批量更新只接收直链插件，网盘插件不进入下载队列 |
 
 条款中应用库数量仍按当前数据核对为 18,562 条（84 已审 / 18,478 未审）；新增或下架条目后应同步更新 `Legal*.java` 与 `README.md` 中的数字。

@@ -4,19 +4,19 @@ import android.content.Context;
 
 /** 当前版本的更新公告；旧版本公告已从小包内删除，只保留本版。 */
 public final class LegalNotice {
-    private static final String VERSION = "1.5.0495";
+    private static final String VERSION = "1.5.0496";
 
     private LegalNotice() {}
 
     public static String text(Context c) {
         int lang = LocaleHelper.langIndex(c);   // 0 简体 / 1 繁體 / 2 English
         if (lang == 1) {
-            return "這一版把協議、開源資訊和原始碼同步重新整理了一遍：\n\n· 協議與條款全量複核：25 個外掛清單補齊，新增「獨立桌面」專項協議；EXE 相容更新到 1.5.0060；應用庫複核為 18,562 條（已審 84 / 未審 18,478）\n· 條款版本升到 2026-12-10.1，本次啟動需要重新確認一次\n· 「開源資訊」頁補齊主軟體功能原始碼索引，外掛改為 25 個完整對照，EXE 相容的實際原始碼包名與入口單獨標明\n· GitHub 倉庫同步主軟體、精簡版和全部 25 個外掛最新原始碼，重寫 README 與 docs/CODE_MAP.md，更新倉庫簡介\n· 更新公告版本號跟隨本次 1.5.0495，不再保留舊版 1.5.0459 的內容\n\nFurryGameHub 本體 1.5.0495（499）。";
+            return "這一版換掉了全部外掛下載位址，同時改了「一鍵更新」的顯示條件：\n\n· 25 個外掛的下載頁與提取碼全部更新；EXE 相容繼續使用迅雷分享頁，其餘 24 個使用藍奏雲\n· 直連外掛點擊後由主軟體直接下載 APK；網盤外掛會開啟瀏覽器頁面並顯示提取碼\n· 「一鍵更新」只在偵測到 2 個及以上直連更新時顯示；只有 1 個或沒有直連時不顯示，避免把網頁當成 APK 下載\n· 協議與條款複核到 2026-12-11.1，補充直連與網盤下載說明\n· 開源資訊、更新公告、README、CODE_MAP 和 GitHub 簡介同步到 1.5.0496\n\nFurryGameHub 本體 1.5.0496（500）。";
         }
         if (lang == 0) {
-            return "这一版把协议、开源信息和源码同步重新整理了一遍：\n\n· 协议与条款全量复核：25 个插件清单补齐，新增「独立桌面」专项协议；EXE兼容更新到 1.5.0060；应用库复核为 18,562 条（已审 84 / 未审 18,478）\n· 条款版本升到 2026-12-10.1，本次启动需要重新确认一次\n· 「开源信息」页补齐主软件功能源码索引，插件改为 25 个完整对照，EXE兼容的实际源码包名与入口单独标明\n· GitHub 仓库同步主软件、精简版和全部 25 个插件最新源码，重写 README 与 docs/CODE_MAP.md，更新仓库简介\n· 更新公告版本号跟随本次 1.5.0495，不再保留旧版 1.5.0459 的内容\n\nFurryGameHub 本体 1.5.0495（499）。";
+            return "这一版换掉了全部插件下载地址，同时改了“一键更新”的显示条件：\n\n· 25 个插件的下载页与提取码全部更新；EXE兼容继续使用迅雷分享页，其余 24 个使用蓝奏云\n· 直链插件点击后由主软件直接下载 APK；网盘插件会打开浏览器页面并显示提取码\n· “一键更新”只在检测到 2 个及以上直链更新时显示；只有 1 个或没有直链时不显示，避免把网页当成 APK 下载\n· 协议与条款复核到 2026-12-11.1，补充直链与网盘下载说明\n· 开源信息、更新公告、README、CODE_MAP 和 GitHub 简介同步到 1.5.0496\n\nFurryGameHub 本体 1.5.0496（500）。";
         }
-        return "This build reworks the agreements, open-source information and source sync:\n\n· Every agreement is reviewed: the list now covers 25 plugins, adds the HomeDeck special agreement, updates EXE Compat to 1.5.0060 and re-checks the 18,562-entry library (84 reviewed / 18,478 unreviewed)\n· The terms version is now 2026-12-10.1, so this launch asks for confirmation once\n· The Open Source page adds a main-app source index, expands the plugin table to all 25 and shows EXE Compat's real source package and entry class\n· The GitHub repo now carries the latest main app, lite build and all 25 plugins, with a rewritten README, docs/CODE_MAP.md and updated repository description\n· The update notice now follows 1.5.0495 instead of keeping the old 1.5.0459 text\n\nFurryGameHub 1.5.0495 (499).";
+        return "This build replaces every plugin download address and changes when the one-tap update appears:\n\n· All 25 plugin download pages and extraction codes are updated; EXE Compat keeps its Xunlei share page, the other 24 use Lancun\n· A direct-link plugin downloads its APK inside the main app; a cloud-share plugin opens the browser page and shows the extraction code\n· One-tap update appears only when at least two direct-link updates are found; with one or none it stays hidden, so a web page is never treated as an APK\n· Terms are re-checked through 2026-12-11.1 and now explain direct links versus cloud-share pages\n· Open-source info, update notice, README, CODE_MAP and the GitHub description now follow 1.5.0496\n\nFurryGameHub 1.5.0496 (500).";
     }
 
     public static String title(Context c) {

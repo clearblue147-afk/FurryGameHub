@@ -113,7 +113,7 @@ public final class PluginBatchInstaller {
                                 if (bar != null) bar.setProgress(0);
                             }
                         });
-                        if (item.needsPassword()) {
+                        if (!item.isDirect()) {
                             manual.add(item);
                             continue;
                         }

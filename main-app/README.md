@@ -3,7 +3,7 @@
 原生 Android 工程（Java + Gradle，纯 framework，不依赖 AndroidX / Material）。
 
 - 包名：`com.clearblue.furrygamehub`
-- 当前版本：`1.5.0495 / versionCode 499`
+- 当前版本：`1.5.0496 / versionCode 500`
 - `minSdk 21` / `targetSdk 34` / `compileSdk 34`
 - 应用名：简中「Furry Game Hub 兽游聚集」、繁中「Furry Game Hub 獸遊聚集」、英文「Furry Game Hub」
 
