@@ -4,19 +4,19 @@ import android.content.Context;
 
 /** 当前版本的更新公告；旧版本公告已从小包内删除，只保留本版。 */
 public final class LegalNotice {
-    private static final String VERSION = "1.5.0496";
+    private static final String VERSION = "1.6.0497";
 
     private LegalNotice() {}
 
     public static String text(Context c) {
         int lang = LocaleHelper.langIndex(c);   // 0 简体 / 1 繁體 / 2 English
         if (lang == 1) {
-            return "這一版換掉了全部外掛下載位址，同時改了「一鍵更新」的顯示條件：\n\n· 25 個外掛的下載頁與提取碼全部更新；EXE 相容繼續使用迅雷分享頁，其餘 24 個使用藍奏雲\n· 直連外掛點擊後由主軟體直接下載 APK；網盤外掛會開啟瀏覽器頁面並顯示提取碼\n· 「一鍵更新」只在偵測到 2 個及以上直連更新時顯示；只有 1 個或沒有直連時不顯示，避免把網頁當成 APK 下載\n· 協議與條款複核到 2026-12-11.1，補充直連與網盤下載說明\n· 開源資訊、更新公告、README、CODE_MAP 和 GitHub 簡介同步到 1.5.0496\n\nFurryGameHub 本體 1.5.0496（500）。";
+            return "這一版把主軟體推進到 1.6 版本線：\n\n· 版本號由 1.5.0496（500）升到 1.6.0497（501）\n· 25 個外掛下載頁與提取碼沿用上一版，沒有再次改動；直連直接下載、網盤頁顯示提取碼的規則不變\n· 「一鍵更新」仍然只在偵測到 2 個及以上直連更新時顯示\n· 協議與條款版本更新到 2026-12-11.2，僅同步版本引用，規則沒有變化\n· 開源資訊、更新公告、README、CODE_MAP、GitHub 簡介與倉庫原始碼同步到 1.6.0497\n\nFurryGameHub 本體 1.6.0497（501）。";
         }
         if (lang == 0) {
-            return "这一版换掉了全部插件下载地址，同时改了“一键更新”的显示条件：\n\n· 25 个插件的下载页与提取码全部更新；EXE兼容继续使用迅雷分享页，其余 24 个使用蓝奏云\n· 直链插件点击后由主软件直接下载 APK；网盘插件会打开浏览器页面并显示提取码\n· “一键更新”只在检测到 2 个及以上直链更新时显示；只有 1 个或没有直链时不显示，避免把网页当成 APK 下载\n· 协议与条款复核到 2026-12-11.1，补充直链与网盘下载说明\n· 开源信息、更新公告、README、CODE_MAP 和 GitHub 简介同步到 1.5.0496\n\nFurryGameHub 本体 1.5.0496（500）。";
+            return "这一版把主软件推进到 1.6 版本线：\n\n· 版本号由 1.5.0496（500）升到 1.6.0497（501）\n· 25 个插件下载页与提取码沿用上一版，没有再次改动；直链直接下载、网盘页显示提取码的规则不变\n· “一键更新”仍然只在检测到 2 个及以上直链更新时显示\n· 协议与条款版本更新到 2026-12-11.2，仅同步版本引用，规则没有变化\n· 开源信息、更新公告、README、CODE_MAP、GitHub 简介与仓库源码同步到 1.6.0497\n\nFurryGameHub 本体 1.6.0497（501）。";
         }
-        return "This build replaces every plugin download address and changes when the one-tap update appears:\n\n· All 25 plugin download pages and extraction codes are updated; EXE Compat keeps its Xunlei share page, the other 24 use Lancun\n· A direct-link plugin downloads its APK inside the main app; a cloud-share plugin opens the browser page and shows the extraction code\n· One-tap update appears only when at least two direct-link updates are found; with one or none it stays hidden, so a web page is never treated as an APK\n· Terms are re-checked through 2026-12-11.1 and now explain direct links versus cloud-share pages\n· Open-source info, update notice, README, CODE_MAP and the GitHub description now follow 1.5.0496\n\nFurryGameHub 1.5.0496 (500).";
+        return "This build moves the main app onto the 1.6 line:\n\n· Version goes from 1.5.0496 (500) to 1.6.0497 (501)\n· The 25 plugin download pages and extraction codes stay as the previous release; direct links still download in-app and cloud pages still show the code\n· One-tap update still appears only when at least two direct-link updates exist\n· The terms version moves to 2026-12-11.2 only to follow the version reference; no rule changed\n· Open-source info, update notice, README, CODE_MAP, the GitHub description and repository source now follow 1.6.0497\n\nFurryGameHub 1.6.0497 (501).";
     }
 
     public static String title(Context c) {

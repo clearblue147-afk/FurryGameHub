@@ -71,7 +71,7 @@ final class UpdateNotice {
         try {
             return a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName;
         } catch (Throwable e) {
-            return "1.5.0496";
+            return "1.6.0497";
         }
     }
 }
