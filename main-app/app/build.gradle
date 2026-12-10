@@ -10,8 +10,8 @@ android {
         applicationId "com.clearblue.furrygamehub"
         minSdk 21
         targetSdk 34
-        versionCode 501
-        versionName "1.6.0497"
+        versionCode 502
+        versionName "1.6.0498"
     }
 
     /* 自建签名：keystore 随工程一起交付（仅用于本软件自己的升级安装） */

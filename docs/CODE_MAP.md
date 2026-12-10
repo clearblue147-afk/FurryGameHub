@@ -6,7 +6,7 @@
 
 | 路径 | 对应内容 |
 |---|---|
-| `main-app/` | 主软件 FurryGameHub 1.6.0497 完整工程，包名 `com.clearblue.furrygamehub` |
+| `main-app/` | 主软件 FurryGameHub 1.6.0498 完整工程，包名 `com.clearblue.furrygamehub` |
 | `lite/` | 精简版 FurryGameHubLite 1.0.0002 完整工程 |
 | `plugins/<目录名>/` | 每个插件的独立 Gradle 工程；目录名就是英文名 |
 | `docs/CODE_MAP.md` | 本文件，源码与功能的对照 |
@@ -134,7 +134,7 @@
 | `Legal.java` / `LegalTwData.java` / `LegalEnData.java` | 12 组 92 份，三语各 92 份；25 个插件专项协议，新增「独立桌面」 |
 | `TermsGate.java` | `TERMS_VERSION = "2026-12-11.2"` |
 | `TermsGateText.java` | 首次确认页的插件数量改为 25；补充直链/网盘分流与“2 个及以上直链才显示一键更新”的说明 |
-| `LegalNotice.java` | 更新公告改为 1.6.0497，写明 1.6 版本线、插件下载沿用、一键更新门控、条款版本与开源同步 |
+| `LegalNotice.java` | 更新公告改为 1.6 版本公告：优化私有目录安装包、新增 MC 皮肤工坊与独立桌面、GitHub 源码入口、1.7 预告 |
 | `OpenSourceActivity.java` | 主软件功能源码索引；25 个插件补源码入口与实际包名（EXE 兼容为 `com.winlator`） |
 | `PluginWare.java` | 25 个插件的新下载页与提取码；`isDirect()` 区分直链/网盘；EXE 兼容为迅雷分享页，其余 24 个为蓝奏云 |
 | `PagePlugins.java` | 一键更新只统计并展示直链更新；少于 2 个直链更新时整块隐藏 |
