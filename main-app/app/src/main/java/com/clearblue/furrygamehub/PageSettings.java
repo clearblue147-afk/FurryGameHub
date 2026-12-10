@@ -364,30 +364,45 @@ public class PageSettings extends FrameLayout {
     private void showStorage(final Activity a) {
         LinearLayout body = Sheet.body(a, p);
         body.addView(Sheet.title(a, p, L10n.tr(a, "存储占用", "儲存占用", "Storage usage")));
-        File apkDir = PluginInstaller.apkDir(a);
-        long apkBytes = dirSize(apkDir);
+        long apkBytes = Storage.packageSize(a);
+        int apkCount = Storage.packageCount(a);
+        long privateBytes = Storage.privatePackageSize(a);
+        int privateCount = Storage.privatePackageCount(a);
         long logBytes = dirSize(Storage.logDir(a));
         long cacheBytes = dirSize(a.getCacheDir());
-        int apkCount = countFiles(apkDir);
         body.addView(Sheet.note(a, p,
                 L10n.tr(a, "插件安装包：", "外掛安裝包：", "Plugin packages: ") + apkCount + L10n.tr(a, " 个 · ", " 個 · ", " · ") + Downloads.mb(apkBytes)
+                        + "\n" + L10n.tr(a, "其中私有目录：", "其中私有目錄：", "Private directory: ") + privateCount
+                        + L10n.tr(a, " 个 · ", " 個 · ", " · ") + Downloads.mb(privateBytes)
                         + "\n" + L10n.tr(a, "日志与崩溃记录：", "記錄與崩潰記錄：", "Logs & crash records: ") + Downloads.mb(logBytes)
                         + "\n" + L10n.tr(a, "应用缓存：", "應用快取：", "App cache: ") + Downloads.mb(cacheBytes)
-                        + "\n\n" + L10n.tr(a, "旧版本会留下 .prev，下载中断会留下 .part，可以在这里一次清掉。", "舊版本會留下 .prev，下載中斷會留下 .part，可以在這裡一次清掉。", "Old versions leave .prev and interrupted downloads leave .part; clear them all here.")));
+                        + "\n\n" + L10n.tr(a,
+                        "私有目录是系统文件管理器看不到的那部分。下载、插件更新或切换存储目录后，旧 APK 和 .part 可能同时留在多个位置；下面可以按范围清理。",
+                        "私有目錄是系統檔案管理員看不到的那部分。下載、外掛更新或切換儲存目錄後，舊 APK 和 .part 可能同時留在多個位置；下面可以按範圍清理。",
+                        "The private directory is not visible in the system file manager. After downloads, plugin updates or storage-root changes, old APKs and .part files may remain in several places; clean by scope below.")));
 
-        LinearLayout cleanApk = Sheet.row(a, p, L10n.tr(a, "清理安装包残留（保留正在用的 APK）", "清理安裝包殘留（保留正在用的 APK）", "Clean package leftovers (keep the active APK)"), null, p.text);
+        LinearLayout cleanApk = Sheet.row(a, p, L10n.tr(a, "清理下载残留（.part / .prev）", "清理下載殘留（.part / .prev）", "Clean download leftovers (.part / .prev)"), L10n.tr(a, "保留已经下完的 APK", "保留已經下完的 APK", "Keep completed APKs"), p.text);
         cleanApk.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                File[] fs = apkDir.listFiles();
-                if (fs != null) for (File f : fs) {
-                    if (f.isFile() && (f.getName().endsWith(".part") || f.getName().endsWith(".prev"))) {
-                        f.delete();
-                    }
-                }
-                Toast.makeText(a, L10n.tr(a, "已清理下载残留与旧版本安装包", "已清理下載殘留與舊版本安裝包", "Cleared download leftovers and old packages"), Toast.LENGTH_SHORT).show();
+                long freed = Storage.wipePackageLeftovers(a);
+                Toast.makeText(a, freed > 0
+                        ? L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(freed)
+                        : L10n.tr(a, "没有下载残留", "沒有下載殘留", "No download leftovers"), Toast.LENGTH_SHORT).show();
             }
         });
         body.addView(cleanApk);
+
+        LinearLayout cleanPrivate = Sheet.row(a, p, L10n.tr(a, "清理私有目录安装包", "清理私有目錄安裝包", "Clean private packages"), L10n.tr(a, "当前 " , "目前 ", "Now ") + Downloads.mb(privateBytes), p.text);
+        cleanPrivate.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (Downloads.hasRunning()) {
+                    Toast.makeText(a, L10n.tr(a, "请先暂停正在进行的下载", "請先暫停正在進行的下載", "Pause active downloads first"), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                confirmCleanPrivate(a, privateBytes, privateCount);
+            }
+        });
+        body.addView(cleanPrivate);
 
         LinearLayout cleanLogs = Sheet.row(a, p, L10n.tr(a, "清理日志与崩溃记录", "清理記錄與崩潰記錄", "Clear logs and crash records"), null, p.text);
         cleanLogs.setOnClickListener(new View.OnClickListener() {
@@ -416,21 +431,41 @@ public class PageSettings extends FrameLayout {
         holder[0] = Sheet.show(a, p, body);
     }
 
+    /** 二次确认后清理私有目录安装包；会同时把下载中心里已失效的任务标成失败。 */
+    private void confirmCleanPrivate(final Activity a, long bytes, int count) {
+        LinearLayout body = Sheet.body(a, p);
+        body.addView(Sheet.title(a, p, L10n.tr(a, "清理私有目录安装包", "清理私有目錄安裝包", "Clean private packages")));
+        body.addView(Sheet.note(a, p,
+                L10n.tr(a, "将删除 ", "將刪除 ", "Will delete ") + count + L10n.tr(a, " 个文件，约 ", " 個檔案，約 ", " files, about ") + Downloads.mb(bytes)
+                        + "\n" + L10n.tr(a,
+                        "公共目录里的副本不会被动；已经装好的插件不受影响，只是下载中心里待安装的任务需要重新下载。",
+                        "公共目錄裡的副本不會被動；已經裝好的外掛不受影響，只是下載中心裡待安裝的任務需要重新下載。",
+                        "Copies in the public directory are not touched; installed plugins keep working, but pending install tasks in Downloads must be downloaded again.")));
+        final Dialog[] hold = new Dialog[1];
+        LinearLayout ok = Sheet.row(a, p, L10n.tr(a, "确认清理", "確認清理", "Confirm cleanup"), null, p.primary);
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                long freed = Storage.wipePrivatePackages(a);
+                Downloads.reconcileAfterCleanup(a);
+                if (hold[0] != null) hold[0].dismiss();
+                Toast.makeText(a, L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(freed), Toast.LENGTH_SHORT).show();
+            }
+        });
+        body.addView(ok);
+        LinearLayout cancel = Sheet.row(a, p, L10n.tr(a, "取消", "取消", "Cancel"), null, p.textSub);
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { if (hold[0] != null) hold[0].dismiss(); }
+        });
+        body.addView(cancel);
+        hold[0] = Sheet.show(a, p, body);
+    }
+
     private long dirSize(File f) {
         if (f == null || !f.exists()) return 0;
         if (f.isFile()) return f.length();
         File[] fs = f.listFiles();
         long n = 0;
         if (fs != null) for (File k : fs) n += dirSize(k);
-        return n;
-    }
-
-    private int countFiles(File f) {
-        if (f == null || !f.exists()) return 0;
-        File[] fs = f.listFiles();
-        if (fs == null) return 1;
-        int n = 0;
-        for (File k : fs) n += k.isDirectory() ? countFiles(k) : 1;
         return n;
     }
 

@@ -4,7 +4,7 @@ import android.content.Context;
 
 /** 当前版本的更新公告；旧版本公告已从小包内删除，只保留本版。 */
 public final class LegalNotice {
-    private static final String VERSION = "1.6.0498";
+    private static final String VERSION = "1.6.0499";
 
     private LegalNotice() {}
 

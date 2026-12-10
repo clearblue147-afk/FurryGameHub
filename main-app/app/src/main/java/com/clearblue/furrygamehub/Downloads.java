@@ -54,6 +54,7 @@ public final class Downloads {
         public String sub;
         public String url;
         public String fileName;
+        public String dir;
         public String pkg;
         public volatile long bytes;
         public volatile long total;
@@ -93,6 +94,7 @@ public final class Downloads {
                 t.sub = o.optString("sub");
                 t.url = o.optString("url");
                 t.fileName = o.optString("fileName");
+                t.dir = o.optString("dir");
                 t.pkg = o.optString("pkg");
                 t.bytes = o.optLong("bytes");
                 t.total = o.optLong("total");
@@ -138,6 +140,7 @@ public final class Downloads {
         t.pkg = pkg;
         t.created = t.updated = System.currentTimeMillis();
         t.fileName = uniqueName(clean, t.id);
+        t.dir = PluginInstaller.apkDir(c).getAbsolutePath();
         TASKS.put(t.id, t);
         save();
         return t;
@@ -390,12 +393,20 @@ public final class Downloads {
         save();
     }
 
+    private static File taskDir(Context c, Task t) {
+        if (t != null && t.dir != null && t.dir.length() > 0) {
+            File d = new File(t.dir);
+            if (d.isDirectory()) return d;
+        }
+        return PluginInstaller.apkDir(c);
+    }
+
     public static File file(Context c, Task t) {
-        return new File(PluginInstaller.apkDir(c), t.fileName);
+        return new File(taskDir(c, t), t.fileName);
     }
 
     public static File partFile(Context c, Task t) {
-        return new File(PluginInstaller.apkDir(c), t.fileName + ".part");
+        return new File(taskDir(c, t), t.fileName + ".part");
     }
 
     public static boolean install(Context c, Task t) {
@@ -478,6 +489,30 @@ public final class Downloads {
         return String.format(Locale.US, "%.1f MB", bytes / 1048576.0);
     }
 
+    public static synchronized boolean hasRunning() {
+        for (Task t : TASKS.values()) if (t.state == STATE_RUNNING) return true;
+        return false;
+    }
+
+    /** 清理安装包后调用：已完成/暂停的任务如果文件已被删除，标成失败，方便重新下载。 */
+    public static synchronized void reconcileAfterCleanup(Context c) {
+        init(c);
+        boolean changed = false;
+        for (Task t : TASKS.values()) {
+            if (t.state != STATE_DONE && t.state != STATE_PAUSED) continue;
+            File f = file(c, t);
+            if (!f.isFile() || f.length() <= 0) {
+                t.state = STATE_FAILED;
+                t.bytes = 0;
+                t.total = 0;
+                t.error = L10n.tr(c, "文件已清理，请重新下载", "檔案已清理，請重新下載", "File cleared; download again");
+                t.updated = System.currentTimeMillis();
+                changed = true;
+            }
+        }
+        if (changed) save();
+    }
+
     public static String status(Task t) {
         if (t == null) return "";
         if (t.state == STATE_RUNNING) {
@@ -520,6 +555,7 @@ public final class Downloads {
                 o.put("sub", t.sub);
                 o.put("url", t.url);
                 o.put("fileName", t.fileName);
+                o.put("dir", t.dir);
                 o.put("pkg", t.pkg);
                 o.put("bytes", t.bytes);
                 o.put("total", t.total);

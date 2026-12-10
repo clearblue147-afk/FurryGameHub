@@ -6,7 +6,7 @@
 
 | 路径 | 对应内容 |
 |---|---|
-| `main-app/` | 主软件 FurryGameHub 1.6.0498 完整工程，包名 `com.clearblue.furrygamehub` |
+| `main-app/` | 主软件 FurryGameHub 1.6.0499 完整工程，包名 `com.clearblue.furrygamehub` |
 | `lite/` | 精简版 FurryGameHubLite 1.0.0002 完整工程 |
 | `plugins/<目录名>/` | 每个插件的独立 Gradle 工程；目录名就是英文名 |
 | `docs/CODE_MAP.md` | 本文件，源码与功能的对照 |
@@ -24,7 +24,7 @@
 | `PageAi.java` | AI 官网列表与入口卡片 |
 | `PagePlugins.java` | 插件中心：插件卡片、安装状态、版本检查、下载、专项协议入口 |
 | `PluginWare.java` | 25 个插件的包名、入口 Activity、图标、下载地址、签名指纹与版本信息 |
-| `PageSettings.java` | 设置页：语言、主题、排版比例、日志目录、存储权限、关于/更新公告入口 |
+| `PageSettings.java` | 设置页：语言、主题、排版比例、日志目录、存储权限、存储占用与私有安装包清理、关于/更新公告入口 |
 | `PageAbout.java` | 关于页：作者信息、官方账号、群聊/频道、开源信息入口 |
 | `OpenSourceActivity.java` | 开源信息整页：仓库入口、目录结构、主软件源码索引、25 个插件路径对照 |
 | `Legal.java` | 简中条款数据：12 组 92 份，包含 25 个插件专项协议 |
@@ -44,10 +44,10 @@
 | `Sheet.java` | 常规底部弹层容器与高度计算 |
 | `SearchBox.java` / `SearchEditText.java` | 搜索框样式、清空按钮与输入法处理 |
 | `DataStore.java` | 从 `assets` 读取应用、AI、Furry 数据并结构化 |
-| `Storage.java` | 应用私有目录、导出目录与文件读写 |
+| `Storage.java` | 应用私有目录、导出目录、文件读写；多根目录安装包扫描、统计与清理 |
 | `FavStore.java` | 应用/AI 官网/Furry 站点的本机收藏 |
 | `SeenStore.java` | “新”角标与已打开记录 |
-| `Downloads.java` / `DownloadActivity.java` | 插件与文件下载任务、进度和本地保存 |
+| `Downloads.java` / `DownloadActivity.java` | 插件与文件下载任务、进度和本地保存；下载目录持久化、清理后任务校正 |
 | `PluginInstaller.java` / `PluginBatchInstaller.java` | 插件 APK 校验、签名比对、安装与批量安装 |
 | `PluginDoctor.java` | 插件状态检查与修复提示 |
 | `WallpaperStore.java` / `OnlineWallpapers.java` | 本地壁纸、在线壁纸图源与下载 |
@@ -134,7 +134,7 @@
 | `Legal.java` / `LegalTwData.java` / `LegalEnData.java` | 12 组 92 份，三语各 92 份；25 个插件专项协议，新增「独立桌面」 |
 | `TermsGate.java` | `TERMS_VERSION = "2026-12-11.2"` |
 | `TermsGateText.java` | 首次确认页的插件数量改为 25；补充直链/网盘分流与“2 个及以上直链才显示一键更新”的说明 |
-| `LegalNotice.java` | 更新公告改为 1.6 版本公告：优化私有目录安装包、新增 MC 皮肤工坊与独立桌面、GitHub 源码入口、1.7 预告 |
+| `LegalNotice.java` | 更新公告改为 1.6 版本公告：优化私有目录安装包、新增 MC 皮肤工坊与独立桌面、GitHub 源码入口、1.7 预告；1.6.0499 补充私有安装包清理 |
 | `OpenSourceActivity.java` | 主软件功能源码索引；25 个插件补源码入口与实际包名（EXE 兼容为 `com.winlator`） |
 | `PluginWare.java` | 25 个插件的新下载页与提取码；`isDirect()` 区分直链/网盘；EXE 兼容为迅雷分享页，其余 24 个为蓝奏云 |
 | `PagePlugins.java` | 一键更新只统计并展示直链更新；少于 2 个直链更新时整块隐藏 |

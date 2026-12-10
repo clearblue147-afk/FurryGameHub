@@ -8,7 +8,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -70,6 +72,125 @@ public final class Storage {
     public static synchronized void refreshRoot() {
         publicUsable = null;
         rootCache = null;
+    }
+
+    /**
+     * 所有可能留下安装包的位置：公共主目录、应用外部私有目录、应用内部私有目录、缓存目录。
+     * 不创建目录，只列出候选；旧版本切换存储根后残留的文件也能被找到。
+     */
+    public static List<File> packageDirs(Context c) {
+        List<File> out = new ArrayList<>();
+        addPackageDir(out, new File(root(c), PluginInstaller.APK_DIR));
+        File ext = externalAppRoot(c);
+        if (ext != null) addPackageDir(out, new File(ext, PluginInstaller.APK_DIR));
+        addPackageDir(out, new File(internalRoot(c), PluginInstaller.APK_DIR));
+        try { addPackageDir(out, new File(c.getCacheDir(), PluginInstaller.APK_DIR)); } catch (Throwable ignored) {}
+        return out;
+    }
+
+    /** 只包含系统文件管理器看不到的应用私有目录。 */
+    public static List<File> privatePackageDirs(Context c) {
+        List<File> out = new ArrayList<>();
+        File ext = externalAppRoot(c);
+        if (ext != null) addPackageDir(out, new File(ext, PluginInstaller.APK_DIR));
+        addPackageDir(out, new File(internalRoot(c), PluginInstaller.APK_DIR));
+        try { addPackageDir(out, new File(c.getCacheDir(), PluginInstaller.APK_DIR)); } catch (Throwable ignored) {}
+        return out;
+    }
+
+    private static void addPackageDir(List<File> out, File dir) {
+        if (dir == null) return;
+        String path = dir.getAbsolutePath();
+        for (File f : out) if (path.equals(f.getAbsolutePath())) return;
+        out.add(dir);
+    }
+
+    public static long packageSize(Context c) {
+        return sumDirs(packageDirs(c));
+    }
+
+    public static int packageCount(Context c) {
+        return countDirs(packageDirs(c));
+    }
+
+    public static long privatePackageSize(Context c) {
+        return sumDirs(privatePackageDirs(c));
+    }
+
+    public static int privatePackageCount(Context c) {
+        return countDirs(privatePackageDirs(c));
+    }
+
+    /** 清掉私有目录里的全部下载文件，返回释放的字节数。 */
+    public static long wipePrivatePackages(Context c) {
+        return wipeDirs(privatePackageDirs(c));
+    }
+
+    /** 清掉所有候选目录里的全部下载文件，返回释放的字节数。 */
+    public static long wipeAllPackages(Context c) {
+        return wipeDirs(packageDirs(c));
+    }
+
+    /** 只清 .part / .prev，保留已经下完的文件。 */
+    public static long wipePackageLeftovers(Context c) {
+        long[] out = new long[]{0};
+        for (File dir : packageDirs(c)) {
+            File[] fs = dir == null ? null : dir.listFiles();
+            if (fs == null) continue;
+            for (File f : fs) {
+                if (f == null || !f.isFile()) continue;
+                String n = f.getName().toLowerCase(Locale.US);
+                if (n.endsWith(".part") || n.endsWith(".prev")) {
+                    long len = Math.max(0, f.length());
+                    if (f.delete()) out[0] += len;
+                }
+            }
+        }
+        return out[0];
+    }
+
+    private static long sumDirs(List<File> dirs) {
+        long[] out = new long[]{0};
+        for (File dir : dirs) addTreeSize(dir, out);
+        return out[0];
+    }
+
+    private static int countDirs(List<File> dirs) {
+        int[] out = new int[]{0};
+        for (File dir : dirs) countTree(dir, out);
+        return out[0];
+    }
+
+    private static void addTreeSize(File f, long[] out) {
+        if (f == null || !f.exists()) return;
+        if (f.isFile()) { out[0] += Math.max(0, f.length()); return; }
+        File[] fs = f.listFiles();
+        if (fs != null) for (File k : fs) addTreeSize(k, out);
+    }
+
+    private static void countTree(File f, int[] out) {
+        if (f == null || !f.exists()) return;
+        if (f.isFile()) { out[0]++; return; }
+        File[] fs = f.listFiles();
+        if (fs != null) for (File k : fs) countTree(k, out);
+    }
+
+    private static long wipeDirs(List<File> dirs) {
+        long[] out = new long[]{0};
+        for (File dir : dirs) wipeTree(dir, out);
+        return out[0];
+    }
+
+    private static void wipeTree(File f, long[] out) {
+        if (f == null || !f.exists()) return;
+        if (f.isDirectory()) {
+            File[] fs = f.listFiles();
+            if (fs != null) for (File k : fs) wipeTree(k, out);
+            f.delete();
+        } else if (f.isFile()) {
+            long len = Math.max(0, f.length());
+            if (f.delete()) out[0] += len;
+        }
     }
 
     /** 日志保留天数：日常日志超过这些天就清理，崩溃日志一直保留。 */
