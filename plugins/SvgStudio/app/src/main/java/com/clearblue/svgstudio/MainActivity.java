@@ -113,7 +113,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        if (saved == null) LocaleHelper.applyIntent(this, getIntent());
+        
+        SpringStyle.install(this);
+if (saved == null) LocaleHelper.applyIntent(this, getIntent());
         p = Palette.of(this);
         store = new ProjectStore(this);
         store.upgradeSampleIfNeeded();
@@ -1770,6 +1772,7 @@ public class MainActivity extends Activity {
             }
         });
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             int sh = getResources().getDisplayMetrics().heightPixels;
@@ -2078,6 +2081,7 @@ public class MainActivity extends Activity {
         card.addView(cancel);
         d.setContentView(card);
         d.show();
+        SpringStyle.animateDialog(d);
         setDialogWidth(d, 420);
     }
 
@@ -2092,15 +2096,42 @@ public class MainActivity extends Activity {
         new Thread(new Runnable() {
             @Override public void run() {
                 File dir = new File(getFilesDir(), "exports");
-                if (!dir.exists()) dir.mkdirs();
+                if (!dir.exists() && !dir.mkdirs()) {
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            if (saveView != null) saveView.setText("");
+                            toast(L10n.t(MainActivity.this, "无法创建导出目录，内部存储可能已满",
+                                    "無法建立匯出目錄，內部儲存可能已滿", "Cannot create export folder; internal storage may be full"));
+                        }
+                    });
+                    return;
+                }
                 String n = SvgUtil.safeName(project.name) + "-" + System.currentTimeMillis() + ".svg";
                 final File out = new File(dir, n);
                 String text = includeBase
                         ? SvgUtil.export(code, b, project.width, project.height)
                         : SvgUtil.wrap(code, project.width, project.height);
                 try {
+                    byte[] bytes = text.getBytes("UTF-8");
+                    // 先算清要写多少、还剩多少，避免写到一半才发现空间不够。
+                    android.os.StatFs st = new android.os.StatFs(dir.getAbsolutePath());
+                    long free = st.getAvailableBytes();
+                    if (free < bytes.length + 1024 * 1024L) {
+                        final long needMb = (bytes.length + 1024 * 1024L) / (1024 * 1024L);
+                        final long freeMb = free / (1024 * 1024L);
+                        runOnUiThread(new Runnable() {
+                            @Override public void run() {
+                                if (saveView != null) saveView.setText("");
+                                toast(L10n.t(MainActivity.this,
+                                        "空间不足：这次要写约 " + needMb + " MB，现在只剩 " + freeMb + " MB",
+                                        "空間不足：這次要寫約 " + needMb + " MB，現在只剩 " + freeMb + " MB",
+                                        "Not enough space: needs about " + needMb + " MB, only " + freeMb + " MB free"));
+                            }
+                        });
+                        return;
+                    }
                     FileOutputStream fos = new FileOutputStream(out);
-                    fos.write(text.getBytes("UTF-8"));
+                    fos.write(bytes);
                     fos.flush();
                     fos.close();
                     runOnUiThread(new Runnable() {
@@ -2180,6 +2211,7 @@ public class MainActivity extends Activity {
         card.addView(cancel);
         d.setContentView(card);
         d.show();
+        SpringStyle.animateDialog(d);
         setDialogWidth(d, 420);
     }
 
@@ -2328,6 +2360,7 @@ public class MainActivity extends Activity {
             @Override public void onDismiss(android.content.DialogInterface dialog) { projectDialog = null; }
         });
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             int sh = getResources().getDisplayMetrics().heightPixels;
@@ -2391,6 +2424,7 @@ public class MainActivity extends Activity {
         card.addView(row);
         d.setContentView(card);
         d.show();
+        SpringStyle.animateDialog(d);
         setDialogWidth(d, 380);
     }
 
@@ -2475,6 +2509,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         d.setContentView(wrap);
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             int sh = getResources().getDisplayMetrics().heightPixels;
@@ -2535,6 +2570,7 @@ public class MainActivity extends Activity {
         }
         d.setContentView(card);
         d.show();
+        SpringStyle.animateDialog(d);
         setDialogWidth(d, 360);
     }
 

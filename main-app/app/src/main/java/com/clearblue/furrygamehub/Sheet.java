@@ -188,15 +188,32 @@ public final class Sheet {
         d.setCanceledOnTouchOutside(true);
         Window pre = d.getWindow();
         if (pre != null) pre.setBackgroundDrawable(new ColorDrawable(0x00000000));
-        d.show();
         LAST = new WeakReference<Dialog>(d);
+        /* Activity 正在 finish / 已 destroy 时 show() 会抛 BadTokenException。
+           启动公告、条款、从通知返回等场景都可能撞上，这里统一吞掉，不让弹窗把进程带崩。 */
+        if (!canShow(c)) return d;
+        try {
+            d.show();
+        } catch (Throwable t) {
+            try { d.dismiss(); } catch (Throwable ignored) {}
+            return d;
+        }
         Window win = d.getWindow();
         if (win != null) {
             win.setBackgroundDrawable(new ColorDrawable(0x00000000));
             win.setLayout(width, fixedHeightDp > 0 ? Ui.dp(c, fixedHeightDp)
                     : ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+        if (SpringStyle.on(c)) SpringStyle.animateDialog(d);
         return d;
+    }
+
+    /** 判断这个 Context 现在是否还允许挂弹窗；非 Activity 的 Context 不拦。 */
+    static boolean canShow(Context c) {
+        if (!(c instanceof android.app.Activity)) return true;
+        android.app.Activity a = (android.app.Activity) c;
+        if (a.isFinishing()) return false;
+        return android.os.Build.VERSION.SDK_INT < 17 || !a.isDestroyed();
     }
 
     /** 当前 Activity 是否还有正在显示的弹窗；用于决定 onResume 兜底清模糊能不能执行。 */

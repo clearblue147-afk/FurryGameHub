@@ -21,7 +21,9 @@
     <queries>
         <package android:name="com.clearblue.videoaudioextractor" />
         <package android:name="com.clearblue.execompat" />
+        <package android:name="com.clearblue.execompat.x86" />
         <package android:name="com.clearblue.filemanager" />
+        <package android:name="com.clearblue.storagelab" />
         <package android:name="com.clearblue.dynamicisland" />
         <package android:name="com.clearblue.translator" />
         <package android:name="com.clearblue.perfboost" />
@@ -47,9 +49,11 @@
     </queries>
 
     <application
+        android:name=".FghApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:largeHeap="true"
         android:theme="@style/Theme.FGH.Light"
         android:supportsRtl="true"
         android:allowBackup="false"
@@ -143,5 +147,12 @@
     <activity android:name=".BrowserActivity" android:exported="false" />
     <activity android:name=".MaintenanceActivity" android:exported="false" />
     <activity android:name=".OpenSourceActivity" android:exported="false" />
+    <activity
+        android:name=".LinkHealthActivity"
+        android:exported="false"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:parentActivityName=".MainActivity"
+        android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
 </application>
 </manifest>

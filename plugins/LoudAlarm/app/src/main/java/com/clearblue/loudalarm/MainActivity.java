@@ -29,7 +29,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         p = Palette.of(this);
         setContentView(build());
     }
@@ -109,6 +111,51 @@ public class MainActivity extends Activity {
         listBox.setPadding(0, Ui.dp(this, 8), 0, 0);
         box.addView(listBox);
         col.addView(box);
+
+        LinearLayout backup = card();
+        backup.addView(Ui.tv(this, "备份与恢复", 16, p.text, true));
+        backup.addView(Ui.tv(this, "备份写到本插件外部目录，卸载前先复制出去；恢复会用备份内容替换当前全部闹钟。",
+                11.5f, p.textSub, false));
+        LinearLayout br = Ui.row(this);
+        br.setPadding(0, Ui.dp(this, 8), 0, 0);
+        TextView exp = small("导出闹钟", () -> {
+            try {
+                java.io.File dir = getExternalFilesDir(null);
+                if (dir == null) dir = getFilesDir();
+                java.io.File f = new java.io.File(dir, "loudalarm-backup.json");
+                java.io.FileOutputStream os = new java.io.FileOutputStream(f);
+                os.write(AlarmStore.dump(this).getBytes("UTF-8"));
+                os.close();
+                toast("已导出到 " + f.getAbsolutePath());
+            } catch (Throwable t) {
+                toast("导出失败：" + t.getClass().getSimpleName());
+            }
+        });
+        TextView imp = small("从备份恢复", () -> {
+            try {
+                java.io.File dir = getExternalFilesDir(null);
+                if (dir == null) dir = getFilesDir();
+                java.io.File f = new java.io.File(dir, "loudalarm-backup.json");
+                if (!f.isFile()) { toast("还没有备份文件，先点导出"); return; }
+                java.io.FileInputStream in = new java.io.FileInputStream(f);
+                byte[] buf = new byte[(int) f.length()];
+                int n = in.read(buf);
+                in.close();
+                int count = AlarmStore.restore(this, new String(buf, 0, Math.max(0, n), "UTF-8"));
+                if (count < 0) { toast("备份文件不是有效的闹钟 JSON"); return; }
+                AlarmScheduler.rescheduleAll(this);
+                refresh();
+                toast("已恢复 " + count + " 个闹钟");
+            } catch (Throwable t) {
+                toast("恢复失败：" + t.getClass().getSimpleName());
+            }
+        });
+        br.addView(exp, weight());
+        br.addView(Ui.hspacer(this, 8));
+        br.addView(imp, weight());
+        backup.addView(br);
+        col.addView(backup);
+        col.addView(Ui.spacer(this, 10));
 
         TextView note = Ui.tv(this, "提示：国产系统还需要在“自启动/后台运行”里允许本插件；手机没电或被强制停止时，任何闹钟都无法保证响。", 11, p.textSub, false);
         note.setPadding(0, Ui.dp(this, 14), 0, 0);

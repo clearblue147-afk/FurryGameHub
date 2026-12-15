@@ -227,4 +227,5 @@
     <!-- 其它入口仍在用的旧文案 -->
     <string name="state_on">开</string>
     <string name="state_off">关</string>
+<string name="btn_subtitle">导出字幕轨</string>
 </resources>

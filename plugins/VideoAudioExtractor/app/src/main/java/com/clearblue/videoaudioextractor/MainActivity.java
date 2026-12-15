@@ -101,6 +101,8 @@ public class MainActivity extends Activity {
     /** 最近一次解码结果（合并第二轨时用它，不覆盖当前工作区素材）。 */
     private AudioLoader.Loaded decoded;
     private String sourceName = "";
+    /** 当前源文件的 Uri，用于导出字幕轨；合并第二轨时不覆盖。 */
+    private Uri sourceUri;
     private Editor editor;
     /** 已合并进来的素材名与数量（第二轨合并后仍在同一页面上继续处理）。 */
     private String lastMergedName = "";
@@ -140,7 +142,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         CrashLog.install(getApplicationContext());
         Storage.ensureTree(this);
         Storage.cleanupOldLogs(this);
@@ -605,12 +609,49 @@ public class MainActivity extends Activity {
                         }
                     })));
         }
+        if (sourceUri != null) {
+            extract.addView(Ui.spacer(this, 8));
+            extract.addView(full(pill(getString(R.string.btn_subtitle), PILL_OUTLINE,
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            exportSubtitles();
+                        }
+                    })));
+        }
         extract.addView(Ui.spacer(this, 10));
         TextView hint = Ui.tv(this, getString(R.string.extract_hint), 12, p.textSub);
         hint.setLineSpacing(Ui.dp(this, 3), 1f);
         Ui.pad(hint, this, 4, 0, 4, 2);
         extract.addView(hint);
         col.addView(extract);
+    }
+
+    /** 把源文件里的文字字幕轨导出为可读文件；图像字幕（PGS/VobSub）不伪装成文字。 */
+    private void exportSubtitles() {
+        final Uri uri = sourceUri;
+        if (uri == null) {
+            Tr.toast(this, "先选择一个视频文件", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Tr.toast(this, "正在读取字幕轨…", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final String result;
+                try {
+                    result = SubtitleExport.run(MainActivity.this, uri, sourceName);
+                } catch (final Throwable t) {
+                    ui.post(new Runnable() { @Override public void run() {
+                        String why = t.getMessage();
+                        Tr.toast(MainActivity.this, why != null && why.length() > 0 ? why : "字幕轨读取失败", Toast.LENGTH_LONG).show();
+                    }});
+                    return;
+                }
+                ui.post(new Runnable() { @Override public void run() {
+                    Tr.toast(MainActivity.this, result, Toast.LENGTH_LONG).show();
+                }});
+            }
+        }, "subtitle-export").start();
     }
 
     private String srcInfo() {
@@ -2275,6 +2316,7 @@ public class MainActivity extends Activity {
         final String picked = displayName(uri);
         if (!merge) {
             sourceName = picked;
+            sourceUri = uri;
             loaded = null;
             editor = null;
             extractState = "";

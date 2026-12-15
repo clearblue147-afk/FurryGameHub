@@ -213,6 +213,7 @@ public final class GlassSheet {
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         d.setContentView(dialogRoot);
         d.setCanceledOnTouchOutside(true);
+        if (!Sheet.canShow(c)) return d;
         final android.app.Activity behind = GlassBlur.activityOf(c);
         if (behind != null) {
             GlassPageCapture.ensure(behind);
@@ -242,7 +243,14 @@ public final class GlassSheet {
             win.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
-        d.show();
+        try {
+            d.show();
+        } catch (Throwable t) {
+            /* Activity 正在退出时窗口 token 已失效；别再抛 BadToken 把进程带崩。 */
+            if (behind != null) GlassBlur.pop(behind);
+            try { d.dismiss(); } catch (Throwable ignored) {}
+            return d;
+        }
         Window shown = d.getWindow();
         if (shown != null) {
             shown.setBackgroundDrawable(new ColorDrawable(0x00000000));

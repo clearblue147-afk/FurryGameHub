@@ -649,4 +649,19 @@ In-app logs · blocking ranking · Shizuku shake protection</string>
 · Everything stays on the device: no network, no storage permission, no ads\n· Right rail: squeezes the desk instead of covering it, width adjustable; the centred icon gets framed
 · Folders: drop an app on another to merge, open the sheet to rename or ungroup\n· Landscape: the rail moves to the bottom and scrolls sideways, icons turn 90°; orientation can be auto/portrait/landscape
 · Rotation animation: labels fade, icons stack at the top-right, then land one by one — can be turned off</string>
+
+    <string name="plugin26_name">Storage Manager</string>
+    <string name="plugin26_desc">Read and service external storage — hard drives, SSDs, USB drives and memory cards. Every low-level feature offers a non-root and a root route, with its trade-offs written out so you choose.</string>
+    <string name="plugin26_desc_long">A single tool that takes external storage from discovery to maintenance. The home page lists every mounted volume with label, path, file system, total/free space, device node, UUID, hot-plug and rotational/flash classification. Every feature page has an execution-scheme selector: Auto, Safe-only, Force Root, with what each route can and cannot do and where the risk is. Safe mode uses app-level permissions for browsing, speed tests, real usage, backup/restore and MediaStore/trash recovery. Root mode can read /dev/block and /data, mount/umount, format, fsck, run read-only badblocks, read S.M.A.R.T., verify GPT and repair the backup GPT header, dd partition images, carve raw sectors by file signature, chmod/chown and fstrim. Backups carry a SHA-256 manifest and every restore is verified. Destructive actions require two confirmations. Without root or a mounted volume the UI states the reason instead of pretending to succeed.</string>
+    <string name="plugin26_features_body">· Volumes: label, mount point, file system, capacity, device node, UUID, hot-plug and rotational/flash
+· Browse: dual pane, search, filters, rename, compress/extract, hex, text editing
+· Real usage: apparent versus allocated blocks; sparse files and cluster alignment
+· Sequential I/O: 64/256/512 MB, fsync after write then read back, plus 4K random IOPS
+· Read integrity: read every file, record I/O errors and reads slower than 200 ms
+· Backup/restore: SHA-256 manifest, per-file verification before restore
+· Recovery: MediaStore orphans, LOST.DIR, .Trash, plugin holding area
+· Three schemes: Auto / Safe-only / Force Root, switchable per tool with pros and cons
+· Root low-level: mount/umount, chmod/chown, fstrim, hdparm, badblocks, GPT verify/repair, dd image, raw-signature recovery, /data/data usage
+· Safe low-level: format opens system settings, bad sectors do file-level reads, partition repair is read-only
+· Everything stays on-device; no files, paths or results are uploaded</string>
 </resources>

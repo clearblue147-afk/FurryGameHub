@@ -181,7 +181,7 @@ public class PageAbout extends FrameLayout {
         /* 精简版：独立安装包，只有应用/网站索引；卡片整块可点，链接和密码都直白写出。 */
         Pages.sectionTitle(a, p, col, L10n.tr(a, "精简版", "精簡版", "Lite edition"));
         LinearLayout lite = Pages.card(a, p);
-        if (!glass) lite.setBackground(Ui.bgStroke(a, p.surfaceAlt, 14, p.primary, 1));
+        if (!glass && !SpringStyle.on(a)) lite.setBackground(Ui.bgStroke(a, p.surfaceAlt, 14, p.primary, 1));
 
         LinearLayout liteHead = Ui.row(a);
         TextView liteBadge = Ui.tv(a, "Lite", 14, p.onPrimary, true);
@@ -240,7 +240,7 @@ public class PageAbout extends FrameLayout {
         /* CE 版也在关于页给一张卡：简介、地址和入口与主页一致，点整卡进入同一个简介页。 */
         Pages.sectionTitle(a, p, col, L10n.tr(a, "CE版", "CE版", "CE edition"));
         LinearLayout ce = Pages.card(a, p);
-        if (!glass) ce.setBackground(Ui.bgStroke(a, p.surfaceAlt, 14, p.primary, 1));
+        if (!glass && !SpringStyle.on(a)) ce.setBackground(Ui.bgStroke(a, p.surfaceAlt, 14, p.primary, 1));
 
         LinearLayout ceHead = Ui.row(a);
         TextView ceBadge = Ui.tv(a, "CE", 15, p.onPrimary, true);
@@ -293,7 +293,7 @@ public class PageAbout extends FrameLayout {
         /* 宣群：标题保持原来的「官方宣群」，三个群收在卡里默认不展开，点标题时按高度展开。 */
         Pages.sectionTitle(a, p, col, a.getString(R.string.about_group));
         LinearLayout promo = Pages.card(a, p);
-        if (!glass) promo.setBackground(Ui.bgStroke(a, p.surfaceAlt, 14, p.primary, 1));
+        if (!glass && !SpringStyle.on(a)) promo.setBackground(Ui.bgStroke(a, p.surfaceAlt, 14, p.primary, 1));
 
         LinearLayout promoHead = Ui.row(a);
         promoHead.setPadding(Ui.dp(a, 2), Ui.dp(a, 5), Ui.dp(a, 2), Ui.dp(a, 5));
@@ -406,7 +406,7 @@ public class PageAbout extends FrameLayout {
         ossText.addView(Ui.tv(a, L10n.tr(a, "开源信息 · GitHub 项目库", "開源資訊 · GitHub 專案庫",
                 "Open source · GitHub repository"), 14.5f, p.text, true));
         TextView ossDesc = Ui.tv(a, L10n.tr(a,
-                "主软件、精简版与 25 个插件的源码目录、文件夹含义与完整路径",
+                "主软件、精简版与 26 个插件的源码目录、文件夹含义与完整路径",
                 "主軟體、精簡版與 25 個外掛的原始碼目錄、資料夾含義與完整路徑",
                 "Folder layout, what each directory holds, and full paths for the main app, lite build and 25 plugins"),
                 12, p.textSub);

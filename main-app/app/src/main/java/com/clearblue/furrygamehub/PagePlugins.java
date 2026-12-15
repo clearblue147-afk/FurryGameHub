@@ -78,13 +78,13 @@ public class PagePlugins extends FrameLayout {
             installedCount++;
             PackageInfo info = ware.info(a);
             if (info != null && info.versionCode < ware.latestCode
-                    && PluginDoctor.signatureOk(a, ware.pkg)) {
+                    && PluginDoctor.signatureOk(a, ware.pkgForDevice())) {
                 if (ware.isDirect()) directUpdates.add(ware);
             }
         }
         LinearLayout hero = Pages.card(a, p);
         if (glass) hero.setBackground(GlassStyle.row(a, p.primary));
-        else hero.setBackground(Ui.bg(a, p.surfaceAlt, 18));
+        else if (!SpringStyle.on(a)) hero.setBackground(Ui.bg(a, p.surfaceAlt, 18));
         LinearLayout heroTop = Ui.row(a);
         heroTop.addView(Ui.tv(a, L10n.tr(a, "插件中心", "外掛中心", "Plugin center"), 19, p.text, true),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -267,7 +267,7 @@ public class PagePlugins extends FrameLayout {
             boolean installed = ware.isInstalled(a) && info != null;
             if (!installed) e.status = ware.hasDownloaded(a) ? "downloaded" : "missing";
             else if (info.versionCode < ware.latestCode) e.status = "update";
-            else if (!PluginDoctor.signatureOk(a, ware.pkg)) e.status = "error";
+            else if (!PluginDoctor.signatureOk(a, ware.pkgForDevice())) e.status = "error";
             else e.status = "installed";
             entries.add(e);
         }
@@ -314,7 +314,7 @@ public class PagePlugins extends FrameLayout {
                 }));
         col.addView(Ui.spacer(a, 6));
         LinearLayout note = Pages.card(a, p);
-        if (!glass) note.setBackground(Ui.bg(a, p.surfaceAlt, 14));
+        if (!glass && !SpringStyle.on(a)) note.setBackground(Ui.bg(a, p.surfaceAlt, 14));
         note.addView(Ui.tv(a, a.getString(R.string.plugins_note), 12.5f, p.textSub));
         col.addView(note);
 
@@ -402,16 +402,23 @@ public class PagePlugins extends FrameLayout {
     }
 
     private LinearLayout pluginCard(final Activity a, final PluginWare.Item ware, final int index, Entry entry) {
+        boolean spring = SpringStyle.on(a);
         LinearLayout card = Pages.card(a, p);
         LinearLayout head = Ui.row(a);
         ImageView avatar = new ImageView(a);
         avatar.setImageResource(ware.iconRes);
-        head.addView(avatar, new LinearLayout.LayoutParams(Ui.dp(a, 60), Ui.dp(a, 60)));
-        head.addView(Ui.hspacer(a, 14));
+        head.addView(avatar, new LinearLayout.LayoutParams(
+                Ui.dp(a, spring ? 46 : 60), Ui.dp(a, spring ? 46 : 60)));
+        head.addView(Ui.hspacer(a, spring ? 13 : 14));
         LinearLayout names = Ui.col(a);
-        entry.nameView = Ui.tv(a, ware.name(a), 17, p.text, true);
+        entry.nameView = Ui.tv(a, ware.name(a), spring ? 16 : 17,
+                spring ? SpringStyle.ink(a) : p.text, true);
+        if (spring) entry.nameView.setTypeface(SpringStyle.typeface(a, true));
         names.addView(entry.nameView);
-        names.addView(Ui.tv(a, pluginMeta(a, ware), 12.5f, p.textSub));
+        TextView meta = Ui.tv(a, pluginMeta(a, ware), spring ? 11 : 12.5f,
+                spring ? SpringStyle.subInk(a) : p.textSub);
+        if (spring) meta.setTypeface(SpringStyle.typeface(a, false));
+        names.addView(meta);
         head.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         PackageInfo info = ware.info(a);
         boolean installed = ware.isInstalled(a) && info != null;
@@ -421,20 +428,32 @@ public class PagePlugins extends FrameLayout {
                         : L10n.tr(a, "未安装", "未安裝", "Not installed"))
                 : (info.versionCode < ware.latestCode
                         ? L10n.tr(a, "可更新", "可更新", "Update available")
-                        : (PluginDoctor.signatureOk(a, ware.pkg)
+                        : (PluginDoctor.signatureOk(a, ware.pkgForDevice())
                         ? L10n.tr(a, "已安装", "已安裝", "Installed")
                         : L10n.tr(a, "异常", "異常", "Error")));
         int stateColor = (L10n.tr(a, "异常", "異常", "Error").equals(state)) ? 0xFFC0392B
                 : (L10n.tr(a, "未安装", "未安裝", "Not installed").equals(state) ? p.textSub : p.primary);
         TextView badge = Ui.tv(a, state, 11, stateColor, true);
         badge.setPadding(Ui.dp(a, 8), Ui.dp(a, 4), Ui.dp(a, 8), Ui.dp(a, 4));
-        badge.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary) : Ui.bg(a, p.surfaceAlt, 9));
+        if (spring) {
+            badge.setBackground(SpringStyle.fill(a, SpringStyle.accent(a), 0));
+            badge.setTextColor(SpringStyle.onAccent(a));
+            badge.setTypeface(SpringStyle.typeface(a, true));
+        } else {
+            badge.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary) : Ui.bg(a, p.surfaceAlt, 9));
+        }
         head.addView(badge);
         card.addView(head);
         card.addView(Ui.spacer(a, 10));
-        card.addView(Ui.tv(a, a.getString(ware.descRes), 12.5f, p.textSub));
+        TextView desc = Ui.tv(a, a.getString(ware.descRes), spring ? 11.5f : 12.5f,
+                spring ? SpringStyle.subInk(a) : p.textSub);
+        if (spring) desc.setTypeface(SpringStyle.typeface(a, false));
+        card.addView(desc);
         card.addView(Ui.spacer(a, 6));
-        card.addView(Ui.tv(a, a.getString(R.string.plugin_detail_hint), 12, p.primary));
+        TextView hint = Ui.tv(a, a.getString(R.string.plugin_detail_hint), spring ? 11 : 12,
+                spring ? SpringStyle.gold(a) : p.primary);
+        if (spring) hint.setTypeface(SpringStyle.typeface(a, true));
+        card.addView(hint);
         /* 整张卡可点：进入这个插件自己的详情页（同一套页面机制与转场） */
         Ui.clickable(a, card, p, 16);
         card.setOnClickListener(new View.OnClickListener() {
@@ -450,7 +469,13 @@ public class PagePlugins extends FrameLayout {
         TextView t = Ui.tv(a, label, 11, p.text, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(Ui.dp(a, 10), Ui.dp(a, 5), Ui.dp(a, 10), Ui.dp(a, 5));
-        t.setBackground(glass ? GlassStyle.row(a, p.primary) : Ui.bg(a, p.surface, 10));
+        if (SpringStyle.on(a)) {
+            t.setBackground(SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 0));
+            t.setTypeface(SpringStyle.typeface(a, true));
+            t.setTextColor(SpringStyle.ink(a));
+        } else {
+            t.setBackground(glass ? GlassStyle.row(a, p.primary) : Ui.bg(a, p.surface, 10));
+        }
         final String k = key;
         t.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { selectCategory(k, a, p, glass); }
@@ -465,9 +490,14 @@ public class PagePlugins extends FrameLayout {
             if (!(child instanceof TextView)) continue;
             TextView t = (TextView) child;
             boolean on = key.equals(t.getTag());
-            t.setTextColor(on ? p.primary : p.textSub);
-            t.setBackground(glass ? (on ? GlassStyle.selection(a, 12)
-                    : GlassStyle.row(a, p.primary)) : Ui.bg(a, on ? p.surfaceAlt : 0x00000000, 12));
+            if (SpringStyle.on(a)) {
+                t.setTextColor(on ? SpringStyle.accent(a) : SpringStyle.subInk(a));
+                t.setBackground(on ? SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 0) : null);
+            } else {
+                t.setTextColor(on ? p.primary : p.textSub);
+                t.setBackground(glass ? (on ? GlassStyle.selection(a, 12)
+                        : GlassStyle.row(a, p.primary)) : Ui.bg(a, on ? p.surfaceAlt : 0x00000000, 12));
+            }
         }
         applyFilter();
     }

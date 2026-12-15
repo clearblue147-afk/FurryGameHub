@@ -146,6 +146,7 @@ public class OnlineActivity extends ComponentActivity {
         AlertDialog d = new TrAlertDialogBuilder(this).setTitle("加入书架")
                 .setMessage("正在读取章节…").setCancelable(false).create();
         d.show();
+        SpringStyle.animateDialog(d);
         MangaDexSource.loadManga(id, (manga, error) -> runOnUiThread(() -> {
             d.dismiss();
             if (error != null || manga == null) {

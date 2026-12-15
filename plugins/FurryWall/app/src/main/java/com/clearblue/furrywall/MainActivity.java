@@ -82,7 +82,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(MintPalette.BG);
+        
+        SpringStyle.install(this);
+getWindow().setStatusBarColor(MintPalette.BG);
         getWindow().setNavigationBarColor(MintPalette.BG);
         if (Build.VERSION.SDK_INT >= 26) {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -847,10 +849,18 @@ public class MainActivity extends Activity {
         content.addView(actionRow("清除封面缓存", "只清缩略图，不删收藏和上传", new View.OnClickListener() {
             @Override public void onClick(View v) { ImageLoader.clear(MainActivity.this); toast("封面缓存已清除"); }
         }));
+        content.addView(actionRow("清除视频缓存", "动态壁纸下载到本机的视频，删掉不影响收藏", new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                long freed = MediaCache.clearVideo(MainActivity.this);
+                toast(freed <= 0 ? "没有视频缓存" : "已释放 " + String.format(java.util.Locale.CHINA, "%.1f", freed / 1048576f) + " MB");
+            }
+        }));
 
         content.addView(MintUi.spacer(this, 12));
         content.addView(section("关于"));
-        content.addView(actionRow("版本", "1.0.0008 · 薄荷插件", null));
+        String ver = "1.5.0020";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Throwable ignored) {}
+        content.addView(actionRow("版本", ver + " · 薄荷插件", null));
         content.addView(actionRow("作者与许可", "ClearBlue · 纯公益，无付费、无服务器", null));
         content.addView(MintUi.tv(this, "公开源图片版权归原作者；本插件只做索引与播放，不转售、不二次分发。", 10, MintPalette.TEXT_SUB));
         scroll.addView(content, new FrameLayout.LayoutParams(-1, -2));

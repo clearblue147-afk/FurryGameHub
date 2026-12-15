@@ -15,6 +15,21 @@ public final class MediaCache {
 
     private MediaCache() {}
 
+    /** 清掉已下载的视频缓存，返回释放的字节数。 */
+    public static long clearVideo(Context c) {
+        long freed = 0;
+        try {
+            File dir = new File(c.getCacheDir(), "fwvideo");
+            File[] fs = dir.listFiles();
+            if (fs != null) for (File f : fs) {
+                long n = f.length();
+                if (f.delete()) freed += n;
+            }
+            dir.delete();
+        } catch (Throwable ignored) {}
+        return freed;
+    }
+
     public static File video(Context c, String url) {
         if (c == null || url == null || url.length() == 0 || !url.startsWith("http")) return null;
         File dir = new File(c.getCacheDir(), "fwvideo");

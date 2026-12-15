@@ -48,10 +48,17 @@ public class PageFurry extends FrameLayout {
         this.d = DataStore.get(a);
 
         boolean glass = GlassStyle.on(a);
+        boolean spring = SpringStyle.on(a);
         LinearLayout root = Ui.col(a);
-        root.setPadding(Ui.dp(a, glass ? 18 : cfg.pad), Ui.dp(a, glass ? 14 : cfg.pad * 0.8f),
-                Ui.dp(a, glass ? 18 : cfg.pad), Ui.dp(a, glass ? 104 : 0));
-        if (glass) {
+        root.setPadding(Ui.dp(a, glass ? 18 : spring ? Math.max(16, cfg.pad * 0.86f) : cfg.pad)
+                        + (cfg.rail ? 0 : SystemBars.left()),
+                Ui.dp(a, glass ? 14 : spring ? 8 : cfg.pad * 0.8f) + SystemBars.top(),
+                Ui.dp(a, glass ? 18 : spring ? 16 : cfg.pad) + (cfg.rail ? 0 : SystemBars.right()),
+                Ui.dp(a, glass ? 104 : 0));
+        if (spring) {
+            SpringPages.header(a, p, root,
+                    a.getString(R.string.furry_title), a.getString(R.string.furry_subtitle));
+        } else if (glass) {
             GlassPages.header(a, p, root,
                     a.getString(R.string.furry_title), a.getString(R.string.furry_subtitle));
         } else {
@@ -229,27 +236,46 @@ public class PageFurry extends FrameLayout {
 
                 h.row = Ui.col(a);
                 boolean glass = GlassStyle.on(a);
-                h.row.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
-                h.row.setMinimumHeight(Ui.dp(a, glass ? 78 : 68));
-                h.row.setBackground(glass ? GlassStyle.row(a, p.primary) : Ui.bg(a, p.surface, 12));
+                boolean spring = SpringStyle.on(a);
+                h.row.setPadding(Ui.dp(a, spring ? 8 : 14), Ui.dp(a, spring ? 12 : 12),
+                        Ui.dp(a, spring ? 8 : 14), Ui.dp(a, spring ? 12 : 12));
+                h.row.setMinimumHeight(Ui.dp(a, glass ? 78 : spring ? 0 : 68));
+                if (spring) {
+                    h.row.setBackground(null);
+                    h.line = new View(a);
+                    h.line.setBackgroundColor(SpringStyle.divider(a));
+                    h.wrap.addView(h.line, new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, SpringStyle.dp(a, 0.8f)));
+                } else {
+                    h.row.setBackground(glass ? GlassStyle.row(a, p.primary) : Ui.bg(a, p.surface, 12));
+                }
                 if (glass) h.row.setClickable(true);
                 GlassTouch.install(h.row);
 
-                h.name = Ui.tv(a, "", 15, p.text, true);
-                h.sub = Ui.tv(a, "", 12.5f, p.textSub);
+                h.name = Ui.tv(a, "", spring ? 15.5f : 15, p.text, true);
+                if (spring) h.name.setTypeface(SpringStyle.typeface(a, true));
+                h.sub = Ui.tv(a, "", spring ? 11.5f : 12.5f, p.textSub);
+                if (spring) h.sub.setTypeface(SpringStyle.typeface(a, false));
                 h.sub.setMaxLines(2);
                 h.sub.setEllipsize(TextUtils.TruncateAt.END);
-                h.url = Ui.tv(a, "", 11.5f, p.primary);
+                h.url = Ui.tv(a, "", spring ? 10.5f : 11.5f,
+                        spring ? SpringStyle.gold(a) : p.primary);
                 h.url.setMaxLines(1);
                 h.url.setEllipsize(TextUtils.TruncateAt.END);
 
                 h.row.addView(h.name);
                 h.row.addView(h.sub);
                 h.row.addView(h.url);
-                h.badge = Ui.tv(a, L10n.newBadge(a), 10.5f, p.primary, true);
+                h.badge = Ui.tv(a, L10n.newBadge(a), spring ? 9 : 10.5f,
+                        spring ? SpringStyle.onAccent(a) : p.primary, true);
                 h.badge.setPadding(Ui.dp(a, 7), Ui.dp(a, 3), Ui.dp(a, 7), Ui.dp(a, 3));
-                h.badge.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
-                        : Ui.bg(a, p.surfaceAlt, 8));
+                if (spring) {
+                    h.badge.setBackground(SpringStyle.fill(a, SpringStyle.accent(a), 1));
+                    h.badge.setTypeface(SpringStyle.typeface(a, true));
+                } else {
+                    h.badge.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
+                            : Ui.bg(a, p.surfaceAlt, 8));
+                }
                 h.row.addView(h.badge, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 h.wrap.addView(h.row, new LinearLayout.LayoutParams(
@@ -296,5 +322,6 @@ public class PageFurry extends FrameLayout {
         TextView sub;
         TextView url;
         TextView badge;
+        View line;
     }
 }

@@ -31,7 +31,9 @@ public class UploadActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(MintPalette.BG);
+        
+        SpringStyle.install(this);
+getWindow().setStatusBarColor(MintPalette.BG);
         getWindow().setNavigationBarColor(MintPalette.BG);
         if (Build.VERSION.SDK_INT >= 26) getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);

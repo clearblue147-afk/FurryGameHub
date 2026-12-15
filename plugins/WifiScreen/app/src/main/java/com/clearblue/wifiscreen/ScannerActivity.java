@@ -56,7 +56,9 @@ public class ScannerActivity extends Activity implements SurfaceHolder.Callback 
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        palette = Palette.of(this);
+        
+        SpringStyle.install(this);
+palette = Palette.of(this);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().setStatusBarColor(Color.BLACK);

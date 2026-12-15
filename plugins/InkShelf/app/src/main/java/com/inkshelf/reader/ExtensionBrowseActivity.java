@@ -71,6 +71,7 @@ public class ExtensionBrowseActivity extends ComponentActivity {
         AlertDialog d = new TrAlertDialogBuilder(this).setTitle("加入书架").setMessage("正在读取章节…")
                 .setCancelable(false).create();
         d.show();
+        SpringStyle.animateDialog(d);
         ExtensionRuntime.loadChapters(pkg, sourceId, m.url, m.title, m.author, m.description, m.cover, (chapters, error) -> runOnUiThread(() -> {
             d.dismiss();
             if (error != null || chapters == null || chapters.isEmpty()) {

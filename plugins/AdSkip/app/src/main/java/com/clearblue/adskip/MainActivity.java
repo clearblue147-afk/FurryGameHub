@@ -82,7 +82,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         Prefs.migrate(this);
         p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
@@ -1037,6 +1039,25 @@ public class MainActivity extends Activity {
         return new long[]{now - span, now};
     }
 
+    /** 把用户写的 http://、路径、空白清掉，非法行丢弃；返回规范后的文本与丢弃行数。 */
+    private String[] normalizeDomains(String raw) {
+        StringBuilder ok = new StringBuilder();
+        int bad = 0;
+        for (String one : raw.split("[\\n,，;； ]+")) {
+            String d = one.trim().toLowerCase(java.util.Locale.ROOT);
+            if (d.length() == 0) continue;
+            d = d.replaceFirst("^https?://", "");
+            int cut = d.indexOf('/');
+            if (cut >= 0) d = d.substring(0, cut);
+            cut = d.indexOf(':');
+            if (cut >= 0) d = d.substring(0, cut);
+            if (!d.matches("[a-z0-9][a-z0-9.-]*[a-z0-9]")) { bad++; continue; }
+            if (ok.length() > 0) ok.append('\n');
+            ok.append(d);
+        }
+        return new String[]{ok.toString(), String.valueOf(bad)};
+    }
+
     private void customRulesDialog(boolean block) {
         LinearLayout box = Ui.col(this);
         box.setPadding(Ui.dp(this, 18), Ui.dp(this, 8), Ui.dp(this, 18), 0);
@@ -1052,13 +1073,16 @@ public class MainActivity extends Activity {
                 .setTitle(block ? "自定义屏蔽域名" : "自定义放行域名")
                 .setView(box).setNegativeButton("取消", null).setPositiveButton("保存", null).create();
         d.setOnShowListener(x -> d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String s = e.getText().toString();
-            if (block) Prefs.setCustomBlock(this, s); else Prefs.setCustomAllow(this, s);
+            String[] r = normalizeDomains(e.getText().toString());
+            if (block) Prefs.setCustomBlock(this, r[0]); else Prefs.setCustomAllow(this, r[0]);
             AdBlockVpn.reload(this);
             d.dismiss(); lastListAt = 0; refresh();
-            Tr.toast(this, "已保存，规则会在下一次加载时生效", Toast.LENGTH_SHORT).show();
+            int bad = Integer.parseInt(r[1]);
+            Tr.toast(this, "已保存 " + (r[0].isEmpty() ? 0 : r[0].split("\n").length)
+                    + " 条规则" + (bad > 0 ? "，丢弃 " + bad + " 条无效行" : ""), Toast.LENGTH_SHORT).show();
         }));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private View divider() {
@@ -1107,6 +1131,7 @@ public class MainActivity extends Activity {
             styleRangeChips(); lastListAt = 0; d.dismiss(); refresh();
         }));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private EditText dateField(String hint) {

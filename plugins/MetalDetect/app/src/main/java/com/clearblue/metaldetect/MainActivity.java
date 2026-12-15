@@ -146,7 +146,9 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         palette();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         sp = getSharedPreferences("metal", MODE_PRIVATE);
@@ -464,6 +466,24 @@ public class MainActivity extends Activity implements SensorEventListener {
         btns.addView(hSpace(8));
         btns.addView(fig8Text, new LinearLayout.LayoutParams(0, dp(46), 1f));
         control.addView(btns);
+        TextView lastBase = button("恢复上次基线", SOFT2, PRIMARY_DARK);
+        lastBase.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                float saved = sp.getFloat("last_baseline", 0f);
+                if (saved <= 0f) { toast("还没有保存过基线，先做一次校准"); return; }
+                calMode = CAL_NONE;
+                autoBaseline = false;
+                baseline = saved;
+                peak = 0;
+                hits = 0;
+                if (b0Text != null) b0Text.setText(String.format(Locale.US, "%.1f μT", baseline));
+                toast("已恢复上次基线；换位置后请重新校准");
+            }
+        });
+        LinearLayout.LayoutParams lastLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(38));
+        lastLp.topMargin = dp(8);
+        control.addView(lastBase, lastLp);
 
         LinearLayout th = row();
         th.setPadding(0, dp(16), 0, 0);
@@ -788,6 +808,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         if (calMode != CAL_BASELINE) return;
         calMode = CAL_NONE;
         if (calCount > 0) baseline = calSum / calCount;
+        if (baseline > 0f) sp.edit().putFloat("last_baseline", baseline).apply();
         peak = 0;
         hits = 0;
         noiseFloor = 0;
@@ -1409,6 +1430,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         d.setContentView(scrim);
         d.setCanceledOnTouchOutside(true);
         d.show();
+        SpringStyle.animateDialog(d);
         android.view.Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));

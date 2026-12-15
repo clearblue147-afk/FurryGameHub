@@ -500,6 +500,12 @@ public class ExeCompatActivity extends AppCompatActivity {
         TextView ver = ExeUi.text(this, "v" + versionName() + " / " + RuntimeArch.label(), 10, ExeUi.DIM, ExeUi.mono());
         top.addView(ver);
 
+        TextView tool = ExeUi.text(this, ExeText.t("工具箱", "工具箱", "Tools"), 11, ExeUi.AMBER, ExeUi.mono());
+        tool.setPadding(0, ExeUi.dp(this, 4), ExeUi.dp(this, 10), ExeUi.dp(this, 4));
+        tool.setClickable(true);
+        tool.setOnClickListener(x -> startActivity(new Intent(this, CompatToolboxActivity.class)));
+        top.addView(tool);
+
         TextView desk = ExeUi.text(this, "桌面 ›", 11, ExeUi.AMBER, ExeUi.mono());
         desk.setPadding(ExeUi.dp(this, 10), ExeUi.dp(this, 4), 0, ExeUi.dp(this, 4));
         desk.setClickable(true);
@@ -1402,9 +1408,12 @@ public class ExeCompatActivity extends AppCompatActivity {
         arch.addView(ExeUi.label(this, "RUNTIME ARCH"));
         arch.addView(ExeUi.text(this, ExeText.t("运行架构", "執行架構", "Runtime architecture"), 18, ExeUi.TEXT, ExeUi.display()));
         TextView archHint = ExeUi.body(this, ExeText.t(
-                "通用包内含两套系统文件。真机/平板选 ARM64；x86_64 安卓设备或模拟器选 x86_64。切换后需要重新初始化。",
-                "通用包內含兩套系統檔案。真機/平板選 ARM64；x86_64 安卓裝置或模擬器選 x86_64。切換後需要重新初始化。",
-                "The universal package contains both runtimes. Choose ARM64 for phones/tablets, x86_64 for x86 Android devices or emulators. Re-run initialization after switching."));
+                "本安装包只带一套系统文件，当前包含：" + RuntimeArch.bundleLabel()
+                        + "。另一套不会下载也不会占用手机空间；换架构请安装对应安装包。",
+                "本安裝包只帶一套系統檔案，目前包含：" + RuntimeArch.bundleLabel()
+                        + "。另一套不會下載也不會佔用空間；換架構請安裝對應安裝包。",
+                        "This package contains only one runtime: " + RuntimeArch.bundleLabel()
+                        + ". The other one is neither downloaded nor stored. Install the matching package to switch."));
         archHint.setTextSize(11);
         archHint.setTextColor(ExeUi.DIM);
         arch.addView(archHint);
@@ -1417,12 +1426,20 @@ public class ExeCompatActivity extends AppCompatActivity {
         autoBtn.setOnClickListener(v -> { RuntimeArch.set(this, RuntimeArch.AUTO); Toast.makeText(this, ExeText.t("已切换为自动", "已切換為自動", "Set to auto"), Toast.LENGTH_SHORT).show(); renderSettings(); });
         archBtns.addView(autoBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         archBtns.addView(ExeUi.spacer(this, 8));
-        TextView armBtn = ExeUi.button(this, "ARM64", !RuntimeArch.isX86() && !RuntimeArch.isAuto());
-        armBtn.setOnClickListener(v -> { RuntimeArch.set(this, RuntimeArch.ARM64); Toast.makeText(this, ExeText.t("已选择 ARM64，请重新初始化", "已選擇 ARM64，請重新初始化", "ARM64 selected; re-initialize"), Toast.LENGTH_SHORT).show(); renderSettings(); });
+        boolean armOn = RuntimeArch.hasBundle(RuntimeArch.ARM64);
+        boolean x86On = RuntimeArch.hasBundle(RuntimeArch.X86_64);
+        TextView armBtn = ExeUi.button(this, armOn ? "ARM64" : "ARM64（本包不含）",
+                armOn && !RuntimeArch.isX86() && !RuntimeArch.isAuto());
+        armBtn.setEnabled(armOn);
+        armBtn.setAlpha(armOn ? 1f : 0.45f);
+        armBtn.setOnClickListener(v -> { if (!armOn) return; RuntimeArch.set(this, RuntimeArch.ARM64); Toast.makeText(this, ExeText.t("已选择 ARM64，请重新初始化", "已選擇 ARM64，請重新初始化", "ARM64 selected; re-initialize"), Toast.LENGTH_SHORT).show(); renderSettings(); });
         archBtns.addView(armBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         archBtns.addView(ExeUi.spacer(this, 8));
-        TextView x86Btn = ExeUi.button(this, "x86_64", RuntimeArch.isX86() && !RuntimeArch.isAuto());
-        x86Btn.setOnClickListener(v -> { RuntimeArch.set(this, RuntimeArch.X86_64); Toast.makeText(this, ExeText.t("已选择 x86_64，请重新初始化", "已選擇 x86_64，請重新初始化", "x86_64 selected; re-initialize"), Toast.LENGTH_SHORT).show(); renderSettings(); });
+        TextView x86Btn = ExeUi.button(this, x86On ? "x86_64" : "x86_64（本包不含）",
+                x86On && RuntimeArch.isX86() && !RuntimeArch.isAuto());
+        x86Btn.setEnabled(x86On);
+        x86Btn.setAlpha(x86On ? 1f : 0.45f);
+        x86Btn.setOnClickListener(v -> { if (!x86On) return; RuntimeArch.set(this, RuntimeArch.X86_64); Toast.makeText(this, ExeText.t("已选择 x86_64，请重新初始化", "已選擇 x86_64，請重新初始化", "x86_64 selected; re-initialize"), Toast.LENGTH_SHORT).show(); renderSettings(); });
         archBtns.addView(x86Btn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         arch.addView(archBtns);
         body.addView(arch);

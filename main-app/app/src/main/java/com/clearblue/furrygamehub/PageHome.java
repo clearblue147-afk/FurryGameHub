@@ -32,6 +32,10 @@ public class PageHome extends FrameLayout {
 
     public PageHome(final Activity a, Palette p, LayoutCfg cfg, final Pages.Host host) {
         super(a);
+        if (SpringStyle.on(a)) {
+            buildSpringHome(a, p, cfg, host);
+            return;
+        }
         LinearLayout col = Pages.body(this, a, p, cfg);
 
         if (cfg.landscape) {
@@ -711,4 +715,266 @@ public class PageHome extends FrameLayout {
         }
         return head;
     }
+
+    /* ------------------------------------------------------------------ */
+    /* 新春首页：完全独立版式，不复用薄荷的圆盘、转盘和滑动色块             */
+    /* ------------------------------------------------------------------ */
+
+    private void buildSpringHome(Activity a, Palette p, LayoutCfg cfg, final Pages.Host host) {
+        LinearLayout col = Pages.body(this, a, p, cfg);
+        col.addView(springHero(a, p, cfg));
+        col.addView(Ui.spacer(a, SpringStyle.dp(a, cfg.landscape ? 18 : 26)));
+        col.addView(springQuickLinks(a, p, host));
+        col.addView(Ui.spacer(a, SpringStyle.dp(a, cfg.landscape ? 16 : 24)));
+        col.addView(springDetail(a, p, cfg));
+        col.addView(Ui.spacer(a, SpringStyle.dp(a, cfg.landscape ? 16 : 24)));
+        col.addView(springFeatures(a, p));
+    }
+
+    /** 卷首不是一张卡片：左侧书脊、右侧大字与题跋，底下只留一根收卷细线。 */
+    private View springHero(Activity a, Palette p, LayoutCfg cfg) {
+        boolean compact = cfg.landscape;
+        FrameLayout frame = new FrameLayout(a);
+        int d = SpringStyle.dp(a, 1);
+        LinearLayout paper = Ui.col(a);
+        paper.setPadding(SpringStyle.dp(a, compact ? 20 : 26),
+                SpringStyle.dp(a, compact ? 16 : 24),
+                SpringStyle.dp(a, compact ? 18 : 24),
+                SpringStyle.dp(a, compact ? 16 : 22));
+        GradientDrawable paperBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{SpringStyle.paperTop(a), SpringStyle.paper(a)});
+        paper.setBackground(paperBg);
+
+        LinearLayout top = Ui.row(a);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView kicker = Ui.tv(a, "FGH", 9, SpringStyle.accent(a), true);
+        kicker.setLetterSpacing(0.28f);
+        kicker.setTypeface(SpringStyle.typeface(a, true));
+        top.addView(kicker);
+        View topRule = new View(a);
+        topRule.setBackgroundColor(SpringStyle.goldSoft(a));
+        LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(0, d, 1f);
+        trLp.leftMargin = SpringStyle.dp(a, 9);
+        top.addView(topRule, trLp);
+        TextView year = Ui.tv(a, "丙午 · 2027", 9, SpringStyle.gold(a), false);
+        year.setLetterSpacing(0.12f);
+        year.setPadding(SpringStyle.dp(a, 9), 0, 0, 0);
+        top.addView(year);
+        paper.addView(top);
+
+        TextView title = Ui.tv(a, a.getString(R.string.app_name), compact ? 25 : 32,
+                SpringStyle.ink(a), true);
+        title.setTypeface(SpringStyle.typeface(a, true));
+        title.setLetterSpacing(0.06f);
+        title.setLineSpacing(SpringStyle.dp(a, 2), 1f);
+        title.setPadding(0, SpringStyle.dp(a, compact ? 14 : 20), 0, 0);
+        paper.addView(title);
+
+        View shortRule = new View(a);
+        shortRule.setBackgroundColor(SpringStyle.accent(a));
+        LinearLayout.LayoutParams srLp = new LinearLayout.LayoutParams(
+                SpringStyle.dp(a, 48), SpringStyle.dp(a, 2));
+        srLp.topMargin = SpringStyle.dp(a, 14);
+        paper.addView(shortRule, srLp);
+
+        TextView quote = Ui.tv(a, a.getString(R.string.home_quote), compact ? 11 : 12.5f,
+                SpringStyle.subInk(a));
+        quote.setTypeface(SpringStyle.typeface(a, false));
+        quote.setLineSpacing(SpringStyle.dp(a, 5), 1.08f);
+        quote.setPadding(0, SpringStyle.dp(a, 15), SpringStyle.dp(a, 34), 0);
+        paper.addView(quote);
+
+        LinearLayout foot = Ui.row(a);
+        foot.setGravity(Gravity.CENTER_VERTICAL);
+        foot.setPadding(0, SpringStyle.dp(a, compact ? 16 : 22), 0, 0);
+        TextView sub = Ui.tv(a, a.getString(R.string.home_hero_sub), compact ? 10 : 10.5f,
+                SpringStyle.accent(a), true);
+        sub.setTypeface(SpringStyle.typeface(a, true));
+        sub.setLetterSpacing(0.03f);
+        foot.addView(sub, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView mark = Ui.tv(a, "春", 10, SpringStyle.onAccent(a), true);
+        mark.setGravity(Gravity.CENTER);
+        mark.setTypeface(SpringStyle.typeface(a, true));
+        GradientDrawable seal = new GradientDrawable();
+        seal.setColor(SpringStyle.accent(a));
+        seal.setCornerRadius(SpringStyle.dp(a, 1));
+        seal.setStroke(Math.max(1, d), SpringStyle.gold(a));
+        mark.setBackground(seal);
+        foot.addView(mark, new LinearLayout.LayoutParams(SpringStyle.dp(a, 21),
+                SpringStyle.dp(a, 21)));
+        paper.addView(foot);
+
+        View spine = new View(a);
+        spine.setBackgroundColor(SpringStyle.accent(a));
+        FrameLayout.LayoutParams spineLp = new FrameLayout.LayoutParams(
+                SpringStyle.dp(a, 5), ViewGroup.LayoutParams.MATCH_PARENT);
+        spineLp.gravity = Gravity.LEFT;
+        frame.addView(spine, spineLp);
+        frame.addView(paper, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        View bottom = new View(a);
+        bottom.setBackgroundColor(SpringStyle.goldSoft(a));
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, d);
+        blp.gravity = Gravity.BOTTOM;
+        blp.leftMargin = SpringStyle.dp(a, 12);
+        blp.rightMargin = SpringStyle.dp(a, 12);
+        frame.addView(bottom, blp);
+        return frame;
+    }
+
+    /** 目录：序号是淡金大字，正文缩进，行距不平均，像书页目录而不是四张列表卡。 */
+    private View springQuickLinks(Activity a, Palette p, final Pages.Host host) {
+        LinearLayout block = Ui.col(a);
+        block.addView(springSection(a, "目录 / INDEX"));
+        int[] titles = {R.string.card_title_apps, R.string.card_title_ai,
+                R.string.card_title_furry, R.string.card_title_plug};
+        int[] descs = {R.string.card_apps_desc, R.string.card_ai_desc,
+                R.string.card_furry_desc, R.string.card_plug_desc};
+        int[] tabs = {Pages.TAB_APPS, Pages.TAB_AI, Pages.TAB_FURRY, Pages.TAB_PLUGINS};
+        for (int i = 0; i < 4; i++) {
+            LinearLayout row = Ui.row(a);
+            row.setGravity(Gravity.TOP);
+            row.setPadding(0, SpringStyle.dp(a, 13), 0, SpringStyle.dp(a, 13));
+            TextView num = Ui.tv(a, String.format(java.util.Locale.US, "%02d", i + 1),
+                    22, SpringStyle.goldSoft(a), true);
+            num.setTypeface(SpringStyle.typeface(a, true));
+            num.setAlpha(0.72f);
+            row.addView(num, new LinearLayout.LayoutParams(SpringStyle.dp(a, 44),
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            LinearLayout text = Ui.col(a);
+            TextView t = Ui.tv(a, a.getString(titles[i]), 15.5f, SpringStyle.ink(a), true);
+            t.setTypeface(SpringStyle.typeface(a, true));
+            t.setLetterSpacing(0.04f);
+            text.addView(t);
+            TextView de = Ui.tv(a, a.getString(descs[i]), 11, SpringStyle.subInk(a));
+            de.setTypeface(SpringStyle.typeface(a, false));
+            de.setMaxLines(2);
+            de.setEllipsize(TextUtils.TruncateAt.END);
+            de.setPadding(0, SpringStyle.dp(a, 4), SpringStyle.dp(a, 12), 0);
+            text.addView(de);
+            row.addView(text, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView arrow = Ui.tv(a, "→", 12, SpringStyle.accent(a), false);
+            row.addView(arrow);
+
+            final int tab = tabs[i];
+            row.setClickable(true);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { if (host != null) host.openTab(tab); }
+            });
+            Ui.glassPress(a, row);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = SpringStyle.dp(a, i % 2 == 0 ? 0 : 14);
+            block.addView(row, lp);
+            if (i < 3) {
+                View line = new View(a);
+                line.setBackgroundColor(SpringStyle.divider(a));
+                LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, SpringStyle.dp(a, 0.8f));
+                llp.leftMargin = SpringStyle.dp(a, 44);
+                block.addView(line, llp);
+            }
+        }
+        return block;
+    }
+
+    /** 正文三段：朱砂小字作边注，正文直接落在纸上，不套第三个卡片。 */
+    private View springDetail(Activity a, Palette p, LayoutCfg cfg) {
+        LinearLayout block = Ui.col(a);
+        block.addView(springSection(a, a.getString(R.string.home_detail_title)));
+        String[] bullets = {a.getString(R.string.home_detail_b1),
+                a.getString(R.string.home_detail_b2), a.getString(R.string.home_detail_b3)};
+        String[] marks = {"一", "二", "三"};
+        for (int i = 0; i < bullets.length; i++) {
+            LinearLayout row = Ui.row(a);
+            row.setGravity(Gravity.TOP);
+            row.setPadding(0, SpringStyle.dp(a, 10), 0, SpringStyle.dp(a, 10));
+            TextView mark = Ui.tv(a, marks[i], 10, SpringStyle.accent(a), true);
+            mark.setTypeface(SpringStyle.typeface(a, true));
+            mark.setGravity(Gravity.CENTER);
+            row.addView(mark, new LinearLayout.LayoutParams(SpringStyle.dp(a, 18),
+                    SpringStyle.dp(a, 26)));
+            TextView tv = Ui.tv(a, bullets[i], 12.5f, SpringStyle.ink(a));
+            tv.setTypeface(SpringStyle.typeface(a, false));
+            tv.setLineSpacing(SpringStyle.dp(a, 5), 1.08f);
+            tv.setPadding(SpringStyle.dp(a, 12), 0, 0, 0);
+            row.addView(tv, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            block.addView(row);
+            if (i < bullets.length - 1) {
+                View line = new View(a);
+                line.setBackgroundColor(SpringStyle.divider(a));
+                LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, SpringStyle.dp(a, 0.7f));
+                llp.leftMargin = SpringStyle.dp(a, 30);
+                block.addView(line, llp);
+            }
+        }
+        return block;
+    }
+
+    /** 功能谱：编号退到页边，标题与说明一高一低，最后一条不画分隔线。 */
+    private View springFeatures(Activity a, Palette p) {
+        LinearLayout block = Ui.col(a);
+        block.addView(springSection(a, a.getString(R.string.home_features_title)));
+        String[][] items = {
+                {a.getString(R.string.feat_1_title), a.getString(R.string.feat_1_desc)},
+                {a.getString(R.string.feat_2_title), a.getString(R.string.feat_2_desc)},
+                {a.getString(R.string.feat_3_title), a.getString(R.string.feat_3_desc)},
+                {a.getString(R.string.feat_4_title), a.getString(R.string.feat_4_desc)},
+                {a.getString(R.string.feat_5_title), a.getString(R.string.feat_5_desc)}
+        };
+        for (int i = 0; i < items.length; i++) {
+            LinearLayout row = Ui.row(a);
+            row.setGravity(Gravity.TOP);
+            row.setPadding(0, SpringStyle.dp(a, i == 0 ? 12 : 9), 0,
+                    SpringStyle.dp(a, 9));
+            TextView num = Ui.tv(a, String.format(java.util.Locale.US, "%02d", i + 1),
+                    9.5f, SpringStyle.gold(a), true);
+            num.setLetterSpacing(0.04f);
+            num.setTypeface(SpringStyle.typeface(a, true));
+            row.addView(num, new LinearLayout.LayoutParams(SpringStyle.dp(a, 30),
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout text = Ui.col(a);
+            TextView t = Ui.tv(a, items[i][0], 14, SpringStyle.ink(a), true);
+            t.setTypeface(SpringStyle.typeface(a, true));
+            text.addView(t);
+            TextView de = Ui.tv(a, items[i][1], 11.5f, SpringStyle.subInk(a));
+            de.setTypeface(SpringStyle.typeface(a, false));
+            de.setMaxLines(2);
+            de.setEllipsize(TextUtils.TruncateAt.END);
+            de.setLineSpacing(SpringStyle.dp(a, 3), 1.05f);
+            de.setPadding(0, SpringStyle.dp(a, 3), SpringStyle.dp(a, 10), 0);
+            text.addView(de);
+            row.addView(text, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            block.addView(row);
+        }
+        return block;
+    }
+
+    private View springSection(Activity a, String title) {
+        LinearLayout row = Ui.row(a);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, SpringStyle.dp(a, 14), 0, SpringStyle.dp(a, 8));
+        View bar = new View(a);
+        bar.setBackgroundColor(SpringStyle.accent(a));
+        row.addView(bar, new LinearLayout.LayoutParams(
+                SpringStyle.dp(a, 4), SpringStyle.dp(a, 4)));
+        TextView t = Ui.tv(a, title, 12, SpringStyle.accent(a), true);
+        t.setTypeface(SpringStyle.typeface(a, true));
+        t.setLetterSpacing(0.16f);
+        t.setPadding(SpringStyle.dp(a, 9), 0, SpringStyle.dp(a, 12), 0);
+        row.addView(t);
+        View line = new View(a);
+        line.setBackgroundColor(SpringStyle.divider(a));
+        row.addView(line, new LinearLayout.LayoutParams(0, SpringStyle.dp(a, 1), 1f));
+        return row;
+    }
+
 }

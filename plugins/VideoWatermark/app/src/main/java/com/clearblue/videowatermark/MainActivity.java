@@ -81,7 +81,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         sp = getSharedPreferences("videowatermark", MODE_PRIVATE);
         themeMode = sp.getString("theme", "auto");
         p = Palette.of(this, themeMode);
@@ -1076,8 +1078,33 @@ public class MainActivity extends Activity {
 
     // ---------- 导出 ----------
 
+    private long sourceBytes(Uri uri) {
+        if (uri == null) return 0;
+        try {
+            android.database.Cursor c = getContentResolver().query(uri,
+                    new String[]{android.provider.OpenableColumns.SIZE}, null, null, null);
+            if (c != null) {
+                try {
+                    if (c.moveToFirst()) return c.getLong(0);
+                } finally { c.close(); }
+            }
+        } catch (Throwable ignored) {}
+        return 0;
+    }
+
     private void export() {
         if (sourceUri == null) { toast("先导入视频或图片"); return; }
+        long bytes = sourceBytes(sourceUri);
+        long free = 0;
+        try {
+            java.io.File dir = getExternalFilesDir(null);
+            free = dir == null ? 0 : dir.getUsableSpace();
+        } catch (Throwable ignored) {}
+        if (bytes > 0 && free > 0 && free < bytes * 2L) {
+            toast("可用空间不足：源文件 " + bytes / 1024 / 1024 + " MB，导出需要约 "
+                    + bytes * 2L / 1024 / 1024 + " MB，当前只剩 " + free / 1024 / 1024 + " MB");
+            return;
+        }
         if (Build.VERSION.SDK_INT <= 28 && checkSelfPermission(
                 android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) {

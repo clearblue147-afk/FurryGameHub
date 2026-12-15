@@ -45,9 +45,13 @@ public class NotifListener extends NotificationListenerService {
         Notification n = sbn.getNotification();
         if (n == null) return;
         boolean media = isMedia(n);
+        String fTitle = text(n.extras == null ? null : n.extras.getCharSequence(Notification.EXTRA_TITLE));
+        String fText = text(n.extras == null ? null : n.extras.getCharSequence(Notification.EXTRA_TEXT));
+        // 通知过滤只挡非媒体通知，音乐与通话永远不被误伤
+        if (!media && Prefs.notifBlocked(this, pkg, fTitle + " " + fText)) return;
         lastMedia = media;
-        lastTitle = text(n.extras == null ? null : n.extras.getCharSequence(Notification.EXTRA_TITLE));
-        lastText = text(n.extras == null ? null : n.extras.getCharSequence(Notification.EXTRA_TEXT));
+        lastTitle = fTitle;
+        lastText = fText;
         if (lastTitle.length() == 0) lastTitle = pkg == null ? "" : pkg;
         lastPkg = pkg == null ? "" : pkg;
         lastKey = sbn.getKey();

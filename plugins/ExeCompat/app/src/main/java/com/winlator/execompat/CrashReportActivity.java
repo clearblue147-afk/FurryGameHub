@@ -26,7 +26,8 @@ public class CrashReportActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        CrashStore.clearPending(this);
+        
+CrashStore.clearPending(this);
         String kind = getIntent().getStringExtra(CrashStore.EXTRA_KIND);
         boolean anr = CrashStore.KIND_ANR.equals(kind);
         long silentMs = getIntent().getLongExtra(CrashStore.EXTRA_SILENT_MS, 0);

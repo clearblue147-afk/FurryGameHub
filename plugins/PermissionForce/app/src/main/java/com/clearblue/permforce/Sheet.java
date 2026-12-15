@@ -148,6 +148,7 @@ public final class Sheet {
         AlertDialog d = new TrAlertDialogBuilder(c).setView(shell).create();
         d.setCanceledOnTouchOutside(true);
         d.show();
+        SpringStyle.animateDialog(d);
         return d;
     }
 

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">檔案管理</string>
+<string name="trash_purged">已自動清理 %1$d 個超過 %2$d 天的回收站項目。</string>
 </resources>

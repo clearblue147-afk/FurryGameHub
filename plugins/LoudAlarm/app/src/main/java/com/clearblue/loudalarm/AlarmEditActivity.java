@@ -47,7 +47,9 @@ public class AlarmEditActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        p = Palette.of(this);
+        
+        SpringStyle.install(this);
+p = Palette.of(this);
         handler = new Handler(Looper.getMainLooper());
         int id = getIntent() == null ? -1 : getIntent().getIntExtra("id", -1);
         alarm = id == -1 ? new Alarm(AlarmStore.nextId(this)) : AlarmStore.find(this, id);

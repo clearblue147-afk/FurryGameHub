@@ -297,8 +297,12 @@ public final class LinuxSystem {
             }
             writeText(new File(root, "usr/local/bin/fgh-doctor"), DOCTOR);
             writeText(new File(root, "usr/local/bin/fgh-mirror"), MIRROR);
+            writeText(new File(root, "usr/local/bin/fgh-info"), INFO);
+            writeText(new File(root, "usr/local/bin/fgh-full"), FULL);
             chmod(new File(root, "usr/local/bin/fgh-doctor"), 0755);
             chmod(new File(root, "usr/local/bin/fgh-mirror"), 0755);
+            chmod(new File(root, "usr/local/bin/fgh-info"), 0755);
+            chmod(new File(root, "usr/local/bin/fgh-full"), 0755);
             chmod(new File(root, "tmp"), 01777);
             // 被杀掉的 apt 会留下锁，下一次直接报 "Could not get lock"
             String[] locks = {"var/lib/apt/lists/lock", "var/lib/dpkg/lock",
@@ -349,6 +353,27 @@ public final class LinuxSystem {
           + "esac\n"
           + "printf 'deb %s jammy main restricted universe multiverse\\ndeb %s jammy-updates main restricted universe multiverse\\ndeb %s jammy-backports main restricted universe multiverse\\ndeb %s jammy-security main restricted universe multiverse\\n' $M $M $M $M > /etc/apt/sources.list\n"
           + "echo \"已切换到 $M\"\n";
+
+    private static final String FULL =
+            "#!/bin/sh\n"
+          + "exec apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \\\n"
+          + "  ca-certificates curl wget git nano vim-tiny less tree file unzip zip tar gzip bzip2 xz-utils \\\n"
+          + "  python3 python3-pip python3-venv sqlite3 jq bc htop procps psmisc net-tools iproute2 dnsutils \\\n"
+          + "  openssh-client rsync build-essential gcc g++ make cmake pkg-config libssl-dev zlib1g-dev \\\n"
+          + "  libffi-dev libreadline-dev ffmpeg imagemagick nodejs npm\n";
+
+    private static final String INFO = String.join("\n",
+            "#!/bin/sh",
+            "echo \"=== FGH Linux 状态 ===\"",
+            "echo \"系统：$(. /etc/os-release; echo $PRETTY_NAME)\"",
+            "echo \"架构：$(uname -m) / proot root\"",
+            "echo \"Python：$(python3 --version 2>/dev/null || echo 未安装)\"",
+            "echo \"Git：$(git --version 2>/dev/null || echo 未安装)\"",
+            "echo \"磁盘：\"",
+            "df -h / /mnt/c /mnt/share 2>/dev/null | head -6",
+            "echo \"共享目录：/mnt/share -> C:\\\\Share\"",
+            "echo \"安装工具链：fgh-full  ·  修 apt：fgh-doctor  ·  换源：fgh-mirror aliyun\"",
+            "");
 
     /** apt/dpkg 前先擦锁、补配置，避免上一次中断把这一次也带崩。 */
     private static String guardApt(String cmd) {

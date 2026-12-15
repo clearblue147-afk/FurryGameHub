@@ -89,6 +89,7 @@ public final class Sheet {
         d.setContentView(scrim);
         d.setCanceledOnTouchOutside(true);
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

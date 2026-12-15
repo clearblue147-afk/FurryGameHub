@@ -58,6 +58,12 @@ public class PageSettings extends FrameLayout {
                 styleDialog(a);
             }
         });
+        if (SpringStyle.on(a)) {
+            rowText(a, col, L10n.tr(a, "新春动效", "新春動效", "Spring motion"), springMotionLabel(a),
+                    new View.OnClickListener() {
+                        @Override public void onClick(View v) { springMotionDialog(a); }
+                    });
+        }
         if (GlassStyle.on(a)) {
             row(a, col, R.string.settings_glass_wallpaper, WallpaperStore.label(a), new View.OnClickListener() {
                 @Override
@@ -86,6 +92,19 @@ public class PageSettings extends FrameLayout {
                 Legal.showList(a, p);
             }
         });
+        rowText(a, col, L10n.tr(a, "链接体检", "連結體檢", "Link check"),
+                LinkHealth.isRunning()
+                        ? L10n.tr(a, "检测中 ", "檢測中 ", "Checking ") + LinkHealth.progressDone() + "/" + LinkHealth.progressTotal()
+                        : LinkHealth.deadCount(a) > 0
+                        ? L10n.tr(a, "失效 ", "失效 ", "Dead ") + LinkHealth.deadCount(a)
+                        : LinkHealth.checkedCount(a) > 0
+                        ? L10n.tr(a, "全部正常", "全部正常", "All OK")
+                        : L10n.tr(a, "打开检测", "開啟檢測", "Open check"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        a.startActivity(new android.content.Intent(a, LinkHealthActivity.class));
+                    }
+                });
         rowText(a, col, L10n.tr(a, "更新公告", "更新公告", "What's new"), L10n.tr(a, "查看", "查看", "View"),
                 new View.OnClickListener() {
                     @Override public void onClick(View v) { showAnnouncement(a); }
@@ -114,12 +133,15 @@ public class PageSettings extends FrameLayout {
                 fontDialog(a);
             }
         });
-        row(a, col, R.string.settings_text_color, textColorLabel(a), new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                textColorDialog(a);
-            }
-        });
+        if (!SpringStyle.on(a)) {
+            /* 新春风格锁定宣纸/朱砂/鎏金配色，自定义文字色在这套风格下没有意义。 */
+            row(a, col, R.string.settings_text_color, textColorLabel(a), new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    textColorDialog(a);
+                }
+            });
+        }
         row(a, col, R.string.settings_anim_speed, animLabel(a), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -280,14 +302,19 @@ public class PageSettings extends FrameLayout {
     private void rowText(Activity a, LinearLayout col, CharSequence titleText, CharSequence value,
                          View.OnClickListener l) {
         boolean glass = GlassStyle.on(a);
+        boolean spring = SpringStyle.on(a);
         LinearLayout r = Ui.row(a);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(Ui.dp(a, glass ? 13 : 2), Ui.dp(a, glass ? 12 : 13),
-                Ui.dp(a, glass ? 13 : 2), Ui.dp(a, glass ? 12 : 13));
-        TextView title = Ui.tv(a, titleText, 15, p.text, true);
+        r.setPadding(Ui.dp(a, spring ? 8 : glass ? 13 : 2), Ui.dp(a, spring ? 15 : glass ? 12 : 13),
+                Ui.dp(a, spring ? 8 : glass ? 13 : 2), Ui.dp(a, spring ? 15 : glass ? 12 : 13));
+        TextView title = Ui.tv(a, titleText, spring ? 14.5f : 15,
+                spring ? SpringStyle.ink(a) : p.text, true);
+        if (spring) title.setTypeface(SpringStyle.typeface(a, true));
         r.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (value != null && value.length() > 0) {
-            TextView v = Ui.tv(a, value, 12.5f, p.textSub);
+            TextView v = Ui.tv(a, value, spring ? 11 : 12.5f,
+                    spring ? SpringStyle.subInk(a) : p.textSub);
+            if (spring) v.setTypeface(SpringStyle.typeface(a, false));
             v.setMaxLines(2);
             v.setEllipsize(TextUtils.TruncateAt.END);
             v.setGravity(Gravity.END);
@@ -300,6 +327,8 @@ public class PageSettings extends FrameLayout {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = Ui.dp(a, 6);
             r.setLayoutParams(lp);
+        } else if (spring) {
+            r.setBackground(null);
         } else {
             r.setBackground(Ui.pressTint(a, 10f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
         }
@@ -308,20 +337,35 @@ public class PageSettings extends FrameLayout {
         r.setOnClickListener(l);
         Ui.glassPress(a, r);
         col.addView(r);
+        if (spring) addInkRule(a, col);
+    }
+
+    private void addInkRule(Activity a, LinearLayout col) {
+        View line = new View(a);
+        line.setBackgroundColor(SpringStyle.divider(a));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, SpringStyle.dp(a, 0.8f));
+        lp.leftMargin = SpringStyle.dp(a, 8);
+        col.addView(line, lp);
     }
 
     private void row(Activity a, LinearLayout col, int titleRes, CharSequence value, View.OnClickListener l) {
         boolean glass = GlassStyle.on(a);
+        boolean spring = SpringStyle.on(a);
         LinearLayout r = Ui.row(a);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(Ui.dp(a, glass ? 13 : 2), Ui.dp(a, glass ? 12 : 13),
-                Ui.dp(a, glass ? 13 : 2), Ui.dp(a, glass ? 12 : 13));
+        r.setPadding(Ui.dp(a, spring ? 8 : glass ? 13 : 2), Ui.dp(a, spring ? 15 : glass ? 12 : 13),
+                Ui.dp(a, spring ? 8 : glass ? 13 : 2), Ui.dp(a, spring ? 15 : glass ? 12 : 13));
 
-        TextView title = Ui.tv(a, a.getString(titleRes), 15, p.text, true);
+        TextView title = Ui.tv(a, a.getString(titleRes), spring ? 14.5f : 15,
+                spring ? SpringStyle.ink(a) : p.text, true);
+        if (spring) title.setTypeface(SpringStyle.typeface(a, true));
         r.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         if (value != null && value.length() > 0) {
-            TextView v = Ui.tv(a, value, 12.5f, p.textSub);
+            TextView v = Ui.tv(a, value, spring ? 11 : 12.5f,
+                    spring ? SpringStyle.subInk(a) : p.textSub);
+            if (spring) v.setTypeface(SpringStyle.typeface(a, false));
             v.setMaxLines(2);
             v.setEllipsize(TextUtils.TruncateAt.END);
             v.setGravity(Gravity.END);
@@ -336,6 +380,8 @@ public class PageSettings extends FrameLayout {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = Ui.dp(a, 6);
             r.setLayoutParams(lp);
+        } else if (spring) {
+            r.setBackground(null);
         } else {
             /* 按压底色：按住才浮出一层浅色，松开立刻消失，不扩散成大圆 */
             r.setBackground(Ui.pressTint(a, 10f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
@@ -345,6 +391,8 @@ public class PageSettings extends FrameLayout {
         r.setOnClickListener(l);
         Ui.glassPress(a, r);
         col.addView(r);
+        if (spring) addInkRule(a, col);
+
         if (!glass) col.addView(rule(a));
     }
 
@@ -362,14 +410,51 @@ public class PageSettings extends FrameLayout {
 
     /** 存储状态：已写进外部存储的 FurryGameHub 主目录，还是退回了应用自己的目录。 */
     private void showStorage(final Activity a) {
+        if (!Sheet.canShow(a)) return;
+        /* 递归统计公共目录、外部私有目录、内部私有目录和缓存，文件多时能在 UI 线程卡十几秒。
+           这里先弹一个“正在统计”的轻量弹层，把扫描放到后台线程。 */
+        LinearLayout loadingBody = Sheet.body(a, p);
+        loadingBody.addView(Sheet.title(a, p, L10n.tr(a, "存储占用", "儲存占用", "Storage usage")));
+        loadingBody.addView(Sheet.note(a, p,
+                L10n.tr(a, "正在统计安装包、日志和缓存，请稍候…", "正在統計安裝包、記錄和快取，請稍候…",
+                        "Counting packages, logs and cache…")));
+        final Dialog[] loading = new Dialog[1];
+        loading[0] = Sheet.show(a, p, loadingBody);
+
+        new Thread(new Runnable() {
+            @Override public void run() {
+                long apkBytes = 0, privateBytes = 0, logBytes = 0, cacheBytes = 0;
+                int apkCount = 0, privateCount = 0;
+                try {
+                    apkBytes = Storage.packageSize(a);
+                    apkCount = Storage.packageCount(a);
+                    privateBytes = Storage.privatePackageSize(a);
+                    privateCount = Storage.privatePackageCount(a);
+                    logBytes = dirSize(Storage.logDir(a));
+                    cacheBytes = dirSize(a.getCacheDir());
+                } catch (Throwable ignored) {
+                }
+                final long fb = apkBytes, fpb = privateBytes, flb = logBytes, fcb = cacheBytes;
+                final int fac = apkCount, fpc = privateCount;
+                a.runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (loading[0] != null && loading[0].isShowing()) {
+                            try { loading[0].dismiss(); } catch (Throwable ignored) {}
+                        }
+                        if (a.isFinishing()) return;
+                        showStorageValues(a, fb, fac, fpb, fpc, flb, fcb);
+                    }
+                });
+            }
+        }, "fgh-storage-size").start();
+    }
+
+    /** 存储占用主面板：只接收后台算好的数值，不在 UI 线程再扫一次目录。 */
+    private void showStorageValues(final Activity a, long apkBytes, int apkCount,
+                                   long privateBytes, int privateCount,
+                                   long logBytes, long cacheBytes) {
         LinearLayout body = Sheet.body(a, p);
         body.addView(Sheet.title(a, p, L10n.tr(a, "存储占用", "儲存占用", "Storage usage")));
-        long apkBytes = Storage.packageSize(a);
-        int apkCount = Storage.packageCount(a);
-        long privateBytes = Storage.privatePackageSize(a);
-        int privateCount = Storage.privatePackageCount(a);
-        long logBytes = dirSize(Storage.logDir(a));
-        long cacheBytes = dirSize(a.getCacheDir());
         body.addView(Sheet.note(a, p,
                 L10n.tr(a, "插件安装包：", "外掛安裝包：", "Plugin packages: ") + apkCount + L10n.tr(a, " 个 · ", " 個 · ", " · ") + Downloads.mb(apkBytes)
                         + "\n" + L10n.tr(a, "其中私有目录：", "其中私有目錄：", "Private directory: ") + privateCount
@@ -384,10 +469,17 @@ public class PageSettings extends FrameLayout {
         LinearLayout cleanApk = Sheet.row(a, p, L10n.tr(a, "清理下载残留（.part / .prev）", "清理下載殘留（.part / .prev）", "Clean download leftovers (.part / .prev)"), L10n.tr(a, "保留已经下完的 APK", "保留已經下完的 APK", "Keep completed APKs"), p.text);
         cleanApk.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                long freed = Storage.wipePackageLeftovers(a);
-                Toast.makeText(a, freed > 0
-                        ? L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(freed)
-                        : L10n.tr(a, "没有下载残留", "沒有下載殘留", "No download leftovers"), Toast.LENGTH_SHORT).show();
+                final long[] out = new long[]{0};
+                runStorageTask(a, L10n.tr(a, "正在清理下载残留…", "正在清理下載殘留…", "Cleaning download leftovers…"),
+                        out, new Runnable() {
+                            @Override public void run() { out[0] = Storage.wipePackageLeftovers(a); }
+                        }, new Runnable() {
+                            @Override public void run() {
+                                Toast.makeText(a, out[0] > 0
+                                        ? L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(out[0])
+                                        : L10n.tr(a, "没有下载残留", "沒有下載殘留", "No download leftovers"), Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
         });
         body.addView(cleanApk);
@@ -407,8 +499,15 @@ public class PageSettings extends FrameLayout {
         LinearLayout cleanLogs = Sheet.row(a, p, L10n.tr(a, "清理日志与崩溃记录", "清理記錄與崩潰記錄", "Clear logs and crash records"), null, p.text);
         cleanLogs.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Storage.wipeLogs(a);
-                Toast.makeText(a, L10n.tr(a, "已清理日志", "已清理記錄", "Logs cleared"), Toast.LENGTH_SHORT).show();
+                final long[] out = new long[]{0};
+                runStorageTask(a, L10n.tr(a, "正在清理日志…", "正在清理記錄…", "Clearing logs…"),
+                        out, new Runnable() {
+                            @Override public void run() { out[0] = Storage.wipeLogs(a); }
+                        }, new Runnable() {
+                            @Override public void run() {
+                                Toast.makeText(a, L10n.tr(a, "已清理日志", "已清理記錄", "Logs cleared"), Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
         });
         body.addView(cleanLogs);
@@ -416,8 +515,15 @@ public class PageSettings extends FrameLayout {
         LinearLayout cleanCache = Sheet.row(a, p, L10n.tr(a, "清理应用缓存", "清理應用快取", "Clear app cache"), null, p.text);
         cleanCache.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                long n = wipeCache(a);
-                Toast.makeText(a, L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(n), Toast.LENGTH_SHORT).show();
+                final long[] out = new long[]{0};
+                runStorageTask(a, L10n.tr(a, "正在清理缓存…", "正在清理快取…", "Clearing cache…"),
+                        out, new Runnable() {
+                            @Override public void run() { out[0] = wipeCache(a); }
+                        }, new Runnable() {
+                            @Override public void run() {
+                                Toast.makeText(a, L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(out[0]), Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
         });
         body.addView(cleanCache);
@@ -429,6 +535,33 @@ public class PageSettings extends FrameLayout {
         });
         body.addView(close);
         holder[0] = Sheet.show(a, p, body);
+    }
+
+    /**
+     * 清理类操作统一进后台：先显示轻量进度弹层，完成后回 UI 线程关掉并提示。
+     * 这样删除成百上千个文件时不会再让主线程无响应。
+     */
+    private void runStorageTask(final Activity a, String title, final long[] out,
+                                final Runnable work, final Runnable after) {
+        if (!Sheet.canShow(a)) return;
+        LinearLayout body = Sheet.body(a, p);
+        body.addView(Sheet.title(a, p, L10n.tr(a, "请稍候", "請稍候", "Please wait")));
+        body.addView(Sheet.note(a, p, title));
+        final Dialog[] hold = new Dialog[1];
+        hold[0] = Sheet.show(a, p, body);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try { work.run(); } catch (Throwable ignored) {}
+                a.runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (hold[0] != null && hold[0].isShowing()) {
+                            try { hold[0].dismiss(); } catch (Throwable ignored) {}
+                        }
+                        if (!a.isFinishing() && after != null) after.run();
+                    }
+                });
+            }
+        }, "fgh-storage-task").start();
     }
 
     /** 二次确认后清理私有目录安装包；会同时把下载中心里已失效的任务标成失败。 */
@@ -445,10 +578,19 @@ public class PageSettings extends FrameLayout {
         LinearLayout ok = Sheet.row(a, p, L10n.tr(a, "确认清理", "確認清理", "Confirm cleanup"), null, p.primary);
         ok.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                long freed = Storage.wipePrivatePackages(a);
-                Downloads.reconcileAfterCleanup(a);
                 if (hold[0] != null) hold[0].dismiss();
-                Toast.makeText(a, L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(freed), Toast.LENGTH_SHORT).show();
+                final long[] out = new long[]{0};
+                runStorageTask(a, L10n.tr(a, "正在清理私有目录安装包…", "正在清理私有目錄安裝包…", "Cleaning private packages…"),
+                        out, new Runnable() {
+                            @Override public void run() {
+                                out[0] = Storage.wipePrivatePackages(a);
+                                Downloads.reconcileAfterCleanup(a);
+                            }
+                        }, new Runnable() {
+                            @Override public void run() {
+                                Toast.makeText(a, L10n.tr(a, "已释放 ", "已釋放 ", "Released ") + Downloads.mb(out[0]), Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
         });
         body.addView(ok);
@@ -567,7 +709,12 @@ public class PageSettings extends FrameLayout {
     }
 
     private String styleLabel(Activity a) {
+        if (SpringStyle.on(a)) return L10n.tr(a, "新春风格(2027)", "新春風格(2027)", "Spring style (2027)");
         return a.getString(GlassStyle.on(a) ? R.string.style_glass_experimental : R.string.style_mint);
+    }
+
+    private String springMotionLabel(Activity a) {
+        return SpringStyle.motionLabel(a, SpringStyle.motion(a));
     }
 
     private String themeLabel(Activity a) {
@@ -634,7 +781,8 @@ public class PageSettings extends FrameLayout {
 
         final Dialog[] holder = new Dialog[1];
 
-        LinearLayout mint = Sheet.choice(a, p, a.getString(R.string.style_mint), !GlassStyle.on(a));
+        LinearLayout mint = Sheet.choice(a, p, a.getString(R.string.style_mint),
+                !GlassStyle.on(a) && !SpringStyle.on(a));
         mint.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (holder[0] != null) holder[0].dismiss();
@@ -643,6 +791,17 @@ public class PageSettings extends FrameLayout {
             }
         });
         body.addView(mint);
+
+        LinearLayout spring = Sheet.choice(a, p, L10n.tr(a, "新春风格(2027)", "新春風格(2027)", "Spring style (2027)"),
+                SpringStyle.on(a));
+        spring.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (holder[0] != null) holder[0].dismiss();
+                LocaleHelper.setStyle(a, SpringStyle.SPRING);
+                try { a.recreate(); } catch (Throwable ignored) {}
+            }
+        });
+        body.addView(spring);
 
         LinearLayout glass = Sheet.choice(a, p, a.getString(R.string.style_glass_experimental), GlassStyle.on(a));
         glass.setOnClickListener(new View.OnClickListener() {
@@ -654,6 +813,29 @@ public class PageSettings extends FrameLayout {
         });
         body.addView(glass);
 
+        holder[0] = Sheet.show(a, p, body);
+    }
+
+    private void springMotionDialog(final Activity a) {
+        String cur = SpringStyle.motion(a);
+        LinearLayout body = Sheet.body(a, p);
+        body.addView(Sheet.title(a, p, L10n.tr(a, "新春动效", "新春動效", "Spring motion")));
+        body.addView(Sheet.note(a, p, L10n.tr(a,
+                "共 12 套独立动效，选中后立即保存并重建页面。",
+                "共 12 套獨立動效，選中後立即儲存並重建頁面。",
+                "12 independent motion sets; the choice saves instantly and rebuilds the page.")));
+        final Dialog[] holder = new Dialog[1];
+        for (final String value : SpringStyle.MOTIONS) {
+            LinearLayout row = Sheet.choice(a, p, SpringStyle.motionLabel(a, value), value.equals(cur));
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    if (holder[0] != null) holder[0].dismiss();
+                    SpringStyle.setMotion(a, value);
+                    try { a.recreate(); } catch (Throwable ignored) {}
+                }
+            });
+            body.addView(row);
+        }
         holder[0] = Sheet.show(a, p, body);
     }
 

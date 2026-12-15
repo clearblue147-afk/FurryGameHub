@@ -40,7 +40,9 @@ public class ImageActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        String path = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_PATH);
+        
+        SpringStyle.install(this);
+String path = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_PATH);
         if (path == null) {
             finish();
             return;

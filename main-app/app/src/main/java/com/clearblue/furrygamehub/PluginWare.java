@@ -31,7 +31,7 @@ import java.util.List;
  */
 public final class PluginWare {
 
-    /** 二十五个插件的签名证书 SHA-256。换签名必须同步改这里，否则下载会被拒。 */
+    /** 二十六个插件的签名证书 SHA-256。换签名必须同步改这里，否则下载会被拒。 */
     private static final java.util.Map<String, String> CERTS = new java.util.HashMap<>();
     static {
         CERTS.put("com.clearblue.dynamicisland",
@@ -78,6 +78,10 @@ public final class PluginWare {
                 "9cf0366ea840b9090402f9477987abd4f7fec2613716a4511e8fe41d043695a0");
         CERTS.put("com.clearblue.execompat",
                 "30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6");
+        CERTS.put("com.clearblue.execompat.x86",
+                "30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6");
+        CERTS.put("com.clearblue.storagelab",
+                "25199e87a68dc84edd7af33c3a7771e2eef99386bd62699515bd062b17574591");
         CERTS.put("com.clearblue.minitools",
                 "30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6");
         CERTS.put("com.clearblue.mcskin",
@@ -90,30 +94,6 @@ public final class PluginWare {
     /** 各插件对应的蓝奏云提取码；迅雷分享页没有提取码。 */
     private static final java.util.Map<String, String> PASSWORDS = new java.util.HashMap<>();
     static {
-        PASSWORDS.put("adskip", "2tfb");
-        PASSWORDS.put("closeapp", "7mn9");
-        PASSWORDS.put("island", "gkyw");
-        PASSWORDS.put("fakecall", "94aw");
-        PASSWORDS.put("files", "3n3f");
-        PASSWORDS.put("furrywall", "2mgo");
-        PASSWORDS.put("inkshelf", "1hni");
-        PASSWORDS.put("loudalarm", "afd0");
-        PASSWORDS.put("metal", "6c6r");
-        PASSWORDS.put("minitools", "789p");
-        PASSWORDS.put("multiwindow", "4c9g");
-        PASSWORDS.put("novelreader", "h8at");
-        PASSWORDS.put("perf", "1px5");
-        PASSWORDS.put("permforce", "7uet");
-        PASSWORDS.put("spark", "i8bn");
-        PASSWORDS.put("svgstudio", "gf3y");
-        PASSWORDS.put("translator", "fnwg");
-        PASSWORDS.put("video_audio", "eo56");
-        PASSWORDS.put("video_watermark", "5p6h");
-        PASSWORDS.put("wifiblock", "3ti4");
-        PASSWORDS.put("zihai", "eigt");
-        PASSWORDS.put("wifiscreen", "e0tn");
-        PASSWORDS.put("mcskin", "81ra");
-        PASSWORDS.put("homedeck", "4dtq");
     }
 
     public static int ipToInt(String ip) {
@@ -166,6 +146,7 @@ public final class PluginWare {
         if (pkg == null) return false;
         for (Item item : ALL) {
             if (item.pkg.equals(pkg)) return true;
+            if (item.pkgX86 != null && item.pkgX86.equals(pkg)) return true;
         }
         return false;
     }
@@ -215,16 +196,23 @@ public final class PluginWare {
         public final String key;
         public final String pkg;
         public final String activity;
+        /** x86_64 安装包的独立包名；为空表示与 pkg 相同。两包可共存。 */
+        public String pkgX86;
+        /** x86_64 安装包的入口类；为空表示与 activity 相同。 */
+        public String activityX86;
         public String apkUrl;
+        /** x86_64 设备使用的安装包；为空表示与 apkUrl 相同。 */
+        public String urlX86;
         public String apkName;
+        public String apkNameX86;
         public final int iconRes;
         public final int nameRes;
         public final int descRes;
         public final int descLongRes;
         public final int featuresRes;
         /** 主软件打包时认识的最新版本；没有服务器，只能按这个值判断。 */
-        public final int latestCode;
-        public final String latestName;
+        public int latestCode;
+        public String latestName;
 
         Item(String key, String pkg, String apkUrl, String apkName, int iconRes,
              int nameRes, int descRes, int descLongRes, int featuresRes,
@@ -240,8 +228,12 @@ public final class PluginWare {
             this.key = key;
             this.pkg = pkg;
             this.activity = activityClass;
+            this.pkgX86 = pkg;
+            this.activityX86 = activityClass;
             this.apkUrl = apkUrl;
             this.apkName = apkName;
+            this.urlX86 = apkUrl;
+            this.apkNameX86 = apkName;
             this.iconRes = iconRes;
             this.nameRes = nameRes;
             this.descRes = descRes;
@@ -249,6 +241,62 @@ public final class PluginWare {
             this.featuresRes = featuresRes;
             this.latestCode = latestCode;
             this.latestName = latestName;
+        }
+
+        /** 设备是 x86_64 时改用对应安装包；普通设备仍取 ARM64 入口。 */
+        public String urlForDevice() {
+            boolean x86 = false;
+            try {
+                for (String abi : android.os.Build.SUPPORTED_ABIS) {
+                    if ("x86_64".equals(abi) || "x86".equals(abi)) { x86 = true; break; }
+                }
+            } catch (Throwable ignored) {}
+            if (x86 && urlX86 != null && urlX86.length() > 0) return urlX86;
+            return apkUrl;
+        }
+
+        public String apkNameForDevice() {
+            boolean x86 = false;
+            try {
+                for (String abi : android.os.Build.SUPPORTED_ABIS) {
+                    if ("x86_64".equals(abi) || "x86".equals(abi)) { x86 = true; break; }
+                }
+            } catch (Throwable ignored) {}
+            if (x86 && apkNameX86 != null && apkNameX86.length() > 0) return apkNameX86;
+            return apkName;
+        }
+
+        /** 给 EXE兼容这类按架构分包的条目补两个下载入口。 */
+        public Item abiPackages(String arm64Url, String arm64Name, String x86Url, String x86Name) {
+            this.apkUrl = arm64Url;
+            this.apkName = arm64Name;
+            this.urlX86 = x86Url;
+            this.apkNameX86 = x86Name;
+            return this;
+        }
+
+        /** x86_64 安装包使用独立包名，Android 才能同时装下两个包。 */
+        public Item x86Package(String pkg, String activityClass) {
+            if (pkg != null && pkg.length() > 0) this.pkgX86 = pkg;
+            if (activityClass != null && activityClass.length() > 0) this.activityX86 = activityClass;
+            return this;
+        }
+
+        public String pkgForDevice() {
+            return deviceX86() && pkgX86 != null && pkgX86.length() > 0 ? pkgX86 : pkg;
+        }
+
+        public String activityForDevice() {
+            return deviceX86() && activityX86 != null && activityX86.length() > 0 ? activityX86 : activity;
+        }
+
+        public boolean deviceX86() {
+            try {
+                for (String abi : android.os.Build.SUPPORTED_ABIS) {
+                    if ("x86_64".equals(abi) || "x86".equals(abi)) return true;
+                }
+            } catch (Throwable ignored) {}
+            return false;
         }
 
         public String name(Context c) {
@@ -279,13 +327,13 @@ public final class PluginWare {
         }
 
         public File previousFile(Context c) {
-            return new File(apkDir(c), apkName + ".prev");
+            return new File(apkDir(c), apkNameForDevice() + ".prev");
         }
 
         /** 安装上一次保留的旧安装包（只做本地回滚，仍校验包名与签名）。 */
         public boolean installPrevious(Context c) {
             File prev = previousFile(c);
-            if (!archiveMatches(c, prev, pkg)) return false;
+            if (!archiveMatches(c, prev, pkgForDevice())) return false;
             try {
                 Intent i = new Intent(Intent.ACTION_VIEW);
                 i.setDataAndType(ApkProvider.uriFor(c, prev), "application/vnd.android.package-archive");
@@ -314,7 +362,7 @@ public final class PluginWare {
         }
 
         public File apkFile(Context c) {
-            return new File(apkDir(c), apkName);
+            return new File(apkDir(c), apkNameForDevice());
         }
 
         public boolean hasDownloaded(Context c) {
@@ -345,12 +393,12 @@ public final class PluginWare {
             } catch (Throwable ignored) {
             }
             File target = apkFile(c);
-            File part = new File(dir, apkName + "-" + latestCode + ".part");
+            File part = new File(dir, apkNameForDevice() + "-" + latestCode + ".part");
             HttpURLConnection conn = null;
             InputStream in = null;
             OutputStream out = null;
             try {
-                URL url = new URL(apkUrl);
+                URL url = new URL(urlForDevice());
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setConnectTimeout(20000);
                 conn.setReadTimeout(90000);
@@ -387,7 +435,7 @@ public final class PluginWare {
                 long total = existing;
                 int lastPct = -1;
                 long lastAt = 0;
-                IslandProgress.send(c, "下载 " + apkName, 0);
+                IslandProgress.send(c, "下载 " + apkNameForDevice(), 0);
                 if (progress != null) progress.onProgress(0, total, totalSize);
                 while ((n = in.read(buf)) > 0) {
                     out.write(buf, 0, n);
@@ -397,7 +445,7 @@ public final class PluginWare {
                         long now = System.currentTimeMillis();
                         if (pct >= lastPct + 2 || now - lastAt > 800) {
                             lastPct = pct; lastAt = now;
-                            IslandProgress.send(c, "下载 " + apkName, pct);
+                            IslandProgress.send(c, "下载 " + apkNameForDevice(), pct);
                             if (progress != null) progress.onProgress(pct, total, totalSize);
                         }
                     }
@@ -417,7 +465,7 @@ public final class PluginWare {
                     return null;
                 }
                 // 包能解析不代表是我们签的那个包，证书指纹对不上就删掉
-                if (!certOk(c, target, pkg)) {
+                if (!certOk(c, target, pkgForDevice())) {
                     target.delete();
                     return null;
                 }
@@ -494,7 +542,7 @@ public final class PluginWare {
         public PackageInfo info(Context c) {
             PackageManager pm = c.getPackageManager();
             try {
-                return pm.getPackageInfo(pkg, PackageManager.GET_PERMISSIONS);
+                return pm.getPackageInfo(pkgForDevice(), PackageManager.GET_PERMISSIONS);
             } catch (Throwable ignored) {
             }
             File apk = apkFile(c);
@@ -509,7 +557,7 @@ public final class PluginWare {
         public boolean isInstalled(Context c) {
             PackageManager pm = c.getPackageManager();
             try {
-                pm.getPackageInfo(pkg, 0);
+                pm.getPackageInfo(pkgForDevice(), 0);
                 return true;
             } catch (Throwable ignored) {
             }
@@ -518,7 +566,7 @@ public final class PluginWare {
                         android.os.Build.VERSION.SDK_INT >= 24
                                 ? PackageManager.MATCH_DISABLED_COMPONENTS : 0);
                 for (int i = 0; i < list.size(); i++) {
-                    if (pkg.equals(list.get(i).packageName)) return true;
+                    if (pkgForDevice().equals(list.get(i).packageName)) return true;
                 }
             } catch (Throwable ignored) {
             }
@@ -527,6 +575,8 @@ public final class PluginWare {
 
         /** 主软件里点进去：显式指定组件，插件没有桌面图标也能开。 */
         public boolean open(Context c) {
+            final String pkg = pkgForDevice();
+            final String activity = activityForDevice();
             // 先走显式组件；部分系统/ROM 会拦截显式启动，再退回系统启动入口。
             try {
                 Intent i = new Intent(Intent.ACTION_MAIN);
@@ -579,6 +629,7 @@ public final class PluginWare {
 
         /** 卸载：交给系统卸载界面，用户还要在系统提示里确认一次。 */
         public boolean uninstall(Context c) {
+            String pkg = pkgForDevice();
             try {
                 Intent i = new Intent(Intent.ACTION_DELETE);
                 i.setData(Uri.parse("package:" + pkg));
@@ -592,13 +643,13 @@ public final class PluginWare {
 
         /** 批量更新复用本地包前先核对一次证书，避免把残留的旧包当新包安装。 */
         public boolean verifyApk(Context c, File apk) {
-            return certOk(c, apk, pkg);
+            return certOk(c, apk, pkgForDevice());
         }
 
         /** 已经下载过本地安装包时直接复用，避免用户看到「未安装」又被重新下载一遍。 */
         public boolean installDownloaded(Context c) {
             File apk = apkFile(c);
-            if (!archiveMatches(c, apk, pkg)) return false;
+            if (!archiveMatches(c, apk, pkgForDevice())) return false;
             return installViaSystem(c);
         }
 
@@ -717,310 +768,327 @@ public final class PluginWare {
     public static final Item FURRY_WALL = new Item(
             "furrywall",
             "com.clearblue.furrywall",
-            "https://wwanx.lanzout.com/i7KoD4j9gcja",
+            "https://aka.doubaocdn.com/s/sVqf45idnW",
             "FurryWall.apk",
             R.drawable.ic_plugin_furrywall,
             R.string.plugin17_name,
             R.string.plugin17_desc,
             R.string.plugin17_desc_long,
             R.string.plugin17_features_body,
-            19, "1.5.0018");
+            21, "1.5.0020");
 
     /** 多窗工坊：Shizuku 驱动的自由窗口编排，自定义网格/比例，窗口可拖成浮窗。 */
     public static final Item MULTI_WINDOW = new Item(
             "multiwindow",
             "com.clearblue.multiwindow",
-            "https://wwanx.lanzout.com/iIAM24j9gcne",
+            "https://aka.doubaocdn.com/s/SQNqjvKQhv",
             "MultiWindow.apk",
             R.drawable.ic_plugin_multiwindow,
             R.string.plugin18_name,
             R.string.plugin18_desc,
             R.string.plugin18_desc_long,
-            R.string.plugin18_features_body, 7, "1.5.0006");
+            R.string.plugin18_features_body, 9, "1.5.0008");
 
     /** 字海：离线汉字/繁体/民族文字/乡音查阅，独立排版，零敏感权限。 */
     public static final Item ZI_HAI = new Item(
             "zihai",
             "com.clearblue.zihai",
-            "https://wwanx.lanzout.com/i0gQR4j9gj2f",
+            "https://aka.doubaocdn.com/s/ZLXT4NKqBy",
             "ZiHai.apk",
             R.drawable.ic_plugin_zihai,
             R.string.plugin19_name,
             R.string.plugin19_desc,
             R.string.plugin19_desc_long,
-            R.string.plugin19_features_body, 16, "1.5.0015");
+            R.string.plugin19_features_body, 18, "1.5.0017");
 
     /** 视频音频提取器：1.1 的新包地址。 */
     public static final Item VIDEO_AUDIO = new Item(
             "video_audio",
             "com.clearblue.videoaudioextractor",
-            "https://wwanx.lanzout.com/ijSnz4j9gg8d",
+            "https://aka.doubaocdn.com/s/2L4w2tGz66",
             "VideoAudioExtractor.apk",
             R.drawable.ic_plugin_audio,
             R.string.plugin_name,
             R.string.plugin_desc,
             R.string.plugin_desc_long,
-            R.string.plugin_features_body, 12, "1.5.0010");
+            R.string.plugin_features_body, 14, "1.5.0012");
 
     /** 文件管理：主软件里第二个独立插件。 */
     public static final Item FILES = new Item(
             "files",
             "com.clearblue.filemanager",
-            "https://wwanx.lanzout.com/ivLfz4j9gghc",
+            "https://aka.doubaocdn.com/s/CyUTPc3iy4",
             "FileManager.apk",
             R.drawable.ic_plugin_files,
             R.string.plugin2_name,
             R.string.plugin2_desc,
             R.string.plugin2_desc_long,
-            R.string.plugin2_features_body, 19, "1.5.0015");
+            R.string.plugin2_features_body, 21, "1.5.0017");
 
     /** 灵动岛：第三个独立插件，顶部悬浮的实时信息胶囊。 */
     public static final Item ISLAND = new Item(
             "island",
             "com.clearblue.dynamicisland",
-            "https://wwanx.lanzout.com/iNdXe4j9gfsh",
+            "https://aka.doubaocdn.com/s/0mlKEQJ4yw",
             "DynamicIsland.apk",
             R.drawable.ic_plugin_island,
             R.string.plugin3_name,
             R.string.plugin3_desc,
             R.string.plugin3_desc_long,
-            R.string.plugin3_features_body, 43, "1.5.0038");
+            R.string.plugin3_features_body, 45, "1.5.0040");
 
     /** 各种语言翻译：第四个独立插件，联网 64 通道 + 离线模型。 */
     public static final Item TRANSLATOR = new Item(
             "translator",
             "com.clearblue.translator",
-            "https://wwanx.lanzout.com/iC1PH4j9gffe",
+            "https://aka.doubaocdn.com/s/OjYZq0wDIY",
             "Translator.apk",
             R.drawable.ic_plugin_translator,
             R.string.plugin4_name,
             R.string.plugin4_desc,
             R.string.plugin4_desc_long,
-            R.string.plugin4_features_body, 34, "1.5.0030");
+            R.string.plugin4_features_body, 36, "1.5.0032");
 
     /** 金属探测：第六个独立插件，真实磁力计。 */
     public static final Item METAL = new Item(
             "metal",
             "com.clearblue.metaldetect",
-            "https://wwanx.lanzout.com/iNKps4j9gfmb",
+            "https://aka.doubaocdn.com/s/PEE6shiQUL",
             "MetalDetect.apk",
             R.drawable.ic_plugin_metal,
             R.string.plugin6_name,
             R.string.plugin6_desc,
             R.string.plugin6_desc_long,
-            R.string.plugin6_features_body, 13, "1.5.0010");
+            R.string.plugin6_features_body, 15, "1.5.0012");
 
     /** 性能提升：第五个独立插件，四种模式 + 品牌专属页。 */
     public static final Item PERF = new Item(
             "perf",
             "com.clearblue.perfboost",
-            "https://wwanx.lanzout.com/itu5O4j9ggje",
+            "https://aka.doubaocdn.com/s/UoNdYMb3IU",
             "PerformanceBoost.apk",
             R.drawable.ic_plugin_perf,
             R.string.plugin5_name,
             R.string.plugin5_desc,
             R.string.plugin5_desc_long,
-            R.string.plugin5_features_body, 27, "1.5.0024");
+            R.string.plugin5_features_body, 29, "1.5.0026");
 
     /** 假来电：第七个独立插件。 */
     public static final Item FAKE_CALL = new Item(
             "fakecall",
             "com.clearblue.fakecall",
-            "https://wwanx.lanzout.com/iAKG34j9gfla",
+            "https://aka.doubaocdn.com/s/zP1ImUL5Th",
             "FakeCall.apk",
             R.drawable.ic_plugin_fakecall,
             R.string.plugin7_name,
             R.string.plugin7_desc,
             R.string.plugin7_desc_long,
-            R.string.plugin7_features_body, 18, "1.5.0015");
+            R.string.plugin7_features_body, 20, "1.5.0017");
 
     /** 视频水印摩尔纹保护：第八个独立插件。 */
     public static final Item VIDEO_WATERMARK = new Item(
             "video_watermark",
             "com.clearblue.videowatermark",
-            "https://wwanx.lanzout.com/iyhzy4j9gg7c",
+            "https://aka.doubaocdn.com/s/CkQNYgbimY",
             "VideoWatermark.apk",
             R.drawable.ic_plugin_videowatermark,
             R.string.plugin8_name,
             R.string.plugin8_desc,
             R.string.plugin8_desc_long,
-            R.string.plugin8_features_body, 24, "1.5.0021");
+            R.string.plugin8_features_body, 26, "1.5.0023");
 
     /** 火花续期：第九个独立插件，先做抖音，QQ 规则同时预置。 */
     public static final Item SPARK = new Item(
             "spark",
             "com.clearblue.sparkguard",
-            "https://wwanx.lanzout.com/iMOoV4j9gfkj",
+            "https://aka.doubaocdn.com/s/PUxnVTRYv4",
             "SparkGuard.apk",
             R.drawable.ic_plugin_spark,
             R.string.plugin9_name,
             R.string.plugin9_desc,
             R.string.plugin9_desc_long,
-            R.string.plugin9_features_body, 16, "1.5.0013");
+            R.string.plugin9_features_body, 18, "1.5.0015");
 
     /** 真“闹”钟：第十个独立插件，到点拉满音量、全屏、强震。 */
    public static final Item LOUD_ALARM = new Item(
             "loudalarm",
             "com.clearblue.loudalarm",
-            "https://wwanx.lanzout.com/ic8Qq4j9ggmh",
+            "https://aka.doubaocdn.com/s/grOMQj8Ljf",
             "LoudAlarm.apk",
             R.drawable.ic_plugin_alarm,
             R.string.plugin10_name,
             R.string.plugin10_desc,
             R.string.plugin10_desc_long,
-            R.string.plugin10_features_body, 12, "1.5.0009");
+            R.string.plugin10_features_body, 14, "1.5.0011");
 
     /** WIFI 共享屏幕：局域网屏幕共享与控制；带扫码加入、浏览器逐帧观看、同网段识别修正。电脑端 1.5.0005 https://aka.doubaocdn.com/s/8IMy5C2nJY（Java 8+ 可跑）。 */
     public static final Item WIFI_SCREEN = new Item(
             "wifiscreen",
             "com.clearblue.wifiscreen",
-            "https://wwanx.lanzout.com/iBCKs4j9gcij",
+            "https://aka.doubaocdn.com/s/3ZsO85lwXz",
             "WifiScreen.apk",
             R.drawable.ic_plugin_wifiscreen,
             R.string.plugin11_name,
             R.string.plugin11_desc,
             R.string.plugin11_desc_long,
-            R.string.plugin11_features_body, 9, "1.5.0006");
+            R.string.plugin11_features_body, 11, "1.5.0008");
 
     /** 强制赋予权限：Shizuku + AppOps，全部应用/权限/忽略与拒绝记录。 */
     public static final Item PERM_FORCE = new Item(
             "permforce",
             "com.clearblue.permforce",
-            "https://wwanx.lanzout.com/iLQlh4j9gg6b",
+            "https://aka.doubaocdn.com/s/HszUAVcxjZ",
             "PermissionForce.apk",
             R.drawable.ic_plugin_permforce,
             R.string.plugin12_name,
             R.string.plugin12_desc,
             R.string.plugin12_desc_long,
-            R.string.plugin12_features_body, 10, "1.5.0007");
+            R.string.plugin12_features_body, 12, "1.5.0009");
 
     /** 关闭应用：用 Shizuku 直接暂停任意应用的全部行为，可在插件内恢复。 */
     public static final Item CLOSE_APP = new Item(
             "closeapp",
             "com.clearblue.closeapp",
-            "https://wwanx.lanzout.com/i7Z6F4j9gfih",
+            "https://aka.doubaocdn.com/s/9n8bTyeJ17",
             "CloseApp.apk",
             R.drawable.ic_plugin_closeapp,
             R.string.plugin14_name,
             R.string.plugin14_desc,
             R.string.plugin14_desc_long,
-            R.string.plugin14_features_body, 16, "1.5.0014");
+            R.string.plugin14_features_body, 18, "1.5.0016");
 
     /** 关闭 WIFI 权限：按应用断网，WiFi/流量都无法联网。 */
     public static final Item WIFI_BLOCK = new Item(
             "wifiblock",
             "com.clearblue.wifiblock",
-            "https://wwanx.lanzout.com/idAzI4j9gfhg",
+            "https://aka.doubaocdn.com/s/Jaz4CbsYeO",
             "WifiBlock.apk",
             R.drawable.ic_plugin_wifiblock,
             R.string.plugin13_name,
             R.string.plugin13_desc,
             R.string.plugin13_desc_long,
-            R.string.plugin13_features_body, 11, "1.5.0008");
+            R.string.plugin13_features_body, 13, "1.5.0010");
 
     /** 开屏广告拦截：本地 VPN 在 DNS 阶段直接拦掉广告域名，广告不渲染。 */
     public static final Item AD_SKIP = new Item(
             "adskip",
             "com.clearblue.adskip",
-            "https://wwanx.lanzout.com/i37CM4j9gfrg",
+            "https://aka.doubaocdn.com/s/9jymvDJVvm",
             "AdSkip.apk",
             R.drawable.ic_plugin_adskip,
             R.string.plugin15_name,
             R.string.plugin15_desc,
             R.string.plugin15_desc_long,
-            R.string.plugin15_features_body, 17, "1.5.0015");
+            R.string.plugin15_features_body, 19, "1.5.0017");
 
     /** 墨阁：独立漫画阅读插件，不内置内容，只做本地导入与仓库入口。 */
     public static final Item INKSHELF = new Item(
             "inkshelf",
             "com.inkshelf.reader",
-            "https://wwanx.lanzout.com/i7gAq4j9gg4j",
+            "https://aka.doubaocdn.com/s/sHRtUXR6kn",
             "InkShelf.apk",
             R.drawable.ic_plugin_inkshelf,
             R.string.plugin16_name,
             R.string.plugin16_desc,
             R.string.plugin16_desc_long,
-            R.string.plugin16_features_body, 43, "1.5.0035");
+            R.string.plugin16_features_body, 45, "1.5.0037");
 
     /** SVG 工坊：图片打底、SVG 叠加、吸管取色、缩放预览、完整导出。 */
     public static final Item SVG_STUDIO = new Item(
             "svgstudio",
             "com.clearblue.svgstudio",
-            "https://wwanx.lanzout.com/ioCzB4j9gchi",
+            "https://aka.doubaocdn.com/s/o3LUfwaHEu",
             "SvgStudio.apk",
             R.drawable.ic_plugin_svgstudio,
             R.string.plugin20_name,
             R.string.plugin20_desc,
             R.string.plugin20_desc_long,
-            R.string.plugin20_features_body, 14, "1.5.0013");
+            R.string.plugin20_features_body, 16, "1.5.0015");
 
     /** 墨卷：本地 ZIP 文字小说阅读器，另带多来源在线书库。 */
     public static final Item NOVEL_READER = new Item(
             "novelreader",
             "com.clearblue.novelreader",
-            "https://wwanx.lanzout.com/imhhB4j9gg5a",
+            "https://aka.doubaocdn.com/s/3yA3ctN2YM",
             "NovelReader.apk",
             R.drawable.ic_plugin_novelreader,
             R.string.plugin21_name,
             R.string.plugin21_desc,
             R.string.plugin21_desc_long,
-            R.string.plugin21_features_body, 20, "1.5.0019");
+            R.string.plugin21_features_body, 22, "1.5.0021");
 
     /** EXE兼容：本地 Wine + Box64 运行 Windows EXE，入口在 com.winlator.execompat。 */
     public static final Item EXE_COMPAT = new Item(
             "execompat",
             "com.clearblue.execompat",
-            "https://pan.xunlei.com/s/VP8VxUEg7zLJwC-mkX4Uft3iA1?pwd=2rfy#",
-            "ExeCompat.apk",
+            "https://aka.doubaocdn.com/s/zOhDYaVJYO",
+            "ExeCompat-arm64-1.5.0073.apk",
             R.drawable.ic_plugin_execompat,
             R.string.plugin22_name,
             R.string.plugin22_desc,
             R.string.plugin22_desc_long,
             R.string.plugin22_features_body,
-            60, "1.5.0060",
-            "com.winlator.execompat.SystemChooserActivity");
+            73, "1.5.0073",
+            "com.winlator.execompat.SystemChooserActivity").abiPackages(
+            "https://aka.doubaocdn.com/s/zOhDYaVJYO", "ExeCompat-arm64-1.5.0073.apk",
+            "https://aka.doubaocdn.com/s/UhtQ2iYPEU", "ExeCompat-x86_64-1.5.0073.apk")
+            .x86Package("com.clearblue.execompat.x86", "com.winlator.execompat.SystemChooserActivity");
 
     /** 小功能：一页上百个离线小工具，按类别分开。 */
     public static final Item MINI_TOOLS = new Item(
             "minitools",
             "com.clearblue.minitools",
-            "https://wwanx.lanzout.com/iIeTk4j9ggid",
+            "https://aka.doubaocdn.com/s/T1SwUImYGr",
             "MiniTools.apk",
             R.drawable.ic_plugin_minitools,
             R.string.plugin23_name,
             R.string.plugin23_desc,
             R.string.plugin23_desc_long,
             R.string.plugin23_features_body,
-            10, "1.5.0010");
+            12, "1.5.0012");
 
     /** MC 皮肤工坊：我的世界皮肤编辑器，左侧 3D 预览、右侧像素绘制。 */
     public static final Item MC_SKIN = new Item(
             "mcskin",
             "com.clearblue.mcskin",
-            "https://wwanx.lanzout.com/iyT6N4j9gcfg",
+            "https://aka.doubaocdn.com/s/L06SZRO7zH",
             "MCSkinStudio.apk",
             R.drawable.ic_plugin_mcskin,
             R.string.plugin24_name,
             R.string.plugin24_desc,
             R.string.plugin24_desc_long,
             R.string.plugin24_features_body,
-            10, "1.5.0010");
+            12, "1.5.0012");
 
     /** 独立桌面：真 HOME 桌面，三个固定入口，参数拖动即时生效。 */
+    /** 存储实验室：读取外接盘、测速、容量、备份恢复、底层维护。 */
+    public static final Item STORAGE_LAB = new Item(
+            "storagelab",
+            "com.clearblue.storagelab",
+            "https://aka.doubaocdn.com/s/LV5HHqRvUa",
+            "StorageManager.apk",
+            R.drawable.ic_plugin_storagelab,
+            R.string.plugin26_name,
+            R.string.plugin26_desc,
+            R.string.plugin26_desc_long,
+            R.string.plugin26_features_body,
+            9, "1.5.0009",
+            "com.clearblue.storagelab.DiskLabActivity");
+
     public static final Item HOME_DECK = new Item(
             "homedeck",
             "com.clearblue.homedeck",
-            "https://wwanx.lanzout.com/iZKhl4j9gclc",
+            "https://aka.doubaocdn.com/s/sW62E3PwcP",
             "HomeDeck.apk",
             R.drawable.ic_plugin_homedeck,
             R.string.plugin25_name,
             R.string.plugin25_desc,
             R.string.plugin25_desc_long,
             R.string.plugin25_features_body,
-            34, "1.5.0034",
+            36, "1.5.0036",
             "com.clearblue.homedeck.ShortcutActivity");
 
-    private static final List<Item> ALL = new ArrayList<Item>();
+    public static final List<Item> ALL = new ArrayList<Item>();
 
     static {
         ALL.add(VIDEO_AUDIO);
@@ -1048,6 +1116,23 @@ public final class PluginWare {
         ALL.add(MINI_TOOLS);
         ALL.add(MC_SKIN);
         ALL.add(HOME_DECK);
+        ALL.add(STORAGE_LAB);
+        applyGeneratedVersions();
+    }
+
+    /** 构建时从各插件 build.gradle 生成，禁止主软件手写版本号后再忘记同步。 */
+    private static void applyGeneratedVersions() {
+        for (Object[] row : PluginVersions.ALL) {
+            String pkg = (String) row[0];
+            int code = (Integer) row[1];
+            String name = (String) row[2];
+            for (Item item : ALL) {
+                if (item.pkg.equals(pkg)) {
+                    item.latestCode = code;
+                    item.latestName = name;
+                }
+            }
+        }
     }
 
     private PluginWare() {

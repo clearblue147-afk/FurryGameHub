@@ -320,4 +320,5 @@
     <string name="tools_archive_sub">zip / rar / 7z / tar / tar.gz 先看内容再解</string>
     <string name="tools_remote">远程连接</string>
     <string name="tools_remote_sub">FTP / SFTP / SMB / WebDAV，浏览并下载</string>
+<string name="trash_purged">已自动清理 %1$d 个超过 %2$d 天的回收站条目。</string>
 </resources>

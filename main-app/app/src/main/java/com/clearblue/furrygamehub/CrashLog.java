@@ -23,11 +23,16 @@ public final class CrashLog {
     public static void install(Context c) {
         if (c == null) return;
         appContext = c.getApplicationContext();
-        Storage.ensureTree(appContext);
-
+        /* 先把处理器装好，再去碰存储：目录创建/探针文件在极慢的存储上也可能卡住，
+           不能因为准备日志目录失败而让真正的启动异常没有捕获。 */
         Thread.UncaughtExceptionHandler current = Thread.getDefaultUncaughtExceptionHandler();
         if (current instanceof Handler) return;
         Thread.setDefaultUncaughtExceptionHandler(new Handler(current));
+        try {
+            Storage.ensureTree(appContext);
+        } catch (Throwable ignored) {
+            /* 目录稍后写崩溃记录时还会再尝试 */
+        }
     }
 
     /** 交回系统原有处理器：没有的话就按系统默认方式结束进程。 */

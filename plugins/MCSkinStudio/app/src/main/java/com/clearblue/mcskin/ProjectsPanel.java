@@ -96,6 +96,7 @@ final class ProjectsPanel {
             d.getWindow().setDimAmount(0.6f);
         }
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private static void fillList(final Activity a, LinearLayout listBox, final ProjectStore.Proj cur, final Host host) {
@@ -244,6 +245,7 @@ final class ProjectsPanel {
         });
         if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Palette.PANEL));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     // ===================== 重命名 =====================
@@ -271,6 +273,7 @@ final class ProjectsPanel {
                 .create();
         if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Palette.PANEL));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     // ===================== 删除 =====================
@@ -298,6 +301,7 @@ final class ProjectsPanel {
                 .create();
         if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Palette.PANEL));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     // ===================== 转换格式 =====================
@@ -351,5 +355,6 @@ final class ProjectsPanel {
         AlertDialog d = new AlertDialog.Builder(a).setView(box).create();
         if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Palette.PANEL));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 }

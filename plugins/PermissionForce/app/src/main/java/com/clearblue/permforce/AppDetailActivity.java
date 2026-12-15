@@ -49,7 +49,9 @@ public class AppDetailActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        p = Palette.of(this);
+        
+        SpringStyle.install(this);
+p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
         getWindow().getDecorView().setSystemUiVisibility(p.dark ? 0
@@ -316,13 +318,44 @@ public class AppDetailActivity extends Activity {
     }
 
     private boolean ready() {
+        if (rootReady()) return true;
         try {
             return Shizuku.pingBinder()
                     && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
         } catch (Throwable t) { return false; }
     }
 
+    /** 没有 Shizuku 时退回 root；只探测 su 能不能真的执行 id。 */
+    private boolean rootReady() {
+        try {
+            Process p = Runtime.getRuntime().exec(new String[]{"su", "-c", "id"});
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[256];
+            int n = in.read(buf);
+            p.waitFor();
+            return n > 0 && new String(buf, 0, n).contains("uid=0");
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
     private String sh(String cmd) {
+        if (rootReady()) {
+            try {
+                Process p = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
+                java.io.InputStream in = p.getInputStream();
+                java.io.InputStream err = p.getErrorStream();
+                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+                while ((n = err.read(buf)) > 0) bos.write(buf, 0, n);
+                p.waitFor();
+                return bos.toString("UTF-8");
+            } catch (Throwable t) {
+                return "执行失败：" + t.getClass().getSimpleName();
+            }
+        }
         try {
             java.lang.reflect.Method m = Shizuku.class.getDeclaredMethod(
                     "newProcess", String[].class, String[].class, String.class);

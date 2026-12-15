@@ -52,6 +52,7 @@ public final class Pages {
 
     /** 页面主体：滚动容器 + 纵向内容列（已按当前排版比例留出边距）。 */
     public static LinearLayout body(FrameLayout host, Activity a, Palette p, LayoutCfg cfg) {
+        if (SpringStyle.on(a)) return SpringPages.body(host, a, p, cfg);
         if (GlassStyle.on(a)) return GlassPages.body(host, a, p, cfg);
         ScrollView sv = Ui.scroll(a);
         LinearLayout col = Ui.col(a);
@@ -78,6 +79,7 @@ public final class Pages {
      * 页面外壳：页头固定在顶部不随滚动移动，内容区使用带边缘回弹的滚动容器。
      */
     public static PageShell shell(FrameLayout host, Activity a, Palette p, LayoutCfg cfg) {
+        if (SpringStyle.on(a)) return SpringPages.shell(host, a, p, cfg);
         if (GlassStyle.on(a)) return GlassPages.shell(host, a, p, cfg);
         PageShell s = new PageShell();
         s.root = Ui.col(a);
@@ -104,6 +106,7 @@ public final class Pages {
     }
 
     public static void header(Activity a, Palette p, LinearLayout col, CharSequence title, CharSequence sub) {
+        if (SpringStyle.on(a)) { SpringPages.header(a, p, col, title, sub); return; }
         if (GlassStyle.on(a)) {
             GlassPages.header(a, p, col, title, sub);
             return;
@@ -118,6 +121,7 @@ public final class Pages {
     }
 
     public static void sectionTitle(Activity a, Palette p, LinearLayout col, CharSequence title) {
+        if (SpringStyle.on(a)) { SpringPages.sectionTitle(a, p, col, title); return; }
         if (GlassStyle.on(a)) {
             GlassPages.sectionTitle(a, p, col, title);
             return;
@@ -128,6 +132,7 @@ public final class Pages {
     }
 
     public static LinearLayout card(Activity a, Palette p) {
+        if (SpringStyle.on(a)) return SpringPages.card(a, p);
         if (GlassStyle.on(a)) return GlassPages.card(a, p);
         LinearLayout c = Ui.col(a);
         c.setBackground(Ui.bg(a, p.surface, 8));
@@ -136,6 +141,7 @@ public final class Pages {
     }
 
     public static LinearLayout listRow(Activity a, Palette p, int iconRes, CharSequence title, CharSequence sub) {
+        if (SpringStyle.on(a)) return SpringPages.listRow(a, p, iconRes, title, sub);
         if (GlassStyle.on(a)) return GlassPages.listRow(a, p, iconRes, title, sub);
         LinearLayout r = Ui.row(a);
         r.setMinimumHeight(Ui.rowMinHeight(a, sub != null && sub.length() > 0));
@@ -162,6 +168,7 @@ public final class Pages {
     }
 
     public static LinearLayout chip(Activity a, Palette p, CharSequence text, boolean selected) {
+        if (SpringStyle.on(a)) return SpringPages.chip(a, p, text, selected);
         if (GlassStyle.on(a)) return GlassPages.chip(a, p, text, selected);
         LinearLayout c = Ui.row(a);
         c.setGravity(Gravity.CENTER);
@@ -218,6 +225,7 @@ public final class Pages {
     }
 
     public static TextView button(Activity a, Palette p, CharSequence text, boolean filled) {
+        if (SpringStyle.on(a)) return SpringPages.button(a, p, text, filled);
         if (GlassStyle.on(a)) return GlassPages.button(a, p, text, filled);
         TextView b = Ui.tv(a, text, 14, filled ? p.onPrimary : p.text, filled);
         b.setGravity(Gravity.CENTER);
@@ -254,6 +262,7 @@ public final class Pages {
     }
 
     public static LinearLayout kv(Activity a, Palette p, CharSequence k, CharSequence v) {
+        if (SpringStyle.on(a)) return SpringPages.kv(a, p, k, v);
         LinearLayout r = Ui.row(a);
         r.setGravity(Gravity.TOP);
         r.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 4));

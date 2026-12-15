@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">File Manager</string>
+<string name="trash_purged">Automatically removed %1$d trash items older than %2$d days.</string>
 </resources>

@@ -45,7 +45,23 @@ import java.util.TimerTask;
 
 public abstract class AppUtils {
     public static final String DIRECTORY_DOWNLOADS = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath();
-    public static final String INTERNAL_STORAGE = "/data/data/com.clearblue.execompat/storage";
+    private static String currentPackage() {
+        try {
+            java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader("/proc/self/cmdline"));
+            String line = r.readLine();
+            r.close();
+            if (line != null) {
+                int colon = line.indexOf(':');
+                if (colon > 0) line = line.substring(0, colon);
+                line = line.replace("\u0000", "").trim();
+                if (line.startsWith("com.clearblue.execompat")) return line;
+            }
+        } catch (Throwable ignored) {
+        }
+        return "com.clearblue.execompat";
+    }
+
+    public static final String INTERNAL_STORAGE = "/data/data/" + currentPackage() + "/storage";
     private static WeakReference<Toast> globalToastReference = null;
 
     public static class RestartApplicationOptions {

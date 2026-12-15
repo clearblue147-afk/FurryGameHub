@@ -39,7 +39,9 @@ public class AppDetailActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        p = Palette.of(this);
+        
+        SpringStyle.install(this);
+p = Palette.of(this);
         pkg = getIntent().getStringExtra("pkg");
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
@@ -215,6 +217,18 @@ public class AppDetailActivity extends Activity {
         return shizukuReady() ? sh("dumpsys package " + q(pkg)) : "";
     }
 
+    /** 自己与当前桌面启动器永远不能暂停，避免把操作入口关掉。 */
+    private boolean isProtectedTarget() {
+        if (pkg == null) return true;
+        if (pkg.equals(getPackageName())) return true;
+        try {
+            Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(home, 0);
+            if (ri != null && ri.activityInfo != null && pkg.equals(ri.activityInfo.packageName)) return true;
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
     private boolean suspended() {
         String d = dump();
         return d != null && d.contains("suspended=true");
@@ -230,6 +244,10 @@ public class AppDetailActivity extends Activity {
     }
 
     private void tapAction() {
+        if (isProtectedTarget()) {
+            toast("这个应用不能被本插件暂停：关闭自己或桌面启动器会让手机无法操作");
+            return;
+        }
         if (!ready()) {
             toast("先连接并授权 Shizuku");
             return;

@@ -41,7 +41,9 @@ public class AuthorsActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        L10n.init(this);
+        
+        SpringStyle.install(this);
+L10n.init(this);
         L10n.init(this);
         p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);

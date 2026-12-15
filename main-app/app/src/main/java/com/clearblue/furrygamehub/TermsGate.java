@@ -28,6 +28,8 @@ public final class TermsGate {
     }
 
     public static void show(final Activity a, final Palette p, final Runnable onAgree) {
+        /* 启动页可能在用户快速返回、系统回收时已经 finish；此时再 show 会 BadToken 闪退。 */
+        if (!Sheet.canShow(a)) return;
         final Dialog dlg = new Dialog(a);
         dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dlg.setCancelable(false);
@@ -213,7 +215,12 @@ public final class TermsGate {
                 return false;
             }
         });
-        dlg.show();
+        try {
+            dlg.show();
+        } catch (Throwable t) {
+            try { dlg.dismiss(); } catch (Throwable ignored) {}
+            return;
+        }
         Window shown = dlg.getWindow();
         if (shown != null) {
             shown.setLayout(WindowManager.LayoutParams.MATCH_PARENT,

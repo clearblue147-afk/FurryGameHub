@@ -56,7 +56,7 @@ public class ShortcutLaunchActivity extends Activity {
     /** 只认 PluginWare 里登记过的插件入口，且插件必须已经安装。 */
     private boolean knownPlugin(String pkg, String act) {
         for (PluginWare.Item item : PluginWare.all()) {
-            if (item.pkg.equals(pkg) && item.activity.equals(act) && item.isInstalled(this)) {
+            if (item.pkgForDevice().equals(pkg) && item.activity.equals(act) && item.isInstalled(this)) {
                 return true;
             }
         }

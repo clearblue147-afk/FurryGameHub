@@ -213,7 +213,7 @@ public final class PluginBatchInstaller {
                 return;
             }
             PluginWare.Item item = ready.get(next);
-            if (installedCode(item.pkg) >= item.latestCode) {
+            if (installedCode(item.pkgForDevice()) >= item.latestCode) {
                 awaiting = false;
                 done++;
                 next++;
@@ -383,7 +383,7 @@ public final class PluginBatchInstaller {
         boolean validApk(PluginWare.Item item, File apk) {
             try {
                 PackageInfo pi = a.getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
-                return pi != null && item.pkg.equals(pi.packageName) && pi.versionCode >= item.latestCode;
+                return pi != null && item.pkgForDevice().equals(pi.packageName) && pi.versionCode >= item.latestCode;
             } catch (Throwable t) {
                 return false;
             }

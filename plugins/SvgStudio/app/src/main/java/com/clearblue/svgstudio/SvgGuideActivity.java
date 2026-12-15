@@ -39,7 +39,9 @@ public class SvgGuideActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        if (saved == null) LocaleHelper.applyIntent(this, getIntent());
+        
+        SpringStyle.install(this);
+if (saved == null) LocaleHelper.applyIntent(this, getIntent());
         p = Palette.of(this);
         applyWindow();
         buildUi();

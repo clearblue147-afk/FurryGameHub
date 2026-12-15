@@ -158,7 +158,9 @@ public final class GlassWallpaperView extends View {
     private static Bitmap decode(Context c, WallpaperStore.Resolved r) {
         if (r == null) return null;
         try {
-            int max = 2048;
+            /* 壁纸只用来铺底，不需要全屏原图：最长边限制到 1600，并用 RGB_565，
+               1080p/2K 屏上一张从 ~10MB 降到 ~2~4MB，显著降低启动 OOM 概率。 */
+            int max = 1600;
             BitmapFactory.Options bounds = new BitmapFactory.Options();
             bounds.inJustDecodeBounds = true;
             InputStream in;
@@ -175,7 +177,7 @@ public final class GlassWallpaperView extends View {
             while (bounds.outWidth / sample > max || bounds.outHeight / sample > max) sample *= 2;
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
-            opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            opts.inPreferredConfig = Bitmap.Config.RGB_565;
             if (r.resId != 0) {
                 in = c.getResources().openRawResource(r.resId);
                 Bitmap b = BitmapFactory.decodeStream(in, null, opts);

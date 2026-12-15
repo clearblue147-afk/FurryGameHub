@@ -1139,7 +1139,7 @@ public class DetailActivity extends Activity {
                 : L10n.tr(DetailActivity.this, "最新 " + ware.latestName,
                         "最新 " + ware.latestName, "Latest " + ware.latestName);
         info.addView(Pages.kv(this, p, getString(R.string.label_version), version));
-        info.addView(Pages.kv(this, p, getString(R.string.label_package), ware.pkg));
+        info.addView(Pages.kv(this, p, getString(R.string.label_package), ware.pkgForDevice()));
         info.addView(Pages.kv(this, p, getString(R.string.plugin_state_label),
                 ware.isInstalled(this)
                         ? getString(R.string.plugin_installed)
@@ -1195,7 +1195,7 @@ public class DetailActivity extends Activity {
             @Override
             public void onClick(View v) {
                 if (ware.isInstalled(DetailActivity.this)) {
-                    AppLog.add("PLUGIN", "打开 " + ware.pkg);
+                    AppLog.add("PLUGIN", "打开 " + ware.pkgForDevice());
                     if (!ware.open(DetailActivity.this)) {
                         Toast.makeText(DetailActivity.this, R.string.plugin_open_failed,
                                 Toast.LENGTH_LONG).show();

@@ -2,6 +2,7 @@ package com.clearblue.furrygamehub;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.Dialog;
@@ -108,11 +109,22 @@ public class MainActivity extends Activity implements Pages.Host {
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         /* 冷启动时先换一张随机背景，再建界面；转屏走 configChanges，不会重抽 */
         if (state == null) WallpaperStore.reroll();
-        /* 崩溃捕获与专属目录树要在界面构建之前就位：建页过程中的异常也要能落盘 */
-        CrashLog.install(getApplicationContext());
-        AppLog.init(getApplicationContext());
-        AppLog.add("APP", "主软件启动 " + versionName(this));
-        Storage.ensureTree(this);
+        /* 崩溃捕获与专属目录树要在界面构建之前就位：建页过程中的异常也要能落盘。
+           Application 已经装过一次；这里兜底给直接 new Activity 的测试/特殊情况。
+           目录创建失败不能阻止进入主界面。 */
+        try {
+            CrashLog.install(getApplicationContext());
+        } catch (Throwable ignored) {
+        }
+        try {
+            AppLog.init(getApplicationContext());
+            AppLog.add("APP", "主软件启动 " + versionName(this));
+        } catch (Throwable ignored) {
+        }
+        try {
+            Storage.ensureTree(this);
+        } catch (Throwable ignored) {
+        }
         /* 转屏或界面重建后仍停在原来那个栏目 */
         if (state != null) current = state.getInt(STATE_TAB, Pages.TAB_HOME);
         SystemBars.reset();
@@ -120,7 +132,14 @@ public class MainActivity extends Activity implements Pages.Host {
         p = Palette.of(this);
         cfg = LayoutCfg.compute(this);
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
-        setContentView(buildRoot());
+        try {
+            setContentView(buildRoot());
+        } catch (Throwable t) {
+            /* 页面构建失败时给一个能操作的兜底页，而不是让启动直接闪退。 */
+            try { CrashLog.write(this, Thread.currentThread(), t); } catch (Throwable ignored) {}
+            showEmergencyPage(t);
+            return;
+        }
         syncPluginShortcuts();
         if (rootView != null) rootView.requestApplyInsets();
         if (getIntent() != null && getIntent().getBooleanExtra("open_doctor", false)) {
@@ -147,9 +166,47 @@ public class MainActivity extends Activity implements Pages.Host {
         });
         else if (!LocaleHelper.hasLanguage(this)) firstRun();
         else termsGate();
-        rootView.postDelayed(new Runnable() {
+        if (rootView != null) rootView.postDelayed(new Runnable() {
             @Override public void run() { CrashGate.maybeShow(MainActivity.this, p); }
         }, 1200);
+        if (rootView != null) rootView.postDelayed(new Runnable() {
+            @Override public void run() { LinkHealth.autoStart(MainActivity.this); }
+        }, 3000);
+    }
+
+    /** 启动兜底页：主界面构建异常时仍能让用户进入并选择精简模式，而不是直接闪退。 */
+    private void showEmergencyPage(Throwable error) {
+        try {
+            LinearLayout page = Ui.col(this);
+            page.setPadding(Ui.dp(this, 24), Ui.dp(this, 40), Ui.dp(this, 24), Ui.dp(this, 24));
+            page.addView(Ui.tv(this, "FurryGameHub", 26, p == null ? 0xFF111111 : p.text, true));
+            page.addView(Ui.spacer(this, 10));
+            page.addView(Ui.tv(this,
+                    L10n.tr(this, "界面加载失败，已记录崩溃日志。可以先用精简模式重试。",
+                            "介面載入失敗，已記錄崩潰記錄。可以先用精簡模式重試。",
+                            "The interface failed to load. A crash log was saved. Try again in safe mode."),
+                    14, p == null ? 0xFF555555 : p.textSub));
+            page.addView(Ui.spacer(this, 18));
+            TextView retry = Ui.tv(this, L10n.tr(this, "以精简模式重试", "以精簡模式重試", "Retry in safe mode"),
+                    15, 0xFFFFFFFF, true);
+            retry.setGravity(Gravity.CENTER);
+            retry.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
+            retry.setBackground(Ui.bg(this, 0xFF16B98C, 14));
+            retry.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    getSharedPreferences("fgh_state", MODE_PRIVATE).edit()
+                            .putBoolean("safe_mode", true).apply();
+                    recreate();
+                }
+            });
+            page.addView(retry, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            ScrollView sv = new ScrollView(this);
+            sv.addView(page);
+            setContentView(sv);
+        } catch (Throwable ignored) {
+            /* 兜底页也失败时，至少保留系统默认错误界面 */
+        }
     }
 
     /**
@@ -169,7 +226,7 @@ public class MainActivity extends Activity implements Pages.Host {
                 if (!it.isInstalled(this)) continue;
                 if (list.size() >= max) break;
                 Intent target = new Intent(this, ShortcutLaunchActivity.class);
-                target.putExtra(ShortcutLaunchActivity.EXTRA_PKG, it.pkg);
+                target.putExtra(ShortcutLaunchActivity.EXTRA_PKG, it.pkgForDevice());
                 target.putExtra(ShortcutLaunchActivity.EXTRA_ACT, it.activity);
                 target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 android.graphics.drawable.Icon icon =
@@ -243,9 +300,23 @@ public class MainActivity extends Activity implements Pages.Host {
 
     private View buildRoot() {
         boolean glass = GlassStyle.on(this);
+        boolean spring = SpringStyle.on(this);
+        /* 新春风格也要服从排版与侧栏设置：是否侧栏由「排版」决定，靠左/靠右由「侧栏位置」决定。
+           侧栏只用图标，所以宽度压到 64dp；但左右方向和横竖屏切换不再写死。 */
+        if (spring) {
+            cfg.railRight = LocaleHelper.navSideIsRight(this);
+            if (cfg.rail) cfg.railWidthDp = Math.min(cfg.railWidthDp, 64);
+        }
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(p.bg);
-        if (glass) {
+        if (spring) {
+            /* 新春底景独立一层：宣纸、远山、窗棂、宫灯、云纹、印章全部自绘。
+               页面与导航仍在它上面，横竖屏都以真实宽高重绘，不拉伸位图。 */
+            SpringStyle.Backdrop backdrop = new SpringStyle.Backdrop(this);
+            root.addView(backdrop, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            backdropParallax = null;
+        } else if (glass) {
             /* 壁纸和光泽放进同一个背景层：整层做最多 4° 的轻微 3D 反馈，
                页面文字不跟着转，避免发虚。 */
             FrameLayout backdrop = new FrameLayout(this);
@@ -270,7 +341,11 @@ public class MainActivity extends Activity implements Pages.Host {
 
         /* 导航用一层 FrameLayout 托着：底下一块会滑动的色块，上面才是各个导航项 */
         navHost = new FrameLayout(this);
-        if (glass) {
+        if (spring) {
+            navHost.setClipChildren(true);
+            navHost.setBackground(SpringStyle.panel(this, cfg.rail ? 22 : 26));
+            navHost.setElevation(Ui.dp(this, 6));
+        } else if (glass) {
             /* 选中透镜在端点会向外扩一点，不能让它被导航容器裁掉。 */
             navHost.setClipChildren(false);
             navHost.setClipToPadding(false);
@@ -282,7 +357,8 @@ public class MainActivity extends Activity implements Pages.Host {
         }
         navHost.setTag(R.id.tag_glass_nav_overlay, Boolean.TRUE);
         navGlow = new View(this);
-        navGlow.setBackground(glass ? GlassStyle.selection(this, 20)
+        navGlow.setBackground(spring ? SpringStyle.selection(this)
+                : glass ? GlassStyle.selection(this, 20)
                 : Ui.bg(this, (p.primary & 0x00FFFFFF) | 0x2A000000, 12));
         navGlow.setAlpha(0f);
         navGlow.setTag(R.id.tag_glass_nav_glow, Boolean.TRUE);
@@ -1243,7 +1319,7 @@ public class MainActivity extends Activity implements Pages.Host {
         label.setGravity(Gravity.CENTER);
         label.setMaxLines(2);
         item.setContentDescription(L10n.tr(this, "更多页面", "更多頁面", "More pages"));
-        if (cfg.rail) {
+        if (cfg.rail && !SpringStyle.on(this)) {
             label.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 6), 0);
             item.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             item.setMinimumHeight(Ui.dp(this, GlassStyle.on(this) ? 44 : 56));
@@ -1328,7 +1404,12 @@ public class MainActivity extends Activity implements Pages.Host {
         label.setMaxLines(2);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         navLabels[pos] = label;
-        if (cfg.rail) {
+        if (SpringStyle.on(this) && cfg.rail) {
+            /* 侧栏只留图标，避免文字把 64dp 的宽度撑爆；底栏仍然显示文字。 */
+            label.setVisibility(View.GONE);
+            item.setPadding(Ui.dp(this, 5), Ui.dp(this, 9), Ui.dp(this, 5), Ui.dp(this, 9));
+        }
+        if (cfg.rail && !SpringStyle.on(this)) {
             label.setPadding(Ui.dp(this, 10), 0, Ui.dp(this, 6), 0);
             item.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         } else {
@@ -1626,6 +1707,7 @@ public class MainActivity extends Activity implements Pages.Host {
             navLabels[i].setTypeface(android.graphics.Typeface.DEFAULT,
                     on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
             if (GlassStyle.on(this)) navLabels[i].setVisibility(View.GONE);
+            else if (SpringStyle.on(this) && cfg.rail) navLabels[i].setVisibility(View.GONE);
             else if (!cfg.rail) navLabels[i].setVisibility(on ? View.VISIBLE : View.GONE);
         }
         navTintLast = current;
@@ -1765,12 +1847,13 @@ public class MainActivity extends Activity implements Pages.Host {
     private FrameLayout pageTrack;
     private final java.util.HashMap<Integer, FrameLayout> trackPages =
             new java.util.HashMap<Integer, FrameLayout>();
-    private ValueAnimator pageAnim;
+    private Animator pageAnim;
     private FrameLayout landedHolder;
     private int trackBase;
     private int trackAvail;
     private int trackInset;
     private int trackPageW;
+    private boolean firstPageBuilt = false;
 
     /**
      * 翻页：从原来那一页开始，按导航顺序把中间经过的每一页都摆出来，
@@ -1785,6 +1868,17 @@ public class MainActivity extends Activity implements Pages.Host {
             return;
         }
         if (GlassStyle.on(this)) {
+            glassPageTurn(from, to, factor);
+            return;
+        }
+        if (SpringStyle.on(this)) {
+            springPageTurn(from, to, factor);
+            return;
+        }
+        /* 跨多个栏目时不再把中间每一页都完整 build 出来：首页到关于页会一次性构造 7 个页面，
+           应用列表、插件列表全在 UI 线程上量算，低端机很容易 ANR。这里只让旧页与目标页
+           做一次横向交接，视觉上仍是左右切换，但不再为中间页付构造成本。 */
+        if (Math.abs(to - from) > 2) {
             glassPageTurn(from, to, factor);
             return;
         }
@@ -1829,7 +1923,7 @@ public class MainActivity extends Activity implements Pages.Host {
         final float txFrom = pageTrack.getTranslationX();
         final float txTo = -nTo * (float) trackAvail;
         if (pageAnim != null) {
-            ValueAnimator old = pageAnim;
+            Animator old = pageAnim;
             pageAnim = null;         /* 同上：先摘引用再 cancel，免得旧动画的结束回调把轨道清掉 */
             old.cancel();
         }
@@ -1865,6 +1959,7 @@ public class MainActivity extends Activity implements Pages.Host {
      * 液态玻璃翻页：背景照片与流光始终留在 root，不参与动画；只让页面内容做
      * 34dp 的横向让位 + 轻微缩放淡入淡出，用 iOS 的阻尼弹簧收住。
      */
+    /** 液态玻璃翻页：保留原来的横向让位 + 弹簧收束。 */
     private void glassPageTurn(final int from, final int to, final float factor) {
         if (content == null) { renderPage(); return; }
         FrameLayout oldFound = landedHolder;
@@ -1873,12 +1968,57 @@ public class MainActivity extends Activity implements Pages.Host {
             if (last instanceof FrameLayout) oldFound = (FrameLayout) last;
         }
         final FrameLayout old = oldFound;
+        if (pageAnim != null) { Animator a = pageAnim; pageAnim = null; a.cancel(); }
+        for (int i = content.getChildCount() - 1; i >= 0; i--) {
+            View c = content.getChildAt(i);
+            if (c != old) content.removeView(c);
+        }
+        final FrameLayout next = buildHolder(to);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        content.addView(next, lp);
+        fitPageWidth(next);
+        float dir = to >= from ? 1f : -1f;
+        next.setAlpha(0f); next.setTranslationX(dir * Ui.dp(this, 34));
+        if (old != null) old.setAlpha(1f);
+        final AnimatorSet set = new AnimatorSet();
+        Animator a1 = ValueAnimator.ofFloat(0f, 1f); a1.setDuration((long) (360 * factor));
+        ((ValueAnimator) a1).addUpdateListener(v -> {
+            float t = (float) v.getAnimatedValue();
+            next.setAlpha(t); next.setTranslationX(dir * Ui.dp(this, 34) * (1f - t));
+            if (old != null) old.setAlpha(1f - 0.62f * t);
+        });
+        set.playTogether(a1);
+        pageAnim = set;
+        set.addListener(new AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(Animator v) {
+                if (pageAnim != set) return;
+                pageAnim = null;
+                for (int i = content.getChildCount() - 1; i >= 0; i--) {
+                    View c = content.getChildAt(i);
+                    if (c != next) content.removeView(c);
+                }
+                next.setAlpha(1f); next.setTranslationX(0f);
+            }
+        });
+        set.start();
+    }
+
+    private void springPageTurn(final int from, final int to, final float factor) {
+        if (content == null) { renderPage(); return; }
+        SpringStyle.setPageTurnRunning(true);
+        FrameLayout oldFound = landedHolder;
+        if (oldFound == null && content.getChildCount() > 0) {
+            View last = content.getChildAt(content.getChildCount() - 1);
+            if (last instanceof FrameLayout) oldFound = (FrameLayout) last;
+        }
+        final FrameLayout old = oldFound;
         if (pageAnim != null) {
-            ValueAnimator a = pageAnim;
+            Animator a = pageAnim;
             pageAnim = null;
             a.cancel();
         }
-        GlassPageCapture.setAnimating(true);
         if (old != null) {
             old.animate().cancel();
             old.setAlpha(1f);
@@ -1886,9 +2026,10 @@ public class MainActivity extends Activity implements Pages.Host {
             old.setScaleY(1f);
             old.setTranslationX(0f);
             old.setTranslationY(0f);
+            old.setRotation(0f);
+            old.setPivotX(old.getWidth() > 0 ? old.getWidth() * 0.5f : content.getWidth() * 0.5f);
+            old.setPivotY(old.getHeight() > 0 ? old.getHeight() * 0.5f : content.getHeight() * 0.5f);
         }
-        /* 快速连点时，content 里可能残留「上上页 + 上一目标页」两层；
-           先只留下当前正在交接的那一页，再放新页，旧层不会等到重启才消失。 */
         for (int i = content.getChildCount() - 1; i >= 0; i--) {
             View c = content.getChildAt(i);
             if (c != old) content.removeView(c);
@@ -1900,71 +2041,212 @@ public class MainActivity extends Activity implements Pages.Host {
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         content.addView(next, lp);
         fitPageWidth(next);
+        final int w = content.getWidth() > 0 ? content.getWidth() : fallbackContentWidth();
+        final int h = content.getHeight() > 0 ? content.getHeight()
+                : getResources().getDisplayMetrics().heightPixels;
+        final String motion = SpringStyle.motion(this);
         final float dir = to >= from ? 1f : -1f;
-        final float avail = content.getWidth() > 0 ? content.getWidth() : fallbackContentWidth();
-        /* 点击切页也要看得出左右移动：按可用宽度给一个明显的横向位移，
-           不再只是 34dp 的轻微让位；旧页反向退出，新页带着页面内容滑进来。 */
-        final float travel = Math.max(Ui.dp(this, 58),
-                Math.min(avail * 0.22f, Ui.dp(this, 150)));
-        next.setAlpha(0f);
-        next.setScaleX(1.006f);
-        next.setScaleY(1.006f);
-        next.setTranslationX(dir * travel);
-        next.setTranslationY(Ui.dp(this, 10));
-        next.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-            @Override public void onLayoutChange(View v, int l, int t, int r, int b,
-                                                 int ol, int ot, int or, int ob) {
-                next.setPivotX((r - l) / 2f);
-                next.setPivotY((b - t) / 2f);
-            }
-        });
+        final float cx = w * 0.5f, cy = h * 0.5f;
+        next.setAlpha(1f);
+        next.setTranslationX(0f);
+        next.setTranslationY(0f);
+        next.setScaleX(1f);
+        next.setScaleY(1f);
+        next.setRotation(0f);
+        next.setPivotX(cx);
+        next.setPivotY(cy);
+        next.setClipBounds(null);
+        if (old != null) {
+            old.setAlpha(1f);
+            old.setTranslationX(0f);
+            old.setTranslationY(0f);
+            old.setScaleX(1f);
+            old.setScaleY(1f);
+            old.setRotation(0f);
+            old.setPivotX(cx);
+            old.setPivotY(cy);
+        }
+
+        final android.graphics.Rect clip = new android.graphics.Rect();
+        final boolean rippleClip = SpringStyle.MOTION_RIPPLE.equals(motion);
+        final float[] rippleRadius = new float[]{0f};
+        if (rippleClip) {
+            next.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override public void getOutline(View v, android.graphics.Outline o) {
+                    float r = Math.max(0.5f, rippleRadius[0]);
+                    o.setOval((int) (cx - r * 1.08f), (int) (cy - r * 0.82f),
+                            (int) (cx + r * 1.08f), (int) (cy + r * 0.82f));
+                }
+            });
+            next.setClipToOutline(true);
+        }
+
+        if (SpringStyle.MOTION_SCROLL.equals(motion)) {
+            clip.set(0, 0, w, 0); next.setClipBounds(clip);
+        } else if (SpringStyle.MOTION_LANTERN.equals(motion)) {
+            clip.set((int) cx, 0, (int) cx, h); next.setClipBounds(clip);
+        } else if (SpringStyle.MOTION_CLOUD.equals(motion)) {
+            clip.set(w, 0, w, h); next.setClipBounds(clip);
+        } else if (SpringStyle.MOTION_INK.equals(motion)) {
+            next.setAlpha(0f); next.setScaleX(1.03f); next.setScaleY(1.03f);
+        } else if (SpringStyle.MOTION_BAMBOO.equals(motion)) {
+            next.setScaleY(0.97f); next.setPivotY(h);
+        } else if (SpringStyle.MOTION_FAN.equals(motion)) {
+            /* 新页从一侧底角展开，旧页必须从相反底角折回去，不能绕页面中心转。 */
+            next.setPivotX(dir > 0 ? 0f : w); next.setPivotY(h);
+            next.setRotation(dir * 14f); next.setAlpha(0.35f);
+            if (old != null) { old.setPivotX(dir > 0 ? w : 0f); old.setPivotY(h); }
+        } else if (SpringStyle.MOTION_SEAL.equals(motion)) {
+            next.setScaleX(1.36f); next.setScaleY(1.36f); next.setAlpha(0.14f);
+        } else if (SpringStyle.MOTION_RIPPLE.equals(motion)) {
+            next.setScaleX(1.04f); next.setScaleY(1.04f);
+        } else if (SpringStyle.MOTION_SMOKE.equals(motion)) {
+            next.setAlpha(0.08f); next.setTranslationY(-h * 0.05f);
+        } else if (SpringStyle.MOTION_STAR.equals(motion)) {
+            next.setAlpha(0f);
+        } else if (SpringStyle.MOTION_PETAL.equals(motion)) {
+            next.setAlpha(0.18f); next.setTranslationY(-h * 0.16f);
+            next.setRotation(dir * 4f); next.setPivotX(cx); next.setPivotY(0f);
+        }
         landedHolder = next;
 
-        final ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
-        pageAnim = anim;
-        anim.setDuration((long) (430 * factor));
-        anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+        final SpringStyle.TurnOverlay veil = new SpringStyle.TurnOverlay(this, motion, dir);
+        content.addView(veil, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        content.setClipChildren(true);
+
+        long dur = 520;
+        if (SpringStyle.MOTION_LANTERN.equals(motion)) dur = 560;
+        else if (SpringStyle.MOTION_CLOUD.equals(motion)) dur = 500;
+        else if (SpringStyle.MOTION_INK.equals(motion)) dur = 580;
+        else if (SpringStyle.MOTION_BAMBOO.equals(motion)) dur = 620;
+        else if (SpringStyle.MOTION_FAN.equals(motion)) dur = 540;
+        else if (SpringStyle.MOTION_SEAL.equals(motion)) dur = 460;
+        else if (SpringStyle.MOTION_RIPPLE.equals(motion)) dur = 760;
+        else if (SpringStyle.MOTION_SMOKE.equals(motion)) dur = 600;
+        else if (SpringStyle.MOTION_STAR.equals(motion)) dur = 480;
+        else if (SpringStyle.MOTION_PETAL.equals(motion)) dur = 660;
+        else if (SpringStyle.MOTION_GATE.equals(motion)) dur = 560;
+        final long duration = (long) (dur * Math.max(0.5f, factor));
+
+        final ValueAnimator veilAnim = ValueAnimator.ofFloat(0f, 1f);
+        veilAnim.setDuration(duration);
+        veilAnim.setInterpolator(SpringStyle.MOTION_FAN.equals(motion)
+                ? new android.view.animation.AccelerateDecelerateInterpolator()
+                : new android.view.animation.DecelerateInterpolator(1.4f));
+        veilAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override public void onAnimationUpdate(ValueAnimator v) {
-                float t = (float) v.getAnimatedValue();
-                float ease = GlassAnim.ease().getInterpolation(t);
-                float spring = GlassAnim.spring().getInterpolation(t);
-                if (old != null) {
-                    old.setAlpha(1f - 0.55f * ease);
-                    old.setScaleX(1f - 0.010f * ease);
-                    old.setScaleY(1f - 0.010f * ease);
-                    old.setTranslationX(-dir * travel * 0.78f * ease);
-                    old.setTranslationY(-Ui.dp(MainActivity.this, 6) * ease);
-                }
-                next.setAlpha(ease);
-                next.setScaleX(1.006f - 0.006f * spring);
-                next.setScaleY(1.006f - 0.006f * spring);
-                next.setTranslationX(dir * travel * (1f - spring));
-                next.setTranslationY(Ui.dp(MainActivity.this, 10) * (1f - spring));
+                veil.setProgress((float) v.getAnimatedValue());
             }
         });
-        anim.addListener(new AnimatorListenerAdapter() {
+
+        final ValueAnimator contentAnim = ValueAnimator.ofFloat(0f, 1f);
+        contentAnim.setDuration(duration);
+        contentAnim.setInterpolator(SpringStyle.MOTION_SEAL.equals(motion)
+                ? new android.view.animation.OvershootInterpolator(1.15f)
+                : SpringStyle.MOTION_PETAL.equals(motion)
+                ? new android.view.animation.BounceInterpolator()
+                : new android.view.animation.DecelerateInterpolator(1.5f));
+        contentAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override public void onAnimationUpdate(ValueAnimator v) {
+                float t = Math.max(0f, Math.min(1f, (float) v.getAnimatedValue()));
+                if (SpringStyle.MOTION_SCROLL.equals(motion)) {
+                    clip.set(0, 0, w, (int) (h * t));
+                    next.setClipBounds(clip);
+                    next.setAlpha(1f);
+                    if (old != null) old.setTranslationY(-h * 0.12f * t);
+                } else if (SpringStyle.MOTION_LANTERN.equals(motion)) {
+                    int half = (int) (w * 0.5f * t);
+                    clip.set((int) cx - half, 0, (int) cx + half, h);
+                    next.setClipBounds(clip);
+                    next.setAlpha(1f);
+                    if (old != null) old.setAlpha(1f - 0.9f * t);
+                } else if (SpringStyle.MOTION_CLOUD.equals(motion)) {
+                    clip.set((int) (w * (1f - t)), 0, w, h);
+                    next.setClipBounds(clip);
+                    next.setAlpha(1f);
+                    if (old != null) old.setAlpha(1f - 0.5f * t);
+                } else if (SpringStyle.MOTION_INK.equals(motion)) {
+                    next.setAlpha(t);
+                    float s = 1.03f - 0.03f * t;
+                    next.setScaleX(s); next.setScaleY(s);
+                    if (old != null) old.setAlpha(1f - 0.92f * t);
+                } else if (SpringStyle.MOTION_BAMBOO.equals(motion)) {
+                    next.setScaleY(0.97f + 0.03f * t);
+                    next.setAlpha(1f);
+                    if (old != null) old.setAlpha(1f - t);
+                } else if (SpringStyle.MOTION_FAN.equals(motion)) {
+                    next.setRotation(dir * 14f * (1f - t));
+                    next.setAlpha(0.35f + 0.65f * t);
+                    if (old != null) {
+                        /* 旧页沿自己那条底边向外折，方向和新页相反 */
+                        old.setRotation(dir * 9f * t);
+                        old.setAlpha(1f - 0.78f * t);
+                    }
+                } else if (SpringStyle.MOTION_SEAL.equals(motion)) {
+                    float s = 1.36f - 0.36f * t;
+                    next.setScaleX(s); next.setScaleY(s);
+                    next.setAlpha(0.14f + 0.86f * Math.min(1f, t * 1.6f));
+                    if (old != null) {
+                        old.setScaleX(1f - 0.12f * t); old.setScaleY(1f - 0.12f * t);
+                        old.setAlpha(1f - 0.9f * t);
+                    }
+                } else if (SpringStyle.MOTION_RIPPLE.equals(motion)) {
+                    rippleRadius[0] = (float) Math.hypot(w, h) * 0.58f * t;
+                    next.invalidateOutline();
+                    next.setScaleX(1.055f - 0.055f * t);
+                    next.setScaleY(1.02f - 0.02f * t);
+                    next.setTranslationY((float) Math.sin(t * Math.PI * 3.4) * h * 0.006f * (1f - t));
+                    next.setAlpha(1f);
+                    if (old != null) old.setAlpha(1f - 0.85f * t);
+                } else if (SpringStyle.MOTION_SMOKE.equals(motion)) {
+                    next.setAlpha(t);
+                    next.setTranslationY(-h * 0.05f * (1f - t));
+                    if (old != null) old.setAlpha(1f - t);
+                } else if (SpringStyle.MOTION_STAR.equals(motion)) {
+                    next.setAlpha(t);
+                    if (old != null) old.setAlpha(1f - t);
+                } else if (SpringStyle.MOTION_PETAL.equals(motion)) {
+                    next.setAlpha(0.18f + 0.82f * t);
+                    next.setTranslationY(-h * 0.16f * (1f - t));
+                    next.setRotation(dir * 4f * (1f - t));
+                    if (old != null) {
+                        old.setTranslationY(h * 0.08f * t);
+                        old.setAlpha(1f - 0.9f * t);
+                    }
+                } else if (SpringStyle.MOTION_GATE.equals(motion)) {
+                    next.setAlpha(1f);
+                    if (old != null) old.setAlpha(1f - 0.95f * t);
+                }
+            }
+        });
+        final android.animation.AnimatorSet set = new android.animation.AnimatorSet();
+        set.playTogether(contentAnim, veilAnim);
+        pageAnim = set;
+        set.addListener(new AnimatorListenerAdapter() {
             @Override public void onAnimationEnd(Animator v) {
-                if (pageAnim != anim) return;
+                if (pageAnim != set) return;
                 pageAnim = null;
                 for (int i = content.getChildCount() - 1; i >= 0; i--) {
                     View c = content.getChildAt(i);
                     if (c != next) content.removeView(c);
                 }
                 next.setAlpha(1f);
-                next.setScaleX(1f);
-                next.setScaleY(1f);
                 next.setTranslationX(0f);
                 next.setTranslationY(0f);
-                GlassPageCapture.setAnimating(false);
-                GlassPageCapture.request(content);
-                content.setClipChildren(true);
+                next.setScaleX(1f);
+                next.setScaleY(1f);
+                next.setRotation(0f);
+                next.setClipBounds(null);
+                next.setClipToOutline(false);
+                next.setPivotX(next.getWidth() / 2f);
+                next.setPivotY(next.getHeight() / 2f);
+                SpringStyle.setPageTurnRunning(false);
                 CardBoard board = (CardBoard) findIn(next, CardBoard.class);
                 if (board != null) board.syncToMemory();
-                GlassPageCapture.request(content);
             }
         });
-        content.setClipChildren(false);
-        anim.start();
+        set.start();
     }
 
     private void ensureTrackPages(int lo, int hi) {
@@ -2035,12 +2317,16 @@ public class MainActivity extends Activity implements Pages.Host {
 
     private void renderPage() {
         GlassPageCapture.setAnimating(false);
+        boolean wasSpringTurn = SpringStyle.isPageTurnRunning();
+        boolean firstBuild = !firstPageBuilt;
+        firstPageBuilt = true;
         /* 直接换页：把翻页的临时轨道收掉，别留下半截动画 */
         if (pageAnim != null) {
-            ValueAnimator old = pageAnim;
+            Animator old = pageAnim;
             pageAnim = null;
             old.cancel();
         }
+        SpringStyle.setPageTurnRunning(false);
         if (pageTrack != null) content.removeView(pageTrack);
         pageTrack = null;
         trackPages.clear();
@@ -2054,7 +2340,22 @@ public class MainActivity extends Activity implements Pages.Host {
         content.addView(holder, lp);
         /* 内容区最多用满可用宽度：内容宽度一旦超出能用的空间就会两头被屏幕切掉 */
         fitPageWidth(holder);
-        Fx.enterPage(holder, LocaleHelper.animFactor(this));
+        if (SpringStyle.on(this)) {
+            /* 只有冷启动首屏做一次入场；后续切页的动效完全交给 springPageTurn，
+               否则 renderPage 被安全区/尺寸变化触发时，会在翻页上再叠一层默认入场。 */
+            if (firstBuild && !wasSpringTurn) {
+                SpringStyle.enterPage(holder, this, LocaleHelper.animFactor(this));
+            } else {
+                holder.setAlpha(1f);
+                holder.setTranslationX(0f);
+                holder.setTranslationY(0f);
+                holder.setScaleX(1f);
+                holder.setScaleY(1f);
+                holder.setRotation(0f);
+            }
+        } else {
+            Fx.enterPage(holder, LocaleHelper.animFactor(this));
+        }
     }
 
     /**
@@ -2085,8 +2386,17 @@ public class MainActivity extends Activity implements Pages.Host {
 
     @Override
     protected void onPause() {
+        /* 页面快照是 4~10MB/帧的重活：退到后台后必须停掉实时刷新，
+           否则后台仍在按帧分配整屏 ARGB 位图，低端机会被 GC 拖到无响应甚至 OOM。 */
+        GlassPageCapture.setActive(false);
         if (backdropParallax != null) backdropParallax.stop();
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        GlassPageCapture.setActive(false);
+        super.onDestroy();
     }
 
     @Override
@@ -2100,6 +2410,9 @@ public class MainActivity extends Activity implements Pages.Host {
     @Override
     protected void onResume() {
         super.onResume();
+        /* 只有玻璃风格才需要页面快照；薄荷/浅色风格不要再启动这个重循环。 */
+        GlassPageCapture.setActive(false);
+        if (GlassStyle.on(this)) GlassPageCapture.setActive(true);
         /* 从弹窗/详情/浏览器回来后兜底清模糊：任何一次弹层异常都不能把页面永久糊住。 */
         if (!Sheet.hasVisible(this)) GlassBlur.reset(this);
         if (backdropParallax != null) backdropParallax.start();
@@ -2150,7 +2463,7 @@ public class MainActivity extends Activity implements Pages.Host {
             if (plugin != null) {
                 for (int i = 0; i < PluginWare.all().size(); i++) {
                     PluginWare.Item it = PluginWare.at(i);
-                    if (plugin.equals(it.key) || plugin.equals(it.pkg)) {
+                    if (plugin.equals(it.key) || plugin.equals(it.pkgForDevice())) {
                         final int idx = i;
                         final String title = it.name(this);
                         if (rootView != null) rootView.postDelayed(new Runnable() {

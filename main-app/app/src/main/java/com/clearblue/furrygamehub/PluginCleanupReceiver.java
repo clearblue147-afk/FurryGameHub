@@ -17,7 +17,7 @@ public class PluginCleanupReceiver extends BroadcastReceiver {
         String pkg = data.getSchemeSpecificPart();
         PluginWare.cleanupForPackage(c.getApplicationContext(), pkg);
         for (PluginWare.Item item : PluginWare.all()) {
-            if (item.pkg.equals(pkg)) {
+            if (item.pkgForDevice().equals(pkg)) {
                 AppLog.init(c.getApplicationContext());
                 AppLog.add("INSTALL", "插件安装/更新完成 " + pkg);
                 Notifier.done(c, "安装完成", item.name(c) + " 已安装，可回主软件打开");

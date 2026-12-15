@@ -41,7 +41,9 @@ public class RemoteActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        String t = LocaleHelper.theme(this);
+        
+        SpringStyle.install(this);
+String t = LocaleHelper.theme(this);
         boolean dark = "dark".equals(t) || (!"light".equals(t) && Palette.systemDark(this));
         setTheme(dark ? R.style.Theme_FM_Dark : R.style.Theme_FM_Light);
         p = Palette.of(this);

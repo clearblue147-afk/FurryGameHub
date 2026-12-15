@@ -26,7 +26,9 @@ public final class BookDetailActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        p = Palette.of(this);
+        
+        SpringStyle.install(this);
+p = Palette.of(this);
         book = Store.find(this, getIntent().getStringExtra("book"));
         if (book == null) { Toast.makeText(this, L10n.t(this, "书不存在", "書不存在", "Book not found"), Toast.LENGTH_SHORT).show(); finish(); return; }
         setContentView(build());
@@ -159,6 +161,7 @@ public final class BookDetailActivity extends Activity {
         d.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT);
         back.setOnClickListener(v -> d.dismiss());
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void pickCover() {

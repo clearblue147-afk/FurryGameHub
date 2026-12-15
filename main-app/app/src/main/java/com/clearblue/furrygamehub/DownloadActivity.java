@@ -268,7 +268,7 @@ public class DownloadActivity extends Activity {
         List<PluginWare.Item> all = PluginWare.all();
         StringBuilder sig = new StringBuilder();
         for (PluginWare.Item ware : all) {
-            Downloads.Task t = taskForUrl(ware.apkUrl);
+            Downloads.Task t = taskForUrl(ware.urlForDevice());
             sig.append(ware.key).append(':').append(ware.isInstalled(this) ? 1 : 0)
                     .append(':').append(t == null ? -1 : t.state).append(';');
         }
@@ -302,7 +302,7 @@ public class DownloadActivity extends Activity {
     }
 
     private TextView pluginAction(final PluginWare.Item ware) {
-        Downloads.Task t = taskForUrl(ware.apkUrl);
+        Downloads.Task t = taskForUrl(ware.urlForDevice());
         String label;
         int state = t == null ? -1 : t.state;
         if (ware.isInstalled(this)) label = L10n.tr(DownloadActivity.this, "打开", "開啟", "Open");
@@ -327,13 +327,13 @@ public class DownloadActivity extends Activity {
                 }
                 if (ware.needsPassword()) {
                     WebSheet.showWebWithPassword(DownloadActivity.this, p, ware.name(DownloadActivity.this),
-                            ware.apkUrl, ware.password());
+                            ware.urlForDevice(), ware.password());
                     return;
                 }
-                Downloads.Task task = taskForUrl(ware.apkUrl);
+                Downloads.Task task = taskForUrl(ware.urlForDevice());
                 if (task == null) {
                     task = Downloads.add(DownloadActivity.this, ware.name(DownloadActivity.this),
-                            L10n.tr(DownloadActivity.this, "插件 · v", "外掛 · v", "Plugin · v") + ware.latestName, ware.apkUrl, ware.pkg);
+                            L10n.tr(DownloadActivity.this, "插件 · v", "外掛 · v", "Plugin · v") + ware.latestName, ware.urlForDevice(), ware.pkgForDevice());
                 }
                 if (task == null) return;
                 if (task.state == Downloads.STATE_DONE) {
@@ -548,7 +548,7 @@ public class DownloadActivity extends Activity {
     private int iconFor(Downloads.Task t) {
         if (t.pkg != null) {
             for (PluginWare.Item it : PluginWare.all()) {
-                if (t.pkg.equals(it.pkg)) return it.iconRes;
+                if (t.pkg.equals(it.pkgForDevice())) return it.iconRes;
             }
         }
         return R.drawable.ic_nav_plug;

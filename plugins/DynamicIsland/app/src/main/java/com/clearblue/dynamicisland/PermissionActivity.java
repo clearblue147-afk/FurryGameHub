@@ -13,7 +13,9 @@ public class PermissionActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        ArrayList<String> need = new ArrayList<>();
+        
+        SpringStyle.install(this);
+ArrayList<String> need = new ArrayList<>();
         add(need, Manifest.permission.ACCESS_FINE_LOCATION);
         add(need, Manifest.permission.ACCESS_COARSE_LOCATION);
         if (getIntent() != null && getIntent().getBooleanExtra("bt", false)

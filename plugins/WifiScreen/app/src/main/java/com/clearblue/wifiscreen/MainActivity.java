@@ -45,7 +45,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
@@ -114,6 +116,31 @@ public class MainActivity extends Activity {
         jp.leftMargin = Ui.dp(this, 8);
         row.addView(join, jp);
         card.addView(row);
+        TextView diag = Ui.button(this, p, "网络自检（连不上时先看这里）", p.surfaceAlt, p.text, 12);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(-1, Ui.dp(this, 44));
+        dlp.topMargin = Ui.dp(this, 8);
+        card.addView(diag, dlp);
+        diag.setOnClickListener(v -> {
+            String ip = NetInfo.localIp(this);
+            StringBuilder sb = new StringBuilder();
+            if (ip == null || ip.length() == 0 || ip.startsWith("127.")) {
+                sb.append("没有拿到局域网 IPv4 地址。先确认手机连着 WiFi，而不是只开了移动数据。\n");
+            } else {
+                sb.append("本机局域网 IP：").append(ip).append("\n")
+                        .append("二维码和连接地址都使用这个 IP；换了 WiFi 会变。\n");
+            }
+            sb.append("\n对方连不上时按顺序查：\n")
+                    .append("1. 两台设备是否在同一个 WiFi/路由器下；\n")
+                    .append("2. 路由器是否开了 AP 隔离或访客网络隔离；\n")
+                    .append("3. 电脑防火墙是否拦截了本机端口；\n")
+                    .append("4. 共享端是否还在前台运行，通知是否被系统清掉。\n")
+                    .append("\n浏览器端只读；想控制屏幕要用 App 观看端。");
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("网络自检")
+                    .setMessage(sb.toString())
+                    .setPositiveButton("知道了", null)
+                    .show();
+        });
 
         LinearLayout perm = card();
         root.addView(perm);

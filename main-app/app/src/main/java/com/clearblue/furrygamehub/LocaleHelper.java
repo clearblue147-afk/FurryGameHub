@@ -57,15 +57,30 @@ public final class LocaleHelper {
         prefs(c).edit().putString(KEY_THEME, v).apply();
     }
 
-    /** 界面风格：mint 薄荷（原有视觉）/ glass 液态玻璃。 */
+    /** 界面风格：mint 薄荷（原有视觉）/ glass 液态玻璃 / spring 新春风格（2027）。 */
     public static String style(Context c) {
         String v = prefs(c).getString(KEY_STYLE, GlassStyle.MINT);
-        return GlassStyle.GLASS.equals(v) ? GlassStyle.GLASS : GlassStyle.MINT;
+        if (GlassStyle.GLASS.equals(v)) return GlassStyle.GLASS;
+        if (SpringStyle.SPRING.equals(v)) return SpringStyle.SPRING;
+        return GlassStyle.MINT;
     }
 
     public static void setStyle(Context c, String v) {
-        prefs(c).edit().putString(KEY_STYLE,
-                GlassStyle.GLASS.equals(v) ? GlassStyle.GLASS : GlassStyle.MINT).apply();
+        String safe = GlassStyle.GLASS.equals(v) ? GlassStyle.GLASS
+                : SpringStyle.SPRING.equals(v) ? SpringStyle.SPRING : GlassStyle.MINT;
+        prefs(c).edit().putString(KEY_STYLE, safe).apply();
+        /* 插件皮肤与主软件共用同一套“新春”偏好，切换后两边保持一致。 */
+        c.getSharedPreferences("fgh_spring", Context.MODE_PRIVATE).edit()
+                .putBoolean("enabled", SpringStyle.SPRING.equals(safe)).apply();
+    }
+
+    /** 新春动效：scroll 卷轴 / lantern 宫灯 / cloud 云纹。 */
+    public static String springMotion(Context c) {
+        return SpringStyle.motion(c);
+    }
+
+    public static void setSpringMotion(Context c, String v) {
+        SpringStyle.setMotion(c, v);
     }
 
     /** 液态玻璃背景：random / custom / w1..w12。 */

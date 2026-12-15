@@ -347,40 +347,54 @@ public final class Downloads {
     public static void restart(Context c, final String id) {
         final Task t = find(id);
         if (t == null) return;
+        final Context appCtx = c.getApplicationContext();
         t.stop = true;
         t.state = STATE_QUEUED;
         t.bytes = 0;
         t.total = 0;
         try { if (t.conn != null) t.conn.disconnect(); } catch (Throwable ignored) { }
-        Thread old = t.thread;
-        if (old != null && old.isAlive()) {
-            try { old.join(500); } catch (Throwable ignored) { }
-        }
-        File part = partFile(c, t);
-        File target = file(c, t);
-        if (part.exists()) part.delete();
-        if (target.exists()) target.delete();
-        t.generation++;
-        t.thread = null;
-        startTask(t);
+        /* join/删除文件都可能卡在慢存储上，不能放在 UI 线程等。 */
+        new Thread(new Runnable() {
+            @Override public void run() {
+                Thread old = t.thread;
+                if (old != null && old.isAlive()) {
+                    try { old.join(800); } catch (Throwable ignored) { }
+                }
+                File part = partFile(appCtx, t);
+                File target = file(appCtx, t);
+                if (part.exists()) part.delete();
+                if (target.exists()) target.delete();
+                synchronized (Downloads.class) {
+                    t.generation++;
+                    t.thread = null;
+                    startTask(t);
+                }
+            }
+        }, "fgh-download-restart").start();
     }
 
     /** 长按「删除任务并删除已下载内容」。 */
-    public static void delete(Context c, String id) {
-        Task t = find(id);
+    public static void delete(Context c, final String id) {
+        final Task t = find(id);
         if (t == null) return;
+        final Context appCtx = c.getApplicationContext();
         t.stop = true;
         try { if (t.conn != null) t.conn.disconnect(); } catch (Throwable ignored) { }
-        Thread old = t.thread;
-        if (old != null && old.isAlive()) {
-            try { old.join(400); } catch (Throwable ignored) { }
-        }
-        File part = partFile(c, t);
-        File target = file(c, t);
-        if (part.exists()) part.delete();
-        if (target.exists()) target.delete();
+        /* 先从列表移除，文件删除放后台，避免用户点删除时主线程等 join/delete。 */
         synchronized (Downloads.class) { TASKS.remove(id); }
         save();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                Thread old = t.thread;
+                if (old != null && old.isAlive()) {
+                    try { old.join(800); } catch (Throwable ignored) { }
+                }
+                File part = partFile(appCtx, t);
+                File target = file(appCtx, t);
+                if (part.exists()) part.delete();
+                if (target.exists()) target.delete();
+            }
+        }, "fgh-download-delete").start();
     }
 
     /** 长按「只删任务记录」：保留已经下载好的文件。 */

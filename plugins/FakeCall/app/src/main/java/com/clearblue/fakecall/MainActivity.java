@@ -50,7 +50,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         p = Palette.of(this);
         night = p.dark;
         getWindow().setStatusBarColor(p.bg);
@@ -441,6 +443,10 @@ public class MainActivity extends Activity {
             Tr.toast(this, "先输入一个来电号码", Toast.LENGTH_SHORT).show();
             return;
         }
+        if (isEmergency(number)) {
+            Tr.toast(this, "紧急号码不能被模拟，避免误把假来电当成真报警", Toast.LENGTH_LONG).show();
+            return;
+        }
         ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE))
                 .hideSoftInputFromWindow(numberInput.getWindowToken(), 0);
         String name = nameInput.getText().toString().trim();
@@ -471,7 +477,21 @@ public class MainActivity extends Activity {
         }, 500);
     }
 
+    /** 110/119/120 这类号码永远不模拟，避免在真正需要时混淆。 */
+    private boolean isEmergency(String raw) {
+        String digits = raw == null ? "" : raw.replaceAll("[^0-9]", "");
+        if (digits.startsWith("0086")) digits = digits.substring(4);
+        if (digits.startsWith("86") && digits.length() > 11) digits = digits.substring(2);
+        String[] blocked = {"110", "119", "120", "122", "999", "112"};
+        for (String b : blocked) if (digits.equals(b)) return true;
+        return false;
+    }
+
     private void launch(String number, String name, String script) {
+        if (isEmergency(number)) {
+            Tr.toast(this, "紧急号码不能被模拟", Toast.LENGTH_LONG).show();
+            return;
+        }
         if (systemMode) {
             if (!SystemCall.start(this, number, name, script, ring, vibrate, voice,
                     logToSystem, writeContacts)) {

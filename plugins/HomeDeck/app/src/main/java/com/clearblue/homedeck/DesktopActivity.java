@@ -475,8 +475,16 @@ public class DesktopActivity extends Activity {
     @Override // android.app.Activity, android.content.ComponentCallbacks
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        // 只保留竖屏，方向变化不再重建横屏布局。
-        return;
+        boolean nowLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE;
+        // 方向真的变了才重建；旋转动画、字号变化等不重复建桌面。
+        if (nowLandscape != this.landscape) {
+            this.landscape = nowLandscape;
+            this.cfg.save(this);
+            recreate();
+        } else {
+            FrameLayout frame = this.root;
+            if (frame != null) frame.requestApplyInsets();
+        }
     }
 
     private void swapOrientation(boolean z) {
@@ -912,7 +920,8 @@ public class DesktopActivity extends Activity {
         this.wallpaperScrim.setAlpha(0.0f);
         this.wallpaperScrim.setClickable(false);
         this.root.addView(this.wallpaperScrim, new FrameLayout.LayoutParams(-1, -1));
-        this.landscape = false; // 只保留竖屏；横屏入口已移除。
+        this.landscape = getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE;
         LinearLayout linearLayout = new LinearLayout(this);
         this.workspace = linearLayout;
         linearLayout.setOrientation(this.landscape ? 1 : 0);

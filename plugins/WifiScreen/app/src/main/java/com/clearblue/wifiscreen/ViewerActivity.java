@@ -46,7 +46,9 @@ public class ViewerActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        palette = Palette.of(this);
+        
+        SpringStyle.install(this);
+palette = Palette.of(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().setStatusBarColor(palette.bg);
         getWindow().setNavigationBarColor(palette.bg);

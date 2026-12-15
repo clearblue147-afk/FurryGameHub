@@ -77,7 +77,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         try {
             rikka.shizuku.Shizuku.addRequestPermissionResultListener(permListener);
         } catch (Throwable ignored) {
@@ -85,15 +87,38 @@ public class MainActivity extends Activity {
         installCrashLogger();
         applyTheme();
         dir = Files.root();
+        File pendingOpen = null;
+        String startPath = getIntent() == null ? null : getIntent().getStringExtra("fgh_path");
+        if (startPath != null && !startPath.isEmpty()) {
+            File start = new File(startPath);
+            if (start.isDirectory()) dir = start;
+            else if (start.isFile()) { dir = start.getParentFile(); pendingOpen = start; }
+        }
         status = getString(R.string.status_idle);
         try {
             refresh();
+            if (pendingOpen != null && pendingOpen.exists()) openWith(pendingOpen);
         } catch (Throwable t) {
             /* 任何机型上的意外都别让插件直接闪退：换成一张能看懂的提示页 */
             showFallback(t);
             return;
         }
         askPermissionIfNeeded();
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String path = intent == null ? null : intent.getStringExtra("fgh_path");
+        if (path == null || path.isEmpty()) return;
+        File f = new File(path);
+        File pending = null;
+        if (f.isDirectory()) dir = f;
+        else if (f.isFile()) { dir = f.getParentFile(); pending = f; }
+        try {
+            refresh();
+            if (pending != null && pending.exists()) openWith(pending);
+        } catch (Throwable ignored) {}
     }
 
     /** 记一份崩溃日志到插件自己的目录，方便出问题时定位（不涉及主软件）。 */
@@ -1436,6 +1461,8 @@ public class MainActivity extends Activity {
     private void showTrash() {
         LinearLayout body = Sheet.body(this, p);
         body.addView(Sheet.title(this, p, getString(R.string.trash_title)));
+        int purged = Files.purgeTrash(trashDir(), 30);
+        if (purged > 0) body.addView(Sheet.note(this, p, getString(R.string.trash_purged, purged, 30)));
         File[] entries = trashDir().listFiles();
         if (entries == null || entries.length == 0) {
             body.addView(Sheet.note(this, p, getString(R.string.trash_empty)));

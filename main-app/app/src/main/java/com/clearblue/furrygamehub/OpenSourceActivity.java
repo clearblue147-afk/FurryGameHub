@@ -49,7 +49,7 @@ public class OpenSourceActivity extends Activity {
             {"assets/software.json + unreviewed.json + furry.json", "已审条目、未审条目与 Furry 站点内置数据"}
     };
 
-    /** 25 个插件：中文名、英文名（目录名）、applicationId、源码包名、入口类。 */
+    /** 26 个插件：中文名、英文名（目录名）、applicationId、源码包名、入口类。 */
     private static final String[][] PLUGINS = {
             {"开屏广告跳过", "AdSkip", "com.clearblue.adskip", "com.clearblue.adskip", ".MainActivity"},
             {"关闭应用", "CloseApp", "com.clearblue.closeapp", "com.clearblue.closeapp", ".MainActivity"},
@@ -75,7 +75,8 @@ public class OpenSourceActivity extends Activity {
             {"视频水印摩尔纹保护", "VideoWatermark", "com.clearblue.videowatermark", "com.clearblue.videowatermark", ".MainActivity"},
             {"关闭 WIFI 权限", "WifiBlock", "com.clearblue.wifiblock", "com.clearblue.wifiblock", ".MainActivity"},
             {"WIFI 共享屏幕", "WifiScreen", "com.clearblue.wifiscreen", "com.clearblue.wifiscreen", ".MainActivity"},
-            {"字海", "ZiHai", "com.clearblue.zihai", "com.clearblue.zihai", ".MainActivity"}
+            {"字海", "ZiHai", "com.clearblue.zihai", "com.clearblue.zihai", ".MainActivity"},
+            {"存储实验室", "StorageLab", "com.clearblue.storagelab", "com.clearblue.storagelab", ".DiskLabActivity"}
     };
 
     static void open(Activity a) {

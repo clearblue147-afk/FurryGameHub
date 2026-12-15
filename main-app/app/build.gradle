@@ -10,8 +10,8 @@ android {
         applicationId "com.clearblue.furrygamehub"
         minSdk 21
         targetSdk 34
-        versionCode 503
-        versionName "1.6.0499"
+        versionCode 534
+        versionName "1.6.0530"
     }
 
     /* 自建签名：keystore 随工程一起交付（仅用于本软件自己的升级安装） */
@@ -64,3 +64,44 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.12.2'
 }
+
+// 插件版本清单：构建时直接读取各插件 build.gradle，生成 PluginVersions.java。
+// 这样主软件不靠手写 latestCode/latestName，插件升版后清单不会落后一版。
+def pluginProjectRoot = rootProject.file('../../plugin')
+def generatedVersionDir = layout.buildDirectory.dir('generated/pluginversions')
+def pluginGradleFiles = fileTree(pluginProjectRoot) { include '*/app/build.gradle' }
+tasks.register('generatePluginVersions') {
+    inputs.files(pluginGradleFiles)
+    outputs.dir(generatedVersionDir)
+    doLast {
+        def rows = []
+        pluginGradleFiles.each { f ->
+            def text = f.getText('UTF-8')
+            def appId = (text =~ /applicationId\s+['"]([^'"]+)['"]/)
+            def code = (text =~ /versionCode\s+(\d+)/)
+            def name = (text =~ /versionName\s+['"]([^'"]+)['"]/)
+            if (!appId.find() || !code.find() || !name.find()) return
+            rows << [appId.group(1), code.group(1).toInteger(), name.group(1)]
+        }
+        rows.sort { it[0] }
+        def outDir = generatedVersionDir.get().asFile
+        outDir.mkdirs()
+        def out = new File(outDir, 'com/clearblue/furrygamehub/PluginVersions.java')
+        out.getParentFile().mkdirs()
+        def sb = new StringBuilder()
+        sb.append('package com.clearblue.furrygamehub;\n\n')
+        sb.append('/** 构建时自动生成，请勿手改。数据来自 work/plugin 下各插件 build.gradle。 */\n')
+        sb.append('public final class PluginVersions {\n')
+        sb.append('    public static final Object[][] ALL = new Object[][]{\n')
+        rows.each { r ->
+            sb.append('        {"').append(r[0]).append('", ').append(r[1]).append(', "').append(r[2]).append('"},\n')
+        }
+        sb.append('    };\n')
+        sb.append('    private PluginVersions() {}\n')
+        sb.append('}\n')
+        out.setText(sb.toString(), 'UTF-8')
+        println "plugin versions: ${rows.size()} entries"
+    }
+}
+android.sourceSets.main.java.srcDir(generatedVersionDir)
+preBuild.dependsOn generatePluginVersions

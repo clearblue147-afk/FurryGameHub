@@ -86,7 +86,9 @@ public final class MainActivity extends android.app.Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        LocaleHelper.applyIntent(this, getIntent());
+        
+        SpringStyle.install(this);
+LocaleHelper.applyIntent(this, getIntent());
         ctx = LocaleHelper.wrap(this);
         p = Palette.of(ctx);
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
@@ -614,8 +616,35 @@ public final class MainActivity extends android.app.Activity {
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(dp(48), dp(48));
         clp.leftMargin = dp(8);
         row.addView(closeBtn, clp);
+        TextView resetBtn = Ui.button(ctx, p, "↺", p.surfaceAlt, p.textSub, 14);
+        resetBtn.setTextSize(20f);
+        resetBtn.setMinHeight(dp(48));
+        resetBtn.setOnClickListener(v -> confirmReset());
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(dp(48), dp(48));
+        rlp.leftMargin = dp(8);
+        row.addView(resetBtn, rlp);
         dock.addView(row, lpMatchWrap());
         updateDock();
+    }
+
+    /** 清掉保存的格子与分割比例，回到 2×2 空布局；不会杀正在运行的应用。 */
+    private void confirmReset() {
+        new android.app.AlertDialog.Builder(ctx)
+                .setTitle("重置分屏布局")
+                .setMessage("会清空格子里的应用、恢复 2×2 和均分比例。已打开的应用不会被关闭，只是从布局里移除。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("重置", (d, w) -> {
+                    prefs.edit().remove(KEY_LAYOUT).apply();
+                    rows = 2; cols = 2;
+                    cells.clear();
+                    for (int i = 0; i < 4; i++) cells.add(new GridCell(null));
+                    resetCuts();
+                    rebuildCells();
+                    preview.setGrid(rows, cols, cells, colCuts, rowCuts);
+                    saveLayout();
+                    updateDock();
+                    android.widget.Toast.makeText(ctx, "已重置为 2×2", android.widget.Toast.LENGTH_SHORT).show();
+                }).show();
     }
 
     private void applyInsets() {
@@ -1385,6 +1414,7 @@ public final class MainActivity extends android.app.Activity {
             win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         d.show();
+        SpringStyle.animateDialog(d);
         if (win != null) {
             win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         }

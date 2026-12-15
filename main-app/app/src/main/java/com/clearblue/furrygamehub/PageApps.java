@@ -121,12 +121,14 @@ public class PageApps extends FrameLayout {
         all.addAll(store.pending);
 
         boolean glass = GlassStyle.on(a);
+        boolean spring = SpringStyle.on(a);
         LinearLayout root = Ui.col(a);
         /* 横屏侧栏模式没有底部 Dock，不再把 104dp 底部留给导航；列表直接从屏幕下沿开始。 */
         int bottomPad = glass ? (cfg.rail ? 16 : 104) : 0;
-        root.setPadding(Ui.dp(a, glass ? 18 : cfg.pad) + SystemBars.left(),
-                Ui.dp(a, glass ? 14 : cfg.pad * 0.8f) + SystemBars.top(),
-                Ui.dp(a, glass ? 18 : cfg.pad) + SystemBars.right(),
+        root.setPadding(Ui.dp(a, glass ? 18 : spring ? Math.max(16, cfg.pad * 0.86f) : cfg.pad)
+                        + (cfg.rail ? 0 : SystemBars.left()),
+                Ui.dp(a, glass ? 14 : spring ? 8 : cfg.pad * 0.8f) + SystemBars.top(),
+                Ui.dp(a, glass ? 18 : spring ? 16 : cfg.pad) + (cfg.rail ? 0 : SystemBars.right()),
                 Ui.dp(a, bottomPad));
 
         /* 横屏应用页单独走左右分栏：左边是页头/筛选/搜索，右边是列表。
@@ -136,7 +138,25 @@ public class PageApps extends FrameLayout {
         if (split) page = Ui.col(a);
 
         // 页头：标题 + 总数 + 已审/未审分段。玻璃用 iOS 大标题，薄荷保留原来的紧凑行。
-        if (glass) {
+        if (spring) {
+            LinearLayout head = Ui.col(a);
+            head.setPadding(0, 0, 0, Ui.dp(a, 8));
+            TextView title = Ui.tv(a, a.getString(R.string.apps_title), split ? 25 : 28,
+                    SpringStyle.ink(a), true);
+            title.setTypeface(SpringStyle.typeface(a, true));
+            title.setLetterSpacing(0.08f);
+            head.addView(title);
+            countLine = Ui.tv(a, "", 11, SpringStyle.subInk(a));
+            countLine.setTypeface(SpringStyle.typeface(a, false));
+            countLine.setPadding(0, Ui.dp(a, 6), 0, 0);
+            head.addView(countLine);
+            page.addView(head);
+            View rule = new View(a);
+            rule.setBackgroundColor(SpringStyle.goldSoft(a));
+            page.addView(rule, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 1)));
+            page.addView(Ui.spacer(a, 8));
+        } else if (glass) {
             TextView eyebrow = Ui.tv(a, "FURRY GAME HUB", 10.5f, p.primary, true);
             eyebrow.setLetterSpacing(0.14f);
             page.addView(eyebrow);
@@ -170,6 +190,13 @@ public class PageApps extends FrameLayout {
         flp.leftMargin = Ui.dp(a, 8);
         auditRow.addView(favChip, flp);
         page.addView(auditRow);
+        LinearLayout healthLine = Ui.row(a);
+        healthLine.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hlp.topMargin = Ui.dp(a, 7);
+        healthLine.addView(LinkHealth.badge(a, p), hlp);
+        page.addView(healthLine);
         /* 翻页条放在「全部 / 已审 / 未审」下面，不再沉到列表底部；高度固定 44dp，
            横屏左栏变窄时改为紧凑文案，并允许横向滚动，避免文字被压坏。 */
         buildPager(page);
@@ -188,8 +215,9 @@ public class PageApps extends FrameLayout {
             clp.topMargin = Ui.dp(a, 7);
             page.addView(caveat, clp);
         } else {
-            caveat.setPadding(0, Ui.dp(a, 7), 0, 0);
+            caveat.setPadding(0, Ui.dp(a, spring ? 6 : 7), 0, 0);
             caveat.setAlpha(0.9f);
+            if (spring) caveat.setTypeface(SpringStyle.typeface(a, false));
             page.addView(caveat);
         }
 
@@ -203,8 +231,13 @@ public class PageApps extends FrameLayout {
         search.setTextSize(13.5f);
         search.setTextColor(p.text);
         search.setHintTextColor(p.textSub);
-        search.setBackground(glass ? GlassStyle.row(a, p.primary)
-                : Ui.bgStroke(a, p.surfaceAlt, 9, p.divider, 1));
+        if (spring) {
+            search.setBackground(SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 0));
+            search.setTypeface(SpringStyle.typeface(a, false));
+        } else {
+            search.setBackground(glass ? GlassStyle.row(a, p.primary)
+                    : Ui.bgStroke(a, p.surfaceAlt, 9, p.divider, 1));
+        }
         search.setPadding(Ui.dp(a, 13), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
         tools.addView(search, new LinearLayout.LayoutParams(0, Ui.dp(a, 44), 1f));
         SearchBox.fix(a, search);
@@ -233,8 +266,10 @@ public class PageApps extends FrameLayout {
         tools.addView(Ui.hspacer(a, 8));
         filterBtn = squareButton(L10n.tr(a, "标签", "標籤", "Tags"));
         filterBtn.setTextColor(p.primary);
-        filterBtn.setBackground(glass ? GlassStyle.row(a, p.primary)
+        filterBtn.setBackground(spring ? SpringStyle.fill(a, SpringStyle.accent(a), 0)
+                : glass ? GlassStyle.row(a, p.primary)
                 : Ui.bgStroke(a, p.surfaceAlt, 8, p.divider, 1));
+        if (spring) filterBtn.setTextColor(SpringStyle.onAccent(a));
         filterBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openSheet(); }
         });
@@ -270,8 +305,14 @@ public class PageApps extends FrameLayout {
         t.setGravity(Gravity.CENTER);
         t.setMinWidth(Ui.dp(a, 54));
         t.setPadding(Ui.dp(a, 11), Ui.dp(a, 9), Ui.dp(a, 11), Ui.dp(a, 9));
-        t.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
-                : Ui.bgStroke(a, p.surfaceAlt, 8, p.divider, 1));
+        if (SpringStyle.on(a)) {
+            t.setBackground(SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 0));
+            t.setTypeface(SpringStyle.typeface(a, true));
+            t.setTextColor(SpringStyle.ink(a));
+        } else {
+            t.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
+                    : Ui.bgStroke(a, p.surfaceAlt, 8, p.divider, 1));
+        }
         t.setClickable(true);
         return t;
     }
@@ -1301,10 +1342,14 @@ public class PageApps extends FrameLayout {
             if (convertView == null) {
                 h = new RowHolder();
                 boolean glassRow = GlassStyle.on(a);
+                boolean springRow = SpringStyle.on(a);
                 h.wrap = Ui.col(a);
                 h.wrap.setPadding(0, 0, 0, Ui.dp(a, glassRow ? 10 : 0));
                 h.card = Ui.col(a);
-                if (glassRow) {
+                if (springRow) {
+                    h.card.setBackground(null);
+                    h.card.setPadding(Ui.dp(a, 6), Ui.dp(a, 14), Ui.dp(a, 6), Ui.dp(a, 14));
+                } else if (glassRow) {
                     h.card.setBackground(GlassStyle.panel(a, 24));
                     h.card.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
                     h.card.setElevation(Ui.dp(a, 2));
@@ -1316,22 +1361,33 @@ public class PageApps extends FrameLayout {
                 LinearLayout top = Ui.row(a);
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 h.icon = new ImageView(a);
-                top.addView(h.icon, new LinearLayout.LayoutParams(Ui.dp(a, 52), Ui.dp(a, 52)));
-                h.iconSpace = Ui.hspacer(a, 11);
+                top.addView(h.icon, new LinearLayout.LayoutParams(
+                        Ui.dp(a, springRow ? 42 : 52), Ui.dp(a, springRow ? 42 : 52)));
+                h.iconSpace = Ui.hspacer(a, springRow ? 13 : 11);
                 top.addView(h.iconSpace);
                 LinearLayout text = Ui.col(a);
-                h.name = Ui.tv(a, "", 16, p.text, true);
-                h.meta = Ui.tv(a, "", 11, p.textSub);
+                h.name = Ui.tv(a, "", springRow ? 15.5f : 16,
+                        springRow ? SpringStyle.ink(a) : p.text, true);
+                if (springRow) h.name.setTypeface(SpringStyle.typeface(a, true));
+                h.meta = Ui.tv(a, "", springRow ? 10.5f : 11,
+                        springRow ? SpringStyle.subInk(a) : p.textSub);
                 h.meta.setMaxLines(1);
                 h.meta.setEllipsize(TextUtils.TruncateAt.END);
                 text.addView(h.name); text.addView(h.meta);
                 top.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 h.badge = Ui.tv(a, L10n.newBadge(a), 10, p.primary, true);
                 h.badge.setPadding(Ui.dp(a, 7), Ui.dp(a, 3), Ui.dp(a, 7), Ui.dp(a, 3));
-                h.badge.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
-                        : Ui.bg(a, p.surfaceAlt, 5));
+                if (springRow) {
+                    h.badge.setBackground(SpringStyle.fill(a, SpringStyle.accent(a), 1));
+                    h.badge.setTextColor(SpringStyle.onAccent(a));
+                    h.badge.setTypeface(SpringStyle.typeface(a, true));
+                } else {
+                    h.badge.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
+                            : Ui.bg(a, p.surfaceAlt, 5));
+                }
                 top.addView(h.badge);
-                h.go = Ui.tv(a, "›", 20, p.textSub, true);
+                h.go = Ui.tv(a, springRow ? "→" : "›", springRow ? 13 : 20,
+                        springRow ? SpringStyle.gold(a) : p.textSub, true);
                 h.go.setPadding(Ui.dp(a, 6), 0, Ui.dp(a, 2), 0);
                 top.addView(h.go);
                 h.go.setClickable(true);
@@ -1339,7 +1395,8 @@ public class PageApps extends FrameLayout {
                 h.card.setClickable(true);
                 GlassTouch.install(h.card);
 
-                h.desc = Ui.tv(a, "", 12, p.textSub);
+                h.desc = Ui.tv(a, "", springRow ? 11.5f : 12,
+                        springRow ? SpringStyle.subInk(a) : p.textSub);
                 h.desc.setMaxLines(2);
                 h.desc.setEllipsize(TextUtils.TruncateAt.END);
                 LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(
@@ -1353,7 +1410,12 @@ public class PageApps extends FrameLayout {
 
                 h.wrap.addView(h.card, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                if (!GlassStyle.on(a)) {
+                if (springRow) {
+                    View line = new View(a);
+                    line.setBackgroundColor(SpringStyle.divider(a));
+                    h.wrap.addView(line, new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 1)));
+                } else if (!GlassStyle.on(a)) {
                     DashedLineView dash = new DashedLineView(a, p.divider);
                     h.wrap.addView(dash, new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 1)));

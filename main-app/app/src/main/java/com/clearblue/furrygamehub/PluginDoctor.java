@@ -41,10 +41,10 @@ public final class PluginDoctor {
         body.addView(Sheet.title(a, p, ware.name(a) + " · " + L10n.tr(a, "自检", "自檢", "self-check")));
         body.addView(Sheet.note(a, p, L10n.tr(a, "逐项检查安装、签名、入口、权限和安装包。红色项可以直接点进去处理。", "逐項檢查安裝、簽名、入口、權限和安裝包。紅色項可以直接點進去處理。", "Checks installation, signature, entry, permissions and package. Red items can be tapped to fix.")));
 
-        PackageInfo pi = installedInfo(a, ware.pkg);
+        PackageInfo pi = installedInfo(a, ware.pkgForDevice());
         boolean installed = pi != null;
         String installedVersion = installed && pi.versionName != null ? pi.versionName : L10n.tr(a, "未安装", "未安裝", "Not installed");
-        boolean certOk = installed && certMatches(a, ware.pkg, PluginWare.expectedCert(ware.pkg));
+        boolean certOk = installed && certMatches(a, ware.pkgForDevice(), PluginWare.expectedCert(ware.pkgForDevice()));
         boolean launchOk = installed && launchable(a, ware);
         List<String> missing = missingPermissions(a, ware);
         boolean prev = ware.previousFile(a).isFile();
@@ -61,22 +61,22 @@ public final class PluginDoctor {
         row(a, p, body, missing.isEmpty(), L10n.tr(a, "权限", "權限", "Permissions"),
                 missing.isEmpty() ? L10n.tr(a, "未发现缺失", "未發現缺失", "None missing") : L10n.tr(a, "缺 ", "缺少 ", "Missing ") + missing.size() + L10n.tr(a, " 项：", " 項：", ": ") + TextUtils.join(L10n.tr(a, "、", "、", ", "), shortNames(missing)),
                 missing.isEmpty() ? null : new Runnable() {
-                    @Override public void run() { openAppDetails(a, ware.pkg); }
+                    @Override public void run() { openAppDetails(a, ware.pkgForDevice()); }
                 });
 
-        if ("com.clearblue.wifiscreen".equals(ware.pkg)) {
-            addSpecial(a, p, body, L10n.tr(a, "悬浮窗", "懸浮窗", "Overlay"), overlayAllowed(a, ware.pkg),
-                    new Runnable() { @Override public void run() { openOverlay(a, ware.pkg); } });
-            addSpecial(a, p, body, L10n.tr(a, "无障碍服务", "無障礙服務", "Accessibility"), accessibilityOn(a, ware.pkg),
+        if ("com.clearblue.wifiscreen".equals(ware.pkgForDevice())) {
+            addSpecial(a, p, body, L10n.tr(a, "悬浮窗", "懸浮窗", "Overlay"), overlayAllowed(a, ware.pkgForDevice()),
+                    new Runnable() { @Override public void run() { openOverlay(a, ware.pkgForDevice()); } });
+            addSpecial(a, p, body, L10n.tr(a, "无障碍服务", "無障礙服務", "Accessibility"), accessibilityOn(a, ware.pkgForDevice()),
                     new Runnable() { @Override public void run() { openAccessibility(a); } });
-            addSpecial(a, p, body, L10n.tr(a, "通知权限", "通知權限", "Notifications"), notificationsAllowed(a, ware.pkg),
-                    new Runnable() { @Override public void run() { openNotifications(a, ware.pkg); } });
-            addSpecial(a, p, body, L10n.tr(a, "电池优化", "電池優化", "Battery optimisation"), batteryIgnored(a, ware.pkg),
+            addSpecial(a, p, body, L10n.tr(a, "通知权限", "通知權限", "Notifications"), notificationsAllowed(a, ware.pkgForDevice()),
+                    new Runnable() { @Override public void run() { openNotifications(a, ware.pkgForDevice()); } });
+            addSpecial(a, p, body, L10n.tr(a, "电池优化", "電池優化", "Battery optimisation"), batteryIgnored(a, ware.pkgForDevice()),
                     new Runnable() { @Override public void run() { openBattery(a); } });
         }
 
         File apk = ware.apkFile(a);
-        boolean apkOk = apk.isFile() && apk.length() > 0 && PluginWare.archiveMatches(a, apk, ware.pkg);
+        boolean apkOk = apk.isFile() && apk.length() > 0 && PluginWare.archiveMatches(a, apk, ware.pkgForDevice());
         row(a, p, body, apkOk, L10n.tr(a, "本地安装包", "本機安裝包", "Local package"),
                 apk.isFile() ? (apkOk ? Downloads.mb(apk.length()) + L10n.tr(a, " · 包名匹配", " · 套件名相符", " · Package matches") : L10n.tr(a, "包名不匹配或文件损坏", "套件名不符或檔案損毀", "Package mismatch or corrupt file"))
                         : L10n.tr(a, "没有缓存安装包", "沒有快取安裝包", "No cached package"), null);
@@ -93,10 +93,10 @@ public final class PluginDoctor {
                 link.setText(L10n.tr(a, "下载链接：正在检测…", "下載連結：正在檢測…", "Download link: checking…"));
                 new Thread(new Runnable() {
                     @Override public void run() {
-                        final boolean ok = pingUrl(ware.apkUrl);
+                        final boolean ok = pingUrl(ware.urlForDevice());
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                link.setText(ok ? L10n.tr(a, "下载链接：可以访问（", "下載連結：可以存取（", "Download link: reachable (") + shorten(ware.apkUrl) + "）"
+                                link.setText(ok ? L10n.tr(a, "下载链接：可以访问（", "下載連結：可以存取（", "Download link: reachable (") + shorten(ware.urlForDevice()) + "）"
                                         : L10n.tr(a, "下载链接：打不开，建议改用系统浏览器或更新链接", "下載連結：打不開，建議改用系統瀏覽器或更新連結", "Download link: unreachable; use a browser or update the link"));
                                 link.setTextColor(ok ? p.primary : 0xFFC0392B);
                             }
@@ -150,7 +150,7 @@ public final class PluginDoctor {
         LinearLayout clean = Sheet.row(a, p, "清理这个插件的安装包缓存", null, p.text);
         clean.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                PluginWare.cleanupForPackage(a, ware.pkg);
+                PluginWare.cleanupForPackage(a, ware.pkgForDevice());
                 Toast.makeText(a, L10n.tr(a, "已清理缓存的安装包", "已清理快取的安裝包", "Cached package cleared"), Toast.LENGTH_SHORT).show();
             }
         });
@@ -172,10 +172,10 @@ public final class PluginDoctor {
         List<PluginWare.Item> all = PluginWare.all();
         int installed = 0, badCert = 0, badLaunch = 0, missing = 0;
         for (PluginWare.Item it : all) {
-            PackageInfo pi = installedInfo(a, it.pkg);
+            PackageInfo pi = installedInfo(a, it.pkgForDevice());
             if (pi == null) continue;
             installed++;
-            if (!certMatches(a, it.pkg, PluginWare.expectedCert(it.pkg))) badCert++;
+            if (!certMatches(a, it.pkgForDevice(), PluginWare.expectedCert(it.pkgForDevice()))) badCert++;
             if (!launchable(a, it)) badLaunch++;
             if (!missingPermissions(a, it).isEmpty()) missing++;
         }
@@ -187,8 +187,8 @@ public final class PluginDoctor {
                         + " · 崩溃日志 " + countFiles(Storage.crashDir(a)) + " 个"));
 
         for (final PluginWare.Item it : all) {
-            PackageInfo pi = installedInfo(a, it.pkg);
-            boolean ok = pi != null && certMatches(a, it.pkg, PluginWare.expectedCert(it.pkg))
+            PackageInfo pi = installedInfo(a, it.pkgForDevice());
+            boolean ok = pi != null && certMatches(a, it.pkgForDevice(), PluginWare.expectedCert(it.pkgForDevice()))
                     && launchable(a, it) && missingPermissions(a, it).isEmpty();
             LinearLayout r = Ui.row(a);
             r.setGravity(Gravity.CENTER_VERTICAL);
@@ -293,7 +293,7 @@ public final class PluginDoctor {
     private static boolean launchable(Context c, PluginWare.Item ware) {
         try {
             Intent i = new Intent(Intent.ACTION_MAIN);
-            i.setComponent(new ComponentName(ware.pkg, ware.activity));
+            i.setComponent(new ComponentName(ware.pkgForDevice(), ware.activity));
             ResolveInfo ri = c.getPackageManager().resolveActivity(i, 0);
             return ri != null;
         } catch (Throwable t) {
@@ -318,7 +318,7 @@ public final class PluginDoctor {
 
     private static List<String> missingPermissions(Context c, PluginWare.Item ware) {
         List<String> out = new ArrayList<String>();
-        PackageInfo pi = installedInfo(c, ware.pkg);
+        PackageInfo pi = installedInfo(c, ware.pkgForDevice());
         if (pi == null || pi.requestedPermissions == null) return out;
         for (String perm : pi.requestedPermissions) {
             if (perm == null || !perm.startsWith("android.permission.")) continue;
@@ -329,7 +329,7 @@ public final class PluginDoctor {
                     || perm.contains("REQUEST_IGNORE_BATTERY_OPTIMIZATIONS")
                     || perm.contains("CHANGE_WIFI_MULTICAST_STATE")) continue;
             try {
-                if (c.getPackageManager().checkPermission(perm, ware.pkg)
+                if (c.getPackageManager().checkPermission(perm, ware.pkgForDevice())
                         != PackageManager.PERMISSION_GRANTED) out.add(perm);
             } catch (Throwable ignored) {
             }
@@ -464,13 +464,13 @@ public final class PluginDoctor {
         StringBuilder sb = new StringBuilder();
         sb.append("FurryGameHub 插件诊断\n");
         sb.append("时间: ").append(Storage.readableTime()).append('\n');
-        sb.append("插件: ").append(ware.name(c)).append(" (").append(ware.pkg).append(")\n");
+        sb.append("插件: ").append(ware.name(c)).append(" (").append(ware.pkgForDevice()).append(")\n");
         sb.append("已安装: ").append(pi != null).append('\n');
         sb.append("版本: ").append(pi != null && pi.versionName != null ? pi.versionName : "-").append('\n');
         sb.append("签名: ").append(certOk ? "一致" : "异常").append('\n');
         sb.append("启动入口: ").append(launchOk ? "正常" : "异常").append('\n');
         sb.append("缺失权限: ").append(missing.isEmpty() ? "无" : TextUtils.join(", ", missing)).append('\n');
-        sb.append("下载地址: ").append(ware.apkUrl).append('\n');
+        sb.append("下载地址: ").append(ware.urlForDevice()).append('\n');
         if (ware.needsPassword()) sb.append("访问密码: ").append(ware.password()).append('\n');
         sb.append("\n最近运行日志:\n").append(AppLog.tail(c, 3000));
         return sb.toString();

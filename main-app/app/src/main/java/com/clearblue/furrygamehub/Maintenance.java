@@ -132,7 +132,7 @@ public final class Maintenance {
                                 installed++;
                                 if (info.versionCode < it.latestCode) updates++;
                             }
-                            if (it.isInstalled(a) && !PluginDoctor.signatureOk(a, it.pkg)) missing++;
+                            if (it.isInstalled(a) && !PluginDoctor.signatureOk(a, it.pkgForDevice())) missing++;
                         }
                         AppLog.add("MAINT", "队列：插件 " + installed + " 个，可更新 " + updates + "，签名异常 " + missing);
                         progress.setText(L10n.tr(a, "1/3 完成：已安装 ", "1/3 完成：已安裝 ", "1/3 done: installed ") + installed
@@ -313,7 +313,7 @@ public final class Maintenance {
                 for (final PluginWare.Item it : PluginWare.all()) {
                     String res;
                     try {
-                        java.net.HttpURLConnection conn = (java.net.HttpURLConnection) new java.net.URL(it.apkUrl).openConnection();
+                        java.net.HttpURLConnection conn = (java.net.HttpURLConnection) new java.net.URL(it.urlForDevice()).openConnection();
                         conn.setConnectTimeout(8000);
                         conn.setReadTimeout(8000);
                         conn.setInstanceFollowRedirects(true);

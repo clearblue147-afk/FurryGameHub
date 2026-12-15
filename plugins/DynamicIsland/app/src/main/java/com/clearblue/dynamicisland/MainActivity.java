@@ -42,7 +42,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         applyTheme();
         p = Palette.of(this);
         try {
@@ -99,6 +101,8 @@ public class MainActivity extends Activity {
         activityCard(col);
         col.addView(Ui.spacer(this, 12));
         permissionCard(col);
+        col.addView(Ui.spacer(this, 12));
+        filterCard(col);
         col.addView(Ui.spacer(this, 12));
         authCard(col);
         col.addView(Ui.spacer(this, 12));
@@ -1062,6 +1066,75 @@ public class MainActivity extends Activity {
             Tr.toast(this, "还没有日志，先用一会儿再导",
                     android.widget.Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /** 通知过滤：按包名或正文关键词挡住，不进岛；媒体通知不受影响。 */
+    private void filterCard(LinearLayout col) {
+        LinearLayout c = card();
+        c.addView(Ui.tv(this, "通知过滤", 14, p.text, true));
+        c.addView(Ui.tv(this, "按应用包名或正文关键词挡住通知，挡住的不会进岛，也不会被撤回。音乐、通话类通知永远放行。",
+                11.5f, p.textSub));
+        String pkgs = Prefs.notifMutedPackages(this);
+        String words = Prefs.notifMutedWords(this);
+        int n = countLines(pkgs) + countLines(words);
+        c.addView(Ui.tv(this, n == 0 ? "当前没有过滤规则" : "当前有 " + n + " 条过滤规则",
+                12, n == 0 ? p.textSub : p.primary, true));
+        LinearLayout btns = Ui.row(this);
+        Ui.pad(btns, this, 0, 10, 0, 0);
+        btns.addView(Ui.action(this, "屏蔽应用", new View.OnClickListener() {
+            @Override public void onClick(View v) { editFilter(true); }
+        }));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = Ui.dp(MainActivity.this, 10);
+        btns.addView(Ui.action(this, "屏蔽关键词", new View.OnClickListener() {
+            @Override public void onClick(View v) { editFilter(false); }
+        }), lp);
+        c.addView(btns);
+        if (n > 0) {
+            c.addView(Ui.action(this, "清空全部规则", new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Prefs.setNotifMuted(MainActivity.this, "", "");
+                    recreate();
+                }
+            }));
+        }
+        col.addView(c);
+    }
+
+    private int countLines(String raw) {
+        if (raw == null || raw.length() == 0) return 0;
+        int n = 0;
+        for (String one : raw.split("[\\n,，;；]")) if (one.trim().length() > 0) n++;
+        return n;
+    }
+
+    private void editFilter(final boolean byPackage) {
+        LinearLayout body = Sheet.body(this, p);
+        body.addView(Sheet.title(this, p, byPackage ? "屏蔽这些应用" : "屏蔽含这些词的通知"));
+        body.addView(Sheet.note(this, p, byPackage
+                ? "一行一个包名，或用逗号分隔。例：com.tencent.mm"
+                : "一行一个词，或用逗号分隔；正文里出现任一词就挡掉。"));
+        EditText input = new TrEditText(this);
+        input.setText(byPackage ? Prefs.notifMutedPackages(this) : Prefs.notifMutedWords(this));
+        input.setHint(byPackage ? "com.example.app" : "广告，促销，砍一刀");
+        input.setTextSize(13);
+        input.setMinLines(3);
+        input.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
+        Ui.pad(input, this, 12, 10, 12, 10);
+        body.addView(input);
+        final android.app.AlertDialog dlg = Sheet.show(this, p, body);
+        LinearLayout okRow = Sheet.tap(Sheet.row(this, p, "保存", null, p.primary),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        String val = input.getText().toString().trim();
+                        if (byPackage) Prefs.setNotifMuted(MainActivity.this, val, Prefs.notifMutedWords(MainActivity.this));
+                        else Prefs.setNotifMuted(MainActivity.this, Prefs.notifMutedPackages(MainActivity.this), val);
+                        dlg.dismiss();
+                        recreate();
+                    }
+                });
+        body.addView(okRow);
     }
 
     private void authCard(LinearLayout col) {

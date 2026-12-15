@@ -56,7 +56,9 @@ public class MainActivity extends Activity implements EditorView.Listener {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        try {
+        
+        SpringStyle.install(this);
+try {
             boot(b);
         } catch (Throwable t) {
             showCrash(t);
@@ -572,6 +574,7 @@ public class MainActivity extends Activity implements EditorView.Listener {
                 .create();
         if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Palette.PANEL));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void confirmClear() {
@@ -591,6 +594,7 @@ public class MainActivity extends Activity implements EditorView.Listener {
                 .create();
         if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(new ColorDrawable(Palette.PANEL));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void useTemplate() {
@@ -676,6 +680,11 @@ public class MainActivity extends Activity implements EditorView.Listener {
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 42);
             toast(Tr.s(this, "先给存储权限，再点一次导出", "先給儲存許可權，再點一次匯出", "Grant storage permission, then tap Export again"));
+            return;
+        }
+        if (skin.isEmpty()) {
+            toast(Tr.s(this, "画布还是空的，先涂几格再导出", "畫布還是空的，先塗幾格再匯出",
+                    "The canvas is empty; paint a few cells before exporting"));
             return;
         }
         try {
@@ -777,6 +786,7 @@ public class MainActivity extends Activity implements EditorView.Listener {
             d.getWindow().setDimAmount(0.6f);
         }
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     // ===================== 工作区持久化 =====================

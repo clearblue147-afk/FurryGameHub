@@ -35,7 +35,9 @@ public final class OnlineDetailActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        p = Palette.of(this);
+        
+        SpringStyle.install(this);
+p = Palette.of(this);
         Intent i = getIntent();
         onlineId = i.getStringExtra("onlineId");
         title = i.getStringExtra("title");
@@ -183,6 +185,7 @@ public final class OnlineDetailActivity extends Activity {
         d.setContentView(root);
         d.setCancelable(false);
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

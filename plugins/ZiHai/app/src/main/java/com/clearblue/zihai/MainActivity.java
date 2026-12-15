@@ -64,7 +64,9 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        L10n.init(this);
+        
+        SpringStyle.install(this);
+L10n.init(this);
         p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
@@ -588,6 +590,24 @@ public class MainActivity extends Activity implements View.OnClickListener {
                         shown.clear(); shown.addAll(next);
                         adapter.notifyDataSetChanged();
                         empty.setVisibility(next.isEmpty() ? View.VISIBLE : View.GONE);
+                        if (countLine != null) {
+                            if (!q.isEmpty()) {
+                                int total = next.size();
+                                countLine.setText(L10n.tr("“" + q + "” · 命中 " + total + " 条"
+                                                + (total >= 2000 ? "（只列前 2000）" : ""),
+                                        "「" + q + "」 · 命中 " + total + " 條"
+                                                + (total >= 2000 ? "（只列前 2000）" : ""),
+                                        "\"" + q + "\" · " + total + " hits"
+                                                + (total >= 2000 ? " (first 2000)" : "")));
+                            } else if (data != null) {
+                                countLine.setText(L10n.tr(data.hanziCount + " 字 · " + data.wordCount + " 词句 · "
+                                                + data.quoteCount + " 名言 · " + data.literatureCount + " 诗文",
+                                        data.hanziCount + " 字 · " + data.wordCount + " 詞句 · "
+                                                + data.quoteCount + " 名言 · " + data.literatureCount + " 詩文",
+                                        data.hanziCount + " chars · " + data.wordCount + " phrases · "
+                                                + data.quoteCount + " quotes · " + data.literatureCount + " texts"));
+                            }
+                        }
                         if (!next.isEmpty()) list.setSelection(0);
                         footer.setText(L10n.tr("滑到哪，画到哪 · 已画 0 / " + next.size(),
                                 "滑到哪，畫到哪 · 已畫 0 / " + next.size(),

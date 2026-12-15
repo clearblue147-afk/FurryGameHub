@@ -32,7 +32,9 @@ public class AlarmActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        handler = new Handler(Looper.getMainLooper());
+        
+        SpringStyle.install(this);
+handler = new Handler(Looper.getMainLooper());
         setVolumeControlStream(AudioManager.STREAM_ALARM);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                 | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON

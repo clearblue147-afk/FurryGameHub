@@ -25,9 +25,12 @@ public class Palette {
     public final int deep;
     /** 页头薄荷面板底色（比页面底色更浓一点，用来托住大标题）。 */
     public final int mintPanel;
+    /** 当前是否为新春风格：自定义文字色、玻璃壁纸等选项在这套风格下不参与。 */
+    public final boolean spring;
 
-    private Palette(boolean dark, String textOverride, boolean glass) {
+    private Palette(boolean dark, String textOverride, boolean glass, boolean spring) {
         this.dark = dark;
+        this.spring = spring;
         int bgI;
         int surfaceI;
         int surfaceAltI;
@@ -102,6 +105,39 @@ public class Palette {
             textSubI = dark ? 0x99A8F0DC : 0xAA0E8F6D;
         }
 
+        if (spring) {
+            /* 新春风格锁定自己的宣纸 / 朱砂 / 鎏金配色，不跟随玻璃或自定义文字色。 */
+            if (dark) {
+                bgI = 0xFF111819;
+                surfaceI = 0xFF1E282A;
+                surfaceAltI = 0xFF263233;
+                textI = 0xFFF4EBDD;
+                textSubI = 0xFFC8B9A6;
+                primaryI = 0xFFD6604F;
+                onPrimaryI = 0xFFFFF8EC;
+                dividerI = 0xFF3D4A4B;
+                chipBgI = 0xFF2C3738;
+                chipTextI = 0xFFE8C89A;
+                scrimI = 0xCC050A0B;
+                deepI = 0xFF9E3E35;
+                mintPanelI = 0xFF232E2F;
+            } else {
+                bgI = 0xFFF7EFE2;
+                surfaceI = 0xFFFCF6EA;
+                surfaceAltI = 0xFFF1E2CB;
+                textI = 0xFF2A211C;
+                textSubI = 0xFF6D5A4B;
+                primaryI = 0xFFB23A2E;
+                onPrimaryI = 0xFFFFF8EC;
+                dividerI = 0xFFD8C3A5;
+                chipBgI = 0xFFF1DFC6;
+                chipTextI = 0xFF7A2E24;
+                scrimI = 0xB31A120E;
+                deepI = 0xFF85291F;
+                mintPanelI = 0xFFE7D6BC;
+            }
+        }
+
         bg = bgI;
         surface = surfaceI;
         surfaceAlt = surfaceAltI;
@@ -128,10 +164,11 @@ public class Palette {
         if ("dark".equals(t)) dark = true;
         else if ("light".equals(t)) dark = false;
         else dark = systemDark(c);
-        return new Palette(dark, LocaleHelper.textColor(c), GlassStyle.on(c));
+        return new Palette(dark, LocaleHelper.textColor(c), GlassStyle.on(c), SpringStyle.on(c));
     }
 
     public int raised() {
+        if (spring) return dark ? 0xFF263233 : 0xFFFCF6EA;
         return dark ? 0xFF1F2B27 : 0xFFFFFFFF;
     }
 
@@ -142,6 +179,7 @@ public class Palette {
 
     /** 压在图片背景上的薄纱色：浅色主题用浅纱，深色主题用深纱。 */
     public int backdropScrim() {
+        if (spring) return dark ? 0xB30D1415 : 0xB3F4E8D4;
         return dark ? 0xB305100D : 0xB3F2FBF8;
     }
 }

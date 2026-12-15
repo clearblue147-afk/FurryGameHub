@@ -69,6 +69,26 @@ public final class AlarmStore {
         save(c, list);
     }
 
+    /** 导出全部闹钟为 JSON 文本，用于本机备份。 */
+    public static synchronized String dump(Context c) {
+        JSONArray arr = new JSONArray();
+        for (Alarm a : all(c)) arr.put(a.toJson());
+        return arr.toString();
+    }
+
+    /** 用备份文本替换当前列表；返回导入条数，解析失败返回 -1。 */
+    public static synchronized int restore(Context c, String raw) {
+        try {
+            JSONArray arr = new JSONArray(raw == null ? "" : raw);
+            List<Alarm> list = new ArrayList<>();
+            for (int i = 0; i < arr.length(); i++) list.add(Alarm.fromJson(arr.getJSONObject(i)));
+            save(c, list);
+            return list.size();
+        } catch (Throwable e) {
+            return -1;
+        }
+    }
+
     public static synchronized int nextId(Context c) {
         int max = 0;
         for (Alarm a : all(c)) max = Math.max(max, a.id);

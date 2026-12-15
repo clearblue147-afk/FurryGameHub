@@ -29,6 +29,10 @@ public class BlockVpnService extends VpnService {
 
     private ParcelFileDescriptor tun;
     private Thread pump;
+    /** 只有 establish() 真的返回了 tun，才算断网生效；开关键不能只信 prefs。 */
+    private static volatile boolean established;
+
+    public static boolean isEstablished() { return established; }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         String act = intent == null ? ACTION_START : intent.getAction();
@@ -44,7 +48,8 @@ public class BlockVpnService extends VpnService {
         if (tun != null) return START_STICKY;
         try {
             tun = buildTunnel();
-            if (tun == null) { stopSelf(); return START_NOT_STICKY; }
+            if (tun == null) { established = false; stopSelf(); return START_NOT_STICKY; }
+            established = true;
             BlockStore.setRunning(this, true);
             pump = new Thread(this::pump, "vpn-block");
             pump.start();
@@ -93,6 +98,7 @@ public class BlockVpnService extends VpnService {
     }
 
     private void closeTunnel() {
+        established = false;
         try { if (tun != null) tun.close(); } catch (Throwable ignored) {}
         tun = null;
         if (pump != null) pump.interrupt();

@@ -46,5 +46,6 @@ public final class Lock {
             else { e.setText(""); Tr.toast(a, "PIN 不正确", Toast.LENGTH_SHORT).show(); }
         }));
         d.show();
+        SpringStyle.animateDialog(d);
     }
 }

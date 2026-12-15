@@ -13,7 +13,9 @@ public class IslandGatewayActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        String caller = getCallingPackage();
+        
+        SpringStyle.install(this);
+String caller = getCallingPackage();
         if (caller == null) caller = getIntent().getStringExtra("pkg");
         final String pkg = caller;
         final String pages = getIntent().getStringExtra("pages");

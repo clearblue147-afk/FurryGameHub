@@ -1,6 +1,7 @@
 package com.clearblue.novelreader;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -98,7 +99,9 @@ public final class ReaderActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) {
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) {
             recreate();
             return;
         }
@@ -440,6 +443,7 @@ public final class ReaderActivity extends Activity {
         page.addView(cancel, new LinearLayout.LayoutParams(-1, Ui.dp(this, 44)) {{ topMargin = Ui.dp(ReaderActivity.this, 10); }});
         d.setContentView(page);
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             w.setGravity(Gravity.BOTTOM);
@@ -494,6 +498,7 @@ public final class ReaderActivity extends Activity {
         page.addView(cancel, new LinearLayout.LayoutParams(-1, Ui.dp(this, 42)) {{ topMargin = Ui.dp(ReaderActivity.this, 12); }});
         d.setContentView(page);
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void chooseMode(String m) {
@@ -632,6 +637,7 @@ public final class ReaderActivity extends Activity {
         page.addView(sv, Ui.lp(-1, 0, 1));
         d.setContentView(page);
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void bookmarks() {
@@ -661,6 +667,26 @@ public final class ReaderActivity extends Activity {
             t.setPadding(Ui.dp(this, 8), Ui.dp(this, 9), Ui.dp(this, 8), Ui.dp(this, 9));
             t.setBackground(Ui.bg(this, p.surfaceAlt, 10));
             t.setOnClickListener(v -> { d.dismiss(); loadChapter(c, pct); });
+            final int keep = i;
+            t.setOnLongClickListener(v -> {
+                new AlertDialog.Builder(ReaderActivity.this)
+                        .setMessage(t("删除这条书签？只删书签，不影响阅读进度。",
+                                "刪除這條書籤？只刪書籤，不影響閱讀進度。",
+                                "Delete this bookmark? Reading progress is untouched."))
+                        .setPositiveButton(t("删除", "刪除", "Delete"), (dd, ww) -> {
+                            try {
+                                book.bookmarks.remove(keep);
+                                Store.save(ReaderActivity.this, book);
+                                d.dismiss();
+                                bookmarks();
+                            } catch (Throwable ex) {
+                                toast(t("删除失败", "刪除失敗", "Could not delete"));
+                            }
+                        })
+                        .setNegativeButton(t("取消", "取消", "Cancel"), null)
+                        .show();
+                return true;
+            });
             list.addView(t);
             list.addView(Ui.spacer(this, 6));
         }
@@ -686,8 +712,26 @@ public final class ReaderActivity extends Activity {
             }
         });
         page.addView(add, Ui.lp(-1, Ui.dp(this, 44), 0));
+        if (a.length() > 0) {
+            TextView clear = Ui.chip(this, p, t("清空全部书签", "清空全部書籤", "Clear all bookmarks"), false);
+            clear.setOnClickListener(v -> new AlertDialog.Builder(this)
+                    .setMessage(t("清空全部 " + a.length() + " 条书签？阅读进度和章节不会动。",
+                            "清空全部 " + a.length() + " 條書籤？閱讀進度和章節不會動。",
+                            "Clear all " + a.length() + " bookmarks? Progress and chapters stay."))
+                    .setPositiveButton(t("清空", "清空", "Clear"), (dd, ww) -> {
+                        book.bookmarks = new JSONArray();
+                        Store.save(this, book);
+                        d.dismiss();
+                        bookmarks();
+                    })
+                    .setNegativeButton(t("取消", "取消", "Cancel"), null)
+                    .show());
+            clear.setGravity(android.view.Gravity.CENTER);
+            page.addView(clear, Ui.lp(-1, Ui.dp(this, 34), 0));
+        }
         d.setContentView(page);
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void search() {
@@ -762,6 +806,7 @@ public final class ReaderActivity extends Activity {
         card.addView(row);
         d.setContentView(card);
         d.show();
+        SpringStyle.animateDialog(d);
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawableResource(android.R.color.transparent);
@@ -994,6 +1039,7 @@ public final class ReaderActivity extends Activity {
         sc.addView(page);
         d.setContentView(sc);
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void engineDialog() {
@@ -1037,6 +1083,7 @@ public final class ReaderActivity extends Activity {
         sc.addView(page);
         d.setContentView(sc);
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private TextView engineRow(String label, String pkg, boolean selected) {
@@ -1600,6 +1647,7 @@ public final class ReaderActivity extends Activity {
         sc.addView(page);
         d.setContentView(sc);
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private TextView voiceRow(Voice v, Dialog dialog) {

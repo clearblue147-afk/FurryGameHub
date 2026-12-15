@@ -43,7 +43,9 @@ public class ToolActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        p = Palette.of(this);
+        
+        SpringStyle.install(this);
+p = Palette.of(this);
         String id = getIntent().getStringExtra("id");
         tool = Tools.find(id);
         if (tool == null) {
@@ -224,6 +226,23 @@ public class ToolActivity extends Activity {
         LinearLayout rhead = Ui.row(this);
         rhead.addView(Ui.tv(this, L.t(this, "结果", "結果", "Result"), 12, p.primary, true));
         rhead.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        TextView reset = Ui.tv(this, L.t(this, "清空输入", "清空輸入", "Clear input"), 11.5f, p.textSub, true);
+        reset.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4));
+        reset.setOnClickListener(v -> {
+            for (int i = 0; i < fields.length; i++) {
+                if (fields[i] != null) fields[i].setText("");
+                fileRefs[i] = null;
+                if (fileLabels[i] != null) {
+                    fileLabels[i].setTextColor(p.textSub);
+                    fileLabels[i].setText(L.t(ToolActivity.this, "未选文件 · 也可以直接输入",
+                            "未選檔案 · 也可以直接輸入", "No file · type instead"));
+                }
+            }
+            compute();
+            Toast.makeText(ToolActivity.this, L.t(ToolActivity.this, "输入已清空",
+                    "輸入已清空", "Input cleared"), Toast.LENGTH_SHORT).show();
+        });
+        rhead.addView(reset);
         TextView copy = Ui.tv(this, L.t(this, "复制", "複製", "Copy"), 11.5f, p.primary, true);
         copy.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4));
         copy.setOnClickListener(v -> {

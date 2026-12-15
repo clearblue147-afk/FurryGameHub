@@ -698,6 +698,22 @@ public final class Files {
         }
     }
 
+    /** 清理超过保留天数的回收站条目；返回删除数量。 */
+    public static int purgeTrash(File trashDir, int days) {
+        if (trashDir == null || !trashDir.isDirectory() || days <= 0) return 0;
+        File[] all = trashDir.listFiles();
+        if (all == null) return 0;
+        long before = System.currentTimeMillis() - days * 24L * 60L * 60L * 1000L;
+        int n = 0;
+        for (File f : all) {
+            if (f == null || !f.isFile()) continue;
+            long stamp = trashStamp(f);
+            if (stamp <= 0) stamp = f.lastModified();
+            if (stamp > 0 && stamp < before && f.delete()) n++;
+        }
+        return n;
+    }
+
     /** 从回收站恢复回原目录；返回恢复后的文件。 */
     public static File restore(File entry, File backTo) {
         if (entry == null || backTo == null) return null;

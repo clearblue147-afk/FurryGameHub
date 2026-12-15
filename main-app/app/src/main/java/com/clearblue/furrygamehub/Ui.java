@@ -46,7 +46,12 @@ public final class Ui {
         t.setText(s);
         t.setTextSize(sp * SCALE);
         t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.create(t.getTypeface(), Typeface.BOLD));
+        if (bold) {
+            /* 新春风格标题用系统宋体，正文保持无衬线，避免全篇发闷。 */
+            t.setTypeface(SpringStyle.on(c)
+                    ? Typeface.create("serif", Typeface.BOLD)
+                    : Typeface.create(t.getTypeface(), Typeface.BOLD));
+        }
         return t;
     }
 
@@ -64,6 +69,9 @@ public final class Ui {
     }
 
     public static GradientDrawable bg(Context c, int color, float radiusDp) {
+        if (SpringStyle.on(c)) {
+            return SpringStyle.fill(c, color, radiusDp);
+        }
         if (GlassStyle.shouldGlass(c, color, radiusDp)) {
             return GlassStyle.fill(c, color, radiusDp);
         }
@@ -76,7 +84,10 @@ public final class Ui {
 
     public static GradientDrawable bgStroke(Context c, int color, float radiusDp, int strokeColor, float strokeDp) {
         GradientDrawable d = bg(c, color, radiusDp);
-        if (GlassStyle.shouldGlass(c, color, radiusDp)) {
+        if (SpringStyle.on(c)) {
+            d.setStroke(Math.max(1, dp(c, Math.max(0.8f, strokeDp))),
+                    SpringStyle.goldSoft(c));
+        } else if (GlassStyle.shouldGlass(c, color, radiusDp)) {
             d.setStroke(Math.max(1, dp(c, 1)),
                     GlassStyle.dark(c) ? 0x42FFFFFF : 0x8CFFFFFF);
         } else {

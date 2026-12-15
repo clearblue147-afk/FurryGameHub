@@ -59,7 +59,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        LocaleHelper.applyIntent(this, getIntent());
+        
+        SpringStyle.install(this);
+LocaleHelper.applyIntent(this, getIntent());
         p = Palette.of(this);
         layout = prefs().getInt("layout", LAYOUT_ORB);
         page = prefs().getInt("page", 0);

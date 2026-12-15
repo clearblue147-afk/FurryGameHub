@@ -21,6 +21,7 @@
 
     <application
         android:name="com.winlator.execompat.CrashApplication"
+        android:theme="@style/AppThemeExe"
         android:icon="@drawable/ic_exe_compat"
         android:roundIcon="@drawable/ic_exe_compat"
         android:appCategory="productivity"
@@ -70,6 +71,12 @@
             android:launchMode="singleTop"
             android:screenOrientation="sensor"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation"/>
+
+        <activity android:name="com.winlator.execompat.CompatToolboxActivity"
+            android:theme="@style/AppThemeExe"
+            android:exported="false"
+            android:screenOrientation="sensor"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation" />
 
         <activity android:name="com.winlator.execompat.ExeCompatActivity"
             android:theme="@style/AppThemeExe"

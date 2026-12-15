@@ -110,7 +110,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         p = Palette.of(this);
         sp = Perf.prefs(this);
         try {
@@ -447,6 +449,19 @@ public class MainActivity extends Activity {
 
         TextView modeNote = note("性能与均衡只能留一个；手动关掉会恢复默认，被另一个开关顶掉时不会再重复执行命令。");
         pageHost.addView(modeNote);
+
+        pageHost.addView(section("执行方案与边界"));
+        LinearLayout wayCard = card();
+        wayCard.addView(Ui.tv(this, "Shizuku 方案", 13, p.text, true));
+        wayCard.addView(Ui.tv(this, "能改系统设置、部分 sysfs 和 cmd 开关，不用 root。重启后部分值会回到系统默认；厂商私有调度不一定受控。",
+                11.5f, p.textSub));
+        wayCard.addView(Ui.tv(this, "Root 方案", 13, p.text, true));
+        wayCard.addView(Ui.tv(this, "能直接写 CPU/GPU 频率、温控节点，权限最完整。写错节点可能死机或过热保护，所有动作都要二次确认，也只保证当前开机有效。",
+                11.5f, p.textSub));
+        wayCard.addView(Ui.tv(this, "普通方案", 13, p.text, true));
+        wayCard.addView(Ui.tv(this, "没有 Shizuku 也没有 root 时只读取状态和曲线，不执行任何写入；页面不会把“没执行”显示成“已优化”。",
+                11.5f, p.textSub));
+        pageHost.addView(wayCard);
 
         pageHost.addView(section("更多优化"));
         ToggleRow wifi = toggle("WiFi 提升", "降低 WiFi 扫描节流，减少断流和重连等待。",
@@ -1049,6 +1064,7 @@ public class MainActivity extends Activity {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void buildBrandIndex() {
@@ -2193,6 +2209,7 @@ public class MainActivity extends Activity {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private void confirm(String title, String msg, final Runnable yes) {
@@ -2245,6 +2262,7 @@ public class MainActivity extends Activity {
                     ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         d.show();
+        SpringStyle.animateDialog(d);
     }
 
     private String confirmText(String title, String desc, boolean on) {

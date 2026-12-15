@@ -256,6 +256,7 @@ public class SettingsActivity extends ComponentActivity {
         final android.app.AlertDialog d = new android.app.AlertDialog.Builder(this)
                 .setTitle("检查全部更新").setMessage("准备检查…").setCancelable(false).create();
         d.show();
+        SpringStyle.animateDialog(d);
         Store.setLastUpdateCheck(this, System.currentTimeMillis());
         final int[] added = {0};
         checkNext(queue, 0, d, added);

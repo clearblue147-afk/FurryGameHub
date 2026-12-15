@@ -209,6 +209,7 @@ final class GlassPageCapture {
     }
 
     static void request(View v) {
+        if (!active) return;
         final View root = findRoot(v);
         if (root == null || root.getWidth() <= 0 || root.getHeight() <= 0) return;
         /* 精简模式/未启用玻璃时完全不要拍整页，避免白白分配 ARGB 位图和像素数组。 */
@@ -230,6 +231,7 @@ final class GlassPageCapture {
 
     /** 导航图标/选中态变了才重拍导航层；拖动胶囊本身不需要每帧重拍整条导航。 */
     static void requestNav() {
+        if (!active) return;
         final View navHost = navHostRef == null ? null : navHostRef.get();
         if (navHost == null || navHost.getWidth() <= 0 || navHost.getHeight() <= 0) return;
         if (capturingNav || navPending) return;
@@ -247,6 +249,7 @@ final class GlassPageCapture {
      * 选中胶囊升到图标上方后，透镜采这一层，图标才会以真实折射出现，而不是被直接盖住。
      */
     private static void captureNavLayer() {
+        if (!active) return;
         final View navHost = navHostRef == null ? null : navHostRef.get();
         if (navHost == null) return;
         int w = navHost.getWidth(), h = navHost.getHeight();
@@ -295,25 +298,33 @@ final class GlassPageCapture {
     private static boolean refreshLoopStarted;
 
     /**
-     * 玻璃页面的低频实时刷新：页面静止时也持续重拍页面层（约 8fps），
-     * 滚动/点击另有即时请求。这样玻璃不会停在某一张旧截图上，直到下一次点击才换图。
+     * 玻璃页面的低频实时刷新：只有页面真的变了才重拍。
+     *
+     * 以前固定每 120ms 强制拍一张整屏 ARGB 位图，1080p 屏每张约 10MB，
+     * 叠加 overlay/导航层后每秒要分配几十 MB，GC 一抖就是明显卡顿，严重时 ANR。
+     * 现在静止时降到 700ms 且走签名比较，只有滚动、翻页、背景 3D 晃动才真正重建快照。
      */
     private static void startRefreshLoop(final View root) {
         /* Robolectric 没有真实帧时钟，持续 postOnAnimation 会让单测排空队列时假死。 */
-        if (refreshLoopStarted || android.os.Build.FINGERPRINT.contains("robolectric")) return;
+        if (refreshLoopStarted || !active
+                || android.os.Build.FINGERPRINT.contains("robolectric")) return;
         refreshLoopStarted = true;
         root.postOnAnimation(new Runnable() {
             @Override public void run() {
+                if (!active) {
+                    refreshLoopStarted = false;
+                    return;
+                }
                 View r = scrollRootRef == null ? null : scrollRootRef.get();
-                if (r == null || !r.isAttachedToWindow()) {
+                if (r == null || !r.isAttachedToWindow() || !r.isShown()) {
                     refreshLoopStarted = false;
                     return;
                 }
                 long now = android.os.SystemClock.uptimeMillis();
-                /* 背景 3D 动的时候，页面快照也要跟着换，否则玻璃里反射的是停住的壁纸。
-                   静止时 120ms 一拍，晃动时提到 80ms 左右。 */
-                long gap = GlassParallax.isMoving() ? 78 : 120;
-                if (!animating && now - lastCaptureAt >= gap) capture(r, true);
+                /* 背景 3D 晃动时 220ms 一拍；完全静止时 700ms 一拍，并且不再 force，
+                   页面签名没变就直接跳过，避免为空闲页面持续分配整屏位图。 */
+                long gap = GlassParallax.isMoving() ? 220 : 700;
+                if (!animating && now - lastCaptureAt >= gap) capture(r, false);
                 r.postOnAnimation(this);
             }
         });
@@ -367,15 +378,17 @@ final class GlassPageCapture {
     private static void capture(View root) { capture(root, false); }
 
     private static void capture(View root, boolean force) {
-        if (animating || capturingPage) return;
+        if (!active || animating || capturingPage) return;
         capturingPage = true;
         try {
-            captureBase(root, force);
+            boolean changed = captureBase(root, force);
+            /* overlay 和导航层都只是 base 的派生快照：base 没变就没必要再画两遍整页。 */
+            if (!changed && !force) return;
             int quality = GlassQuality.get(root.getContext());
             if (overlayNeeded && quality != GlassQuality.SMOOTH) {
                 /* overlay 要再画一遍整页和卡片，是最贵的一步。
-                   标准档每两帧同步一次，极致档每帧；导航仍然实时，但竖屏滚动不会双份卡顿。 */
-                if (quality >= GlassQuality.ULTRA || (overlayFrame++ % 2 == 0)) {
+                   标准档每四帧同步一次，极致档每两帧；导航仍然实时，但竖屏滚动不会双份卡顿。 */
+                if (quality >= GlassQuality.ULTRA || (overlayFrame++ % 4 == 0)) {
                     captureOverlay(root);
                 }
             }
@@ -389,15 +402,16 @@ final class GlassPageCapture {
     }
 
     /** 页面卡片采样层：玻璃卡整棵子树隐藏，只留下它们下面真实的文字/图标。 */
-    private static void captureBase(View root, boolean force) {
+    private static boolean captureBase(View root, boolean force) {
         int w = root.getWidth(), h = root.getHeight();
-        if (w <= 0 || h <= 0) return;
+        if (w <= 0 || h <= 0) return false;
         int[] loc = new int[2];
         root.getLocationInWindow(loc);
         long sig = signature(root);
-        if (!force && root == currentRoot && sig == currentSig && current != null) return;
+        if (!force && root == currentRoot && sig == currentSig && current != null) return false;
 
         Bitmap page = null;
+        boolean changed = false;
         try {
             page = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(page);
@@ -429,6 +443,7 @@ final class GlassPageCapture {
                 current = snapshot;
                 currentRoot = root;
                 currentSig = sig;
+                changed = true;
                 /* 不再 invalidate 整页：那会把页面容器和所有卡片一起重录，
                    滚动时特别重，也容易留下旧帧；只刷新登记过的玻璃卡。 */
                 invalidateGlass();
@@ -440,10 +455,12 @@ final class GlassPageCapture {
         } finally {
             if (page != null && !page.isRecycled()) page.recycle();
         }
+        return changed;
     }
 
     /** 导航浮层采样层：真实绘制页面（包括卡片文字和卡片本身），但玻璃只画壁纸底，避免递归。 */
     private static void captureOverlay(View root) {
+        if (!active) return;
         int w = root.getWidth(), h = root.getHeight();
         if (w <= 0 || h <= 0) return;
         int[] loc = new int[2];
@@ -482,6 +499,24 @@ final class GlassPageCapture {
     static void setRailMode(boolean rail) { railMode = rail; }
     static boolean isRailMode() { return railMode; }
 
+    /** 前后台切换：退到后台立即停止页面/导航快照，回前台再恢复。 */
+    static void setActive(boolean v) {
+        active = v;
+        if (!v) {
+            pending = false;
+            navPending = false;
+        } else {
+            View r = scrollRootRef == null ? null : scrollRootRef.get();
+            if (r != null && r.isAttachedToWindow()) {
+                refreshLoopStarted = false;
+                request(r);
+                startRefreshLoop(r);
+            }
+        }
+    }
+
+    static boolean isActive() { return active; }
+
     /** 翻页动画期间冻结页面层：玻璃只显示固定的屏幕壁纸，不再把动画中的复制页带着走。 */
     static void setAnimating(boolean v) {
         animating = v;
@@ -499,6 +534,7 @@ final class GlassPageCapture {
      * 玻璃卡里的壁纸/文字快照必须和真实背景同一角度，否则看起来仍是平面贴图。
      */
     static void requestParallax() {
+        if (!active) return;
         View r = scrollRootRef == null ? null : scrollRootRef.get();
         if (r == null || !r.isAttachedToWindow() || r.getWidth() <= 0) return;
         long now = android.os.SystemClock.uptimeMillis();
@@ -525,6 +561,7 @@ final class GlassPageCapture {
     private static volatile boolean overlayNeeded = true;
     private static volatile boolean railMode;
     private static volatile boolean animating;
+    private static volatile boolean active = true;
     private static int overlayFrame;
 
     /**

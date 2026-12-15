@@ -265,4 +265,40 @@ public final class Prefs {
     public static void setTimerSeconds(Context c, int s) {
         of(c).edit().putInt("timer_seconds", clamp(s, 0, 86400)).apply();
     }
+
+    // ---- 通知过滤：按包名或正文关键词挡住，不进岛 ----
+
+    public static String notifMutedPackages(Context c) {
+        return of(c).getString("mute_pkgs", "");
+    }
+
+    public static String notifMutedWords(Context c) {
+        return of(c).getString("mute_words", "");
+    }
+
+    public static void setNotifMuted(Context c, String pkgs, String words) {
+        of(c).edit().putString("mute_pkgs", pkgs == null ? "" : pkgs)
+                .putString("mute_words", words == null ? "" : words).apply();
+    }
+
+    private static boolean hit(String raw, String needle) {
+        if (raw == null || raw.length() == 0 || needle == null || needle.length() == 0) return false;
+        for (String one : raw.split("[\\n,，;；]")) {
+            String k = one.trim();
+            if (k.length() > 0 && needle.contains(k)) return true;
+        }
+        return false;
+    }
+
+    public static boolean notifBlocked(Context c, String pkg, String text) {
+        String pkgs = notifMutedPackages(c);
+        String words = notifMutedWords(c);
+        if (pkg != null && pkg.length() > 0) {
+            for (String one : pkgs.split("[\\n,，;；]")) {
+                String k = one.trim();
+                if (k.length() > 0 && pkg.equalsIgnoreCase(k)) return true;
+            }
+        }
+        return hit(words, text == null ? "" : text);
+    }
 }

@@ -45,7 +45,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         InkTr.setLanguage(LocaleHelper.language(this));
         p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
@@ -922,8 +924,28 @@ public class MainActivity extends Activity {
                 getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 Store.Manga m = LocalImport.scan(this, tree);
                 if (m.pages.isEmpty()) { Tr.toast(this, "这个文件夹里没有图片", Toast.LENGTH_LONG).show(); return; }
+                Store.Manga old = Store.manga(m.id, this);
+                boolean again = old != null;
+                if (again) {
+                    // 同一个文件夹再次导入时保留阅读进度、收藏和已读章节，不把进度清零
+                    m.chapterIndex = old.chapterIndex;
+                    m.pageIndex = old.pageIndex;
+                    m.favorite = old.favorite;
+                    m.readingMs = old.readingMs;
+                    m.updated = Math.max(m.updated, old.updated);
+                    for (Store.Chapter nc : m.chapters) {
+                        for (Store.Chapter oc : old.chapters) {
+                            if (nc.id.equals(oc.id) && oc.read) { nc.read = true; break; }
+                        }
+                    }
+                    int unread = 0;
+                    for (Store.Chapter ch : m.chapters) if (!ch.read) unread++;
+                    m.unread = unread;
+                }
                 Store.save(this, m);
-                Tr.toast(this, "已导入 " + m.chapters.size() + " 章 / " + m.pages.size() + " 页", Toast.LENGTH_SHORT).show();
+                Tr.toast(this, (again ? "已刷新同一文件夹：" : "已导入 ")
+                        + m.chapters.size() + " 章 / " + m.pages.size() + " 页"
+                        + (again ? "，阅读进度已保留" : ""), Toast.LENGTH_SHORT).show();
                 show(1);
             } catch (Throwable t) { Tr.toast(this, "导入失败：" + t.getMessage(), Toast.LENGTH_LONG).show(); }
         }

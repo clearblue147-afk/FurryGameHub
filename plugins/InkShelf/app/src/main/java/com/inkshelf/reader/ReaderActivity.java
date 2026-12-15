@@ -93,7 +93,9 @@ public class ReaderActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        
+        SpringStyle.install(this);
+getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams lp = getWindow().getAttributes();
@@ -1090,6 +1092,7 @@ public class ReaderActivity extends Activity {
             w.setDimAmount(0.56f);
         }
         d.show();
+        SpringStyle.animateDialog(d);
         return d;
     }
 

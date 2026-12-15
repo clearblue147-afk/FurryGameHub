@@ -201,6 +201,7 @@ public class BookDetailActivity extends ComponentActivity {
         box.addView(bar); box.addView(msg);
         AlertDialog d = new TrAlertDialogBuilder(this).setView(box).setCancelable(false).create();
         d.show();
+        SpringStyle.animateDialog(d);
         OfflineCache.cache(this, manga, ci, new OfflineCache.Callback() {
             @Override public void onProgress(int done, int total, String message) {
                 bar.setProgress(total <= 0 ? 0 : done * 100 / total);

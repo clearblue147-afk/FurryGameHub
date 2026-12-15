@@ -57,7 +57,9 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) {
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) {
             recreate();
             return;
         }

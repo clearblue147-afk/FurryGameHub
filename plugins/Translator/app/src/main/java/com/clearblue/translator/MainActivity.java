@@ -60,6 +60,8 @@ public class MainActivity extends Activity {
     private static final int REQ_IMAGE = 4105;
     private static final int REQ_SCREEN = 4106;
     private static final int REQ_OVERLAY = 4107;
+    private static final int REQ_GLOSSARY_IMPORT = 4108;
+    private static final int REQ_GLOSSARY_EXPORT = 4109;
     private android.app.Dialog progressDialog;
     private boolean progressHidden;
 
@@ -100,7 +102,9 @@ public class MainActivity extends Activity {
 
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         applyTheme();
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
@@ -967,6 +971,28 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        if (req == REQ_GLOSSARY_IMPORT) {
+            String txt = TxtIo.read(this, data.getData());
+            if (txt != null && glossaryEditor != null) {
+                glossaryEditor.setText(txt);
+                toast("已导入 " + txt.split("\n").length + " 行，点保存生效");
+            } else {
+                toast("这个文件读不出来");
+            }
+            return;
+        }
+        if (req == REQ_GLOSSARY_EXPORT) {
+            try {
+                java.io.OutputStream os = getContentResolver().openOutputStream(data.getData());
+                String txt = glossaryEditor == null ? "" : glossaryEditor.getText().toString();
+                os.write(txt.getBytes("UTF-8"));
+                os.close();
+                toast("术语表已导出");
+            } catch (Throwable t) {
+                toast("导出失败：" + t.getClass().getSimpleName());
+            }
+            return;
+        }
         if (req == REQ_IMAGE) {
             if (data.getData() != null) ocr(data.getData());
             return;
@@ -1169,6 +1195,9 @@ public class MainActivity extends Activity {
         }, null, null);
     }
 
+    /** 术语表弹窗里正在编辑的输入框，供导入/导出回填。 */
+    private EditText glossaryEditor;
+
     private void showGlossary() {
         final android.app.Dialog[] hold = new android.app.Dialog[1];
         LinearLayout body = Sheet.body(this, p);
@@ -1184,6 +1213,27 @@ public class MainActivity extends Activity {
         ed.setBackground(round(CARD2, 12));
         ed.setPadding(dp(10), dp(10), dp(10), dp(10));
         body.addView(ed);
+        glossaryEditor = ed;
+        LinearLayout ioIn = Sheet.row(this, p, "从文件导入术语", null, p.primary);
+        ioIn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.setType("text/plain");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(i, REQ_GLOSSARY_IMPORT);
+            }
+        });
+        body.addView(ioIn);
+        LinearLayout ioOut = Sheet.row(this, p, "导出术语到文件", null, p.primary);
+        ioOut.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_TITLE, "fgh-glossary.txt");
+                startActivityForResult(i, REQ_GLOSSARY_EXPORT);
+            }
+        });
+        body.addView(ioOut);
         LinearLayout save = Sheet.action(this, p, "保存", true);
         save.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

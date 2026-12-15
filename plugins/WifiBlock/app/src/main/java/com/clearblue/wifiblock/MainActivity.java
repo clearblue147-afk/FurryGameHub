@@ -49,7 +49,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
+        
+        SpringStyle.install(this);
+if (LocaleHelper.applyIntent(this, getIntent())) { recreate(); return; }
         p = Palette.of(this);
         getWindow().setStatusBarColor(p.bg);
         getWindow().setNavigationBarColor(p.bg);
@@ -242,8 +244,9 @@ public class MainActivity extends Activity {
     private void refreshStatus() {
         boolean run = BlockStore.running(this);
         int n = BlockStore.blocked(this).size();
+        boolean live = BlockVpnService.isEstablished();
         if (status != null) {
-            status.setText((run ? "断网运行中" : "断网未运行")
+            status.setText((run && live ? "断网运行中" : run ? "断网开关已开，但 VPN 没建立：可能权限被撤销或没有选应用" : "断网未运行")
                     + " · 已选 " + n + " 个应用"
                     + (run ? "\n被勾选应用的流量会被本地 VPN 丢弃；关闭开关即恢复"
                     : "\n打开上面的断网中心开关后生效；首次会请求一次 VPN 授权"));
