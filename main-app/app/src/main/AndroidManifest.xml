@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- 主软件内卸载已安装的附属插件（跳转系统卸载界面） -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- Android 11（API 30）起默认的包可见性过滤：不声明就查不到、也拉不起别的应用。
          附属插件是单独安装的另一个包，这里显式声明，才能正确查询它的安装状态并跳转打开 -->
     <!-- 每个内置插件都要在这里声明包名，否则 Android 11+ 看不到它，会当成“没安装”。 -->
@@ -113,6 +115,12 @@
             android:authorities="${applicationId}.apkprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
+        <!-- 链接体检结果导出：应用缓存里的 CSV 通过只读 content:// 交给系统分享 -->
+        <provider
+            android:name=".ExportProvider"
+            android:authorities="${applicationId}.exportprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         <receiver
             android:name=".PluginCleanupReceiver"
@@ -133,6 +141,10 @@
     </receiver>
     <activity android:name=".QrScanActivity" android:exported="false" />
     <receiver android:name=".DownloadActionReceiver" android:exported="false" />
+    <service
+        android:name=".LinkHealthService"
+        android:exported="false"
+        android:foregroundServiceType="dataSync" />
     <service android:name=".FghTileService"
         android:exported="true"
         android:enabled="@bool/tile_enabled"

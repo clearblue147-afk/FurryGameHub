@@ -44,12 +44,13 @@ public class MaintenanceActivity extends Activity {
         if (GlassStyle.on(this)) {
             /* 维护中心自己也有壁纸层；从别的透明页回来时先恢复本页尺寸的全局壁纸快照。 */
             GlassWallpaperView.resync(this);
-            if (pageRoot != null) GlassPageCapture.focus(pageRoot);
+            if (pageRoot != null) GlassPageCapture.resumePage(this, pageRoot);
         }
     }
 
     @Override
     protected void onPause() {
+        GlassPageCapture.setActive(false);
         if (backdropParallax != null) backdropParallax.stop();
         super.onPause();
     }

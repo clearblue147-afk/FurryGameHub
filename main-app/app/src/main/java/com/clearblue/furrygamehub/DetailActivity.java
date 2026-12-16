@@ -22,9 +22,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 条目详情页：应用 / AI 站点 / furry 站点 / 作品四类各自成页，每个条目进入自己的页面实例。
@@ -51,9 +55,17 @@ public class DetailActivity extends Activity {
     public static final String TYPE_PLUGIN = "plugin";
     /** CE 版（社区版）不是本地条目，但它同样有自己的简介页。 */
     public static final String TYPE_CE = "ce";
+    /** WIFI 共享屏幕在详情页额外展示的两个链接，链接体检也按同一来源统计。 */
+    public static final String WIFISCREEN_WEB_URL = "https://4makxfhc47pv4.doubao.link/app/app_17j6zctvdcf";
+    public static final String WIFISCREEN_DESKTOP_URL = "https://aka.doubaocdn.com/s/cd0BxBnVc4";
 
     private Palette p;
     private boolean firstResumeDone;
+    private View glassRoot;
+    /** 同一页里同一个 URL 可能出现在简介和访问入口两处，统一登记后只探一次。 */
+    private final Map<String, List<TextView>> linkViews = new HashMap<String, List<TextView>>();
+    private final Set<String> linkStarted = new HashSet<String>();
+    private boolean deadNotified;
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
@@ -64,6 +76,7 @@ public class DetailActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (GlassStyle.on(this)) GlassPageCapture.resumePage(this, glassRoot);
         /* 从系统安装器回来时，插件详情页的状态必须重新查一遍，否则会一直显示“未安装”。 */
         if (!firstResumeDone) {
             firstResumeDone = true;
@@ -77,6 +90,12 @@ public class DetailActivity extends Activity {
             Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
             setContentView(build(cfg, false));
         }
+    }
+
+    @Override
+    protected void onPause() {
+        GlassPageCapture.setActive(false);
+        super.onPause();
     }
 
     @Override
@@ -246,6 +265,9 @@ public class DetailActivity extends Activity {
     }
 
     private View build(LayoutCfg cfg, boolean animateBackdrop) {
+        linkViews.clear();
+        linkStarted.clear();
+        deadNotified = false;
         String type = getIntent().getStringExtra(EXTRA_TYPE);
         int index = getIntent().getIntExtra(EXTRA_INDEX, -1);
         String title = getIntent().getStringExtra(EXTRA_TITLE);
@@ -393,7 +415,9 @@ public class DetailActivity extends Activity {
             GlassTouch.installSurfaces(root);
             /* 详情页也要有真实页面层，简介里的玻璃卡才能折射下面的文字和图片。 */
             root.setTag(R.id.tag_glass_page_root, Boolean.TRUE);
+            glassRoot = root;
             GlassPageCapture.attach(root);
+            GlassPageCapture.resumePage(this, root);
         }
         return root;
     }
@@ -439,17 +463,85 @@ public class DetailActivity extends Activity {
     }
 
     private View linkLine(final String url) {
-        TextView t = Ui.tv(this, url, 13, p.primary);
+        return linkLine(url, null, null);
+    }
+
+    private View linkLine(final String url, String label) {
+        return linkLine(url, label, null);
+    }
+
+    /**
+     * 详情页里的链接：先按上次结果立刻标红，再在后台补查。
+     * 没失效就保持普通颜色；失效就显示成 #网址# 并整条标红。
+     */
+    private View linkLine(final String url, String label, final View.OnClickListener action) {
+        LinearLayout box = Ui.col(this);
+        if (label != null && label.length() > 0) {
+            TextView l = Ui.tv(this, label, 11.5f, p.textSub);
+            l.setPadding(0, 0, 0, Ui.dp(this, 2));
+            box.addView(l);
+        }
+        final TextView t = Ui.tv(this, url, 13, p.primary);
         t.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 8));
-        t.setMaxLines(2);
-        t.setEllipsize(TextUtils.TruncateAt.END);
-        t.setClickable(true);
-        t.setOnClickListener(new View.OnClickListener() {
+        final View.OnClickListener click = action != null ? action : new View.OnClickListener() {
             @Override public void onClick(View v) {
                 WebSheet.openExternal(DetailActivity.this, url);
             }
-        });
-        return t;
+        };
+        t.setClickable(true);
+        t.setOnClickListener(click);
+        box.setClickable(true);
+        box.setOnClickListener(click);
+        box.addView(t);
+        List<TextView> views = linkViews.get(url);
+        if (views == null) {
+            views = new ArrayList<TextView>();
+            linkViews.put(url, views);
+        }
+        views.add(t);
+
+        if (linkStarted.add(url)) {
+            LinkHealth.Target target = new LinkHealth.Target();
+            target.title = pageName();
+            target.section = L10n.tr(this, "详情页链接", "詳情頁連結", "Detail link");
+            target.url = url;
+            List<LinkHealth.Target> one = new ArrayList<LinkHealth.Target>();
+            one.add(target);
+            LinkHealth.quickCheck(this, one, new LinkHealth.PageListener() {
+                @Override public void onResult(LinkHealth.Target target, LinkHealth.Result result) {
+                    if (isFinishing()) return;
+                    if (result != null) {
+                        List<TextView> list = linkViews.get(url);
+                        if (list != null) for (TextView v : list) {
+                            v.setText(LinkHealth.displayUrl(url, result.status));
+                            v.setTextColor(linkHealthColor(result.status));
+                        }
+                        if (LinkHealth.isBad(result.status) && !deadNotified) {
+                            deadNotified = true;
+                            Toast.makeText(DetailActivity.this, L10n.tr(DetailActivity.this,
+                                    "检测到失效链接，已标红", "檢測到失效連結，已標紅",
+                                    "A dead link was found and marked red"), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+            });
+        }
+        return box;
+    }
+
+    private int linkHealthColor(String status) {
+        if (LinkHealth.DEAD.equals(status)) return 0xFFC62828;
+        if (LinkHealth.SUSPECT.equals(status)) return 0xFF2E7D32;
+        if (LinkHealth.BLOCKED.equals(status)) return 0xFF558B2F;
+        if (LinkHealth.CAPTCHA.equals(status)) return 0xFF7B4FA0;
+        if (LinkHealth.RATE.equals(status)) return 0xFFD98200;
+        if (LinkHealth.TIMEOUT.equals(status)) return 0xFF3F6FB5;
+        if (LinkHealth.CONNECT.equals(status)) return 0xFF5C6B73;
+        if (LinkHealth.DNS.equals(status)) return 0xFF6A5ACD;
+        if (LinkHealth.TLS.equals(status)) return 0xFF8A4B8A;
+        if (LinkHealth.SERVER.equals(status)) return 0xFF5C6B73;
+        if (LinkHealth.INVALID.equals(status)) return 0xFF9A4A4A;
+        return p.primary;
     }
 
     private LinearLayout actionRow(CharSequence label, int color, View.OnClickListener listener) {
@@ -949,18 +1041,18 @@ public class DetailActivity extends Activity {
         for (Map.Entry<String, String> e : s.fields.entrySet()) {
             final String label = L10n.fieldLabel(this, e.getKey());
             final String value = e.getValue();
-            LinearLayout row = Sheet.row(this, p, label, value, Pages.isUrl(value) ? p.primary : p.text);
             if (Pages.isUrl(value)) {
-                row.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
+                // AI 页的入口链接同样参与检测：失效就红字加 #，# 夹在网址两端。
+                body.addView(linkLine(value, label, new View.OnClickListener() {
+                    @Override public void onClick(View v) {
                         WebSheet.openSingle(DetailActivity.this, p, label, value);
                     }
-                });
+                }));
             } else {
+                LinearLayout row = Sheet.row(this, p, label, value, p.text);
                 row.setClickable(false);
+                body.addView(row);
             }
-            body.addView(row);
         }
     }
 
@@ -1098,14 +1190,11 @@ public class DetailActivity extends Activity {
             return;
         }
         for (final Map.Entry<String, String> e : links.entrySet()) {
-            LinearLayout row = Sheet.row(this, p, shorten(e.getKey()), null, p.primary);
-            row.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
+            body.addView(linkLine(e.getValue(), shorten(e.getKey()), new View.OnClickListener() {
+                @Override public void onClick(View v) {
                     WebSheet.openSingle(DetailActivity.this, p, w.name, e.getValue());
                 }
-            });
-            body.addView(row);
+            }));
         }
         addActions(body, w.name, links.values().iterator().next());
     }
@@ -1168,8 +1257,7 @@ public class DetailActivity extends Activity {
             /* WIFI 共享屏幕专属入口：网页端、电脑端和备用安装包。 */
             body.addView(actionRow(L10n.tr(DetailActivity.this, "打开网页端", "開啟網頁端", "Open web viewer"), p.primary, new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    WebSheet.showWeb(DetailActivity.this, p,
-                            "https://4makxfhc47pv4.doubao.link/app/app_17j6zctvdcf");
+                    WebSheet.showWeb(DetailActivity.this, p, WIFISCREEN_WEB_URL);
                 }
             }));
             body.addView(actionRow(L10n.tr(DetailActivity.this, "网络诊断 / 同网段预检", "網路診斷 / 同網段預檢", "Network check / same-LAN test"), p.text, new View.OnClickListener() {
@@ -1177,8 +1265,7 @@ public class DetailActivity extends Activity {
             }));
             body.addView(actionRow(L10n.tr(DetailActivity.this, "下载电脑端 1.5.0004（Windows，免密码）", "下載電腦端 1.5.0004（Windows，免密碼）", "Download desktop 1.5.0004 (Windows, no password)"), p.text, new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    WebSheet.showWeb(DetailActivity.this, p,
-                            "https://aka.doubaocdn.com/s/cd0BxBnVc4");
+                    WebSheet.showWeb(DetailActivity.this, p, WIFISCREEN_DESKTOP_URL);
                 }
             }));
         }

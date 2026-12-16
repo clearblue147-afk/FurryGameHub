@@ -55,7 +55,12 @@ public class BounceScrollView extends ScrollView {
     @Override protected void onScrollChanged(int l, int t, int oldl, int oldt) {
         super.onScrollChanged(l, t, oldl, oldt);
         View page = GlassPageCapture.findRoot(this);
-        if (page != null) GlassPageCapture.request(page);
+        if (page != null) GlassPageCapture.requestScroll(page);
+    }
+
+    private void requestGlass() {
+        View page = GlassPageCapture.findRoot(this);
+        if (page != null) GlassPageCapture.requestScroll(page);
     }
 
     @Override
@@ -75,9 +80,11 @@ public class BounceScrollView extends ScrollView {
                 if (dy > 0 && getScrollY() <= 0) {
                     overDir = -1;
                     v.setTranslationY(Math.min(dy * DAMPING, maxOverPx()));
+                    requestGlass();
                 } else if (dy < 0 && getScrollY() >= maxScroll()) {
                     overDir = 1;
                     v.setTranslationY(Math.max(dy * DAMPING, -maxOverPx()));
+                    requestGlass();
                 } else if (overDir != 0) {
                     v.setTranslationY(0f);
                     overDir = 0;
@@ -92,9 +99,15 @@ public class BounceScrollView extends ScrollView {
                     if (factor <= 0f) {
                         v.setTranslationY(0f);
                     } else {
+                        final View page = GlassPageCapture.findRoot(this);
                         v.animate().translationY(0f)
                                 .setDuration((long) (200 * factor))
                                 .setInterpolator(Fx.ease(getContext()))
+                                .withEndAction(new Runnable() {
+                                    @Override public void run() {
+                                        if (page != null) GlassPageCapture.request(page);
+                                    }
+                                })
                                 .start();
                     }
                     return true;

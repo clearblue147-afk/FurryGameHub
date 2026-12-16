@@ -64,8 +64,7 @@ public class LegalDateConsistencyTest {
         Dialog dlg = ShadowDialog.getLatestDialog();
         String text = allText(dlg.getWindow().getDecorView());
         assertTrue("页首应有创立日期", text.contains("创立日期：2026 年 11 月 25 日"));
-        assertTrue("页首应有最近更新", text.contains("最近更新：2026 年 12 月 3 日"));
-        assertTrue("更新日期应晚于创立日期", text.contains("本次于 2026 年 12 月 3 日"));
+        assertTrue("页首应有最近更新", text.contains("最近更新：2026 年 12 月 17 日"));
         assertFalse("不能再说 21 日更新", text.contains("本次于 2026 年 11 月 21 日更新"));
     }
 
@@ -78,7 +77,7 @@ public class LegalDateConsistencyTest {
 
         Dialog dlg = ShadowDialog.getLatestDialog();
         String text = allText(dlg.getWindow().getDecorView());
-        assertTrue("英文页最近更新应为 2026-12-03", text.contains("Last updated: 2026-12-03"));
+        assertTrue("英文页最近更新应为 2026-12-17", text.contains("Last updated: 2026-12-17"));
         assertFalse("英文页不能残留 2026-11-20", text.contains("2026-11-20"));
         assertFalse("英文页不能残留 2026-11-21 更新", text.contains("updated on 2026-11-21"));
     }

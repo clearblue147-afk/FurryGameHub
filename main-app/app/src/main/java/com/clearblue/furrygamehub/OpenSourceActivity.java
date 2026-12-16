@@ -101,12 +101,13 @@ public class OpenSourceActivity extends Activity {
         if (backdropParallax != null) backdropParallax.start();
         if (GlassStyle.on(this)) {
             GlassWallpaperView.resync(this);
-            if (pageRoot != null) GlassPageCapture.focus(pageRoot);
+            if (pageRoot != null) GlassPageCapture.resumePage(this, pageRoot);
         }
     }
 
     @Override
     protected void onPause() {
+        GlassPageCapture.setActive(false);
         if (backdropParallax != null) backdropParallax.stop();
         super.onPause();
     }

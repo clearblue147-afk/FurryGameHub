@@ -97,8 +97,10 @@ public class PageSettings extends FrameLayout {
                         ? L10n.tr(a, "检测中 ", "檢測中 ", "Checking ") + LinkHealth.progressDone() + "/" + LinkHealth.progressTotal()
                         : LinkHealth.deadCount(a) > 0
                         ? L10n.tr(a, "失效 ", "失效 ", "Dead ") + LinkHealth.deadCount(a)
+                        : LinkHealth.issueCount(a) > 0
+                        ? L10n.tr(a, "异常 ", "異常 ", "Issues ") + LinkHealth.issueCount(a)
                         : LinkHealth.checkedCount(a) > 0
-                        ? L10n.tr(a, "全部正常", "全部正常", "All OK")
+                        ? L10n.tr(a, "无失效", "無失效", "No dead links")
                         : L10n.tr(a, "打开检测", "開啟檢測", "Open check"),
                 new View.OnClickListener() {
                     @Override public void onClick(View v) {

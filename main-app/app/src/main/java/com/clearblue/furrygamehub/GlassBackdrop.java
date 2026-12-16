@@ -57,6 +57,9 @@ final class GlassBackdrop {
             if (bitmap0 == null || bitmap0.isRecycled()) {
                 try {
                     bitmap0 = Bitmap.createBitmap(level0, width, height, Bitmap.Config.ARGB_8888);
+                    /* BitmapShader 会按位图 density 再缩放一次；快照本身就是屏幕像素，
+                       必须清掉 density，否则玻璃里只采到一小块并被拉成竖条。 */
+                    bitmap0.setDensity(Bitmap.DENSITY_NONE);
                 } catch (Throwable ignored) {
                     bitmap0 = null;
                 }

@@ -106,6 +106,8 @@ public class PageApps extends FrameLayout {
     private int reviewedCache = -1;
     private final IdentityHashMap<DataStore.Software, String> searchHayCache =
             new IdentityHashMap<DataStore.Software, String>();
+    /** 应用卡片的健康点按 URL 缓存，避免每次 bind 都去 SQLite 查一遍。 */
+    private final java.util.HashMap<String, String> healthCache = new java.util.HashMap<String, String>();
     /** 标签数量在本次页面生命周期内不变，缓存后避免每开一次筛选面板就全表重扫 18k 条。 */
     private final java.util.HashMap<String, Integer> tagCountCache =
             new java.util.HashMap<String, Integer>();
@@ -1223,6 +1225,7 @@ public class PageApps extends FrameLayout {
 
     private void applyFilter() {
         shown.clear();
+        healthCache.clear();
         final String q = query == null ? "" : query.trim();
         /* “新增”是启动时的批次视图；一旦搜索或点了分类/审核/平台/标签，必须回到全库，
            否则 84 条已审和 9,076 条旧条目会被 addedRank 过滤掉，看起来像内容被删了。 */
@@ -1375,6 +1378,10 @@ public class PageApps extends FrameLayout {
                 h.meta.setEllipsize(TextUtils.TruncateAt.END);
                 text.addView(h.name); text.addView(h.meta);
                 top.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                h.health = Ui.tv(a, "●", 11, p.textSub, true);
+                h.health.setPadding(Ui.dp(a, 3), 0, Ui.dp(a, 5), 0);
+                h.health.setVisibility(View.GONE);
+                top.addView(h.health);
                 h.badge = Ui.tv(a, L10n.newBadge(a), 10, p.primary, true);
                 h.badge.setPadding(Ui.dp(a, 7), Ui.dp(a, 3), Ui.dp(a, 7), Ui.dp(a, 3));
                 if (springRow) {
@@ -1447,6 +1454,22 @@ public class PageApps extends FrameLayout {
             if (s.version != null && s.version.length() > 0) meta.append("  ·  ").append(s.version);
             if (s.size != null && s.size.length() > 0) meta.append("  ·  ").append(s.size);
             h.meta.setText(meta);
+            String hs = null;
+            if (s.link != null && s.link.length() > 0) {
+                hs = healthCache.get(s.link);
+                if (hs == null) {
+                    LinkHealth.Result hr = LinkStore.get(a).get(s.link);
+                    hs = hr == null ? LinkHealth.UNKNOWN : hr.status;
+                    healthCache.put(s.link, hs);
+                }
+            }
+            if (hs == null || LinkHealth.UNKNOWN.equals(hs)) {
+                h.health.setVisibility(View.GONE);
+            } else {
+                h.health.setVisibility(View.VISIBLE);
+                h.health.setTextColor(LinkHealth.DEAD.equals(hs) ? 0xFFC62828
+                        : LinkHealth.isIssue(hs) ? 0xFFD98200 : 0xFF16A34A);
+            }
             if (s.desc.length() > 0) { h.desc.setText(s.desc); h.desc.setVisibility(View.VISIBLE); }
             else h.desc.setVisibility(View.GONE);
             h.tagRow.removeAllViews();
@@ -1484,7 +1507,7 @@ public class PageApps extends FrameLayout {
         LinearLayout wrap, card, tagRow;
         ImageView icon;
         View iconSpace;
-        TextView name, meta, desc, badge, go;
+        TextView name, meta, desc, badge, health, go;
         Object lastItem;
     }
 }

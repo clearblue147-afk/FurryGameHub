@@ -169,9 +169,7 @@ public class MainActivity extends Activity implements Pages.Host {
         if (rootView != null) rootView.postDelayed(new Runnable() {
             @Override public void run() { CrashGate.maybeShow(MainActivity.this, p); }
         }, 1200);
-        if (rootView != null) rootView.postDelayed(new Runnable() {
-            @Override public void run() { LinkHealth.autoStart(MainActivity.this); }
-        }, 3000);
+        // 链接检测改为用户手动触发，启动时不再自动跑整库。
     }
 
     /** 启动兜底页：主界面构建异常时仍能让用户进入并选择精简模式，而不是直接闪退。 */
@@ -668,7 +666,8 @@ public class MainActivity extends Activity implements Pages.Host {
         int shown = 0;
         final int MAX = 14;
 
-        for (final DataStore.Software soft : DataStore.get(this).software) {
+        // 侧栏搜索必须覆盖全部条目；只看 84 条已审库会漏掉 1.8 万条未审应用。
+        for (final DataStore.Software soft : DataStore.get(this).allApps()) {
             if (shown >= MAX) break;
             if (soft.name == null || !soft.name.toLowerCase().contains(q)) continue;
             out.addView(sideResultRow(soft.name, L10n.tr(this, "应用", "應用", "App"), new View.OnClickListener() {
@@ -1293,17 +1292,10 @@ public class MainActivity extends Activity implements Pages.Host {
             return new int[]{Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_AI, Pages.TAB_FURRY,
                     Pages.TAB_PLUGINS, Pages.TAB_SETTINGS, Pages.TAB_ABOUT};
         }
-        int w = getResources().getConfiguration().screenWidthDp;
-        int slots = w < 360 ? 4 : (w < 430 ? 5 : 7);
-        if (slots >= 7) return new int[]{Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_AI,
+        // 底部导航固定 7 项：栏目顺序不再随屏宽变成 5 项 + 「更多」，
+        // 避免同一台手机转屏或改排版后某些栏目突然找不到入口。
+        return new int[]{Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_AI,
                 Pages.TAB_FURRY, Pages.TAB_PLUGINS, Pages.TAB_SETTINGS, Pages.TAB_ABOUT};
-        int[] pri = {Pages.TAB_HOME, Pages.TAB_APPS, Pages.TAB_PLUGINS, Pages.TAB_SETTINGS,
-                Pages.TAB_AI, Pages.TAB_FURRY, Pages.TAB_ABOUT};
-        int real = slots - 1;
-        int[] out = new int[slots];
-        for (int i = 0; i < real; i++) out[i] = pri[i];
-        out[slots - 1] = -1;
-        return out;
     }
 
     /** 窄屏收进「更多」的那几项：点开一张小表选页，不占底栏位置。 */

@@ -37,6 +37,14 @@ final class GlassPageCapture {
     private static volatile boolean navPending;
     private static volatile boolean capturingNav;
     private static volatile long lastCaptureAt;
+    /**
+     * 页面快照采集的最小间隔。滚动时不再每个滚动事件都拍整页，而是压到约 11 帧/秒；
+     * 3D 晃动和静止刷新分别用更低的频率。这样玻璃仍然跟着内容走，但不会为了
+     * 一帧 10MB 的 ARGB 快照把主线程拖到掉帧。
+     */
+    private static final long SCROLL_CAPTURE_GAP_MS = 90;
+    private static final long PARALLAX_CAPTURE_GAP_MS = 120;
+    private static volatile boolean scrollCapturePending;
     private static int seq = 1;
     private static final WeakHashMap<View, Boolean> attached = new WeakHashMap<>();
     private static final WeakHashMap<View, Boolean> glassViews = new WeakHashMap<>();
@@ -164,7 +172,7 @@ final class GlassPageCapture {
             scrollListener = new ViewTreeObserver.OnScrollChangedListener() {
                 @Override public void onScrollChanged() {
                     View r = scrollRootRef == null ? null : scrollRootRef.get();
-                    if (r != null) request(r);
+                    if (r != null) requestScroll(r);
                 }
             };
         }
@@ -206,6 +214,31 @@ final class GlassPageCapture {
                 request(root);
             }
         });
+    }
+
+    /**
+     * 滚动专用入口：按 SCROLL_CAPTURE_GAP_MS 节流，并保留一次尾帧。
+     * 手指停下后即使没有新的滚动事件，也会在间隔结束时补拍最后位置。
+     */
+    static void requestScroll(final View v) {
+        if (!active || animating || pending || capturingPage) return;
+        final View root = findRoot(v);
+        if (root == null || root.getWidth() <= 0 || root.getHeight() <= 0) return;
+        if (!GlassStyle.on(root.getContext())) return;
+        long now = android.os.SystemClock.uptimeMillis();
+        long wait = SCROLL_CAPTURE_GAP_MS - (now - lastCaptureAt);
+        if (wait > 0) {
+            if (scrollCapturePending) return;
+            scrollCapturePending = true;
+            root.postOnAnimationDelayed(new Runnable() {
+                @Override public void run() {
+                    scrollCapturePending = false;
+                    if (active && !animating && !pending && !capturingPage) request(root);
+                }
+            }, wait);
+            return;
+        }
+        request(root);
     }
 
     static void request(View v) {
@@ -323,7 +356,7 @@ final class GlassPageCapture {
                 long now = android.os.SystemClock.uptimeMillis();
                 /* 背景 3D 晃动时 220ms 一拍；完全静止时 700ms 一拍，并且不再 force，
                    页面签名没变就直接跳过，避免为空闲页面持续分配整屏位图。 */
-                long gap = GlassParallax.isMoving() ? 220 : 700;
+                long gap = GlassParallax.isMoving() ? 260 : 800;
                 if (!animating && now - lastCaptureAt >= gap) capture(r, false);
                 r.postOnAnimation(this);
             }
@@ -354,6 +387,10 @@ final class GlassPageCapture {
     }
 
     private static long scrollSignature(View v, long sig) {
+        /* 回弹/下拉时内容只改 translationY，不产生 scrollY 变化；签名必须带上位移，
+           否则到顶/到底后继续拖，captureBase 会认为页面没变而直接跳过。 */
+        sig = mix(sig, Float.floatToIntBits(v.getTranslationY()));
+        sig = mix(sig, Float.floatToIntBits(v.getTranslationX()));
         if (v instanceof ScrollView) {
             ScrollView s = (ScrollView) v;
             sig = mix(sig, s.getScrollY());
@@ -517,6 +554,22 @@ final class GlassPageCapture {
 
     static boolean isActive() { return active; }
 
+    /**
+     * 二级页面的统一采集生命周期。以前只有 MainActivity 会 setActive(true)，
+     * 从主页进入详情/下载/链接体检时，主页 onPause 先把 active 置 false，二级页又没人打开，
+     * 结果二级页只拿到上一页的旧快照或壁纸，和主页完全是两套采集。
+     */
+    static void resumePage(Activity a, View root) {
+        if (a == null || root == null || !GlassStyle.on(a)) {
+            setActive(false);
+            return;
+        }
+        setActive(true);
+        /* 二级页自己的壁纸尺寸可能被更深的透明 Activity 改过，先按当前页重建壁纸底。 */
+        try { GlassWallpaperView.resync(a); } catch (Throwable ignored) {}
+        resume(root);
+    }
+
     /** 翻页动画期间冻结页面层：玻璃只显示固定的屏幕壁纸，不再把动画中的复制页带着走。 */
     static void setAnimating(boolean v) {
         animating = v;
@@ -538,7 +591,7 @@ final class GlassPageCapture {
         View r = scrollRootRef == null ? null : scrollRootRef.get();
         if (r == null || !r.isAttachedToWindow() || r.getWidth() <= 0) return;
         long now = android.os.SystemClock.uptimeMillis();
-        if (now - lastParallaxAt < 60) return;
+        if (now - lastParallaxAt < PARALLAX_CAPTURE_GAP_MS) return;
         lastParallaxAt = now;
         /* 先让所有玻璃按新角度重画（卡片内采样偏移即时生效），再重拍页面层。 */
         invalidateGlass();

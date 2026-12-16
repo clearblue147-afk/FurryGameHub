@@ -24,5 +24,10 @@ public class FghApp extends Application {
         } catch (Throwable ignored) {
             /* 日志初始化失败时仍允许正常进入主界面 */
         }
+        try {
+            DataStore.preload(this);
+        } catch (Throwable ignored) {
+            /* 预读失败时仍由页面按需加载 */
+        }
     }
 }

@@ -55,13 +55,14 @@ public class DownloadActivity extends Activity {
         cfg = LayoutCfg.compute(this);
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
         setContentView(build());
+        Perms.askNotifications(this);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (backdropParallax != null) backdropParallax.start();
-        if (pageRoot != null) GlassPageCapture.focus(pageRoot);
+        if (pageRoot != null) GlassPageCapture.resumePage(this, pageRoot);
         ui.removeCallbacks(tick);
         ui.post(tick);
         takeClipboard();
@@ -96,6 +97,7 @@ public class DownloadActivity extends Activity {
 
     @Override
     protected void onPause() {
+        GlassPageCapture.setActive(false);
         if (backdropParallax != null) backdropParallax.stop();
         ui.removeCallbacks(tick);
         super.onPause();

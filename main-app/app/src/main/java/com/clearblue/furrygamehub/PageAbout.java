@@ -154,6 +154,23 @@ public class PageAbout extends FrameLayout {
                 "https://www.facebook.com/profile.php?id=61597561071225"));
     }
 
+    /** 链接体检用：把关于页真正展示的宣群、官方账号链接交出去，并带页面位置。 */
+    public static List<String[]> linkRows(android.content.Context c) {
+        List<String[]> out = new ArrayList<String[]>();
+        for (String[] g : PROMO_GROUPS) {
+            out.add(new String[]{g[0], L10n.tr(c, "关于页 · 宣群", "關於頁 · 宣群", "About · promo groups"),
+                    L10n.tr(c, "宣群", "宣群", "Promo group"), g[1]});
+        }
+        for (Acc acc : OFFICIAL) {
+            if (acc.mode == 0 && Pages.isUrl(acc.url)) {
+                out.add(new String[]{L10n.tr(c, acc.zh, acc.tw, acc.en),
+                        L10n.tr(c, "关于页 · 官方账号", "關於頁 · 官方帳號", "About · official accounts"),
+                        L10n.tr(c, "官方账号", "官方帳號", "Official account"), acc.url});
+            }
+        }
+        return out;
+    }
+
     private final Activity a;
     private final Palette p;
     private ValueAnimator promoAnim;

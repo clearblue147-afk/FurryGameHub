@@ -1,6 +1,7 @@
 package com.clearblue.furrygamehub;
 
 import android.content.Context;
+import android.os.Build;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -57,6 +58,9 @@ public class DataStore {
 
     private static DataStore instance;
     private static int loadedLang = -1;
+    private static volatile boolean preloading;
+    /** 最近一次数据装载失败的说明；为空表示没有失败。 */
+    public static volatile String loadError = "";
 
     public final List<Software> software = new ArrayList<Software>();
     /** 待审条目（先预留，清单随后补进来即可，没有这个文件也不影响启动）。 */
@@ -75,6 +79,24 @@ public class DataStore {
             loadedLang = lang;
         }
         return instance;
+    }
+
+    /**
+     * 启动时先在后台把 33MB 未审库解析出来，等用户真正打开应用页时不必在主线程等整包解析。
+     * 这不是“后台静默加载数据”，只是把同一个只读素材提前读进内存；失败时仍然回退到按需加载。
+     */
+    public static void preload(final Context c) {
+        if (instance != null || preloading) return;
+        // Robolectric 里每个测试都会重建 Application，预读线程只会拖慢用例，也没有收益。
+        if ("robolectric".equals(Build.FINGERPRINT)) return;
+        preloading = true;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try { get(c.getApplicationContext()); }
+                catch (Throwable ignored) {}
+                finally { preloading = false; }
+            }
+        }, "data-preload").start();
     }
 
     /** 语言切换后清空缓存，下一次读取按新语言重建。 */
@@ -217,7 +239,15 @@ public class DataStore {
         return new String(bos.toByteArray(), "UTF-8");
     }
 
+    private static void dataFail(String asset, Throwable t) {
+        String msg = asset + ": " + (t == null ? "unknown" : t.getClass().getSimpleName()
+                + " " + (t.getMessage() == null ? "" : t.getMessage()));
+        loadError = msg;
+        try { AppLog.add("DATA", msg); } catch (Throwable ignored) {}
+    }
+
     private static DataStore load(Context c, int lang) {
+        loadError = "";
         DataStore d = new DataStore();
         try {
             JSONArray arr = new JSONArray(readAsset(c, "software.json"));
@@ -240,7 +270,8 @@ public class DataStore {
                 readExtras(o, s);
                 d.software.add(s);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable t) {
+            dataFail("software.json", t);
         }
         try {
             JSONArray arr = new JSONArray(readAsset(c, "unreviewed.json"));
@@ -263,7 +294,8 @@ public class DataStore {
                 readExtras(o, s);
                 d.pending.add(s);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable t) {
+            dataFail("unreviewed.json", t);
         }
         try {
             JSONArray arr = new JSONArray(readAsset(c, "aisites.json"));
@@ -284,7 +316,8 @@ public class DataStore {
                 }
                 d.aiSites.add(a);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable t) {
+            dataFail("aisites.json", t);
         }
         try {
             JSONObject o = new JSONObject(readAsset(c, "furry.json"));
@@ -325,7 +358,8 @@ public class DataStore {
                     d.warnings.put(k, lines);
                 }
             }
-        } catch (Exception ignored) {
+        } catch (Throwable t) {
+            dataFail("furry.json", t);
         }
         try {
             JSONObject o = new JSONObject(readAsset(c, "about.json"));
@@ -337,7 +371,8 @@ public class DataStore {
             if (as != null) {
                 for (int i = 0; i < as.length(); i++) d.accounts.add(work(as.getJSONObject(i), lang));
             }
-        } catch (Exception ignored) {
+        } catch (Throwable t) {
+            dataFail("about.json", t);
         }
         return d;
     }

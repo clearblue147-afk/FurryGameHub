@@ -52,6 +52,12 @@ public class LinePullRefresh extends FrameLayout {
         bar.setProgress(pull / barH);
         bar.setTranslationY(-barH + pull);
         content.setTranslationY(pull * 0.35f);
+        requestGlass();
+    }
+
+    private void requestGlass() {
+        View page = GlassPageCapture.findRoot(this);
+        if (page != null) GlassPageCapture.requestScroll(page);
     }
 
     private void reset() {
@@ -59,7 +65,13 @@ public class LinePullRefresh extends FrameLayout {
         pull = 0;
         bar.setState(RefreshLineView.STATE_PULL);
         bar.animate().translationY(-barH).setDuration(220).start();
-        content.animate().translationY(0).setDuration(220).start();
+        final View page = GlassPageCapture.findRoot(this);
+        content.animate().translationY(0).setDuration(220)
+                .withEndAction(new Runnable() {
+                    @Override public void run() {
+                        if (page != null) GlassPageCapture.request(page);
+                    }
+                }).start();
     }
 
     private void startRefresh() {
@@ -67,7 +79,13 @@ public class LinePullRefresh extends FrameLayout {
         refreshing = true;
         bar.setState(RefreshLineView.STATE_RUNNING);
         bar.animate().translationY(0).setDuration(180).start();
-        content.animate().translationY(barH * 0.55f).setDuration(180).start();
+        final View page = GlassPageCapture.findRoot(this);
+        content.animate().translationY(barH * 0.55f).setDuration(180)
+                .withEndAction(new Runnable() {
+                    @Override public void run() {
+                        if (page != null) GlassPageCapture.request(page);
+                    }
+                }).start();
         postDelayed(new Runnable() {
             @Override
             public void run() {
