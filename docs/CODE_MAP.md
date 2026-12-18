@@ -1,12 +1,12 @@
 # 代码与文件对照
 
-本文件说明仓库里的文件分别对应软件中的哪部分功能或样式。路径均相对于仓库根目录，版本以 2026-12-11 的源码为准。
+本文件说明仓库里的文件分别对应软件中的哪部分功能或样式。路径均相对于仓库根目录，版本以 2026-12-18 的源码为准。
 
 ## 1. 顶层目录
 
 | 路径 | 对应内容 |
 |---|---|
-| `main-app/` | 主软件 FurryGameHub 1.6.0499 完整工程，包名 `com.clearblue.furrygamehub` |
+| `main-app/` | 主软件 FurryGameHub 1.7.0559 完整工程，包名 `com.clearblue.furrygamehub` |
 | `lite/` | 精简版 FurryGameHubLite 1.0.0002 完整工程 |
 | `plugins/<目录名>/` | 每个插件的独立 Gradle 工程；目录名就是英文名 |
 | `docs/CODE_MAP.md` | 本文件，源码与功能的对照 |
@@ -23,11 +23,11 @@
 | `PageFurry.java` | Furry 站点列表、外国分区提醒与站点卡片 |
 | `PageAi.java` | AI 官网列表与入口卡片 |
 | `PagePlugins.java` | 插件中心：插件卡片、安装状态、版本检查、下载、专项协议入口 |
-| `PluginWare.java` | 25 个插件的包名、入口 Activity、图标、下载地址、签名指纹与版本信息 |
+| `PluginWare.java` | 26 个插件的包名、入口 Activity、图标、下载地址、签名指纹与版本信息 |
 | `PageSettings.java` | 设置页：语言、主题、排版比例、日志目录、存储权限、存储占用与私有安装包清理、关于/更新公告入口 |
 | `PageAbout.java` | 关于页：作者信息、官方账号、群聊/频道、开源信息入口 |
-| `OpenSourceActivity.java` | 开源信息整页：仓库入口、目录结构、主软件源码索引、25 个插件路径对照 |
-| `Legal.java` | 简中条款数据：12 组 92 份，包含 25 个插件专项协议 |
+| `OpenSourceActivity.java` | 开源信息整页：仓库入口、目录结构、主软件源码索引、26 个插件路径对照 |
+| `Legal.java` | 简中条款数据：12 组 93 份，包含 26 个插件专项协议 |
 | `LegalTwData.java` | 繁中条款数据，与简中逐份对应 |
 | `LegalEnData.java` | 英文条款数据，与简中逐份对应 |
 | `TermsGate.java` | 首次启动的完整条款确认页、勾选状态与 `terms_version` 写入 |
@@ -47,6 +47,11 @@
 | `Storage.java` | 应用私有目录、导出目录、文件读写；多根目录安装包扫描、统计与清理 |
 | `FavStore.java` | 应用/AI 官网/Furry 站点的本机收藏 |
 | `SeenStore.java` | “新”角标与已打开记录 |
+| `LinkHealth.java` | 链接体检：请求分类、超时/受限/反爬/证书/域名等状态判定、颜色分级、三种检测策略 |
+| `LinkStore.java` | 链接结果 SQLite 存储：按状态建索引、分页读取、历史轮次归档 |
+| `LinkHealthActivity.java` | 链接体检页面：手动开始/暂停/继续、分页展示、导出并分享、历史结果 |
+| `LinkHealthExporter.java` | 链接体检结果导出为文本/JSON 并调用系统分享 |
+| `LinkHealthService.java` | 链接体检后台服务与前台通知，避免退出页面后任务中断 |
 | `Downloads.java` / `DownloadActivity.java` | 插件与文件下载任务、进度和本地保存；下载目录持久化、清理后任务校正 |
 | `PluginInstaller.java` / `PluginBatchInstaller.java` | 插件 APK 校验、签名比对、安装与批量安装 |
 | `PluginDoctor.java` | 插件状态检查与修复提示 |
@@ -83,7 +88,7 @@
 | `app/src/main/assets/about.json` | 关于页作者、账号、群聊与频道清单 |
 | `app/src/main/assets/licenses/apache-2.0.txt` | 第三方 Apache 2.0 许可证文本 |
 
-## 5. 25 个插件：入口与关键文件
+## 5. 26 个插件：入口与关键文件
 
 所有插件都遵循同一套结构：`MainActivity` 是主界面，`Palette` 管配色，`Ui`/`Sheet`/`Anim` 管控件和动画，`LocaleHelper`/`Tr` 管三语。下表只列各插件最有辨识度的入口和功能文件。
 
@@ -92,6 +97,7 @@
 | 开屏广告跳过 `AdSkip` | `com.clearblue.adskip` | `com.clearblue.adskip.MainActivity` | `AdBlockVpnService` 本地 VPN/DNS 拦截；`AdGuardAccessibilityService` 辅助跳过；`AdLogDB` 拦截记录；`Prefs` 开关与规则 |
 | 关闭应用 `CloseApp` | `com.clearblue.closeapp` | `com.clearblue.closeapp.MainActivity` | `Rules` 停用名单；`ProtectService` 保护名单；`AppDetailActivity` 单应用详情；`BootReceiver` 开机恢复 |
 | 灵动岛 `DynamicIsland` | `com.clearblue.dynamicisland` | `com.clearblue.dynamicisland.MainActivity` | `IslandService` 悬浮胶囊服务；`IslandPill` / `MiniPill` 胶囊视图；`FloatingSheet` 展开面板；`AuthStore` 授权状态 |
+| 存储管理 `StorageLab` | `com.clearblue.storagelab` | `com.clearblue.filemanager.DiskLabActivity` | `StorageProbe` 外接存储探测/容量/坏块/SMART；`StorageToolboxActivity` 54 项工具；`AnalyzerActivity` 空间分析；`Files` 文件操作与卷信息 |
 | EXE 兼容 `ExeCompat` | `com.clearblue.execompat` | `com.winlator.MainActivity` | `XServerDisplayActivity` X11 显示；`ContainerDetailFragment` 容器；`InputControlsFragment` 虚拟按键；`assets/` 内 rootfs、Wine、JRE 与图形驱动 |
 | 假来电 `FakeCall` | `com.clearblue.fakecall` | `com.clearblue.fakecall.MainActivity` | `FakeCallActivity` 来电界面；`FakeCallConnectionService` 系统 Telecom 自管来电；`CallAudio` 铃声/TTS；`CallLog` 通话记录 |
 | 文件管理 `FileManager` | `com.clearblue.filemanager` | `com.clearblue.filemanager.MainActivity` | `Files` 文件操作；`DualPaneActivity` 双栏；`ArchiveActivity` 压缩解压；`EditorActivity` 文本编辑；`GalleryActivity` 图片浏览 |
@@ -131,12 +137,12 @@
 
 | 位置 | 当前状态 |
 |---|---|
-| `Legal.java` / `LegalTwData.java` / `LegalEnData.java` | 12 组 92 份，三语各 92 份；25 个插件专项协议，新增「独立桌面」 |
+| `Legal.java` / `LegalTwData.java` / `LegalEnData.java` | 12 组 93 份，三语各 93 份；26 个插件专项协议，含「独立桌面」「存储管理」 |
 | `TermsGate.java` | `TERMS_VERSION = "2026-12-11.2"` |
-| `TermsGateText.java` | 首次确认页的插件数量改为 25；补充直链/网盘分流与“2 个及以上直链才显示一键更新”的说明 |
-| `LegalNotice.java` | 更新公告改为 1.6 版本公告：优化私有目录安装包、新增 MC 皮肤工坊与独立桌面、GitHub 源码入口、1.7 预告；1.6.0499 补充私有安装包清理 |
-| `OpenSourceActivity.java` | 主软件功能源码索引；25 个插件补源码入口与实际包名（EXE 兼容为 `com.winlator`） |
-| `PluginWare.java` | 25 个插件的新下载页与提取码；`isDirect()` 区分直链/网盘；EXE 兼容为迅雷分享页，其余 24 个为蓝奏云 |
+| `TermsGateText.java` | 首次确认页的插件数量改为 26；补充直链/网盘分流与“2 个及以上直链才显示一键更新”的说明 |
+| `LegalNotice.java` | 更新公告改为 1.7 版本公告：2027 新年风格、概率崩溃修复、EXE 兼容双包与满血 Linux、链接体检三种检测方式、新增存储管理插件 |
+| `OpenSourceActivity.java` | 主软件功能源码索引；26 个插件补源码入口与实际包名（EXE 兼容为 `com.winlator`） |
+| `PluginWare.java` | 26 个插件的新下载页与提取码；`isDirect()` 区分直链/网盘；EXE 兼容为迅雷分享页，其余 25 个为蓝奏云 |
 | `PagePlugins.java` | 一键更新只统计并展示直链更新；少于 2 个直链更新时整块隐藏 |
 | `PluginBatchInstaller.java` | 批量更新只接收直链插件，网盘插件不进入下载队列 |
 
