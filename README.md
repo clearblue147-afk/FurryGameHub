@@ -2,11 +2,11 @@
 
 Furry Game Hub（兽游聚集）的完整源码仓库：主软件、精简版和 26 个独立插件。
 
-## 当前状态（2026-12-18）
+## 当前状态（2026-12-22）
 
 | 模块 | 版本 | 说明 |
 |---|---|---|
-| 主软件 `main-app/` | **1.7.0559 / 563** | 应用索引、链接体检、插件中心、三语条款、开源信息 |
+| 主软件 `main-app/` | **1.7.0599 / 603** | 应用索引、链接体检、插件中心、三语条款、开源信息 |
 | 精简版 `lite/` | **1.0.0002** | 结构相同、体积更小的精简构建 |
 | 插件 `plugins/` | **26 个（EXE 兼容分 ARM64 / x86_64 两个包）** | 均独立签名、独立安装、独立卸载 |
 
@@ -41,7 +41,9 @@ Furry Game Hub（兽游聚集）的完整源码仓库：主软件、精简版和
 | 存储与设备 | 存储管理 | `StorageLab` | 1.5.0009 |
 | 兼容层 | EXE 兼容 | `ExeCompat` | 1.5.0079（ARM64 / x86_64 双包） |
 
-主软件内置应用库当前为 **18,562 条**：已审 84 条、未审 18,478 条。收录不等于完成安全、版权或分级审核。
+主软件内置应用库当前为 **120,862 条**：已审 84 条、未审 120,778 条，内置图标 115,283 张。库以 `data/core.db/` 下的分卷形式单独提供，合并与装回方法见该目录 README。收录不等于完成安全、版权或分级审核。
+
+1.7.0599 补进 888 条新条目，重点做同链接去重与同软件合并，简介一律保留原文；新增 GameBanana、Modrinth、SideQuest、Kongregate 四个来源标签与 Quest 平台标签。完整公告见 [`docs/update-1.7.0599.txt`](docs/update-1.7.0599.txt)。
 
 1.7.0559 是 2027 新年风格版本：主软件新增 9 种新年动画，除 EXE 兼容和最新插件外均做了新春风格；修复更新后概率崩溃；EXE 兼容拆成 ARM64 / x86_64 两个按需下载的包，Linux 子系统升级为满血版（资源需自行下载）；链接体检改为手动触发，支持精准 / 均衡 / 极速三种检测方式、白到绿到红的颜色分级、失败分类、暂停、历史轮次、导出并分享；新增「存储管理」插件。完整公告见 [`docs/update-1.7.0559.txt`](docs/update-1.7.0559.txt)。
 
@@ -52,9 +54,11 @@ FurryGameHub/
 ├── main-app/     # 主软件 FurryGameHub（Java，app 模块）
 ├── lite/         # 精简版 FurryGameHubLite
 ├── plugins/      # 26 个插件，每个目录都是可单独编译的 Gradle 工程
+├── data/core.db/ # 内置应用库 core.db 的分卷与使用说明
 ├── docs/
 │   ├── CODE_MAP.md          # 文件、目录与功能的逐项对照
-│   └── update-1.7.0559.txt  # 当前版本更新公告
+│   ├── update-1.7.0599.txt  # 当前版本更新公告
+│   └── update-1.7.0559.txt  # 上一版公告
 └── README.md
 ```
 
@@ -101,6 +105,24 @@ bash restore-blobs.sh
 ```text
 898d21b47528fde3d846be79f6c70c5ea072756aef00a60c04c45b90a66cedb3
 ```
+
+## 应用库 core.db
+
+软件里的应用、图标、标签全在一个 SQLite 文件里，压缩后 47 MB，超过 GitHub 单文件限制，所以按 12 MB 切成 4 卷放在 `data/core.db/`：
+
+```bash
+cd data/core.db
+bash restore.sh        # 合并 + 校验 + 解压，一条命令搞定
+```
+
+手动合并也行：
+
+```bash
+cat core.db.xz.part-0 core.db.xz.part-1 core.db.xz.part-2 core.db.xz.part-3 > core.db.xz
+xz -d core.db.xz
+```
+
+装回软件要同时放三个文件到 `main-app/app/src/main/assets/data/library/`：`core.db.xz`、`size.txt`（解压后字节数）、`version.txt`（`Unix 时间戳 − 1700000000`），只换库不改这两个小文件，软件不会重建。表结构与查询示例见 [`data/core.db/README.md`](data/core.db/README.md)。
 
 ## 协议与开源信息
 

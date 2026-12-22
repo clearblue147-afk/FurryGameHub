@@ -9,7 +9,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.clearblue.furrygamehub"
-            android:targetClass="com.clearblue.furrygamehub.ShortcutLaunchActivity">
+            android:targetClass="com.clearblue.furrygamehub.core.ShortcutLaunchActivity">
             <extra android:name="action" android:value="download" />
         </intent>
     </shortcut>
@@ -22,7 +22,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.clearblue.furrygamehub"
-            android:targetClass="com.clearblue.furrygamehub.ShortcutLaunchActivity">
+            android:targetClass="com.clearblue.furrygamehub.core.ShortcutLaunchActivity">
             <extra android:name="action" android:value="doctor" />
         </intent>
     </shortcut>
@@ -35,7 +35,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.clearblue.furrygamehub"
-            android:targetClass="com.clearblue.furrygamehub.ShortcutLaunchActivity">
+            android:targetClass="com.clearblue.furrygamehub.core.ShortcutLaunchActivity">
             <extra android:name="action" android:value="wifi" />
         </intent>
     </shortcut>

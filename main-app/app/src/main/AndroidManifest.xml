@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="1"
-    android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -51,7 +49,7 @@
     </queries>
 
     <application
-        android:name=".FghApp"
+        android:name="com.clearblue.furrygamehub.core.FghApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -64,7 +62,7 @@
         android:hardwareAccelerated="true">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.clearblue.furrygamehub.core.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:resizeableActivity="true"
@@ -88,13 +86,13 @@
         </activity>
 
         <activity
-            android:name=".ShortcutLaunchActivity"
+            android:name="com.clearblue.furrygamehub.core.ShortcutLaunchActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <activity
-            android:name=".DownloadActivity"
+            android:name="com.clearblue.furrygamehub.DownloadActivity"
             android:exported="false"
             android:label="@string/app_name"
             android:resizeableActivity="true"
@@ -102,7 +100,7 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
 
         <activity
-            android:name=".DetailActivity"
+            android:name="com.clearblue.furrygamehub.page.DetailActivity"
             android:exported="false"
             android:label="@string/app_name"
             android:resizeableActivity="true"
@@ -111,19 +109,19 @@
 
         <!-- 把释放出来的插件安装包以 content:// 形式交给系统自带安装界面（file:// 在 API 24 起不允许跨应用传递） -->
         <provider
-            android:name=".ApkProvider"
+            android:name="com.clearblue.furrygamehub.data.ApkProvider"
             android:authorities="${applicationId}.apkprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
         <!-- 链接体检结果导出：应用缓存里的 CSV 通过只读 content:// 交给系统分享 -->
         <provider
-            android:name=".ExportProvider"
+            android:name="com.clearblue.furrygamehub.data.ExportProvider"
             android:authorities="${applicationId}.exportprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
         <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         <receiver
-            android:name=".PluginCleanupReceiver"
+            android:name="com.clearblue.furrygamehub.plugin.PluginCleanupReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PACKAGE_ADDED" />
@@ -131,7 +129,7 @@
                 <data android:scheme="package" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".FghWidget" android:exported="true">
+        <receiver android:name="com.clearblue.furrygamehub.core.FghWidget" android:exported="true">
         <intent-filter>
             <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
         </intent-filter>
@@ -139,13 +137,13 @@
             android:resource="@xml/widget_fgh_info"
             android:configure="com.clearblue.furrygamehub.FghWidgetConfig" />
     </receiver>
-    <activity android:name=".QrScanActivity" android:exported="false" />
-    <receiver android:name=".DownloadActionReceiver" android:exported="false" />
+    <activity android:name="com.clearblue.furrygamehub.ui.QrScanActivity" android:exported="false" />
+    <receiver android:name="com.clearblue.furrygamehub.data.DownloadActionReceiver" android:exported="false" />
     <service
-        android:name=".LinkHealthService"
+        android:name="com.clearblue.furrygamehub.link.LinkHealthService"
         android:exported="false"
         android:foregroundServiceType="dataSync" />
-    <service android:name=".FghTileService"
+    <service android:name="com.clearblue.furrygamehub.core.FghTileService"
         android:exported="true"
         android:enabled="@bool/tile_enabled"
         android:label="FurryGameHub 下载"
@@ -155,12 +153,12 @@
             <action android:name="android.service.quicksettings.action.QS_TILE" />
         </intent-filter>
     </service>
-    <activity android:name=".FghWidgetConfig" android:exported="true" />
-    <activity android:name=".BrowserActivity" android:exported="false" />
-    <activity android:name=".MaintenanceActivity" android:exported="false" />
-    <activity android:name=".OpenSourceActivity" android:exported="false" />
+    <activity android:name="com.clearblue.furrygamehub.core.FghWidgetConfig" android:exported="true" />
+    <activity android:name="com.clearblue.furrygamehub.BrowserActivity" android:exported="false" />
+    <activity android:name="com.clearblue.furrygamehub.core.MaintenanceActivity" android:exported="false" />
+    <activity android:name="com.clearblue.furrygamehub.legal.OpenSourceActivity" android:exported="false" />
     <activity
-        android:name=".LinkHealthActivity"
+        android:name="com.clearblue.furrygamehub.link.LinkHealthActivity"
         android:exported="false"
         android:label="@string/app_name"
         android:resizeableActivity="true"

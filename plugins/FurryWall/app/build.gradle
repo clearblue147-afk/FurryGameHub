@@ -8,8 +8,8 @@ android {
         applicationId "com.clearblue.furrywall"
         minSdk 24
         targetSdk 34
-        versionCode 19
-        versionName "1.5.0018"
+        versionCode 17
+        versionName "1.3.0017"
     }
     signingConfigs {
         release {

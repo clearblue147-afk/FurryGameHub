@@ -1,5 +1,15 @@
 package com.clearblue.furrygamehub;
 
+import com.clearblue.furrygamehub.core.*;
+import com.clearblue.furrygamehub.data.*;
+import com.clearblue.furrygamehub.ui.*;
+import com.clearblue.furrygamehub.page.*;
+import com.clearblue.furrygamehub.plugin.*;
+import com.clearblue.furrygamehub.link.*;
+import com.clearblue.furrygamehub.legal.*;
+import com.clearblue.furrygamehub.edition.*;
+import com.clearblue.furrygamehub.wallpaper.*;
+
 import android.app.Activity;
 import android.content.res.Configuration;
 import android.os.Bundle;

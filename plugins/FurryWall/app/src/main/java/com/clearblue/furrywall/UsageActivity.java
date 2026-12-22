@@ -30,9 +30,7 @@ public final class UsageActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        
-        SpringStyle.install(this);
-getWindow().setStatusBarColor(MintPalette.BG);
+        getWindow().setStatusBarColor(MintPalette.BG);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(MintPalette.BG);
 

@@ -3,11 +3,19 @@
 原生 Android 应用（Java + Gradle，纯 framework 实现，不依赖 AndroidX / Material 组件库）。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：1.7.0559（versionCode 563）
+- 版本：1.7.0599（versionCode 603）
 - minSdk 21 / targetSdk 34，compileSdk 34
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 
-## 1.7.0559 主软件 1.7 公告（当前）
+## 1.7.0599 主软件 1.7 公告（当前）
+- 补进 888 条新条目：BOOTH 444、GameBanana 194、Modrinth 84、GitHub 77、Roblox 37、App Store 27、Kongregate 14、SideQuest 9、豌豆荚 1、Game Jolt 1。
+- 链接按店铺 ID 归一比对做去重，同名同作品多平台只留一条，其余平台链接进备用链接。
+- 简介一律用原文，简繁英三栏同源，不做机器翻译；站点模板句与名称尾巴统一清掉。
+- 新增来源标签 GameBanana、Modrinth、SideQuest、Kongregate 与平台标签 Quest，均带三语显示名。
+- 应用库总量 120862 条、图标 115283 张；库文件以分卷形式放在仓库 `data/core.db/`。
+- 完整公告见 [`docs/update-1.7.0599.txt`](../docs/update-1.7.0599.txt)。
+
+## 1.7.0559 主软件 1.7 公告
 - 版本号由 `1.6.0557 / 561` 升到 `1.7.0559 / 563`，继续按前两位主版本、后四位递增的规则推进。
 - 25 个插件下载页与提取码沿用上一版：24 个蓝奏云 + EXE 兼容迅雷；直链由主软件直接下载，网盘页显示提取码。
 - “一键更新”仍只统计直链插件，少于 2 个直链更新时整块隐藏。

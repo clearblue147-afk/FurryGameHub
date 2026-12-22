@@ -10,8 +10,8 @@ android {
         applicationId "com.clearblue.furrygamehub"
         minSdk 21
         targetSdk 34
-        versionCode 563
-        versionName "1.7.0559"
+        versionCode 603
+        versionName "1.7.0599"
     }
 
     /* 自建签名：keystore 随工程一起交付（仅用于本软件自己的升级安装） */
@@ -21,6 +21,10 @@ android {
             storePassword "furryhub2026"
             keyAlias "furrygamehub"
             keyPassword "furryhub2026"
+            /* v1 必须留：minSdk 21（Android 5.x）只认 v1。
+               之前 v1 清单占 2.4MB 是因为包里有 14,678 个条目；条目清到 300 多个后只剩几 KB。 */
+            enableV1Signing true
+            enableV2Signing true
         }
     }
 
@@ -39,6 +43,12 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    /* core.db.xz 已经是 xz 压缩过的数据，再让 aapt 用 deflate 压一遍不但没收益，
+       还会让安装时多花一遍解压时间，所以按原样存储。 */
+    androidResources {
+        noCompress 'xz'
+    }
+
     packaging {
         resources {
             excludes += ['META-INF/**']
@@ -53,7 +63,7 @@ android {
     }
 
     tasks.withType(Test).configureEach {
-        maxHeapSize = "2048m"
+        maxHeapSize = "1280m"
     }
 }
 
@@ -61,6 +71,8 @@ dependencies {
     implementation files('libs/zxing-core-3.5.3.jar')
     implementation files('libs/okhttp-3.0.0.jar')
     implementation files('libs/okio-1.6.0.jar')
+    /* 纯 Java 的 xz 解码器：首启把 core.db.xz 解到私有目录，不依赖任何 so。 */
+    implementation files('libs/xz-1.9.jar')
     // 纯原生（framework-only）实现：应用本身不依赖 AndroidX / Material 组件库
     // 下面两项仅用于本地单元测试（在 JVM 上真实创建 Activity 与页面做功能校验）
     testImplementation 'junit:junit:4.13.2'

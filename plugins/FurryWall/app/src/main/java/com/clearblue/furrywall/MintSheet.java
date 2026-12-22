@@ -82,7 +82,6 @@ public final class MintSheet {
             }
         });
         d.show();
-        SpringStyle.animateDialog(d);
         return d;
     }
 
@@ -133,7 +132,6 @@ public final class MintSheet {
             }
         });
         d.show();
-        SpringStyle.animateDialog(d);
         return d;
     }
 
