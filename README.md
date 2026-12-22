@@ -1,6 +1,8 @@
 # FurryGameHub
 
-Furry Game Hub（兽游聚集）的完整源码仓库：主软件、精简版和 26 个独立插件。
+Furry Game Hub（兽游聚集）是给兽圈（Furry）用的一套 Android 应用索引与工具：主软件把散在各处的游戏、应用、模组、资源收进一个 12 万条的库里，配链接体检、分类标签、插件中心和三语界面；外围 26 个独立插件各自负责一件事——桌面、窗口、性能、壁纸、字海、SVG 工坊、视频抽音轨、WIFI 管控等等，每个都能单独装、单独卸。
+
+这个仓库放着它的全部源码、数据和公告存档，主软件、精简版、插件三段各自独立可编译。
 
 ## 当前状态（2026-12-22）
 
@@ -45,7 +47,7 @@ Furry Game Hub（兽游聚集）的完整源码仓库：主软件、精简版和
 
 1.7.0599 补进 888 条新条目，重点做同链接去重与同软件合并，简介一律保留原文；新增 GameBanana、Modrinth、SideQuest、Kongregate 四个来源标签与 Quest 平台标签。完整公告见 [`docs/update-1.7.0599.txt`](docs/update-1.7.0599.txt)。
 
-1.7.0559 是 2027 新年风格版本：主软件新增 9 种新年动画，除 EXE 兼容和最新插件外均做了新春风格；修复更新后概率崩溃；EXE 兼容拆成 ARM64 / x86_64 两个按需下载的包，Linux 子系统升级为满血版（资源需自行下载）；链接体检改为手动触发，支持精准 / 均衡 / 极速三种检测方式、白到绿到红的颜色分级、失败分类、暂停、历史轮次、导出并分享；新增「存储管理」插件。完整公告见 [`docs/update-1.7.0559.txt`](docs/update-1.7.0559.txt)。
+1.7.0559 是 2027 新年风格版本：主软件新增 7 种新年动画，除 EXE 兼容和最新插件外均做了新春风格；修复更新后概率崩溃；EXE 兼容拆成 ARM64 / x86_64 两个按需下载的包，Linux 子系统升级为满血版（资源需自行下载）；链接体检改为手动触发，支持精准 / 均衡 / 极速三种检测方式、白到绿到红的颜色分级、失败分类、暂停、历史轮次、导出并分享；新增「存储管理」插件。完整公告见 [`docs/update-1.7.0559.txt`](docs/update-1.7.0559.txt)。
 
 ## 仓库结构
 
@@ -108,21 +110,17 @@ bash restore-blobs.sh
 
 ## 应用库 core.db
 
-软件里的应用、图标、标签全在一个 SQLite 文件里，压缩后 47 MB，超过 GitHub 单文件限制，所以按 12 MB 切成 4 卷放在 `data/core.db/`：
+软件里所有应用、图标、标签都在一个 SQLite 文件 `core.db` 里。这个文件的内容已经整体解开放进 `data/core.db/`，不用装数据库工具也能翻：
 
-```bash
-cd data/core.db
-bash restore.sh        # 合并 + 校验 + 解压，一条命令搞定
-```
+| 路径 | 内容 |
+|---|---|
+| `apps.csv` | 120,862 条应用，一条一行（名称、分类、平台、标签、链接、三语简介、图标路径） |
+| `icons/00` ~ `icons/99` | 120,338 张 20×20 WebP 图标，文件名即应用 id |
+| `tags.csv` / `categories.csv` / `tagsets.csv` | 标签、分类的计数与标签组合表 |
+| `schema.sql` | 原库建表语句 |
+| `core.db.xz` | 整库压缩包，要直接替换进软件就用它 |
 
-手动合并也行：
-
-```bash
-cat core.db.xz.part-0 core.db.xz.part-1 core.db.xz.part-2 core.db.xz.part-3 > core.db.xz
-xz -d core.db.xz
-```
-
-装回软件要同时放三个文件到 `main-app/app/src/main/assets/data/library/`：`core.db.xz`、`size.txt`（解压后字节数）、`version.txt`（`Unix 时间戳 − 1700000000`），只换库不改这两个小文件，软件不会重建。表结构与查询示例见 [`data/core.db/README.md`](data/core.db/README.md)。
+要装回软件：`core.db.xz` 放 `main-app/app/src/main/assets/data/library/`，同目录的 `size.txt` 写 `112574464`、`version.txt` 写 `97946570`，三者配合才会触发重建。细节见 [`data/core.db/README.md`](data/core.db/README.md)。
 
 ## 协议与开源信息
 

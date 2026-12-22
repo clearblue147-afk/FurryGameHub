@@ -1,6 +1,6 @@
 # Furry Game Hub 兽游聚集
 
-原生 Android 应用（Java + Gradle，纯 framework 实现，不依赖 AndroidX / Material 组件库）。
+主软件本体：一个把兽圈游戏、应用、模组、资源汇到一处的 Android 索引器。12 万条条目带分类、标签、平台与三语简介，内置链接体检按状态分色，插件中心统一分发 26 个外挂模块；全部界面纯 framework 手写自绘，不引 AndroidX、不引 Material，装上就是完整的离线库。
 
 - 包名：`com.clearblue.furrygamehub`
 - 版本：1.7.0599（versionCode 603）

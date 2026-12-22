@@ -1,138 +1,51 @@
-# core.db —— 应用索引库（应用、图标、标签全在这一个文件里）
+# core.db —— 应用库的全部内容，已经拆开摆在这里
 
-FurryGameHub 的软件库不是散在 `assets` 里的一堆 JSON，而是压缩成一个 SQLite 数据库文件 `core.db`，随 APK 一起分发。库里的每一条应用、每一张图标、每一套标签都在这个文件内，所以体积大、也就单独拆出来放在这里。
+`core.db` 是 FurryGameHub 唯一的内置数据库：12 万条应用、全部图标、标签与分类都在里面，随 APK 一起分发。这里把它的内容整体解出来，图片是图片、表格是表格，不用再拿 SQL 工具才能看。
 
-- 当前库版本：随主软件 **1.7.0599（versionCode 603）**
-- 内容规模：应用 **120,862** 条、图标 **115,283** 张（20×20 WebP）、标签组合 7,000+ 套
-- 文件形态：`core.db.xz`（xz 压缩的 SQLite 3 数据库），压缩前 **112,574,464** 字节，压缩后 **47,433,692** 字节
+- 对应版本：**1.7.0599 / versionCode 603**
+- 条目：**120,862** 条 · 图标：**120,338 张**（去重后 115,283 张，20×20 WebP）
 
-## 为什么要拆
+## 目录里有什么
 
-GitHub 对单个文件有大小限制，47 MB 的库直接推上去容易被拒、也不好下载。所以这里按 **12 MB** 切成 4 卷：
+| 文件 / 目录 | 内容 |
+|---|---|
+| `apps.csv` | 全部 120,862 条应用，一条一行，含名称、分类、平台、标签、链接、备用链接、三语简介、图标相对路径 |
+| `icons/00` ~ `icons/99` | 全部 120,338 张图标，按应用 id 的后两位分 100 个目录，文件名就是 `应用id.webp` |
+| `tags.csv` | 每个标签及其条目数（263 个标签） |
+| `categories.csv` | 分类与子分类的条目数 |
+| `tagsets.csv` | 7,000+ 套标签组合，`tagset_id` 与 `apps.csv` 的 tags 字段对应 |
+| `schema.sql` | 原库的建表语句，想自己建库照着跑 |
+| `core.db.xz` | 整库压缩包（47 MB），要直接替换进软件就用这个 |
 
-```
-core.db.xz.part-0   12 MB
-core.db.xz.part-1   12 MB
-core.db.xz.part-2   12 MB
-core.db.xz.part-3   9.2 MB
-SHA256SUMS          分卷校验值
-```
+## 怎么用
 
-## 一、把分卷合并回一个文件
+**只想看数据**：Excel / Numbers / WPS 直接打开 `apps.csv`（UTF-8 BOM，中文不乱码），按 `tags` 列筛 `furry`、`theme-doujin` 就是对应题材。
 
-四卷必须按 0→3 的顺序拼接，缺一卷或顺序错了都解不开。
+**只想看图**：进 `icons/`，任选一个子目录，文件名对应 `apps.csv` 的 `id` 列。图标是 20×20 WebP，和软件里显示的一致，没有放大过。
 
-Linux / macOS：
+**想按标签统计**：`tags.csv` 有现成计数；要自己算就按 `apps.csv` 的 `tags` 列分组，注意标签是逗号分隔、可能含多个。
 
-```bash
-cat core.db.xz.part-0 core.db.xz.part-1 core.db.xz.part-2 core.db.xz.part-3 > core.db.xz
-```
+**想装回软件**：用 `core.db.xz`，同时改两个小文件，缺一个软件就不会重建库：
 
-Windows CMD：
-
-```bat
-copy /b core.db.xz.part-0+core.db.xz.part-1+core.db.xz.part-2+core.db.xz.part-3 core.db.xz
-```
-
-Windows PowerShell：
-
-```powershell
-Get-Content core.db.xz.part-0,core.db.xz.part-1,core.db.xz.part-2,core.db.xz.part-3 -Encoding Byte -ReadCount 0 | Set-Content core.db.xz -Encoding Byte
-```
-
-## 二、校验
-
-分卷校验：
-
-```bash
-sha256sum -c SHA256SUMS
-```
-
-合并后的 `core.db.xz` 应该是：
-
-```
-1106ee18bfe88c2cd677599f4e15439b8540d5e1692febdce9d77c4071df0775  core.db.xz
-```
-
-## 三、解压
-
-```bash
-xz -d core.db.xz        # 得到 core.db，112,574,464 字节
-```
-
-Windows 上用 7-Zip 右键解压同样可以。解压后是标准 SQLite 3 文件，任何 SQLite 工具都能打开。
-
-## 四、怎么用
-
-### 1）只想查数据
-
-用 DB Browser for SQLite、Navicat、DBeaver，或者手机上任意 SQLite 查看器打开 `core.db` 即可。常用查询：
-
-```sql
--- 总数
-SELECT (SELECT count(*) FROM apps) AS apps, (SELECT count(*) FROM icons) AS icons;
-
--- 按名字找
-SELECT name, category, platforms, link FROM apps WHERE name LIKE '%furry%' LIMIT 20;
-
--- 找某个标签下的条目（tags 没有首尾逗号，必须用逗号边界匹配）
-SELECT a.name FROM apps a JOIN tagsets s ON s.id = a.tagset
-WHERE (','||s.tags||',') LIKE '%,theme-doujin,%' LIMIT 20;
-
--- 标签榜单
-SELECT tag, n FROM tag_count ORDER BY n DESC LIMIT 30;
-```
-
-### 2）装回软件里
-
-软件启动时会把内置库解压到私有目录再用，所以要放回这三个文件，缺一个都不会重建：
-
-| 文件 | 放到 | 内容 |
+| 文件 | 放到 | 值 |
 |---|---|---|
-| `core.db.xz` | `app/src/main/assets/data/library/core.db.xz` | 压缩后的库 |
-| `size.txt` | 同目录 | 解压后 `core.db` 的字节数，纯数字 |
-| `version.txt` | 同目录 | 库版本号，取 `当前 Unix 时间戳 − 1700000000` 的整数 |
-
-本次对应的值：
-
-```
-size.txt     112574464
-version.txt  97946570
-```
-
-`version.txt` 比手机上已装的旧值大，软件才会认为库更新并重新解压；只换 `core.db.xz` 而不改它，打开还是旧数据。
-
-### 3）自己改库再打回去
+| `core.db.xz` | `main-app/app/src/main/assets/data/library/` | 本目录这份 |
+| `size.txt` | 同目录 | `112574464`（解压后 core.db 的字节数） |
+| `version.txt` | 同目录 | `97946570`（`Unix 时间戳 − 1700000000`），比手机上已装的旧值大才会重建 |
 
 ```bash
-xz -d core.db.xz
-sqlite3 core.db "……你的改动……"     # 或任意 SQLite 工具
-sqlite3 core.db "VACUUM;"
-xz -9 -k core.db
-stat -c %s core.db > size.txt       # 解压后字节数
-python3 -c "import time;print(int(time.time())-1700000000)" > version.txt
+xz -d core.db.xz          # 需要单个 db 文件时
 ```
 
-## 表结构
+**想自己重建库**：照着 `schema.sql` 建表，`apps.csv` 灌进 `apps`，`icons/<id>.webp` 按 `apps.icon = '@d:<icons.id>'` 的关系写进 `icons` 表，再跑 `VACUUM` 后 `xz -9` 压回去。
 
-| 表 | 作用 | 关键字段 |
-|---|---|---|
-| `apps` | 每个应用一行 | `id`、`name`、`name_key`（归一化名，用来去重）、`category`/`cat_key`（游戏/应用/工具等）、`link`、`backup_link`、`desc_zh`/`desc_tw`/`desc_en`、`icon`（形如 `@d:123`，指向 `icons.id`）、`tagset`（指向 `tagsets.id`）、`platforms`、`reviewed` |
-| `icons` | 图标二进制 | `id`、`data`（20×20 WebP） |
-| `tagsets` | 标签组合去重表 | `id`、`tags`（逗号分隔，**没有首尾逗号**） |
-| `tag_count` | 标签计数缓存 | `tag`、`n` |
-| `cat_count` | 分类计数缓存 | `cat`、`n` |
-| `stats` | 全局统计 | `k`/`v`：`total`、`reviewed`、`pending`、`vpn`、`latest_batch` |
+## 几个容易踩的点
 
-几个容易踩的点：
+- `apps.csv` 的 `icon_file` 为空，表示这条落的是默认占位图，不是导出漏了。
+- `tagsets.csv` 的 `tags` 没有首尾逗号，做 SQL 过滤要写 `(','||tags||',') LIKE '%,game,%'`。
+- `link` 有时是多个地址用逗号拼的，备用平台链接另有 `backup_link` 列。
+- 图标是 20×20，专门为列表行高做的，不要指望当封面用。
 
-- `tagsets.tags` 是 `furry,game,platform-android` 这种形式，做标签过滤要写 `(','||tags||',') LIKE '%,game,%'`，直接写 `LIKE '%,game,%'` 会漏掉第一个和最后一个标签。
-- `apps.icon` 为空表示这条落默认占位图，不是数据缺失。
-- `apps.link` 里可能是多个链接用逗号拼的，`links_json` 存备用平台链接的 JSON。
-- 改完数据记得 `VACUUM` 再压，否则文件里会留空洞。
+## 数据来源与版权
 
-## 数据来源
-
-库内条目来自 Steam、VNDB、BOOTH、App Store、itch.io、F-Droid、GitHub、Flathub、Game Jolt、GOG、Roblox、Modrinth、GameBanana、SideQuest、Kongregate、Google Play、TapTap、Kemono、ふりーむ！、应用宝、豌豆荚等渠道，每条用 `source-*` 标签标注来源，`platform-*` 标签标注平台。
-
-数据版权归属各原作者与平台，此处仅作索引与跳转，软件内不转载资源本体。
+条目来自 Steam、VNDB、BOOTH、App Store、itch.io、F-Droid、GitHub、Flathub、Game Jolt、GOG、Roblox、Modrinth、GameBanana、SideQuest、Kongregate、Google Play、TapTap、Kemono、ふりーむ！、应用宝、豌豆荚等渠道，每条用 `source-*` 标来源、`platform-*` 标平台。资源本体不属于本项目，这里只做索引与跳转。
