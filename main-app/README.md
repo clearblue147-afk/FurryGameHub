@@ -3,7 +3,7 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0855（versionCode 859）**
+- 版本：**1.7.0854（versionCode 858）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
@@ -26,25 +26,7 @@ FGH_MGMT_SALT=管理层激活盐值
 ./gradlew :app:lintRelease    # 静态检查
 ```
 
-## 1.7.0855 管理页拆块（当前）
-
-管理页当初是一整块 4,927 行：刷新一次要重读上下文、改一处要通读全文、页面重建还把筛选状态一起丢掉。这一版只做「搬家」，行为不改。
-
-| 新文件 | 原来在哪 | 行数 |
-| --- | --- | --- |
-| `page/MgmtUpdatePanel.java` | `buildUpdate` | 99 |
-| `page/MgmtCollectionsPanel.java` | `buildCollections` + 搜索/筛选/行容器 | 269 |
-| `page/MgmtHealthPanel.java` | `buildHealth` | 251 |
-| `page/MgmtAuditPanel.java` | `buildAudit` | 226 |
-| `page/MgmtUsersPanel.java` | `buildUsers` + `renderUsers`/分批铺开/名片弹窗 | 665 |
-| `ui/MgmtKit.java` | 11 个通用控件（卡、分节标题、行、输入框…） | 183 |
-| `core/Bg.java` | 裸线程收拢的后台池 | 72 |
-
-- `MgmtActivity` 4,927 → 3,580 行；五块各自的筛选词、展开状态、分批游标跟着面板走，页面刷新不再丢。
-- 定时器与「焦点回来」改成叫面板的 `refresh()/count()`，面板没建就跳过，不再整页重画。
-
-## 1.7.0854 管理页卡顿治理
-
+## 1.7.0854 管理页卡顿治理（当前）
 
 这一版只治「点进管理层、滑一会儿就弹无响应」，不加新入口、不改版面。
 
