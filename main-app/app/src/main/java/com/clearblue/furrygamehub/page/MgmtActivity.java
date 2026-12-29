@@ -52,11 +52,11 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     /** 在线判定：用户目录里最近这么久上传过，就当作在线（保留消息不是心跳，只能是近似）。 */
     private static final long ONLINE_MS = 20L * 60L * 1000L;
 
-    private Palette p;
-    private boolean glass;
+    Palette p;
+    boolean glass;
     private BounceScrollView scroll;
     private GlassParallax parallax;
-    private LinearLayout col;
+    LinearLayout col;
     /** 顶部分类导航条：点一下滚到对应那块，不用一直往下翻。 */
     private LinearLayout navBar;
     private final java.util.LinkedHashMap<String, View> anchors =
@@ -64,11 +64,11 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     private final java.util.LinkedHashMap<String, TextView> navChips =
             new java.util.LinkedHashMap<String, TextView>();
     /** 用户列表的即时筛选词（名称 / ID 都匹配）。 */
-    private String userQuery = "";
+    String userQuery = "";
     /** 只看在线：查「现在到底谁开着软件」时不用一个个数绿点。 */
-    private boolean userOnlyOnline = false;
-    private EditText userSearch;
-    private TextView userCountView;
+    boolean userOnlyOnline = false;
+    EditText userSearch;
+    TextView userCountView;
     private TextView backTop;
 
     public static void open(android.app.Activity from) {
@@ -80,7 +80,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 状态文字 + 同一行里的转圈一起更新：不是等待态就把圈收起来。 */
-    private void setSpinText(TextView t, CharSequence text) {
+    void setSpinText(TextView t, CharSequence text) {
         if (t == null) return;
         t.setText(text);
         String s = text == null ? "" : text.toString();
@@ -273,7 +273,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 只重建某一块（不改动别的块、不丢展开状态、不整页闪刷）。 */
-    private void rebuildSection(final String key) {
+    void rebuildSection(final String key) {
         final LinearLayout body = secBody.get(key);
         final Runnable build = secBuild.get(key);
         if (body == null || build == null) return;
@@ -352,7 +352,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             if (isFinishing()) return;
                             try {
                                 refreshCounts(users);
-                                refreshUsers();
+                                if (usersPanel != null) usersPanel.refresh();
                             } catch (Throwable ignored) {
                             }
                         }
@@ -376,8 +376,10 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
             com.clearblue.furrygamehub.data.Rev.touch(this, new Runnable() {
                 @Override public void run() {
                     /* 管理层改完东西：只刷新用户列表与计数，不整页重建，省得滚动位置和展开状态全丢 */
-                    refreshUsers();
-                    paintUserCount();
+                    if (usersPanel != null) {
+                        usersPanel.refresh();
+                        usersPanel.count();
+                    }
                 }
             });
         }
@@ -416,12 +418,12 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         setTheme(dark ? R.style.Theme_FGH_Dark : R.style.Theme_FGH_Light);
     }
 
-    private String tr(String zh, String tw, String en) {
+    String tr(String zh, String tw, String en) {
         return L10n.tr(this, zh, tw, en);
     }
 
     /** 给每一块登记一个锚点，顶部导航点它就能滚过去。 */
-    private void anchor(String key, View v) {
+    void anchor(String key, View v) {
         if (v == null) return;
         anchors.put(key, v);
     }
@@ -502,7 +504,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         }, 120L);
     }
 
-    private android.graphics.drawable.Drawable chipBg(boolean on) {
+    android.graphics.drawable.Drawable chipBg(boolean on) {
         int base;
         if (on) base = p.primary;
         else if (SpringStyle.on(this)) base = 0x14C08A2E;
@@ -1011,7 +1013,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 目录里还算「活人」的条数：注销掉的不计。 */
-    private static int aliveCount(JSONArray users) {
+    int aliveCount(JSONArray users) {
         int n = 0;
         for (int i = 0; users != null && i < users.length(); i++) {
             JSONObject o = users.optJSONObject(i);
@@ -1030,7 +1032,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     private TextView revokedView;
 
     /** 在线 / 已注册 / 无标记三个数都从同一份目录算，刷新列表后要跟着重算，别让概况停在旧数上。 */
-    private void refreshCounts(JSONArray users) {
+    void refreshCounts(JSONArray users) {
         int reg = 0, unknown = 0;
         /* 在线不再按「20 分钟内有上传」估，而是看五分钟心跳表 */
         int online = com.clearblue.furrygamehub.data.Online.count(this);
@@ -1074,615 +1076,12 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 用户列表：云端目录里所有人，能直接看着名字发称号，不用去记 ID。 */
+    private MgmtUsersPanel usersPanel;
+
     private void buildUsers() {
-        View mark = new View(this);
-        anchor("users", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        LinearLayout head = Ui.row(this);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = sectionTitle(tr("用户列表", "使用者列表", "Users"));
-        head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final TextView refresh = pill(tr("刷新", "重新整理", "Refresh"), false);
-        head.addView(refresh);
-        TextView batch = pill(tr("批量", "批量", "Batch"), false);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.leftMargin = Ui.dp(this, 6);
-        head.addView(batch, blp);
-        batch.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { batchTitle(); }
-        });
-        box.addView(head);
-
-        LinearLayout dirRow = Ui.row(this);
-        dirRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        dirRow.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 6));
-        final Spin dirSpin = new Spin(this, Spin.colorOf(this, p), 2.2f);
-        dirSpin.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 14), Ui.dp(this, 14)));
-        dirRow.addView(dirSpin);
-        final TextView state = Ui.tv(this, tr("正在读云端目录…", "正在讀雲端目錄…", "Reading the cloud directory…"),
-                11, p.textSub);
-        state.setPadding(Ui.dp(this, 8), 0, 0, 0);
-        dirRow.addView(state, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        box.addView(dirRow);
-        /* 状态行下面补一句操作说明，免得没人知道点名字能看名片 */
-        TextView hintRow = Ui.tv(this, tr("点名字或头像看对方名片，点右边的按钮发称号",
-                        "點名字或頭像看對方名片，點右邊的按鈕發稱號",
-                        "Tap a name or avatar to open their card; tap the button to grant a title"),
-                11, p.textSub);
-        hintRow.setPadding(0, 0, 0, Ui.dp(this, 4));
-        if (glass) GlassPages.legible(this, p, hintRow);
-        box.addView(hintRow);
-        if (glass) GlassPages.legible(this, p, state);
-
-        /* 即时筛选：人一多翻起来费劲，按名字或 ID 直接缩小列表，不打乱原有分组 */
-        LinearLayout findRow = Ui.row(this);
-        findRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        findRow.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
-        findRow.setBackground(Ui.pressable(this, p, p.dark ? 0x14FFFFFF : 0x0A000000, 12f));
-        findRow.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), Ui.dp(this, 10), Ui.dp(this, 6));
-        userSearch = input(userQuery, tr("搜名字或 ID", "搜名字或 ID", "Name or ID"));
-        userSearch.setSingleLine(true);
-        userSearch.setInputType(InputType.TYPE_CLASS_TEXT);
-        userSearch.setTextSize(12.5f);
-        try {
-            userSearch.addTextChangedListener(new android.text.TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-                @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
-                @Override public void afterTextChanged(android.text.Editable e) {
-                    userQuery = e == null ? "" : e.toString().trim();
-                    renderUsers(usersBox, lastUsers);
-                    paintUserCount();
-                }
-            });
-        } catch (Throwable ignored) {
-        }
-        findRow.addView(userSearch, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final TextView onlyOn = pill(tr("只看在线", "只看線上", "Online only"), false);
-        onlyOn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                userOnlyOnline = !userOnlyOnline;
-                onlyOn.setTextColor(userOnlyOnline ? p.primary : p.textSub);
-                onlyOn.setBackground(chipBg(userOnlyOnline));
-                renderUsers(usersBox, lastUsers);
-                paintUserCount();
-            }
-        });
-        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        olp.leftMargin = Ui.dp(this, 6);
-        findRow.addView(onlyOn, olp);
-        TextView clear = pill("×", false);
-        clear.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                userQuery = "";
-                if (userSearch != null) userSearch.setText("");
-            }
-        });
-        LinearLayout.LayoutParams clp2 = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        clp2.leftMargin = Ui.dp(this, 6);
-        findRow.addView(clear, clp2);
-        box.addView(findRow);
-
-        userCountView = Ui.tv(this, "", 11, p.textSub);
-        userCountView.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 2));
-        if (glass) GlassPages.legible(this, p, userCountView);
-        box.addView(userCountView);
-
-        final LinearLayout list = Ui.col(this);
-        usersBox = list;
-        box.addView(list);
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
-
-        final Runnable[] load = new Runnable[1];
-        load[0] = new Runnable() {
-            @Override public void run() {
-                refresh.setEnabled(false);
-                setSpinText(state, tr("正在读云端目录…", "正在讀雲端目錄…", "Reading the cloud directory…"));
-                CloudCard.mqListUsers(MgmtActivity.this, 0, new CloudCard.ListDone() {
-                    @Override public void ok(final JSONArray users) {
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() {
-                                refresh.setEnabled(true);
-                                renderUsers(list, users);
-                                refreshCounts(users);
-                                setSpinText(state, tr("共 ", "共 ", "") + aliveCount(users)
-                                        + tr(" 位（本机快照 + 云端合并）", " 位（本機快照 + 雲端合併）",
-                                        " people (local snapshot merged with cloud)"));
-                            }
-                        });
-                    }
-                    @Override public void fail(final String msg) {
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() {
-                                refresh.setEnabled(true);
-                                setSpinText(state, tr("云端没连上：", "雲端沒連上：", "Cloud unreachable: ") + msg);
-                                JSONArray cache = CloudCard.loadUserCache(MgmtActivity.this);
-                                renderUsers(list, cache);
-                                refreshCounts(cache);
-                            }
-                        });
-                    }
-                    @Override public void note(final String text) {
-                    }
-                    @Override public void status(final String text, final int kind) {
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() {
-                                if (text != null && text.length() > 0 && state != null) setSpinText(state, text);
-                            }
-                        });
-                    }
-                });
-            }
-        };
-        refresh.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { load[0].run(); }
-        });
-
-        /* 先拿本机快照铺一遍，不用等网络 */
-        renderUsers(list, CloudCard.loadUserCache(this));
-        /* 云端那一轮晚半秒再起：刚进来的头一屏留给滑动，别让握手和解析跟手指抢主线程 */
-        new android.os.Handler(getMainLooper()).postDelayed(new Runnable() {
-            @Override public void run() {
-                try { if (load[0] != null && !isFinishing()) load[0].run(); } catch (Throwable ignored) {}
-            }
-        }, 600L);
-    }
-
-    /** 批量发称号：勾人 + 填一条称号，一次发完；失败的单独列出来。 */
-    private void batchTitle() {
-        final JSONArray all = lastUsers == null ? CloudCard.loadUserCache(this) : lastUsers;
-        if (all == null || all.length() == 0) {
-            Toast.makeText(this, tr("还没有用户可发", "還沒有使用者可發", "No users yet"), Toast.LENGTH_SHORT).show();
-            return;
-        }
-        final android.app.Dialog[] hold = new android.app.Dialog[1];
-        LinearLayout body = Sheet.body(this, p);
-        body.addView(Sheet.title(this, p, tr("批量发称号", "批量發稱號", "Grant in bulk")));
-        body.addView(Sheet.note(this, p, tr("勾上要给称号的人，填一条称号，一次发完。原来有称号的会被这条替换。",
-                "勾上要給稱號的人，填一條稱號，一次發完。原來有稱號的會被這條替換。",
-                "Tick who gets it, type one title, send once. Existing titles are replaced.")));
-
-        final java.util.List<String> ids = new java.util.ArrayList<String>();
-        final java.util.List<android.widget.CheckBox> boxes = new java.util.ArrayList<android.widget.CheckBox>();
-        LinearLayout scrollWrap = Ui.col(this);
-        android.widget.ScrollView sv = new android.widget.ScrollView(this);
-        sv.setVerticalScrollBarEnabled(false);
-        for (int i = 0; i < all.length(); i++) {
-            JSONObject o = all.optJSONObject(i);
-            if (o == null) continue;
-            final String id = o.optString("id", "");
-            if (id.length() == 0) continue;
-            /* 已注销 / 已清干净的号不再出现在批量名单里 */
-            if (o.optInt("kl", 0) == 1 || o.optInt("tomb", 0) == 1 || o.optInt("del", 0) == 1) continue;
-            String n = o.optString("n", "");
-            if (n.length() == 0 || n.equals(id)) n = id;
-            android.widget.CheckBox cb = new android.widget.CheckBox(this);
-            cb.setText(n + "  ·  " + id);
-            cb.setTextSize(12);
-            cb.setTextColor(p.text);
-            try { cb.setButtonTintList(android.content.res.ColorStateList.valueOf(p.primary)); } catch (Throwable ignored) {}
-            scrollWrap.addView(cb);
-            ids.add(id);
-            boxes.add(cb);
-        }
-        sv.addView(scrollWrap);
-        body.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 210)));
-
-        final EditText field = input("", tr("称号，比如「官方」", "稱號，比如「官方」", "Title, e.g. 官方"));
-        field.setSingleLine(true);
-        body.addView(field, wrapLp());
-
-        /* 批量发也支持有效期：一次给一批人同一个到期时间 */
-        final long[] bExp = new long[]{0L};
-        FlowLayout bExpRow = new FlowLayout(this, Ui.dp(this, 8), Ui.dp(this, 8));
-        bExpRow.setPadding(0, Ui.dp(this, 8), 0, 0);
-        final long[] bDays = new long[]{0L, 7L, 30L, 90L};
-        final String[] bNames = {tr("永久", "永久", "Forever"), tr("7 天", "7 天", "7 days"),
-                tr("30 天", "30 天", "30 days"), tr("90 天", "90 天", "90 days")};
-        final java.util.List<TextView> bChips = new java.util.ArrayList<TextView>();
-        for (int i = 0; i < bDays.length; i++) {
-            final int bi = i;
-            TextView c = pill(bi == 0 ? "✓ " + bNames[bi] : bNames[bi], bi == 0);
-            c.setTextSize(11f);
-            c.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    bExp[0] = bDays[bi] == 0L ? 0L : System.currentTimeMillis() + bDays[bi] * 86400000L;
-                    for (int k = 0; k < bChips.size(); k++) {
-                        bChips.get(k).setText(k == bi ? "✓ " + bNames[k] : bNames[k]);
-                    }
-                }
-            });
-            bChips.add(c);
-            bExpRow.addView(c);
-        }
-        body.addView(bExpRow);
-
-        final TextView out = Ui.tv(this, "", 11.5f, p.textSub);
-        out.setPadding(0, Ui.dp(this, 8), 0, 0);
-        body.addView(out);
-
-        LinearLayout btns = Ui.row(this);
-        btns.setGravity(Gravity.CENTER_VERTICAL);
-        TextView send = pill(tr("发给勾选的人", "發給勾選的人", "Send to ticked"), true);
-        send.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                String t = com.clearblue.furrygamehub.data.TitleStore.clean(
-                        field.getText() == null ? "" : field.getText().toString());
-                if (t.length() == 0) {
-                    Toast.makeText(MgmtActivity.this, tr("先填一条称号", "先填一條稱號", "Type a title first"),
-                            Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                int picked = 0;
-                final java.util.List<String> targets = new java.util.ArrayList<String>();
-                for (int i = 0; i < boxes.size(); i++) {
-                    if (boxes.get(i).isChecked()) {
-                        picked++;
-                        targets.add(ids.get(i));
-                    }
-                }
-                if (picked == 0) {
-                    Toast.makeText(MgmtActivity.this, tr("至少勾一个人", "至少勾一個人", "Tick at least one person"),
-                            Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                out.setText(tr("正在发…", "正在發…", "Sending…"));
-                final int[] def = lastLook(MgmtActivity.this);
-                final int[] done = new int[]{0};
-                final int[] bad = new int[]{0};
-                for (final String id : targets) {
-                    final String one = id;
-                    try {
-                        com.clearblue.furrygamehub.data.TitleStore.put(MgmtActivity.this, id, t, def, bExp[0]);
-                    } catch (Throwable ignored) {}
-                    CloudCard.publishTitle(MgmtActivity.this, id, t, def, bExp[0], new CloudCard.Done() {
-                        @Override public void ok(String m) {
-                            Audit.note(MgmtActivity.this, Audit.GRANT, one,
-                                    tr("批量发放 · 称号=", "批量發放 · 稱號=", "Batch · title=") + t
-                                            + " · " + TitleLook.pack(def));
-                            tickOne(true);
-                        }
-                        @Override public void fail(String m) { tickOne(false); }
-
-                        private void tickOne(boolean good) {
-                            synchronized (done) {
-                                done[0]++;
-                                if (!good) bad[0]++;
-                                final String txt = tr("已发 ", "已發 ", "Sent ") + done[0] + "/" + targets.size()
-                                        + (bad[0] > 0 ? tr("，失败 ", "，失敗 ", ", failed ") + bad[0] : "");
-                                runOnUiThread(new Runnable() {
-                                    @Override public void run() {
-                                        out.setText(txt);
-                                        if (done[0] == targets.size()) refreshUsers();
-                                    }
-                                });
-                            }
-                            if (!good) {
-                                runOnUiThread(new Runnable() {
-                                    @Override public void run() {
-                                        if (out.getText().toString().indexOf(one) < 0) {
-                                            out.setText(out.getText() + tr(" · ", " · ", " · ") + one);
-                                        }
-                                    }
-                                });
-                            }
-                        }
-                    });
-                }
-            }
-        });
-        btns.addView(send);
-        btns.addView(Ui.hspacer(this, 8));
-        /* 批量撤销：勾谁撤谁，不用一个一个点 */
-        TextView revokeSel = pill(tr("撤销勾选的人", "撤銷勾選的人", "Revoke ticked"), false);
-        revokeSel.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                final java.util.List<String> targets = new java.util.ArrayList<String>();
-                for (int i = 0; i < boxes.size(); i++) {
-                    if (boxes.get(i).isChecked()) targets.add(ids.get(i));
-                }
-                if (targets.isEmpty()) {
-                    Toast.makeText(MgmtActivity.this, tr("至少勾一个人", "至少勾一個人", "Tick at least one person"),
-                            Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                revokeSel.setEnabled(false);
-                out.setText(tr("正在撤销…", "正在撤銷…", "Revoking…"));
-                /* 逐个发要等云端回调，放在后台线程串着走；主线程只负责改字，不然勾十个人界面就冻住 */
-                final java.util.List<String> seq = new java.util.ArrayList<String>(targets);
-                Bg.run("mgmt", new Runnable() {
-                    @Override public void run() {
-                        int bad = 0;
-                        for (int n = 0; n < seq.size(); n++) {
-                            final String one = seq.get(n);
-                            try { TitleStore.forget(MgmtActivity.this, one); } catch (Throwable ignored) {}
-                            final Object lock = new Object();
-                            final boolean[] ok = new boolean[]{false};
-                            final String[] msg = new String[]{""};
-                            CloudCard.publishTitle(MgmtActivity.this, one, "", new CloudCard.Done() {
-                                @Override public void ok(String m) { synchronized (lock) { ok[0] = true; lock.notifyAll(); } }
-                                @Override public void fail(String m) { synchronized (lock) { msg[0] = m; lock.notifyAll(); } }
-                            });
-                            synchronized (lock) {
-                                try { lock.wait(10000L); } catch (Throwable ignored) {}
-                            }
-                            final boolean good = ok[0];
-                            if (!good) bad++;
-                            final int num = n + 1;
-                            final int badNow = bad;
-                            final boolean last = (num == seq.size());
-                            runOnUiThread(new Runnable() {
-                                @Override public void run() {
-                                    String txt = tr("已撤 ", "已撤 ", "Revoked ") + num + "/" + seq.size()
-                                            + (badNow > 0 ? tr("，失败 ", "，失敗 ", ", failed ") + badNow : "");
-                                    if (!good) txt = txt + tr(" · ", " · ", " · ") + one;
-                                    out.setText(txt);
-                                    if (good) {
-                                        Audit.note(MgmtActivity.this, Audit.REVOKE, one,
-                                                tr("批量撤销 · 空载荷", "批量撤銷 · 空載荷", "Batch revoke · empty payload"));
-                                    } else {
-                                        Audit.note(MgmtActivity.this, Audit.REVOKE, one,
-                                                tr("批量撤销失败 · 云端没回应", "批量撤銷失敗 · 雲端沒回應",
-                                                        "Batch revoke failed · cloud silent"));
-                                    }
-                                    if (last) {
-                                        revokeSel.setEnabled(true);
-                                        refreshUsers();
-                                    }
-                                }
-                            });
-                        }
-                    }
-                });
-            }
-        });
-        btns.addView(revokeSel);
-        btns.addView(Ui.hspacer(this, 8));
-        TextView close = pill(tr("关闭", "關閉", "Close"), false);
-        close.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (hold[0] != null) hold[0].dismiss();
-            }
-        });
-        btns.addView(close);
-        body.addView(btns);
-        hold[0] = Sheet.show(this, p, body);
-    }
-
-    private LinearLayout usersBox;
-    private JSONArray lastUsers;
-    /** 上次画出来的目录指纹：五分钟定时器回来时目录没变就不重画，省掉一批头像解码。 */
-    private long lastUsersSig = Long.MIN_VALUE;
-
-    /** 发完称号就地重画这一块，不整页 recreate：不然往下翻着给人发称号会一次次弹回顶部。 */
-    /** 上次重建名单的时间：焦点回来、云端回调、定时器可能同时到，别连着画好几遍。 */
-    private long lastUsersPaintAt;
-
-    private void refreshUsers() {
-        if (usersBox == null) return;
-        if (usersSig(lastUsers) == lastUsersSig) return;
-        long now = android.os.SystemClock.uptimeMillis();
-        /* 800ms 内已经画过就不再画：名单重建要解码头像，连着来几次就是明显掉帧 */
-        if (now - lastUsersPaintAt < 800L) return;
-        lastUsersPaintAt = now;
-        renderUsers(usersBox, lastUsers);
-    }
-
-    private static long usersSig(JSONArray users) {
-        long sig = 17;
-        for (int i = 0; users != null && i < users.length(); i++) {
-            JSONObject o = users.optJSONObject(i);
-            if (o == null) continue;
-            sig = sig * 31 + o.optLong("at", 0L);
-            sig = sig * 31 + o.optInt("kl", 0) + o.optInt("tomb", 0);
-            sig = sig * 31 + o.optString("ti", "").hashCode();
-        }
-        return sig;
-    }
-
-    /** 筛选结果数量：让人一眼知道「筛掉了几个」，而不是以为列表坏了。 */
-    private void paintUserCount() {
-        if (userCountView == null) return;
-        int total = 0, shown = 0;
-        String q = userQuery == null ? "" : userQuery.toLowerCase(java.util.Locale.ROOT);
-        for (int i = 0; lastUsers != null && i < lastUsers.length(); i++) {
-            JSONObject o = lastUsers.optJSONObject(i);
-            if (o == null || o.optString("id", "").length() == 0) continue;
-            if (o.optInt("del", 0) == 1) continue;
-            if (o.optInt("kl", 0) == 1 || o.optInt("tomb", 0) == 1) continue;
-            total++;
-            boolean hit = q.length() == 0 || o.optString("n", "").toLowerCase(java.util.Locale.ROOT).contains(q)
-                    || o.optString("id", "").toLowerCase(java.util.Locale.ROOT).contains(q);
-            if (hit && userOnlyOnline) hit = com.clearblue.furrygamehub.data.Online.isOnline(this, o.optString("id", ""));
-            if (hit) shown++;
-        }
-        userCountView.setText(q.length() == 0
-                ? tr("共 ", "共 ", "") + total + tr(" 位", " 位", " people")
-                : tr("筛选出 ", "篩選出 ", "") + shown + tr(" / 共 ", " / 共 ", " of ") + total
-                  + tr(" 位", " 位", " people"));
-    }
-
-    private void renderUsers(LinearLayout list, JSONArray users) {
-        list.removeAllViews();
-        lastUsers = users;
-        lastUsersSig = usersSig(users);
-        if (users == null || users.length() == 0) {
-            TextView empty = Ui.tv(this, tr("还没有人上传过名片", "還沒有人上傳過名片", "Nobody has published a card yet"),
-                    12, p.textSub);
-            empty.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 4));
-            list.addView(empty);
-            return;
-        }
-        java.util.List<JSONObject> rows = new java.util.ArrayList<JSONObject>();
-        String q = userQuery == null ? "" : userQuery.toLowerCase(java.util.Locale.ROOT);
-        for (int i = 0; i < users.length(); i++) {
-            JSONObject o = users.optJSONObject(i);
-            if (o == null || o.optString("id", "").length() == 0) continue;
-            /* del=1：管理层已经清干净的号，列表里不再出现 */
-            if (o.optInt("del", 0) == 1) continue;
-            /* 已注销的号只在「已注销用户」页里处理，普通用户列表不再混进来 */
-            if (o.optInt("kl", 0) == 1 || o.optInt("tomb", 0) == 1) continue;
-            if (q.length() > 0) {
-                String n0 = o.optString("n", "");
-                if (!n0.toLowerCase(java.util.Locale.ROOT).contains(q)
-                        && !o.optString("id", "").toLowerCase(java.util.Locale.ROOT).contains(q)) continue;
-            }
-            if (userOnlyOnline && !com.clearblue.furrygamehub.data.Online.isOnline(this, o.optString("id", ""))) continue;
-            rows.add(o);
-        }
-        paintUserCount();
-        java.util.Collections.sort(rows, new java.util.Comparator<JSONObject>() {
-            @Override public int compare(JSONObject x, JSONObject y) {
-                long a = x.optLong("at", 0L), b = y.optLong("at", 0L);
-                return a == b ? 0 : (a < b ? 1 : -1);
-            }
-        });
-        final int totalRows = rows.size();
-        pendingRowsList = rows;
-        pendingList = list;
-        pendingCursor = 0;
-        pendingSplit = totalRows > 40;
-        pendingView = null;
-        /* 超过 40 人时分批挂行：一次往主线程塞三百个 View、每行还要解头像，那几百毫秒空白
-           在手上就是「点了一下没反应」。分批时底部显示进度，不会看见空列表。 */
-        if (pendingSplit) {
-            pendingView = Ui.tv(this, "", 11, p.textSub);
-            pendingView.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
-            list.addView(pendingView);
-        }
-        renderStep();
-    }
-
-    private java.util.List<JSONObject> pendingRowsList;
-    private LinearLayout pendingList;
-    private int pendingCursor;
-    private boolean pendingSplit;
-    private TextView pendingView;
-
-    /** 分批把用户行挂到列表里，每批 10 行、间隔 12ms，让主线程能喘口气。 */
-    private void renderStep() {
-        if (isFinishing() || pendingList == null || pendingRowsList == null) return;
-        final java.util.List<JSONObject> rows = pendingRowsList;
-        int totalRows = rows.size();
-        int end = pendingSplit ? Math.min(pendingCursor + 10, totalRows) : totalRows;
-        for (int i = pendingCursor; i < end; i++) {
-                JSONObject o = rows.get(i);
-                final String id = o.optString("id", "");
-                if (i > 0) pendingList.addView(divider());
-                String name = o.optString("n", "");
-                if (name.length() == 0 || name.equals(id)) name = id;
-                /* 目录里那一条是云端真身：撤销之后 ti 会被删掉，这里要优先听它的 */
-                String local = TitleStore.indexTi(o);
-                if (local.length() == 0) local = TitleStore.get(this, id);
-                String ti = local.length() > 0 ? local : TitleStore.remote(this, id);
-                int[] look;
-                if (local.length() > 0) look = TitleStore.style(this, id);
-                else if (ti.length() > 0) look = TitleStore.remoteStyle(this, id);
-                else {
-                    ti = TitleStore.indexTi(o);
-                    look = TitleLook.unpack(o.optString("ts", ""));
-                }
-
-                LinearLayout r = Ui.row(this);
-                r.setGravity(Gravity.CENTER_VERTICAL);
-                r.setPadding(Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8));
-                if (ti.length() == 0) look = TitleLook.plain();
-                /* 整行可点、按下有底色变化：以前只有名字和头像能点，点空白没反应 */
-                if (glass && rows.size() <= 40) r.setBackground(GlassStyle.row(this, p.primary));
-                else {
-                    int tint = SpringStyle.on(this) ? 0x22C08A2E : (p.dark ? 0x26FFFFFF : 0x1A16B98C);
-                    r.setBackground(Ui.pressTint(this, 12f, tint));
-                }
-                r.setClickable(true);
-                r.setFocusable(true);
-                int px = Ui.dp(this, 50);
-                ImageView av = new ImageView(this);
-                Bitmap bmp = decodeAvatar(o.optString("a", ""));
-                Bitmap base = bmp != null ? bmp
-                        : com.clearblue.furrygamehub.ui.DefaultAvatar.bitmap(px,
-                        com.clearblue.furrygamehub.ui.DefaultAvatar.tintFor(id));
-                av.setImageBitmap(TitleLook.avatar(base, px, look, ti.length() > 0));
-                r.addView(av, new LinearLayout.LayoutParams(px, px));
-                r.addView(Ui.hspacer(this, 10));
-
-                LinearLayout box2 = Ui.col(this);
-                LinearLayout nameRow = Ui.row(this);
-                nameRow.setGravity(Gravity.CENTER_VERTICAL);
-                View onDot = com.clearblue.furrygamehub.data.Online.dot(this,
-                        com.clearblue.furrygamehub.data.Online.isOnline(this, id));
-                nameRow.addView(onDot);
-                nameRow.addView(Ui.hspacer(this, 5));
-                TextView n = Ui.tv(this, name, 14, p.text, true);
-                n.setSingleLine(true);
-                n.setEllipsize(TextUtils.TruncateAt.END);
-                String day = dateOf(o.optLong("at", 0L));
-                String killed = o.optInt("kl", 0) == 1
-                        ? tr(" · 已注销，资料待清", " · 已註銷，資料待清", " · revoked, data pending") : "";
-                TextView sub = Ui.tv(this, id + (day.length() > 0 ? " · " + day : "") + killed, 10.5f, p.textSub);
-                sub.setPadding(0, Ui.dp(this, 2), 0, 0);
-                if (glass) {
-                    GlassPages.legible(this, p, n);
-                    GlassPages.legible(this, p, sub);
-                }
-                n.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.46f));
-                nameRow.addView(n, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                if (ti.length() > 0) {
-                    nameRow.addView(Ui.hspacer(this, 6));
-                    nameRow.addView(TitleLook.chip(this, p, ti, look));
-                }
-                box2.addView(nameRow);
-                box2.addView(sub);
-                /* 点名字/头像看对方名片（没发布过名片的那页会自己写「没有这个 ID 的名片」） */
-                View.OnClickListener peek = new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        userSheet(id, o);
-                    }
-                };
-                box2.setOnClickListener(peek);
-                av.setOnClickListener(peek);
-                r.setOnClickListener(peek);
-                r.addView(box2, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-                TextView b = pill(ti.length() > 0 ? tr("改称号", "改稱號", "Title") : tr("发称号", "發稱號", "Grant"),
-                        ti.length() == 0);
-                b.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) { titleSheet(id); }
-                });
-                r.addView(b);
-                TextView plus = pill("＋", false);
-                plus.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) { titleSheet(id, true); }
-                });
-                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                plp.leftMargin = Ui.dp(this, 6);
-                r.addView(plus, plp);
-                pendingList.addView(r);
-        
-                
-        }
-        pendingCursor = end;
-        if (pendingCursor < totalRows) {
-            if (pendingView != null) {
-                pendingView.setText(tr("正在铺开名单 ", "正在展開名單 ", "Loading ")
-                        + pendingCursor + "/" + totalRows);
-            }
-            Bg.later(new Runnable() {
-                @Override public void run() { renderStep(); }
-            }, 12);
-        } else {
-            if (pendingView != null && pendingList != null) {
-                try { pendingList.removeView(pendingView); } catch (Throwable ignored) {}
-            }
-            pendingView = null;
-            pendingList = null;
-            pendingRowsList = null;
-        }
+        /* 主体在 MgmtUsersPanel：名单、分批铺开、筛选、名片弹窗全部归它 */
+        if (usersPanel == null) usersPanel = new MgmtUsersPanel(this);
+        usersPanel.build();
     }
 
     /** 公告：写一条推上云端，所有人下次打开就看到；下面显示这条被多少人读了、谁读了。 */
@@ -2243,7 +1642,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 用户详情：本机看得到的东西整合在一张卡里，进名片只是其中一个按钮。 */
-    private void userSheet(final String id, final JSONObject o) {
+    void userSheet(final String id, final JSONObject o) {
         final android.app.Dialog[] hold = new android.app.Dialog[1];
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
@@ -2341,7 +1740,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         hold[0] = Sheet.show(this, p, scroll);
     }
 
-    private void tip(String text) {
+    void tip(String text) {
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
     }
 
@@ -2559,7 +1958,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         });
     }
 
-    private View infoRow(String label, String value) {
+    View infoRow(String label, String value) {
         LinearLayout row = Ui.row(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(0, Ui.dp(this, 7), 0, Ui.dp(this, 7));
@@ -2575,7 +1974,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     /** 操作审计：发称号、撤称号、注销、清账都在这本账上，时间带年月日。 */
     /** 时间筛选的起点：0 表示不限，1 今天零点，2 七天内，3 三十天内。 */
-    private long auditSince(int mode) {
+    long auditSince(int mode) {
         if (mode <= 0) return 0;
         java.util.Calendar c = java.util.Calendar.getInstance();
         c.set(java.util.Calendar.HOUR_OF_DAY, 0);
@@ -2588,754 +1987,53 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         return start;
     }
 
+    private MgmtAuditPanel auditPanel;
+
     private void buildAudit() {
-        View mark = new View(this);
-        anchor("audit", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("操作审计", "操作審計", "Audit log")));
-        box.addView(Ui.tv(this, tr("本机留最近 300 条，云端保留最近 80 条；每条都写清年月日时分、动作、对象。",
-                        "本機留最近 300 條，雲端保留最近 80 條；每條都寫清年月日時分、動作、對象。",
-                        "Last 300 on this phone, last 80 kept on the cloud; every entry has full date, action and target."),
-                11, p.textSub));
-        box.addView(Ui.spacer(this, 8));
-
-        /* 按动作筛选：发称号 / 撤称号 / 注销 / 清账 / 自注销，各看各的 */
-        final String[] auditFilter = new String[]{""};
-        final Runnable[] paintRef = new Runnable[1];
-        final Runnable[] chipsRef = new Runnable[1];
-        final FlowLayout auditChips = new FlowLayout(this, Ui.dp(this, 8), Ui.dp(this, 8));
-        final FlowLayout timeChips = new FlowLayout(this, Ui.dp(this, 8), Ui.dp(this, 8));
-        final LinearLayout list = Ui.col(this);
-        box.addView(auditChips);
-        box.addView(timeChips);
-        box.addView(list);
-        final Runnable paintChips = new Runnable() {
-            @Override public void run() {
-                auditChips.removeAllViews();
-                String[][] acts = {
-                        {"", tr("全部", "全部", "All")},
-                        {Audit.GRANT, tr("发称号", "發稱號", "Grant")},
-                        {Audit.REVOKE, tr("撤称号", "撤稱號", "Revoke")},
-                        {Audit.KILL, tr("注销", "註銷", "Account revoke")},
-                        {Audit.PURGE, tr("清账", "清賬", "Purge")},
-                        {Audit.SELF_WIPE, tr("自注销", "自註銷", "Self-removal")}
-                };
-                for (final String[] act : acts) {
-                    TextView c = pill(act[1], act[0].equals(auditFilter[0]));
-                    c.setTextSize(11f);
-                    c.setOnClickListener(new View.OnClickListener() {
-                        @Override public void onClick(View v) {
-                            auditFilter[0] = act[0];
-                            if (chipsRef[0] != null) chipsRef[0].run();
-                            if (paintRef[0] != null) paintRef[0].run();
-                        }
-                    });
-                    auditChips.addView(c);
-                }
-            }
-        };
-        /* 按时间筛：全部 / 今天 / 近 7 天 / 近 30 天。和上面的动作筛选叠加生效。 */
-        final int[] timeFilter = new int[]{0};
-        final Runnable[] timeRef = new Runnable[1];
-        final Runnable paintTime = new Runnable() {
-            @Override public void run() {
-                timeChips.removeAllViews();
-                String[] labels = {tr("全部时间", "全部時間", "Any time"),
-                        tr("今天", "今天", "Today"),
-                        tr("近 7 天", "近 7 天", "Last 7 days"),
-                        tr("近 30 天", "近 30 天", "Last 30 days")};
-                for (int i = 0; i < labels.length; i++) {
-                    final int mode = i;
-                    TextView c = pill(labels[i], mode == timeFilter[0]);
-                    c.setTextSize(11f);
-                    c.setOnClickListener(new View.OnClickListener() {
-                        @Override public void onClick(View v) {
-                            timeFilter[0] = mode;
-                            if (timeRef[0] != null) timeRef[0].run();
-                            if (paintRef[0] != null) paintRef[0].run();
-                        }
-                    });
-                    timeChips.addView(c);
-                }
-            }
-        };
-        final Runnable paint = new Runnable() {
-            @Override public void run() {
-                list.removeAllViews();
-                org.json.JSONArray all = Audit.recent(MgmtActivity.this, 200);
-                long since = auditSince(timeFilter[0]);
-                org.json.JSONArray a = new org.json.JSONArray();
-                for (int i = 0; i < all.length() && a.length() < 14; i++) {
-                    org.json.JSONObject o = all.optJSONObject(i);
-                    if (o == null) continue;
-                    if (auditFilter[0].length() > 0 && !auditFilter[0].equals(o.optString("act", ""))) continue;
-                    if (since > 0 && o.optLong("at", 0) < since) continue;
-                    a.put(o);
-                }
-                if (a.length() == 0) {
-                    list.addView(Ui.tv(MgmtActivity.this, timeFilter[0] > 0 && auditFilter[0].length() == 0
-                                    ? tr("这段时间没有记录，放宽到「全部时间」再看。",
-                                    "這段時間沒有記錄，放寬到「全部時間」再看。",
-                                    "Nothing in this period; switch back to any time.")
-                                    : auditFilter[0].length() == 0
-                                    ? tr("还没有记录。发一次称号或注销一个账号就会出现在这里。",
-                                    "還沒有記錄。發一次稱號或註銷一個帳號就會出現在這裡。",
-                                    "Nothing yet. Grant a title or revoke an account and it shows up here.")
-                                    : tr("这个动作还没有记录。", "這個動作還沒有記錄。", "No entries for this action yet."),
-                            11.5f, p.textSub));
-                    return;
-                }
-                for (int i = 0; i < a.length(); i++) {
-                    org.json.JSONObject o = a.optJSONObject(i);
-                    if (o == null) continue;
-                    LinearLayout row = Ui.col(MgmtActivity.this);
-                    row.setPadding(0, Ui.dp(MgmtActivity.this, 7), 0, Ui.dp(MgmtActivity.this, 7));
-                    TextView head = Ui.tv(MgmtActivity.this,
-                            com.clearblue.furrygamehub.data.When.stamp(o.optLong("at", 0)) + "　"
-                                    + Audit.name(MgmtActivity.this, o.optString("act", ""))
-                                    + "　" + o.optString("id", ""),
-                            12, p.text, true);
-                    if (glass) GlassPages.legible(MgmtActivity.this, p, head);
-                    row.addView(head);
-                    String d = o.optString("d", "");
-                    if (d.length() > 0) {
-                        TextView sub = Ui.tv(MgmtActivity.this, d, 11, p.textSub);
-                        sub.setPadding(0, Ui.dp(MgmtActivity.this, 2), 0, 0);
-                        if (glass) GlassPages.legible(MgmtActivity.this, p, sub);
-                        row.addView(sub);
-                    }
-                    list.addView(row);
-                    if (i != a.length() - 1) list.addView(divider());
-                }
-            }
-        };
-        paintRef[0] = paint;
-        chipsRef[0] = paintChips;
-        timeRef[0] = paintTime;
-        paintChips.run();
-        paintTime.run();
-        paint.run();
-
-        FlowLayout btns = new FlowLayout(this, Ui.dp(this, 8), Ui.dp(this, 8));
-        btns.setPadding(0, Ui.dp(this, 10), 0, 0);
-        TextView csv = pill(tr("导出 CSV", "匯出 CSV", "Export CSV"), false);
-        csv.setTextSize(11.5f);
-        csv.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                try {
-                    java.io.File dir = new java.io.File(getCacheDir(), "link-export");
-                    if (!dir.exists()) dir.mkdirs();
-                    String name = "fgh-audit-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmm",
-                            java.util.Locale.US).format(new java.util.Date()) + ".csv";
-                    java.io.File f = new java.io.File(dir, name);
-                    java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
-                    fo.write(Audit.csv(MgmtActivity.this).getBytes("UTF-8"));
-                    fo.flush();
-                    fo.close();
-                    android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
-                    i.setType("text/csv");
-                    i.putExtra(android.content.Intent.EXTRA_STREAM,
-                            ExportProvider.uriFor(MgmtActivity.this, f));
-                    i.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(android.content.Intent.createChooser(i,
-                            tr("导出审计记录", "匯出審計記錄", "Export audit log")));
-                } catch (Throwable t) {
-                    tip(tr("导出失败：缓存目录不可写", "匯出失敗：快取目錄不可寫", "Export failed: cache is not writable"));
-                }
-            }
-        });
-        TextView clear = pill(tr("清空本机记录", "清空本機記錄", "Clear on this phone"), false);
-        clear.setTextSize(11.5f);
-        clear.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                LinearLayout body = Sheet.body(MgmtActivity.this, p);
-                body.addView(Sheet.title(MgmtActivity.this, p,
-                        tr("清空本机审计记录？", "清空本機審計記錄？", "Clear the local audit log?")));
-                body.addView(Sheet.note(MgmtActivity.this, p,
-                        tr("只清这台手机上的记录，云端那份保留消息不动；清掉之后无法恢复。",
-                                "只清這台手機上的記錄，雲端那份保留訊息不動；清掉之後無法恢復。",
-                                "Only clears this phone's copy; the cloud message stays. This cannot be undone.")));
-                FlowLayout r = new FlowLayout(MgmtActivity.this, Ui.dp(MgmtActivity.this, 8), Ui.dp(MgmtActivity.this, 8));
-                TextView yes = pill(tr("确认清空", "確認清空", "Clear"), false);
-                yes.setTextColor(0xFFFF4D4F);
-                yes.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        Audit.clear(MgmtActivity.this);
-                        Sheet.dismissTop(MgmtActivity.this);
-                        paint.run();
-                        tip(tr("本机审计记录已清空", "本機審計記錄已清空", "Local audit log cleared"));
-                    }
-                });
-                TextView no = pill(tr("取消", "取消", "Cancel"), true);
-                no.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) { Sheet.dismissTop(MgmtActivity.this); }
-                });
-                r.addView(yes);
-                r.addView(no);
-                body.addView(r);
-                Sheet.show(MgmtActivity.this, p, body);
-            }
-        });
-        btns.addView(csv);
-        btns.addView(clear);
-        box.addView(btns);
-        /* 卡片本身要挂进本块容器：原来只往 card 里塞内容、没把 card 交给 col，
-           整块就是一片空白（用户看到「点开闪一下就没了」）。 */
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
+        /* 主体在 MgmtAuditPanel：筛选条和列表归它自己管 */
+        if (auditPanel == null) auditPanel = new MgmtAuditPanel(this);
+        auditPanel.build();
     }
 
-    /**
-     * 更新这一块：更新锁、最低版本、邀请名单、手动查一次最新版本。
-     * 以前这几颗按钮混在「公告」底下，找起来像在公告里翻更新，所以单独拎成一块。
-     */
     private void buildUpdate() {
-        View mark = new View(this);
-        anchor("update", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("更新与版本", "更新與版本", "Updates and versions")));
-        boolean open = false;
-        try { open = com.clearblue.furrygamehub.data.UpdateLock.cachedOpen(this); } catch (Throwable ignored) {}
-        int invited = 0;
-        try { invited = com.clearblue.furrygamehub.data.UpdateLock.cachedInvited(this).size(); } catch (Throwable ignored) {}
-        box.addView(Ui.tv(this, (open ? tr("更新锁：已开全员更新", "更新鎖：已開全員更新", "Update lock: open to everyone")
-                        : tr("更新锁：锁着（只有邀请名单里的人能查到新版）", "更新鎖：鎖著（只有邀請名單裡的人能查到新版）",
-                        "Update lock: closed (only invited accounts can see a new build)"))
-                + "\n" + tr("邀请名单：", "邀請名單：", "Invited: ") + invited + tr(" 个账号", " 個帳號", " accounts")
-                + "\n" + com.clearblue.furrygamehub.data.MinVersion.label(this),
-                11.5f, p.textSub));
-        box.addView(Ui.spacer(this, 8));
-
-        FlowLayout btns = new FlowLayout(this, Ui.dp(this, 8), Ui.dp(this, 8));
-        TextView lock = pill(tr("更新锁与邀请名单", "更新鎖與邀請名單", "Lock and invites"), false);
-        lock.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                com.clearblue.furrygamehub.page.UpdateLockActivity.open(MgmtActivity.this);
-            }
-        });
-        btns.addView(lock);
-        TextView check = pill(tr("查一次最新版本", "查一次最新版本", "Check latest"), false);
-        check.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Toast.makeText(MgmtActivity.this, tr("正在检查…", "正在檢查…", "Checking…"),
-                        Toast.LENGTH_SHORT).show();
-                com.clearblue.furrygamehub.data.Updater.check(MgmtActivity.this,
-                        new com.clearblue.furrygamehub.data.Updater.Check() {
-                    @Override public void done(final org.json.JSONObject latest, final String err) {
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() {
-                                if (latest == null) {
-                                    Toast.makeText(MgmtActivity.this, tr("查不到，可能网络不通：",
-                                                    "查不到，可能網路不通：", "Cannot reach: ") + err,
-                                            Toast.LENGTH_LONG).show();
-                                } else if (!com.clearblue.furrygamehub.data.Updater.isNewer(MgmtActivity.this, latest)) {
-                                    Toast.makeText(MgmtActivity.this, tr("已经是最新版本", "已經是最新版本",
-                                            "Already the latest"), Toast.LENGTH_SHORT).show();
-                                } else {
-                                    com.clearblue.furrygamehub.data.Updater.show(MgmtActivity.this, p, latest, true);
-                                }
-                            }
-                        });
-                    }
-                });
-            }
-        });
-        btns.addView(check);
-        TextView refresh = pill(tr("重新读一遍锁状态", "重新讀一遍鎖狀態", "Reload lock"), false);
-        refresh.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Toast.makeText(MgmtActivity.this, tr("正在读…", "正在讀…", "Reading…"), Toast.LENGTH_SHORT).show();
-                Bg.run("mgmt", new Runnable() {
-                    @Override public void run() {
-                        try { com.clearblue.furrygamehub.data.UpdateLock.refresh(MgmtActivity.this); } catch (Throwable ignored) {}
-                        try { com.clearblue.furrygamehub.data.MinVersion.refresh(MgmtActivity.this); } catch (Throwable ignored) {}
-                        runOnUiThread(new Runnable() {
-                            @Override public void run() { refreshUpdateBox(); }
-                        });
-                    }
-                });
-            }
-        });
-        btns.addView(refresh);
-        box.addView(btns);
-        updateBox = box;
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
+        /* 主体搬到 MgmtUpdatePanel：这里只留一行，以后改「更新」那块不用再翻这个 4,800 行的文件 */
+        new MgmtUpdatePanel(this).build();
     }
 
-    private LinearLayout updateBox;
-
-    /** 只重画「更新」这一张卡的说明文字，不整页重建。 */
-    private void refreshUpdateBox() {
-        if (updateBox == null) return;
+    /** 只重画「更新」这一块，不整页重建。 */
+    void refreshUpdateBox() {
         try { rebuildSection("update"); } catch (Throwable ignored) {}
     }
 
     /** 合集这一块：本机的每条合集都能在这里改名、设置显示、置顶换序、撤下云端、删除。 */
+    private MgmtCollectionsPanel collectionsPanel;
+
     private void buildCollections() {
-        View mark = new View(this);
-        anchor("collections", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("我的合集", "我的合集", "My collections")));
-        /* 搜索与筛选：合集多了以后一条条翻很费劲，先能筛 */
-        final EditText q = input(colQuery, tr("搜合集名字或合集号", "搜合集名字或合集號", "Search name or code"));
-        q.setSingleLine(true);
-        q.addTextChangedListener(new android.text.TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s2, int a2, int b2, int c2) {}
-            @Override public void onTextChanged(CharSequence s2, int a2, int b2, int c2) {}
-            @Override public void afterTextChanged(android.text.Editable e2) {
-                colQuery = e2 == null ? "" : e2.toString();
-                refreshColRows();
-            }
-        });
-        box.addView(q, wrapLp());
-        FlowLayout chips = new FlowLayout(this, Ui.dp(this, 6), Ui.dp(this, 6));
-        chips.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 4));
-        String[][] modes = {{"all", tr("全部", "全部", "All")}, {"pub", tr("公开", "公開", "Public")},
-                {"local", tr("仅本机", "僅本機", "Local")}, {"hidden", tr("已隐藏", "已隱藏", "Hidden")}};
-        for (int i = 0; i < modes.length; i++) {
-            final String mode = modes[i][0];
-            TextView chip = pill(modes[i][1], mode.equals(colMode));
-            chip.setTextSize(11f);
-            chip.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    colMode = mode;
-                    rebuildSection("collections");
-                }
-            });
-            chips.addView(chip);
-        }
-        box.addView(chips);
-        colRows = Ui.col(this);
-        box.addView(colRows);
-        box.addView(Ui.tv(this, tr("这里管的是这台手机上的合集：改名、设置显示、置顶换序、撤下云端、删除。"
-                        + "公开的改完会自动重发一次，别人那边看到的是新名字。",
-                        "這裡管的是這台手機上的合集：改名、設定顯示、置頂換序、撤下雲端、刪除。"
-                                + "公開的改完會自動重發一次，別人那邊看到的是新名字。",
-                        "These are the collections on this phone: rename, show/hide, pin and reorder, remove from the "
-                                + "cloud, delete. Public ones are republished after a change."),
-                11, p.textSub));
-        box.addView(Ui.spacer(this, 6));
-        fillColRows();
-        LinearLayout foot = Ui.row(this);
-        foot.setPadding(0, Ui.dp(this, 8), 0, 0);
-        TextView go = pill(tr("打开我的合集", "打開我的合集", "Open my collections"), false);
-        go.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                try {
-                    startActivity(new android.content.Intent(MgmtActivity.this,
-                            com.clearblue.furrygamehub.page.ColActivity.class));
-                } catch (Throwable ignored) {}
-            }
-        });
-        foot.addView(go);
-        TextView disc = pill(tr("公开合集", "公開合集", "Public lists"), false);
-        disc.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                try {
-                    startActivity(new android.content.Intent(MgmtActivity.this,
-                            com.clearblue.furrygamehub.page.ColDiscoverActivity.class));
-                } catch (Throwable ignored) {}
-            }
-        });
-        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp2.leftMargin = Ui.dp(this, 8);
-        foot.addView(disc, lp2);
-        box.addView(foot);
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
+        /* 主体在 MgmtCollectionsPanel：搜索词、筛选和行容器都由它自己拿着，刷新不会丢筛选状态 */
+        if (collectionsPanel == null) collectionsPanel = new MgmtCollectionsPanel(this);
+        collectionsPanel.build();
     }
 
-    private String colQuery = "";
-    private String colMode = "all";
-    private LinearLayout colRows;
+    private MgmtHealthPanel healthPanel;
 
-    /** 按搜索词与筛选重画合集那几行（不动别的块）。 */
-    private void refreshColRows() {
-        if (colRows == null) return;
-        fillColRows();
-    }
-
-    private void fillColRows() {
-        if (colRows == null) return;
-        colRows.removeAllViews();
-        java.util.List<Col.One> list = Col.sorted(this);
-        String q = colQuery == null ? "" : colQuery.trim().toLowerCase(java.util.Locale.ROOT);
-        int shown = 0;
-        for (int i = 0; i < list.size(); i++) {
-            final Col.One o = list.get(i);
-            if ("pub".equals(colMode) && !o.pub) continue;
-            if ("local".equals(colMode) && o.pub) continue;
-            if ("hidden".equals(colMode) && o.show) continue;
-            if (q.length() > 0) {
-                String hay = (o.name + " " + o.uid + " " + o.note).toLowerCase(java.util.Locale.ROOT);
-                if (!hay.contains(q)) continue;
-            }
-            if (shown++ > 0) colRows.addView(divider());
-            LinearLayout row = Ui.row(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, Ui.dp(this, 7), 0, Ui.dp(this, 7));
-            LinearLayout left = Ui.col(this);
-            String nm = (o.pin ? "★ " : "") + (o.name.length() == 0 ? tr("未命名", "未命名", "Untitled") : o.name)
-                    + (o.show ? "" : tr("（已隐藏）", "（已隱藏）", " (hidden)"));
-            left.addView(Ui.tv(this, nm, 13, o.show ? p.text : p.textSub, true));
-            left.addView(Ui.tv(this, o.uid + " · " + o.items.size() + tr(" 条 · ", " 條 · ", " items · ")
-                    + (o.pub ? tr("公开", "公開", "public") : tr("仅本机", "僅本機", "local only")),
-                    10.5f, p.textSub));
-            row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView show = pill(o.show ? tr("隐藏", "隱藏", "Hide") : tr("显示", "顯示", "Show"), false);
-            show.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    Col.setShow(MgmtActivity.this, o.uid, !o.show);
-                    fillColRows();
-                }
-            });
-            row.addView(show);
-            TextView open = pill(tr("管理", "管理", "Open"), true);
-            open.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { collectionSheet(o.uid); }
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = Ui.dp(this, 6);
-            row.addView(open, lp);
-            colRows.addView(row);
-        }
-        if (shown == 0) {
-            colRows.addView(Ui.tv(this, list.isEmpty()
-                            ? tr("这台手机还没有合集。到「我的合集」页新建一条。",
-                            "這台手機還沒有合集。到「我的合集」頁新建一條。",
-                            "No collections on this phone yet.")
-                            : tr("这个条件下没有合集。换个筛选或清空搜索词再看看。",
-                            "這個條件下沒有合集。換個篩選或清空搜尋字再看看。",
-                            "Nothing matches. Change the filter or clear the search."),
-                    12, p.textSub));
-        }
-    }
-
-    /** 弹窗里的一行（带点按反馈）：管理层没有 ColActivity 里那套 addRow，这里自带一份。 */
-    private void sheetRow(LinearLayout box, String label, int color, final Runnable run) {
-        LinearLayout r = Sheet.row(this, p, label, null, color);
-        r.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                try { run.run(); } catch (Throwable ignored) {}
-            }
-        });
-        box.addView(r);
-    }
-
-    /** 管理层里的合集设置：和管理页同一套，但只做「管理」不带着人去翻条目。 */
-    private void collectionSheet(final String uid) {
-        final Col.One o = Col.byUid(this, uid);
-        if (o == null) return;
-        LinearLayout box = Sheet.body(this, p);
-        box.addView(Sheet.title(this, p, o.name.length() == 0 ? tr("未命名", "未命名", "Untitled") : o.name));
-        box.addView(Sheet.note(this, p, o.uid + " · " + o.items.size() + tr(" 条", " 條", " items")
-                + "\n" + (o.pub ? tr("公开：云端有这一条", "公開：雲端有這一條", "Public: a cloud copy exists")
-                        : tr("仅本机：云端没有", "僅本機：雲端沒有", "Local only: nothing on the cloud"))));
-
-        sheetRow(box, o.pin ? tr("取消置顶", "取消置頂", "Unpin") : tr("置顶", "置頂", "Pin"), p.text, new Runnable() {
-            @Override public void run() {
-                Col.setPin(MgmtActivity.this, uid, !o.pin);
-                Sheet.dismissTop(MgmtActivity.this);
-                rebuildSection("collections");
-            }
-        });
-        sheetRow(box, tr("往上挪一位", "往上挪一位", "Move up"), p.textSub, new Runnable() {
-            @Override public void run() {
-                Col.move(MgmtActivity.this, uid, -1);
-                Sheet.dismissTop(MgmtActivity.this);
-                rebuildSection("collections");
-            }
-        });
-        sheetRow(box, tr("往下挪一位", "往下挪一位", "Move down"), p.textSub, new Runnable() {
-            @Override public void run() {
-                Col.move(MgmtActivity.this, uid, 1);
-                Sheet.dismissTop(MgmtActivity.this);
-                rebuildSection("collections");
-            }
-        });
-        sheetRow(box, o.show ? tr("隐藏这条合集", "隱藏這條合集", "Hide this list")
-                : tr("重新显示这条合集", "重新顯示這條合集", "Show this list"), p.textSub, new Runnable() {
-            @Override public void run() {
-                Col.setShow(MgmtActivity.this, uid, !o.show);
-                Sheet.dismissTop(MgmtActivity.this);
-                rebuildSection("collections");
-            }
-        });
-        if (o.pub) {
-            sheetRow(box, tr("从云端撤下（本机保留）", "從雲端撤下（本機保留）", "Remove from cloud, keep locally"),
-                    p.textSub, new Runnable() {
-                @Override public void run() {
-                    Col.unpublish(MgmtActivity.this, uid, new CloudCard.Done() {
-                        @Override public void ok(String m) {
-                            runOnUiThread(new Runnable() {
-                                @Override public void run() {
-                                    Toast.makeText(MgmtActivity.this, tr("已从云端撤下", "已從雲端撤下",
-                                            "Removed from the cloud"), Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        }
-                        @Override public void fail(String m) {
-                            runOnUiThread(new Runnable() {
-                                @Override public void run() {
-                                    Toast.makeText(MgmtActivity.this, tr("撤回失败，稍后再试", "撤回失敗，稍後再試",
-                                            "Could not remove; try again"), Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        }
-                    });
-                }
-            });
-        }
-        sheetRow(box, tr("彻底删除（本机与云端都清）", "徹底刪除（本機與雲端都清）",
-                "Delete everywhere"), 0xFFD93B3B, new Runnable() {
-            @Override public void run() {
-                if (o.pub) Col.unpublish(MgmtActivity.this, uid, null);
-                com.clearblue.furrygamehub.data.Msg.clear(MgmtActivity.this,
-                        com.clearblue.furrygamehub.data.Msg.COL, uid);
-                Col.remove(MgmtActivity.this, uid);
-                Sheet.dismissTop(MgmtActivity.this);
-                rebuildSection("collections");
-            }
-        });
-        LinearLayout close = Sheet.row(this, p, tr("关闭", "關閉", "Close"), null, p.textSub);
-        close.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { Sheet.dismissTop(MgmtActivity.this); }
-        });
-        box.addView(close);
-        Sheet.show(this, p, box);
-    }
-
-    /** 数据健康：库到底缺了什么，一眼看数，不用去翻链接体检。 */
-    private void buildHealth() {
-        View mark = new View(this);
-        anchor("health", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("数据健康", "資料健康", "Data health")));
-        box.addView(Ui.tv(this, tr("这几个数只读本机库，不联网；缺图标、缺简介、缺链接的条目多，说明库要补。",
-                        "這幾個數只讀本機庫，不聯網；缺圖標、缺簡介、缺連結的條目多，說明庫要補。",
-                        "These read the local library only, no network. High missing counts mean the library needs a pass."),
-                11, p.textSub));
-        box.addView(Ui.spacer(this, 8));
-
-        final LinearLayout out = Ui.col(this);
-        box.addView(out);
-        final Spin healthSpin = new Spin(this, Spin.colorOf(this, p), 2.2f);
-        LinearLayout hRow = Ui.row(this);
-        hRow.setGravity(Gravity.CENTER_VERTICAL);
-        hRow.addView(healthSpin, new LinearLayout.LayoutParams(Ui.dp(this, 16), Ui.dp(this, 16)));
-        hRow.addView(Ui.hspacer(this, 8));
-        hRow.addView(Ui.tv(this, tr("正在数…", "正在數…", "Counting…"), 12, p.textSub));
-        out.addView(hRow);
-        /* 同上：健康这张卡原来没挂进 col，整块永远是空的 */
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
-        Bg.run("mgmt", new Runnable() {
-            @Override public void run() {
-                final java.util.List<long[]> v = com.clearblue.furrygamehub.data.AppDb.healthCounts(MgmtActivity.this);
-                /* 下面这几份数据都在后台线程先读好：目录快照、本机称号、链接体检结果原来是在
-                   UI 线程里现读现解析的，目录一大就是主线程几百毫秒起步，叠上数数据库那几条 COUNT 就是无响应。 */
-                final JSONArray ucCache = com.clearblue.furrygamehub.data.CloudCard.loadUserCache(MgmtActivity.this);
-                final java.util.List<String> myOwners;
-                try {
-                    myOwners = com.clearblue.furrygamehub.data.TitleStore.owners(MgmtActivity.this);
-                } catch (Throwable t) {
-                    runOnUiThread(new Runnable() {
-                        @Override public void run() {
-                            if (healthSpin != null) healthSpin.setVisibility(View.GONE);
-                            out.removeAllViews();
-                            out.addView(Ui.tv(MgmtActivity.this, tr("库还没准备好", "庫還沒準備好", "Library not ready"),
-                                    12, p.textSub));
-                        }
-                    });
-                    return;
-                }
-                final int[] linkStat = new int[3];
-                try {
-                    java.util.Map<String, com.clearblue.furrygamehub.data.LinkHealth.Result> res =
-                            com.clearblue.furrygamehub.data.LinkHealth.results(MgmtActivity.this);
-                    for (com.clearblue.furrygamehub.data.LinkHealth.Result r : res.values()) {
-                        if (r == null) continue;
-                        if (com.clearblue.furrygamehub.data.LinkHealth.OK.equals(r.status)) linkStat[0]++;
-                        else if (com.clearblue.furrygamehub.data.LinkHealth.DEAD.equals(r.status)) linkStat[1]++;
-                        else if (com.clearblue.furrygamehub.data.LinkHealth.SUSPECT.equals(r.status)) linkStat[2]++;
-                    }
-                } catch (Throwable ignored) {
-                }
-                runOnUiThread(new Runnable() {
-                    @Override public void run() {
-                        if (healthSpin != null) healthSpin.setVisibility(View.GONE);
-                        out.removeAllViews();
-                        if (v.isEmpty()) {
-                            out.addView(Ui.tv(MgmtActivity.this, tr("库还没准备好", "庫還沒準備好", "Library not ready"),
-                                    12, p.textSub));
-                            return;
-                        }
-                        long[] a = v.get(0);
-                        long[] ic = v.get(1);
-                        long[] noIcon = v.get(2);
-                        long[] noDesc = v.get(3);
-                        long[] noLink = v.get(4);
-                        long[] noLinks = v.get(5);
-                        long[] noTags = v.get(6);
-                        long total = a[0];
-                        out.addView(infoRow(tr("条目总数", "條目總數", "Entries"), String.valueOf(total)));
-                        out.addView(infoRow(tr("图标数", "圖標數", "Icons"), String.valueOf(ic[0])));
-                        out.addView(infoRow(tr("缺图标", "缺圖標", "Missing icons"), String.valueOf(noIcon[0])));
-                        out.addView(infoRow(tr("缺简介", "缺簡介", "Missing description"), String.valueOf(noDesc[0])));
-                        out.addView(infoRow(tr("缺主链接", "缺主連結", "Missing main link"), String.valueOf(noLink[0])));
-                        out.addView(infoRow(tr("缺多平台链接", "缺多平台連結", "No platform links"), String.valueOf(noLinks[0])));
-                        out.addView(infoRow(tr("无标签", "無標籤", "No tags"), String.valueOf(noTags[0])));
-                        long dup = v.size() > 7 ? v.get(7)[0] : 0;
-                        out.addView(infoRow(tr("重复条目（同包名多出）", "重複條目（同包名多出）", "Duplicates (same package)"),
-                                String.valueOf(dup < 0 ? 0 : dup)));
-
-                        /* 链接体检的结论：查过多少、失效多少、疑似被替换多少。
-                           体检本身跑在 LinkHealthActivity，这里只读它的结果，不重复扫。 */
-                        int okN = linkStat[0], deadN = linkStat[1], suspectN = linkStat[2];
-                        out.addView(infoRow(tr("已查链接 · 可达", "已查連結 · 可達", "Checked · reachable"), String.valueOf(okN)));
-                        out.addView(infoRow(tr("已查链接 · 失效", "已查連結 · 失效", "Checked · dead"), String.valueOf(deadN)));
-                        out.addView(infoRow(tr("已查链接 · 疑似替换", "已查連結 · 疑似替換", "Checked · suspected swap"),
-                                String.valueOf(suspectN)));
-                        if (okN + deadN + suspectN == 0) {
-                            out.addView(Ui.tv(MgmtActivity.this, tr("还没体检过任何链接：点下面的按钮去跑一遍，跑完这里就有数。",
-                                            "還沒體檢過任何連結：點下面的按鈕去跑一遍，跑完這裡就有數。",
-                                            "No link has been checked yet. Run a pass below and these numbers fill in."),
-                                    10.5f, p.textSub));
-                        }
-                        TextView audit = pill(tr("去批量审计链接", "去批量審計連結", "Run a link audit"), false);
-                        audit.setOnClickListener(new View.OnClickListener() {
-                            @Override public void onClick(View v) {
-                                try {
-                                    startActivity(new android.content.Intent(MgmtActivity.this,
-                                            com.clearblue.furrygamehub.link.LinkHealthActivity.class));
-                                } catch (Throwable ignored) {
-                                }
-                            }
-                        });
-                        LinearLayout auditRow = Ui.row(MgmtActivity.this);
-                        auditRow.setPadding(0, Ui.dp(MgmtActivity.this, 8), 0, 0);
-                        auditRow.addView(audit);
-                        out.addView(auditRow);
-                        if (total <= 0) return;
-                        long bad = noIcon[0] + noDesc[0] + noLink[0];
-                        String verdict;
-                        if (bad == 0) verdict = tr("各项都齐，库是健康的。", "各項都齊，庫是健康的。",
-                                "Everything is filled in; the library looks healthy.");
-                        else verdict = tr("合计 ", "合計 ", "Total ") + bad + tr(" 条待补（约 ",
-                                " 條待補（約 ", " entries to fill (about ")
-                                + (bad * 100 / total) + tr("%）", "%）", "%)");
-                        out.addView(infoRow(tr("结论", "結論", "Summary"), verdict));
-
-                        /* 本机与目录对不上：一边有称号一边没有，多半是撤销没发出去或者目录没更新 */
-                        JSONArray ucT = ucCache;
-                        java.util.List<String> mine = myOwners;
-                        java.util.List<String> onlyMine = new java.util.ArrayList<String>();
-                        int onlyCloud = 0;
-                        for (String id : mine) {
-                            String cloud = "";
-                            for (int k = 0; ucT != null && k < ucT.length(); k++) {
-                                JSONObject uu = ucT.optJSONObject(k);
-                                if (uu != null && id.equals(uu.optString("id", ""))) {
-                                    cloud = uu.optString("ti", "");
-                                    break;
-                                }
-                            }
-                            if (cloud.length() == 0) onlyMine.add(id);
-                        }
-                        for (int k = 0; ucT != null && k < ucT.length(); k++) {
-                            JSONObject uu = ucT.optJSONObject(k);
-                            if (uu == null) continue;
-                            String cid = uu.optString("id", "");
-                            if (cid.length() == 0 || mine.contains(cid)) continue;
-                            if (uu.optString("ti", "").length() > 0) onlyCloud++;
-                        }
-                        if (!onlyMine.isEmpty() || onlyCloud > 0) {
-                            out.addView(infoRow(tr("称号本机有、目录没有", "稱號本機有、目錄沒有", "Title here, none in directory"),
-                                    onlyMine.size() + tr(" 个", " 個", "")));
-                            out.addView(infoRow(tr("目录有称号、本机没记录", "目錄有稱號、本機沒記錄", "Title in directory, none here"),
-                                    onlyCloud + tr(" 个", " 個", "")));
-                            out.addView(Ui.tv(MgmtActivity.this, tr("前者说明撤销可能没发出去，或者目录还没刷新；后者是别人刚发的，重启后一般会自己同步。",
-                                            "前者說明撤銷可能沒發出去，或者目錄還沒刷新；後者是別人剛發的，重啟後一般會自己同步。",
-                                            "The first group usually means a revoke never reached the cloud; the second is freshly granted and syncs by itself."),
-                                    10.5f, p.textSub));
-                        }
-
-                        /* 目录里还挂着已经过期的称号：别的手机读目录就会看到一条过期称号 */
-                        final java.util.List<String> dead = new java.util.ArrayList<String>();
-                        JSONArray uc = ucCache;
-                        long now = System.currentTimeMillis();
-                        for (int i = 0; uc != null && i < uc.length(); i++) {
-                            JSONObject u = uc.optJSONObject(i);
-                            if (u == null) continue;
-                            long tex = u.optLong("tex", 0L);
-                            if (tex > 0L && tex <= now && u.optString("ti", "").length() > 0) {
-                                dead.add(u.optString("id", ""));
-                            }
-                        }
-                        if (!dead.isEmpty()) {
-                            out.addView(infoRow(tr("目录里过期的称号", "目錄裡過期的稱號", "Expired titles in directory"),
-                                    dead.size() + tr(" 个", " 個", "")));
-                            TextView fix = pill(tr("清理这些过期称号", "清理這些過期稱號", "Clear expired titles"), false);
-                            fix.setOnClickListener(new View.OnClickListener() {
-                                @Override public void onClick(View v) {
-                                    fix.setEnabled(false);
-                                    fix.setText(tr("正在清理…", "正在清理…", "Clearing…"));
-                                    Bg.run("mgmt", new Runnable() {
-                                        @Override public void run() {
-                                            int ok = 0, bad = 0;
-                                            for (String id : dead) {
-                                                final Object lock = new Object();
-                                                final boolean[] good = new boolean[]{false};
-                                                CloudCard.publishTitle(MgmtActivity.this, id, "", new CloudCard.Done() {
-                                                    @Override public void ok(String m) { synchronized (lock) { good[0] = true; lock.notifyAll(); } }
-                                                    @Override public void fail(String m) { synchronized (lock) { lock.notifyAll(); } }
-                                                });
-                                                synchronized (lock) {
-                                                    try { lock.wait(10000L); } catch (Throwable ignored) {}
-                                                }
-                                                if (good[0]) ok++; else bad++;
-                                            }
-                                            final int okF = ok, badF = bad;
-                                            runOnUiThread(new Runnable() {
-                                                @Override public void run() {
-                                                    Toast.makeText(MgmtActivity.this,
-                                                            tr("已清 " + okF + " 个", "已清 " + okF + " 個", "Cleared " + okF)
-                                                                    + (badF > 0 ? tr("，失败 " + badF, "，失敗 " + badF, ", failed " + badF) : ""),
-                                                            Toast.LENGTH_LONG).show();
-                                                    try { recreate(); } catch (Throwable ignored) {}
-                                                }
-                                            });
-                                        }
-                                    });
-                                }
-                            });
-                            out.addView(fix);
-                        }
-                    }
-                });
-            }
-        });
-    }
-
-    private String dateOf(long at) {
+    String dateOf(long at) {
         if (at <= 0) return "";
         return com.clearblue.furrygamehub.data.When.stamp(at);
     }
 
-    /** CSV 里一个字段：逗号、引号、换行一律转义。 */
+    private void buildHealth() {
+        /* 主体在 MgmtHealthPanel：一次只跑一份统计，离开页面就作废 */
+        if (healthPanel == null) healthPanel = new MgmtHealthPanel(this);
+        healthPanel.build();
+    }
+
     private static String q(String v) {
         if (v == null) return "";
         return "\"" + v.replace("\"", "\"\"").replace("\n", " ") + "\"";
     }
 
     /** 对比度只写一位小数，1.7:1 这种读起来比 1.7241 直观。 */
+
     private static String fmt1(double v) {
         return String.format(java.util.Locale.US, "%.1f", v);
     }
@@ -3353,7 +2051,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 }
             };
 
-    private Bitmap decodeAvatar(String b64) {
+    Bitmap decodeAvatar(String b64) {
         if (b64 == null || b64.length() == 0) return null;
         String key = Integer.toHexString(b64.hashCode()) + ":" + b64.length();
         Bitmap hit = AV_CACHE.get(key);
@@ -3397,6 +2095,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 本机账号：能发称号，看不到密码。 */
+
     private void buildAccounts() {
         View mark = new View(this);
         anchor("account", mark);
@@ -4089,12 +2788,12 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     /** 发称号的小弹层：文字 + 四样颜色（色块底、文字色、圆标色、头像框那一圈），下面有实时预览。 */
-    private void titleSheet(final String id) {
+    void titleSheet(final String id) {
         titleSheet(id, false);
     }
 
     /** blank=true：不预填现有称号和配色，直接写新的（就是「再加一个称号」）。 */
-    private void titleSheet(final String id, final boolean blank) {
+    void titleSheet(final String id, final boolean blank) {
         final LinearLayout body = Sheet.body(this, p);
         body.addView(Sheet.title(this, p, tr("给 ", "給 ", "Title for ") + id));
         final EditText in = input(blank ? "" : TitleStore.get(this, id),
@@ -4268,7 +2967,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             else CloudCard.publishTitle(MgmtActivity.this, id, rest,
                                     TitleStore.style(MgmtActivity.this, id), null);
                             Sheet.dismissTop(MgmtActivity.this);
-                            refreshUsers();
+                            if (usersPanel != null) usersPanel.refresh();
                             Toast.makeText(MgmtActivity.this, tr("已删掉「" + t + "」",
                                     "已刪掉「" + t + "」", "Removed " + t + ""),
                                     Toast.LENGTH_SHORT).show();
@@ -4386,7 +3085,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     @Override public void ok(final String msg) {
                         runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                refreshUsers();
+                                if (usersPanel != null) usersPanel.refresh();
                                 Toast.makeText(MgmtActivity.this, tr("称号已分发 · 正在云端回读核对…",
                                                         "稱號已分發 · 正在雲端回讀核對…",
                                                         "Title granted · verifying against the cloud…"),
@@ -4398,7 +3097,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     @Override public void fail(final String msg) {
                         runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                refreshUsers();
+                                if (usersPanel != null) usersPanel.refresh();
                                 Toast.makeText(MgmtActivity.this, tr("云端这次没发出去：", "雲端這次沒發出去：",
                                                         "Could not reach the cloud: ") + msg,
                                                 Toast.LENGTH_LONG).show();
@@ -4406,7 +3105,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                         });
                     }
                 });
-                refreshUsers();
+                if (usersPanel != null) usersPanel.refresh();
             }
         });
         clear.setOnClickListener(new View.OnClickListener() {
@@ -4420,7 +3119,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     private static final String MGMT_LOOK = "ti_last_look";
 
-    private static int[] lastLook(android.content.Context c) {
+    int[] lastLook(android.content.Context c) {
         String s = c.getSharedPreferences("fgh_mgmt", android.content.Context.MODE_PRIVATE).getString(MGMT_LOOK, "");
         return s == null || s.length() == 0 ? TitleLook.defaults() : TitleLook.unpack(s);
     }
@@ -4441,7 +3140,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         Audit.note(MgmtActivity.this, Audit.REVOKE, id,
                 tr("撤销对方全部称号 · 已发出空载荷", "撤銷對方全部稱號 · 已發出空載荷",
                         "Revoked all titles · empty payload sent"));
-        refreshUsers();
+        if (usersPanel != null) usersPanel.refresh();
         Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 String err = "";
@@ -4467,7 +3166,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 final String e = err;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
-                        refreshUsers();
+                        if (usersPanel != null) usersPanel.refresh();
                         Toast.makeText(MgmtActivity.this, e.length() == 0
                                         ? tr("已撤销称号，云端也清掉了", "已撤銷稱號，雲端也清掉了",
                                         "Title revoked, cloud cleared")
@@ -4782,167 +3481,55 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     // ---------------------------------------------------------------- 小工具
 
-    private LinearLayout.LayoutParams tileLp() {
-        return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+    LinearLayout.LayoutParams tileLp() {
+        return MgmtKit.tileLp();
     }
 
     /** 数字格：标签在上、数字在下，按压有底色变化（不参与点击也能看到反馈一致性）。 */
-    private LinearLayout tile(String label, TextView value) {
-        LinearLayout t = Ui.col(this);
-        int base;
-        if (SpringStyle.on(this)) base = 0x14C08A2E;
-        else base = p.dark ? 0x14FFFFFF : 0x0A000000;
-        t.setBackground(SpringStyle.on(this)
-                ? Ui.bgStroke(this, base, 14f, SpringStyle.goldSoft(this), 1f)
-                : Ui.bg(this, base, 14f));
-        t.setPadding(Ui.dp(this, 10), Ui.dp(this, 9), Ui.dp(this, 10), Ui.dp(this, 9));
-        TextView l = Ui.tv(this, label, 11, p.textSub, true);
-        if (glass) GlassPages.legible(this, p, l);
-        t.addView(l);
-        if (value != null) {
-            value.setTextSize(21);
-            value.setPadding(0, Ui.dp(this, 2), 0, 0);
-            t.addView(value);
-        }
-        return t;
+    LinearLayout tile(String label, TextView value) {
+        return MgmtKit.tile(this, p, glass, label, value);
     }
 
-    private LinearLayout card() {
-        LinearLayout c = Ui.col(this);
-        c.setPadding(Ui.dp(this, 14), Ui.dp(this, 13), Ui.dp(this, 14), Ui.dp(this, 13));
-        if (glass) c.setBackground(GlassStyle.panel(this, 16f));
-        else if (SpringStyle.on(this)) c.setBackground(SpringStyle.panel(this, 16f));
-        else c.setBackground(Ui.bg(this, p.surface, 16));
-        return c;
+    LinearLayout card() {
+        return MgmtKit.card(this, p, glass);
     }
 
-    private TextView sectionTitle(String t) {
-        TextView v = Ui.tv(this, t, 13.5f, p.text, true);
-        if (glass) GlassPages.legible(this, p, v);
-        if (SpringStyle.on(this)) {
-            v.setTypeface(SpringStyle.typeface(this, true));
-            v.setTextColor(SpringStyle.accent(this));
-        }
-        return v;
+    TextView sectionTitle(String t) {
+        return MgmtKit.sectionTitle(this, p, glass, t);
     }
 
     /** 值已经是控件（异步刷新用）的重载。 */
-    private View stat(String label, TextView v, String sub) {
+    View stat(String label, TextView v, String sub) {
         return statRow(label, v, sub);
     }
 
-    private View statRow(String label, TextView v, String sub) {
-        LinearLayout box = Ui.col(this);
-        box.setPadding(0, Ui.dp(this, 9), 0, Ui.dp(this, 9));
-        LinearLayout row = Ui.row(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView l = Ui.tv(this, label, 13, p.text, true);
-        if (glass) {
-            GlassPages.legible(this, p, l);
-            GlassPages.legible(this, p, v);
-        }
-        row.addView(l, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(v);
-        box.addView(row);
-        TextView s = Ui.tv(this, sub, 11, p.textSub);
-        s.setPadding(0, Ui.dp(this, 2), 0, 0);
-        if (glass) GlassPages.legible(this, p, s);
-        box.addView(s);
-        return box;
+    View statRow(String label, TextView v, String sub) {
+        return MgmtKit.statRow(this, p, glass, label, v, sub);
     }
 
-    private View stat(String label, String value, String sub) {
-        LinearLayout box = Ui.col(this);
-        box.setPadding(0, Ui.dp(this, 9), 0, Ui.dp(this, 9));
-        LinearLayout row = Ui.row(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView l = Ui.tv(this, label, 13, p.text, true);
-        TextView v = Ui.tv(this, value, 20, p.primary, true);
-        if (glass) {
-            GlassPages.legible(this, p, l);
-            GlassPages.legible(this, p, v);
-        }
-        row.addView(l, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(v);
-        box.addView(row);
-        TextView s = Ui.tv(this, sub, 11, p.textSub);
-        s.setPadding(0, Ui.dp(this, 2), 0, 0);
-        if (glass) GlassPages.legible(this, p, s);
-        box.addView(s);
-        return box;
+    View stat(String label, String value, String sub) {
+        return MgmtKit.stat(this, p, glass, label, value, sub);
     }
 
-    private View divider() {
-        View v = new View(this);
-        int c = SpringStyle.on(this) ? (0x33C08A2E) : p.divider;
-        if (c == 0) c = p.dark ? 0x22FFFFFF : 0x14000000;
-        v.setBackgroundColor(c);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Ui.dp(this, 1)));
-        v.setLayoutParams(lp);
-        return v;
+    View divider() {
+        return MgmtKit.divider(this, p);
     }
 
-    private EditText input(String value, String hint) {
-        EditText e = new EditText(this);
-        e.setTextSize(14);
-        e.setTextColor(p.text);
-        e.setHintTextColor(p.textSub);
-        e.setHint(hint);
-        e.setBackground(null);
-        e.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
-        if (value != null && value.length() > 0) e.setText(value);
-        return e;
+    EditText input(String value, String hint) {
+        return MgmtKit.input(this, p, value, hint);
     }
 
-    private LinearLayout.LayoutParams wrapLp() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = Ui.dp(this, 6);
-        return lp;
+    LinearLayout.LayoutParams wrapLp() {
+        return MgmtKit.wrapLp(this);
     }
 
     /** 危险动作的按键：红底白字，按下去更深，跟普通按钮一眼分得开。 */
-    private TextView pillDanger(String text) {
-        TextView t = Ui.tv(this, text, 12.5f, 0xFFFFFFFF, true);
-        t.setSingleLine(true);
-        t.setGravity(Gravity.CENTER);
-        t.setMinHeight(Ui.dp(this, 32));
-        t.setPadding(Ui.dp(this, 14), Ui.dp(this, 8), Ui.dp(this, 14), Ui.dp(this, 8));
-        t.setBackground(Ui.stateBg(this, 0xFFD9483F, 0xFFB3352D, 20f));
-        t.setClickable(true);
-        if (glass) Ui.glassPress(this, t);
-        return t;
+    TextView pillDanger(String text) {
+        return MgmtKit.pillDanger(this, p, glass, text);
     }
 
-    private TextView pill(String text, boolean primary) {
-        boolean spring = SpringStyle.on(this);
-        int base = primary ? p.primary : (p.dark ? 0x24FFFFFF : 0x12000000);
-        int ink = primary ? (p.dark ? 0xFF07130F : 0xFFFFFFFF) : (spring ? p.text : p.textSub);
-        TextView t = Ui.tv(this, text, 12.5f, ink, true);
-        t.setSingleLine(true);
-        t.setGravity(Gravity.CENTER);
-        t.setMinHeight(Ui.dp(this, 32));
-        t.setPadding(Ui.dp(this, 14), Ui.dp(this, 8), Ui.dp(this, 14), Ui.dp(this, 8));
-        int pressed = Ui.mix(base, p.dark ? 0xFFFFFFFF : 0xFF000000, 0.16f);
-        android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
-        android.graphics.drawable.GradientDrawable n = Ui.bg(this, base, 20f);
-        android.graphics.drawable.GradientDrawable pr = Ui.bg(this, pressed, 20f);
-        if (spring && !primary) {
-            int gold = SpringStyle.goldSoft(this);
-            n.setStroke(Math.max(1, Ui.dp(this, 1)), gold);
-            pr.setStroke(Math.max(1, Ui.dp(this, 1)), gold);
-        }
-        sl.addState(new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled}, pr);
-        sl.addState(new int[]{android.R.attr.state_enabled}, n);
-        sl.addState(new int[0], n);
-        t.setBackground(sl);
-        t.setClickable(true);
-        if (glass) {
-            GlassPages.legible(this, p, t);
-            Ui.glassPress(this, t);
-        }
-        return t;
+    TextView pill(String text, boolean primary) {
+        return MgmtKit.pill(this, p, glass, text, primary);
     }
 
     // ---- 公告模板：自己存的常用文案（本机，最多 8 条） ----
