@@ -336,11 +336,29 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     private final android.os.Handler tick = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable ticker = new Runnable() {
         @Override public void run() {
-            try {
-                refreshCounts(CloudCard.loadUserCache(MgmtActivity.this));
-                refreshUsers();
-            } catch (Throwable ignored) {
-            }
+            /* 这个定时器原来在主线程里直接读本机目录文件：几百个号时一次能卡住将近一秒，
+               而且它是在进页面 5 分钟后才第一次触发 —— 正好对得上「点进去滑一会没事、过一会无响应」。
+               现在文件读放在后台，主线程只做计数和重画。 */
+            Bg.run("mgmt-tick", new Runnable() {
+                @Override public void run() {
+                    final JSONArray users;
+                    try {
+                        users = CloudCard.loadUserCache(MgmtActivity.this);
+                    } catch (Throwable t) {
+                        return;
+                    }
+                    Bg.ui(new Runnable() {
+                        @Override public void run() {
+                            if (isFinishing()) return;
+                            try {
+                                refreshCounts(users);
+                                refreshUsers();
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
+                }
+            });
             tick.postDelayed(this, 5L * 60 * 1000);
         }
     };
@@ -797,7 +815,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
             @Override public void onClick(View v) {
                 try {
                     JSONObject all = com.clearblue.furrygamehub.data.Stats.localAll(MgmtActivity.this);
-                    new Thread(new Runnable() {
+                    Bg.run("mgmt", new Runnable() {
                         @Override public void run() {
                             String msg;
                             try {
@@ -833,7 +851,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                                 }
                             });
                         }
-                    }, "fgh-stats-csv").start();
+                    });
                 } catch (Throwable t) {
                     Toast.makeText(MgmtActivity.this, tr("导出失败", "匯出失敗", "Export failed"),
                             Toast.LENGTH_SHORT).show();
@@ -922,7 +940,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         Stats.syncCloudIfDue(this);
         JSONObject local = Stats.localAll(this);
         applyStats(local, false);
-        new Thread(new Runnable() {
+        Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 final JSONArray cloud = CloudCard.fetchAllStats(MgmtActivity.this);
                 runOnUiThread(new Runnable() {
@@ -949,13 +967,14 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                                     one.put("inst", Math.max(one.optInt("inst", 0), instC));
                                 }
                             }
-                        } catch (Throwable ignored) {
+                        } catch (Throwable t) {
+                            AppLog.add("mgmt-stats", String.valueOf(t));
                         }
                         applyStats(merged, cloud.length() > 0);
                     }
                 });
             }
-        }).start();
+        });
     }
 
     private void applyStats(JSONObject all, boolean cloudOk) {
@@ -1375,7 +1394,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 out.setText(tr("正在撤销…", "正在撤銷…", "Revoking…"));
                 /* 逐个发要等云端回调，放在后台线程串着走；主线程只负责改字，不然勾十个人界面就冻住 */
                 final java.util.List<String> seq = new java.util.ArrayList<String>(targets);
-                new Thread(new Runnable() {
+                Bg.run("mgmt", new Runnable() {
                     @Override public void run() {
                         int bad = 0;
                         for (int n = 0; n < seq.size(); n++) {
@@ -1418,7 +1437,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             });
                         }
                     }
-                }).start();
+                });
             }
         });
         btns.addView(revokeSel);
@@ -1522,100 +1541,147 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 return a == b ? 0 : (a < b ? 1 : -1);
             }
         });
-        for (int i = 0; i < rows.size(); i++) {
-            JSONObject o = rows.get(i);
-            final String id = o.optString("id", "");
-            if (i > 0) list.addView(divider());
-            String name = o.optString("n", "");
-            if (name.length() == 0 || name.equals(id)) name = id;
-            /* 目录里那一条是云端真身：撤销之后 ti 会被删掉，这里要优先听它的 */
-            String local = TitleStore.indexTi(o);
-            if (local.length() == 0) local = TitleStore.get(this, id);
-            String ti = local.length() > 0 ? local : TitleStore.remote(this, id);
-            int[] look;
-            if (local.length() > 0) look = TitleStore.style(this, id);
-            else if (ti.length() > 0) look = TitleStore.remoteStyle(this, id);
-            else {
-                ti = TitleStore.indexTi(o);
-                look = TitleLook.unpack(o.optString("ts", ""));
-            }
+        final int totalRows = rows.size();
+        pendingRowsList = rows;
+        pendingList = list;
+        pendingCursor = 0;
+        pendingSplit = totalRows > 40;
+        pendingView = null;
+        /* 超过 40 人时分批挂行：一次往主线程塞三百个 View、每行还要解头像，那几百毫秒空白
+           在手上就是「点了一下没反应」。分批时底部显示进度，不会看见空列表。 */
+        if (pendingSplit) {
+            pendingView = Ui.tv(this, "", 11, p.textSub);
+            pendingView.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
+            list.addView(pendingView);
+        }
+        renderStep();
+    }
 
-            LinearLayout r = Ui.row(this);
-            r.setGravity(Gravity.CENTER_VERTICAL);
-            r.setPadding(Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8));
-            if (ti.length() == 0) look = TitleLook.plain();
-            /* 整行可点、按下有底色变化：以前只有名字和头像能点，点空白没反应 */
-            if (glass && rows.size() <= 40) r.setBackground(GlassStyle.row(this, p.primary));
-            else {
-                int tint = SpringStyle.on(this) ? 0x22C08A2E : (p.dark ? 0x26FFFFFF : 0x1A16B98C);
-                r.setBackground(Ui.pressTint(this, 12f, tint));
-            }
-            r.setClickable(true);
-            r.setFocusable(true);
-            int px = Ui.dp(this, 50);
-            ImageView av = new ImageView(this);
-            Bitmap bmp = decodeAvatar(o.optString("a", ""));
-            Bitmap base = bmp != null ? bmp
-                    : com.clearblue.furrygamehub.ui.DefaultAvatar.bitmap(px,
-                    com.clearblue.furrygamehub.ui.DefaultAvatar.tintFor(id));
-            av.setImageBitmap(TitleLook.avatar(base, px, look, ti.length() > 0));
-            r.addView(av, new LinearLayout.LayoutParams(px, px));
-            r.addView(Ui.hspacer(this, 10));
+    private java.util.List<JSONObject> pendingRowsList;
+    private LinearLayout pendingList;
+    private int pendingCursor;
+    private boolean pendingSplit;
+    private TextView pendingView;
 
-            LinearLayout box2 = Ui.col(this);
-            LinearLayout nameRow = Ui.row(this);
-            nameRow.setGravity(Gravity.CENTER_VERTICAL);
-            View onDot = com.clearblue.furrygamehub.data.Online.dot(this,
-                    com.clearblue.furrygamehub.data.Online.isOnline(this, id));
-            nameRow.addView(onDot);
-            nameRow.addView(Ui.hspacer(this, 5));
-            TextView n = Ui.tv(this, name, 14, p.text, true);
-            n.setSingleLine(true);
-            n.setEllipsize(TextUtils.TruncateAt.END);
-            String day = dateOf(o.optLong("at", 0L));
-            String killed = o.optInt("kl", 0) == 1
-                    ? tr(" · 已注销，资料待清", " · 已註銷，資料待清", " · revoked, data pending") : "";
-            TextView sub = Ui.tv(this, id + (day.length() > 0 ? " · " + day : "") + killed, 10.5f, p.textSub);
-            sub.setPadding(0, Ui.dp(this, 2), 0, 0);
-            if (glass) {
-                GlassPages.legible(this, p, n);
-                GlassPages.legible(this, p, sub);
-            }
-            n.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.46f));
-            nameRow.addView(n, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            if (ti.length() > 0) {
-                nameRow.addView(Ui.hspacer(this, 6));
-                nameRow.addView(TitleLook.chip(this, p, ti, look));
-            }
-            box2.addView(nameRow);
-            box2.addView(sub);
-            /* 点名字/头像看对方名片（没发布过名片的那页会自己写「没有这个 ID 的名片」） */
-            View.OnClickListener peek = new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    userSheet(id, o);
+    /** 分批把用户行挂到列表里，每批 10 行、间隔 12ms，让主线程能喘口气。 */
+    private void renderStep() {
+        if (isFinishing() || pendingList == null || pendingRowsList == null) return;
+        final java.util.List<JSONObject> rows = pendingRowsList;
+        int totalRows = rows.size();
+        int end = pendingSplit ? Math.min(pendingCursor + 10, totalRows) : totalRows;
+        for (int i = pendingCursor; i < end; i++) {
+                JSONObject o = rows.get(i);
+                final String id = o.optString("id", "");
+                if (i > 0) pendingList.addView(divider());
+                String name = o.optString("n", "");
+                if (name.length() == 0 || name.equals(id)) name = id;
+                /* 目录里那一条是云端真身：撤销之后 ti 会被删掉，这里要优先听它的 */
+                String local = TitleStore.indexTi(o);
+                if (local.length() == 0) local = TitleStore.get(this, id);
+                String ti = local.length() > 0 ? local : TitleStore.remote(this, id);
+                int[] look;
+                if (local.length() > 0) look = TitleStore.style(this, id);
+                else if (ti.length() > 0) look = TitleStore.remoteStyle(this, id);
+                else {
+                    ti = TitleStore.indexTi(o);
+                    look = TitleLook.unpack(o.optString("ts", ""));
                 }
-            };
-            box2.setOnClickListener(peek);
-            av.setOnClickListener(peek);
-            r.setOnClickListener(peek);
-            r.addView(box2, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-            TextView b = pill(ti.length() > 0 ? tr("改称号", "改稱號", "Title") : tr("发称号", "發稱號", "Grant"),
-                    ti.length() == 0);
-            b.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { titleSheet(id); }
-            });
-            r.addView(b);
-            TextView plus = pill("＋", false);
-            plus.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { titleSheet(id, true); }
-            });
-            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            plp.leftMargin = Ui.dp(this, 6);
-            r.addView(plus, plp);
-            list.addView(r);
+                LinearLayout r = Ui.row(this);
+                r.setGravity(Gravity.CENTER_VERTICAL);
+                r.setPadding(Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8));
+                if (ti.length() == 0) look = TitleLook.plain();
+                /* 整行可点、按下有底色变化：以前只有名字和头像能点，点空白没反应 */
+                if (glass && rows.size() <= 40) r.setBackground(GlassStyle.row(this, p.primary));
+                else {
+                    int tint = SpringStyle.on(this) ? 0x22C08A2E : (p.dark ? 0x26FFFFFF : 0x1A16B98C);
+                    r.setBackground(Ui.pressTint(this, 12f, tint));
+                }
+                r.setClickable(true);
+                r.setFocusable(true);
+                int px = Ui.dp(this, 50);
+                ImageView av = new ImageView(this);
+                Bitmap bmp = decodeAvatar(o.optString("a", ""));
+                Bitmap base = bmp != null ? bmp
+                        : com.clearblue.furrygamehub.ui.DefaultAvatar.bitmap(px,
+                        com.clearblue.furrygamehub.ui.DefaultAvatar.tintFor(id));
+                av.setImageBitmap(TitleLook.avatar(base, px, look, ti.length() > 0));
+                r.addView(av, new LinearLayout.LayoutParams(px, px));
+                r.addView(Ui.hspacer(this, 10));
+
+                LinearLayout box2 = Ui.col(this);
+                LinearLayout nameRow = Ui.row(this);
+                nameRow.setGravity(Gravity.CENTER_VERTICAL);
+                View onDot = com.clearblue.furrygamehub.data.Online.dot(this,
+                        com.clearblue.furrygamehub.data.Online.isOnline(this, id));
+                nameRow.addView(onDot);
+                nameRow.addView(Ui.hspacer(this, 5));
+                TextView n = Ui.tv(this, name, 14, p.text, true);
+                n.setSingleLine(true);
+                n.setEllipsize(TextUtils.TruncateAt.END);
+                String day = dateOf(o.optLong("at", 0L));
+                String killed = o.optInt("kl", 0) == 1
+                        ? tr(" · 已注销，资料待清", " · 已註銷，資料待清", " · revoked, data pending") : "";
+                TextView sub = Ui.tv(this, id + (day.length() > 0 ? " · " + day : "") + killed, 10.5f, p.textSub);
+                sub.setPadding(0, Ui.dp(this, 2), 0, 0);
+                if (glass) {
+                    GlassPages.legible(this, p, n);
+                    GlassPages.legible(this, p, sub);
+                }
+                n.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.46f));
+                nameRow.addView(n, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                if (ti.length() > 0) {
+                    nameRow.addView(Ui.hspacer(this, 6));
+                    nameRow.addView(TitleLook.chip(this, p, ti, look));
+                }
+                box2.addView(nameRow);
+                box2.addView(sub);
+                /* 点名字/头像看对方名片（没发布过名片的那页会自己写「没有这个 ID 的名片」） */
+                View.OnClickListener peek = new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        userSheet(id, o);
+                    }
+                };
+                box2.setOnClickListener(peek);
+                av.setOnClickListener(peek);
+                r.setOnClickListener(peek);
+                r.addView(box2, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                TextView b = pill(ti.length() > 0 ? tr("改称号", "改稱號", "Title") : tr("发称号", "發稱號", "Grant"),
+                        ti.length() == 0);
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) { titleSheet(id); }
+                });
+                r.addView(b);
+                TextView plus = pill("＋", false);
+                plus.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) { titleSheet(id, true); }
+                });
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                plp.leftMargin = Ui.dp(this, 6);
+                r.addView(plus, plp);
+                pendingList.addView(r);
+        
+                
+        }
+        pendingCursor = end;
+        if (pendingCursor < totalRows) {
+            if (pendingView != null) {
+                pendingView.setText(tr("正在铺开名单 ", "正在展開名單 ", "Loading ")
+                        + pendingCursor + "/" + totalRows);
+            }
+            Bg.later(new Runnable() {
+                @Override public void run() { renderStep(); }
+            }, 12);
+        } else {
+            if (pendingView != null && pendingList != null) {
+                try { pendingList.removeView(pendingView); } catch (Throwable ignored) {}
+            }
+            pendingView = null;
+            pendingList = null;
+            pendingRowsList = null;
         }
     }
 
@@ -1944,7 +2010,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         verify.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 setSpinText(state, tr("正在连云端读公告…", "正在連雲端讀公告…", "Reading the cloud notice…"));
-                new Thread(new Runnable() {
+                Bg.run("mgmt", new Runnable() {
                     @Override public void run() {
                         org.json.JSONObject cur = com.clearblue.furrygamehub.data.Announce.fetch(MgmtActivity.this);
                         final String msg;
@@ -1964,7 +2030,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             @Override public void run() { setSpinText(state, msg); }
                         });
                     }
-                }, "fgh-ann-verify").start();
+                });
             }
         });
         btns.addView(verify);
@@ -2129,7 +2195,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         readBox.removeAllViews();
         readBox.addView(Ui.tv(this, tr("正在查云端那条公告…", "正在查雲端那條公告…", "Reading the current notice…"),
                 11.5f, p.textSub));
-        new Thread(new Runnable() {
+        Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 final org.json.JSONObject ann = com.clearblue.furrygamehub.data.Announce.fetch(MgmtActivity.this);
                 final java.util.List<org.json.JSONObject> reads = ann == null ? null
@@ -2164,7 +2230,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     }
                 });
             }
-        }).start();
+        });
     }
 
     private String timeText(long at) {
@@ -2426,7 +2492,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     wait[0].setCanceledOnTouchOutside(false);
                     wait[0].setCancelable(false);
                 } catch (Throwable ignored) {}
-                new Thread(new Runnable() {
+                Bg.run("mgmt", new Runnable() {
                     @Override public void run() {
                         final String err = Kill.publish(MgmtActivity.this, id);
                         runOnUiThread(new Runnable() {
@@ -2438,7 +2504,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                                             tr("管理层注销 · 云端已回读确认", "管理層註銷 · 雲端已回讀確認",
                                                     "Management revoke · confirmed on the cloud"));
                                     /* 登记进「已注销用户」：资料先留着让管理层看得见，清不清由管理层决定 */
-                                    new Thread(new Runnable() {
+                                    Bg.run("mgmt", new Runnable() {
                                         @Override public void run() {
                                             try { com.clearblue.furrygamehub.data.Wipe.record(MgmtActivity.this, id); }
                                             catch (Throwable ignored) {}
@@ -2447,7 +2513,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                                             try { TitleStore.forget(MgmtActivity.this, id); }
                                             catch (Throwable ignored) {}
                                         }
-                                    }).start();
+                                    });
                                     tip(tr("已发出，正在云端回读核对：" + id, "已發出，正在雲端回讀核對：" + id,
                                             "Sent, verifying against the cloud: " + id));
                                     verifyKill(id);
@@ -2459,7 +2525,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             }
                         });
                     }
-                }).start();
+                });
             }
         });
         row.addView(no);
@@ -2474,7 +2540,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     /** 注销标记发出去之后立刻回读一次：只在界面上说「已注销」没用，要让管理层看到云端到底有没有。 */
     private void verifyKill(final String id) {
-        new Thread(new Runnable() {
+        Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 final boolean ok = Kill.read(MgmtActivity.this, id) != null;
                 runOnUiThread(new Runnable() {
@@ -2490,7 +2556,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     }
                 });
             }
-        }).start();
+        });
     }
 
     private View infoRow(String label, String value) {
@@ -2781,7 +2847,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Toast.makeText(MgmtActivity.this, tr("正在读…", "正在讀…", "Reading…"), Toast.LENGTH_SHORT).show();
-                new Thread(new Runnable() {
+                Bg.run("mgmt", new Runnable() {
                     @Override public void run() {
                         try { com.clearblue.furrygamehub.data.UpdateLock.refresh(MgmtActivity.this); } catch (Throwable ignored) {}
                         try { com.clearblue.furrygamehub.data.MinVersion.refresh(MgmtActivity.this); } catch (Throwable ignored) {}
@@ -2789,7 +2855,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             @Override public void run() { refreshUpdateBox(); }
                         });
                     }
-                }, "fgh-upd-refresh").start();
+                });
             }
         });
         btns.addView(refresh);
@@ -3070,7 +3136,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         /* 同上：健康这张卡原来没挂进 col，整块永远是空的 */
         col.addView(box);
         col.addView(Ui.spacer(this, 12));
-        new Thread(new Runnable() {
+        Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 final java.util.List<long[]> v = com.clearblue.furrygamehub.data.AppDb.healthCounts(MgmtActivity.this);
                 /* 下面这几份数据都在后台线程先读好：目录快照、本机称号、链接体检结果原来是在
@@ -3221,7 +3287,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                                 @Override public void onClick(View v) {
                                     fix.setEnabled(false);
                                     fix.setText(tr("正在清理…", "正在清理…", "Clearing…"));
-                                    new Thread(new Runnable() {
+                                    Bg.run("mgmt", new Runnable() {
                                         @Override public void run() {
                                             int ok = 0, bad = 0;
                                             for (String id : dead) {
@@ -3247,7 +3313,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                                                 }
                                             });
                                         }
-                                    }).start();
+                                    });
                                 }
                             });
                             out.addView(fix);
@@ -3255,7 +3321,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     }
                 });
             }
-        }).start();
+        });
     }
 
     private String dateOf(long at) {
@@ -3819,7 +3885,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                         });
                     }
                 };
-                new Thread(run[0]).start();
+                Bg.run("mgmt", run[0]);
             }
         });
     }
@@ -4376,7 +4442,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 tr("撤销对方全部称号 · 已发出空载荷", "撤銷對方全部稱號 · 已發出空載荷",
                         "Revoked all titles · empty payload sent"));
         refreshUsers();
-        new Thread(new Runnable() {
+        Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 String err = "";
                 for (int attempt = 0; attempt < 3; attempt++) {
@@ -4412,7 +4478,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     }
                 });
             }
-        }).start();
+        });
     }
 
     /**
@@ -4420,7 +4486,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
      * 只在界面上说「已发出」没有意义，要让管理层看到云端现在到底是什么。
      */
     private void verifyTitle(final String id, final String want) {
-        new Thread(new Runnable() {
+        Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 org.json.JSONObject o = CloudCard.fetchTitle(MgmtActivity.this, id);
                 String back = "";
@@ -4445,7 +4511,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     }
                 });
             }
-        }).start();
+        });
     }
 
     /** 一排色点：点哪个就把 look[index] 换成它，然后重画这排与预览。 */

@@ -1,4 +1,3 @@
-# 构建产物与本地环境（不进仓库）
 build/
 .gradle/
 .kotlin/

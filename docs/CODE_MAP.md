@@ -1,15 +1,14 @@
 # 代码与文件对照
 
-本文件说明仓库里的文件分别对应软件中的哪部分功能或样式。路径均相对于仓库根目录，版本以 2026-12-30 的源码（1.7.0853 / 857）为准。
+本文件说明仓库里的文件分别对应软件中的哪部分功能或样式。路径均相对于仓库根目录，版本以 2026-12-30 的源码（1.7.0854 / 858）为准。
 下面表格里的文件名是第二批（1.7.05xx 起）写法，统一省略了 `main-app/app/src/main/java/com/clearblue/furrygamehub/` 前缀。
 
 ## 1. 顶层目录
 
 | 路径 | 对应内容 |
 |---|---|
-| `main-app/` | 主软件 FurryGameHub 1.7.0853 完整工程，包名 `com.clearblue.furrygamehub`（Java 主体 + Kotlin 模块 `ktext/`） |
-| `lite/` | 精简版 FurryGameHubLite 1.0.0002 完整工程 |
-| `plugins/<目录名>/` | 每个插件的独立 Gradle 工程；目录名就是英文名 |
+| `main-app/` | 主软件 FurryGameHub 1.7.0854 完整工程，包名 `com.clearblue.furrygamehub`（Java 主体 + Kotlin 模块 `ktext/`；含 `gradlew`） |
+| （不在此仓库） | 精简版、26 个插件工程、应用库 `core.db` 分卷均单独分发，本仓库只放主软件 |
 | `docs/CODE_MAP.md` | 本文件，源码与功能的对照 |
 | `README.md` | 仓库简介、当前版本、编译方式和大文件说明 |
 
