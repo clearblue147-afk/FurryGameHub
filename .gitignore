@@ -1,0 +1,20 @@
+# 本仓库只放主软件源码；插件独立工程、应用库分卷不进仓库
+_not_in_repo/
+data/
+plugins/
+lite/
+
+# 构建产物与本地环境
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+keystore/
+*.jks
+*.keystore
+*.apk
+*.aab
+mock/
+*.log

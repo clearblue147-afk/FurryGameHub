@@ -1,0 +1,14 @@
+# 构建产物与本地环境（不进仓库）
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+keystore/
+*.jks
+*.keystore
+*.apk
+*.aab
+mock/
+*.log

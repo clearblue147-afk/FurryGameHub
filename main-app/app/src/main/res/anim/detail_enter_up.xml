@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏与其他设备状态：简介页从下往上滑入 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/overshoot_interpolator"
+    android:shareInterpolator="true">
+    <translate
+        android:duration="340"
+        android:fromYDelta="100%p"
+        android:toYDelta="0" />
+</set>

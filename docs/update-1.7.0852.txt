@@ -1,0 +1,52 @@
+FurryGameHub 1.7.0852（versionCode 856）更新公告
+================================================
+
+这一版是「全量体检版」：把从 1.0.0 到现在的代码整体过了一遍，跑通 AGP 自带的 lint，
+340 个 error 压到 0，并修掉一批会真崩 / 真出错的问题。没有加新玩法。
+
+【会真崩的，已修】
+1. 指纹解锁从上线起就没生效过。清单少了 USE_FINGERPRINT / USE_BIOMETRIC 两条普通权限，
+   一调 FingerprintManager 就抛 SecurityException，被空 catch 吞掉 —— 那个开关永远是灰的。
+   已补权限，并把指纹相关类收进 Fp(API 23) / Keys(24) / B28(28) 三个内部类，
+   5.0/6.0 的机器加载 BioUnlock 本体时根本碰不到这些类，不会再 NoClassDefFoundError。
+2. 链接自检在 5.0/6.0 必崩。HOST_FAILS 声明成 Map<String,AtomicInteger> 却调 putIfAbsent，
+   那是 Java 8 的默认方法，API 24 以下 NoSuchMethodError。声明改成 ConcurrentHashMap。
+3. 5 个平台图标（Instagram / 微信 / Facebook / YouTube / X）的 pathData 里有 -.009、.042、
+   5.978.401 这类省前导零和数字连写，lint 明确说「某些设备上会崩」。
+   已按规范重写（裸点补 0、两个数字紧贴处补空格），InvalidVectorPath 从 316 降到 0。
+4. registerDefaultNetworkCallback / startDragAndDrop 是 API 24，原来只有 try/catch 兜底，
+   已补显式版本判断。
+5. 5.x/6.x 的 TLS 其实没验域名：setEndpointIdentificationAlgorithm 是 API 24，
+   低版本抛异常被吞 → 只验证书链不验域名，中间人换个域名证书就能过。
+   低版本改为握手后用默认 HostnameVerifier 手动验一次，不通过直接关连接。
+
+【底层与一致性】
+6. MQTT 连接限流被绕过：TLS 失败后 close() 释放了 MAX_OPEN 名额，再用 new Mq() 重连
+   却不再 gate()，等于失败重试那条连接不受并发上限约束。改为 resetSocket()（只关 socket
+   不释放名额）+ 复用同一实例；另补 keepAlive()，距上次发包超 25 秒补 PINGREQ，
+   避免被 broker 按 60 秒 keepalive 踢掉。
+7. 公告里的版本号原来写死在字符串里（1.7.0844），改为运行时从 PackageManager 取。
+8. 留言等级口径三处不一致：代码里点赞没有等级门槛，文案还写着「留言、点赞都要 10 级」
+   「5 级解锁」。统一为：留言 10 级起，点赞随时可点（简中 / 繁中 / 英文三处全改）。
+9. 简繁混排、SimpleDateFormat 没指定 Locale（阿语/泰语环境日期会变成非 ASCII）、
+   setVisibility(8) 硬编码 —— 一并修掉。
+
+【性能与耗电】
+10. 整屏赏纸底原来每 42ms 全屏重绘一次（软件层画一百多行：宣纸、远山、云带、窗棂、
+    宫灯、落英），页面开着不动也发热。改为 100ms（10fps），并加窗口可见性判断 ——
+    窗口不可见立刻停摆，不再后台空转。
+11. 个人页背景取色原来逐像素 getPixel（一张头图几万次 JNI 往返），改为一次 getPixels 批量取。
+12. emoji 被截成半个字符：5 处 substring/subSequence(0,max) 换成按码点安全截断
+    （新增 Kotlin 模块 ktext 里的 Grapheme）。
+
+【多语言】
+13. 新增独立 ktext 模块（Kotlin 2.2.20，android library），只放纯函数：
+    TextFold（按句读折行）、Grapheme（按码点截断/计数）。
+    包体代价实测：dex 3.30MB → 5.43MB，APK 2.17MB → 2.82MB，约 +650KB（Kotlin stdlib）。
+    要压回去就开 R8，但必须先验 4 处 getIdentifier 动态资源名。
+
+【安全】
+14. 签名口令与管理层激活盐值全部移出源码：构建时由 local.properties 注入
+    （FGH_STORE_PW / FGH_KEY_PW / FGH_MGMT_SALT，该文件不进仓库）。
+    公开仓库里这份源码没有盐值，照它编译出来的包算不出正确签名、也无法伪造激活文件。
+    已经激活过的设备不受影响（激活态存在本机），手上有 v3 激活文件的仍可正常导入。

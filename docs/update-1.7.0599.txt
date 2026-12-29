@@ -1,0 +1,29 @@
+FurryGameHub 兽游聚集 1.7.0599
+
+启语
+— 这一版补进 888 条新条目，重点是同链接去重与同软件合并，简介一律用原文
+
+修复
+— 修掉同一条目重复入库的问题：链接按店铺 ID 归一比对，App Store 认 id、BOOTH 认商品号、GameBanana 认稿件号、Modrinth 认 slug、SideQuest 认 app 号、GitHub 认仓库路径、Roblox 认 place 号、豌豆荚认包名
+— 修掉同一软件多平台并存的问题：同名同作品只留一条，其余平台链接并入备用链接
+— 修掉新入库名称拖站点尾巴的问题：Kongregate 的「– Free Online Game | Kongregate」、BOOTH 的「- BOOTH」一律截掉
+— 修掉站点模板句当简介的问题：13 条「Enjoy … on Kongregate」这类自动文案已清空
+
+优化
+— 简介不做机器翻译，日文原样存日文、英文原样存英文，简体、繁体、英文三栏统一填原文，避免译文失真
+— 标签按来源与内容双重判定：模组类只挂模组与所在平台，VR 只挂 Quest，网页游戏只挂 Web，不再一律写 Windows
+— 关键词噪音先过滤再入库：只命中 OC、设子且正文无兽、原创角色迹象的条目直接丢弃
+— 内置库改为 core.db 单文件分发，图标不再散在 res 里
+
+新增
+— 新增 888 条：BOOTH 444、GameBanana 194、Modrinth 84、GitHub 77、Roblox 37、App Store 27、Kongregate 14、SideQuest 9、豌豆荚 1、Game Jolt 1
+— 新增来源标签：GameBanana、Modrinth、SideQuest、Kongregate
+— 新增平台标签：Quest
+— 新增界面标签名：上述五个标签的简中、繁中、英文显示名
+
+结语
+— 应用库总量 120862 条，内置图标 115283 张
+— 新入库的 888 条里 730 条配到真实图标，其余按默认占位显示，不自造图
+— 库文件已单独拆分放在 data/core.db/，四卷合并与装回软件的方法见该目录 README
+— 装好首次启动会重建应用库，等进度走完再操作
+— FurryGameHub 兽游聚集以及各类改版欢迎你使用

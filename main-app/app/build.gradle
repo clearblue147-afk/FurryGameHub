@@ -1,0 +1,144 @@
+plugins {
+    id 'com.android.application'
+}
+
+/* 口令与密钥材料一律不进仓库：公开仓库里这份 build.gradle 任何人都能看到。
+   本地构建时从 local.properties（已被 .gitignore 排除）读，读不到就退回环境变量；
+   两处都没有时，release 不签名、管理层盐值为空（激活功能不可用），但工程照样能编译。 */
+def fghProps = new Properties()
+def fghLocalFile = rootProject.file('local.properties')
+if (fghLocalFile.exists()) {
+    fghLocalFile.withInputStream { fghProps.load(it) }
+}
+def fghStorePw = fghProps.getProperty('FGH_STORE_PW', System.getenv('FGH_STORE_PW') ?: '')
+def fghKeyPw = fghProps.getProperty('FGH_KEY_PW', System.getenv('FGH_KEY_PW') ?: fghStorePw)
+def fghMgmtSalt = fghProps.getProperty('FGH_MGMT_SALT', System.getenv('FGH_MGMT_SALT') ?: '')
+
+android {
+    namespace 'com.clearblue.furrygamehub'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.clearblue.furrygamehub"
+        minSdk 21
+        targetSdk 35
+        versionCode 857
+        versionName "1.7.0853"
+        /* 管理层激活文件的签名盐：只存在于本机 local.properties 与发行包里，
+           仓库源码里是空串 —— 别人照源码编译出的包无法伪造激活文件。 */
+        buildConfigField "String", "MGMT_SALT", "\"${fghMgmtSalt}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    /* 自建签名：keystore 不进仓库，口令也不进仓库 */
+    signingConfigs {
+        release {
+            storeFile file("../keystore/fgh-release.jks")
+            if (fghStorePw) {
+                storePassword fghStorePw
+                keyAlias "furrygamehub"
+                keyPassword fghKeyPw
+                /* v1 必须留：minSdk 21（Android 5.x）只认 v1。
+                   之前 v1 清单占 2.4MB 是因为包里有 14,678 个条目；条目清到 300 多个后只剩几 KB。 */
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            if (fghStorePw) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    /* core.db.xz 已经是 xz 压缩过的数据，再让 aapt 用 deflate 压一遍不但没收益，
+       还会让安装时多花一遍解压时间，所以按原样存储。 */
+    androidResources {
+        noCompress 'xz'
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/**']
+        }
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+    }
+
+    tasks.withType(Test).configureEach {
+        maxHeapSize = "1280m"
+    }
+}
+
+dependencies {
+    implementation files('libs/zxing-core-3.5.3.jar')
+    implementation files('libs/okhttp-3.0.0.jar')
+    implementation files('libs/okio-1.6.0.jar')
+    /* 纯 Java 的 xz 解码器：首启把 core.db.xz 解到私有目录，不依赖任何 so。 */
+    implementation files('libs/xz-1.9.jar')
+    /* 本地 Kotlin 小模块：只放纯函数（按码点安全截断等），不碰 UI、不引额外依赖。 */
+    implementation project(':ktext')
+    // 纯原生（framework-only）实现：应用本身不依赖 AndroidX / Material 组件库
+    // 下面两项仅用于本地单元测试（在 JVM 上真实创建 Activity 与页面做功能校验）
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}
+
+// 插件版本清单：构建时直接读取各插件 build.gradle，生成 PluginVersions.java。
+// 这样主软件不靠手写 latestCode/latestName，插件升版后清单不会落后一版。
+def pluginProjectRoot = rootProject.file('../../plugin')
+def generatedVersionDir = layout.buildDirectory.dir('generated/pluginversions')
+def pluginGradleFiles = fileTree(pluginProjectRoot) { include '*/app/build.gradle' }
+tasks.register('generatePluginVersions') {
+    inputs.files(pluginGradleFiles)
+    outputs.dir(generatedVersionDir)
+    doLast {
+        def rows = []
+        pluginGradleFiles.each { f ->
+            def text = f.getText('UTF-8')
+            def appId = (text =~ /applicationId\s+['"]([^'"]+)['"]/)
+            def code = (text =~ /versionCode\s+(\d+)/)
+            def name = (text =~ /versionName\s+['"]([^'"]+)['"]/)
+            if (!appId.find() || !code.find() || !name.find()) return
+            rows << [appId.group(1), code.group(1).toInteger(), name.group(1)]
+        }
+        rows.sort { it[0] }
+        def outDir = generatedVersionDir.get().asFile
+        outDir.mkdirs()
+        def out = new File(outDir, 'com/clearblue/furrygamehub/PluginVersions.java')
+        out.getParentFile().mkdirs()
+        def sb = new StringBuilder()
+        sb.append('package com.clearblue.furrygamehub;\n\n')
+        sb.append('/** 构建时自动生成，请勿手改。数据来自 work/plugin 下各插件 build.gradle。 */\n')
+        sb.append('public final class PluginVersions {\n')
+        sb.append('    public static final Object[][] ALL = new Object[][]{\n')
+        rows.each { r ->
+            sb.append('        {"').append(r[0]).append('", ').append(r[1]).append(', "').append(r[2]).append('"},\n')
+        }
+        sb.append('    };\n')
+        sb.append('    private PluginVersions() {}\n')
+        sb.append('}\n')
+        out.setText(sb.toString(), 'UTF-8')
+        println "plugin versions: ${rows.size()} entries"
+    }
+}
+android.sourceSets.main.java.srcDir(generatedVersionDir)
+preBuild.dependsOn generatePluginVersions

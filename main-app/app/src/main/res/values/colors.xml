@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fgh_bg_light">#F2FBF8</color>
+    <color name="fgh_bg_dark">#0F1614</color>
+    <color name="fgh_primary">#16B98C</color>
+    <color name="fgh_primary_dark">#0E8F6D</color>
+    <color name="fgh_primary_light">#57DFB8</color>
+</resources>

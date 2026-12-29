@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简介页进入时：下面的列表页背景与功能隐退、变透明 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <alpha
+        android:duration="340"
+        android:fromAlpha="1.0"
+        android:toAlpha="0.08" />
+    <scale
+        android:duration="340"
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:toXScale="0.96"
+        android:toYScale="0.96"
+        android:pivotX="50%"
+        android:pivotY="50%" />
+</set>
