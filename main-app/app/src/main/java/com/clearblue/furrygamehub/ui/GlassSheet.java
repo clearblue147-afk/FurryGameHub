@@ -201,10 +201,14 @@ public final class GlassSheet {
     }
 
     private static Dialog create(Context c, View body, int fixedHeightDp) {
-        int width = c.getResources().getDisplayMetrics().widthPixels - Ui.dp(c, 16);
+        float screenW = c.getResources().getDisplayMetrics().widthPixels;
+        int width = Math.round(screenW) - Ui.dp(c, 16);
         int maxW = Ui.dp(c, 620);
         if (width > maxW) width = maxW;
-        if (width < Ui.dp(c, 280)) width = Ui.dp(c, 280);
+        /* 地板线按「屏宽的七成」跟 320dp 取小：横屏时屏宽以像素算很大，
+           只认 280dp 会把面板压成一条窄缝，字被挤成竖的。 */
+        int floorW = Math.min(Ui.dp(c, 320), Math.round(screenW * 0.72f));
+        if (width < floorW) width = floorW;
 
         /* 只有这一层模态背景允许轻微失焦；抽屉玻璃本身不模糊，避免整屏糊成一片。 */
         FrameLayout dialogRoot = new FrameLayout(c);

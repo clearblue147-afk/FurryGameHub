@@ -183,10 +183,13 @@ public final class Sheet {
     static void markLast(Dialog d) { LAST = new WeakReference<Dialog>(d); }
 
     private static Dialog create(Context c, View body, int fixedHeightDp) {
-        int width = c.getResources().getDisplayMetrics().widthPixels - Ui.dp(c, MARGIN_DP * 2);
+        float screenW = c.getResources().getDisplayMetrics().widthPixels;
+        int width = Math.round(screenW) - Ui.dp(c, MARGIN_DP * 2);
         int maxW = Ui.dp(c, MAX_WIDTH_DP);
         if (width > maxW) width = maxW;
-        if (width < Ui.dp(c, 240)) width = Ui.dp(c, 240);
+        /* 横屏下屏宽很大而 560dp 上限又偏窄时，至少给到七成宽，别把面板吊在中间一条 */
+        int floorW = Math.min(Ui.dp(c, 320), Math.round(screenW * 0.72f));
+        if (width < floorW) width = floorW;
 
         LinearLayout shell = Ui.col(c);
         shell.addView(body, new LinearLayout.LayoutParams(width,

@@ -3,10 +3,16 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0886（versionCode 890）**
+- 版本：**1.7.0887（versionCode 891）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0887（891）· 弹窗宽度加「屏宽地板」，横屏不再压成一条
+
+- `GlassSheet.create` / `Sheet.create`：`width` 在原有上限（620dp / 560dp）与下限之外，
+  增加 `floorW = min(320dp, 屏宽 × 0.72)`，低于它就抬到 floorW。
+- 起因：横屏下仅按 dp 卡上下限，宽度被夹到 280dp/240dp 附近，标题逐字换行成竖排。
 
 ## 1.7.0886（890）· 发布加总预算、token 预检
 
