@@ -299,11 +299,28 @@ public final class Mq {
 
     /** 发一条保留消息：broker 会把这份留着，谁之后订阅都能立刻收到。 */
     public void publishRetained(String topic, byte[] payload) throws IOException {
+        /* 所有上传口都从这里过：先落 Gitee（r/ 镜像，独立目录不动原有数据），
+           再发云端；填了 GitHub token 会再附带镜像一份。
+           Gitee 已经落下去了，云端这条失败就不算失败——这正是「Gitee 优先」的意思。 */
+        boolean mirrored = false;
+        android.content.Context app = com.clearblue.furrygamehub.core.AppLog.ctx();
+        if (app != null) {
+            try {
+                mirrored = com.clearblue.furrygamehub.data.Mirrors.put(app, topic, payload);
+            } catch (Throwable ignored) {
+                com.clearblue.furrygamehub.core.Err.silent(ignored, "Mq");
+            }
+        }
         ByteArrayOutputStream vh = new ByteArrayOutputStream();
         writeStr(vh, topic);
         vh.write(payload, 0, payload.length);
-        send(0x31, vh.toByteArray());   // 0x30 的 retain 位置 1
-        out.flush();
+        try {
+            send(0x31, vh.toByteArray());   // 0x30 的 retain 位置 1
+            out.flush();
+        } catch (IOException e) {
+            if (mirrored) return;           /* Gitee 上已经有了，调用方按成功处理 */
+            throw e;
+        }
     }
 
     /**
@@ -311,6 +328,23 @@ public final class Mq {
      * 顺便等一次 PUBACK/SUBACK，保证 broker 已经处理完订阅。
      */
     public byte[] fetchRetained(String topic, int timeoutMs) throws IOException {
+        byte[] got = readOnce(topic, timeoutMs);
+        if (got != null) return got;
+        /* 云端没有（或这台 broker 不通）时，看 Gitee 的 r/ 镜像有没有这份 */
+        android.content.Context app = com.clearblue.furrygamehub.core.AppLog.ctx();
+        if (app != null) {
+            try {
+                byte[] m = com.clearblue.furrygamehub.data.Mirrors.get(app, topic);
+                if (m != null) return m.length == 0 ? null : m;
+            } catch (Throwable ignored) {
+                com.clearblue.furrygamehub.core.Err.silent(ignored, "Mq");
+            }
+        }
+        return null;
+    }
+
+    /** 只问这台 broker，不管镜像。 */
+    private byte[] readOnce(String topic, int timeoutMs) throws IOException {
         ByteArrayOutputStream vh = new ByteArrayOutputStream();
         int id = nextId();
         vh.write(id >> 8); vh.write(id & 0xff);

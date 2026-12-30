@@ -30,6 +30,11 @@ public final class AppLog {
         app = c.getApplicationContext();
     }
 
+    /** 别处（比如镜像层）要拿应用上下文时用这个，没有就返回 null。 */
+    public static Context ctx() {
+        return app;
+    }
+
     public static synchronized void add(String tag, String message) {
         Context c = app;
         if (c == null) return;

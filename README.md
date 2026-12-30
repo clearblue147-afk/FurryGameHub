@@ -3,10 +3,25 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0891（versionCode 895）**
+- 版本：**1.7.0892（versionCode 896）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0892（896）· 第一批：所有上传口统一「Gitee 优先 → 云端 → GitHub」
+
+- 新增 `data/Mirrors.java`：挂在 `Mq.publishRetained` / `Mq.fetchRetained` 上的镜像层。
+  任何模块只要发保留消息，就会先落一份到 Gitee 的 `r/` 目录，再发云端；
+  填了 GitHub token 时后台再镜像一份（失败只记日志）。
+- 覆盖范围：报错上报、公告、公告回执、管理层操作审计、留言、合集、合集订阅、等级经验、
+  封禁、清号账本、更新锁、最低版本、在线心跳（心跳与版本频道显式跳过）。
+- 数据隔离：镜像只在 `r/`，路径由主题转写（`fgh/col/v1/<ID>` → `r/fgh_col_v1_<ID>.json`）；
+  `u/`、`i/`、`t/`、`s/`、`wm.json`、`v/` 原有目录与读写路径完全不改。
+- 成功判定：Gitee 已落下时，云端失败不再算失败——这才是「Gitee 优先」的实际意义。
+- 读兜底：云端读不到时读 `r/` 镜像；命中缓存 60 秒、查空 5 分钟。
+- 限流保护：同主题同内容 90 秒内只写一次；>200KB 不镜像；空载荷存墓碑 `{"d":1}` 并还原成「已清空」。
+- 云名片页更多设置里加了一行上传顺序说明。
+- 实测：Gitee 写 `r/_ping.json` → 201，读回正确；写前后根目录 `i/u/v` 不变，只多出 `r/`。
 
 ## 1.7.0891（895）· 本机个人信息加密（AES-256-GCM 落盘）
 

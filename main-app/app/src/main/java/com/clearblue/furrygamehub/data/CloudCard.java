@@ -564,6 +564,42 @@ public final class CloudCard {
         }
     }
 
+    /* ---------------- 通用镜像口（Mirrors 用）：任何主题一份小文件，独立在 r/ 目录 ---------------- */
+
+    /** 镜像写：成功返回 null，失败返回原因，从不抛。 */
+    public static String mirrorPut(Context c, String path, byte[] bytes) {
+        return gtWriteQuiet(c, path, bytes, "mirror " + path);
+    }
+
+    /** 镜像读：没有就 null（不抛）。 */
+    public static byte[] mirrorRead(Context c, String path) {
+        if (GtKey.tampered(c)) return null;
+        if (gtToken(c).length() == 0) return null;
+        try {
+            Object[] cur = gtResult(c, path);
+            return (byte[]) cur[1];
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 第三路：有 GitHub token 时后台镜像一份，失败只记日志，不影响任何判断。 */
+    public static void mirrorGithub(final Context c, final String path, final byte[] bytes) {
+        final String tk = token(c);
+        if (tk == null || tk.length() == 0) return;
+        final Context app = c.getApplicationContext();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    putFile(app, tk, path, bytes, "mirror " + path);
+                } catch (Throwable t) {
+                    com.clearblue.furrygamehub.core.AppLog.add("publish",
+                            "GitHub 镜像没成（不影响）：" + t.getMessage());
+                }
+            }
+        }, "gh-mirror").start();
+    }
+
     /** 设置页「测试连接」用：一句人话结果。 */
     public static String gtProbe(Context c) {
         String bad = gtCheck(c);

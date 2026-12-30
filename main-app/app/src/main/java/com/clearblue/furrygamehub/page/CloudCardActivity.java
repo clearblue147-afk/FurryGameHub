@@ -448,6 +448,10 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             more.setVisibility(View.GONE);
 
             more.addView(divider());
+            more.addView(label(tr(
+                    "上传顺序：Gitee 优先 → 云端 → GitHub（报错上报、公告、管理层操作、留言、合集、等级、封禁、清号等所有上传口都走这个顺序，镜像单独放在 Gitee 的 r/ 目录，不动原来的名片/称号/统计数据）",
+                    "上傳順序：Gitee 優先 → 雲端 → GitHub（報錯上報、公告、管理層操作、留言、合集、等級、封禁、清號等所有上傳口都走這個順序，鏡像單獨放在 Gitee 的 r/ 目錄，不動原本的名片/稱號/統計資料）",
+                    "Upload order: Gitee first → cloud → GitHub (crash reports, announcements, management actions, messages, collections, levels, bans, wipes; mirrors live in Gitee's r/ folder and never touch the existing card/title/stats data)")));
             more.addView(label(tr("数据存哪一条通道", "資料存哪一條通道", "Which channel stores your data")));
             final LinearLayout backRow = Ui.row(this);
             backRow.setGravity(Gravity.CENTER_VERTICAL);
