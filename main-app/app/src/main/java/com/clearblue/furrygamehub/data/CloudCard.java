@@ -2850,6 +2850,18 @@ public final class CloudCard {
                             found.add(it);
                         }
                     }
+                    /* 同一个人可能在多个分片里各留过一条（换个名字重发、或早期分桶规则不同），
+                       不按 ID 合并就会出现「同一个 ID 在列表里出现两三次、名字还互不相同」。
+                       按 ID 归并，留上传时间最新的那一条，其余丢掉。 */
+                    java.util.LinkedHashMap<String, JSONObject> uniq =
+                            new java.util.LinkedHashMap<String, JSONObject>();
+                    for (JSONObject it : found) {
+                        String key = it.optString("id", "");
+                        if (key.length() == 0) continue;
+                        JSONObject prev = uniq.get(key);
+                        if (prev == null || it.optLong("at", 0L) > prev.optLong("at", 0L)) uniq.put(key, it);
+                    }
+                    found = new ArrayList<JSONObject>(uniq.values());
                     Collections.shuffle(found, new Random(System.nanoTime()));
                     JSONArray out = new JSONArray();
                     for (int i = 0; i < found.size() && i < want; i++) out.put(found.get(i));

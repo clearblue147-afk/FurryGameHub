@@ -386,11 +386,31 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
         }).start();
     }
 
+    /**
+     * 同一个人只留一条。
+     * 索引分片里同一个人可能在多个桶各留一条（改名重发、早期分桶规则不同），
+     * 不按 ID 收一下，列表里就会出现「同一个 ID 出现两三次、名字还各不相同」。
+     * 这里保留先出现的（调用方已按上传时间排过序），只做去重、不改顺序。
+     */
+    private static JSONArray dedupeById(JSONArray in) {
+        if (in == null) return new JSONArray();
+        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        JSONArray out = new JSONArray();
+        for (int i = 0; i < in.length(); i++) {
+            JSONObject o = in.optJSONObject(i);
+            if (o == null) continue;
+            String id = o.optString("id", "");
+            if (id.length() == 0 || !seen.add(id)) continue;
+            out.put(o);
+        }
+        return out;
+    }
+
     private void renderInto(java.util.List<String> needTitle) {
         list.removeAllViews();
         pager.removeAllViews();
         if (at < 0 || at >= batches.size()) return;
-        JSONArray users = batches.get(at);
+        JSONArray users = dedupeById(batches.get(at));
         if (users.length() == 0) {
             setHint(L10n.tr(a, "还没有人发布名片", "還沒有人發布名片", "Nobody has published yet"));
             return;

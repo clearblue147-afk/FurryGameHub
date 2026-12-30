@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0894（versionCode 898）**
+- 版本：**1.7.0895（versionCode 899）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0895（899）· 用户列表按 ID 去重
+
+- 索引是 32 个分片，同一人改名重发或早期分桶规则变动会在多个分片各留一条，列表于是出现重复。
+- `CloudCard.listFrom` 读完分片后按 ID 归并，留上传时间最新的那条；`PageUsers.dedupeById` 画表前再兜一层，
+  老版本存下的重复缓存也不再显示；人数统计跟去重结果走。
+- 三条来源、上传顺序、加密与插件链接均未动，可直接覆盖安装。
 
 ## 1.7.0894（898）· 用户页与云名片页：三条来源各读各的，Gitee 成为独立通道
 
