@@ -413,6 +413,10 @@ TXT 匯入匯出：讀全文，翻譯後寫到原目錄，檔名加 _翻譯結�
     <string name="shortcut_doctor_long">檢查外掛、許可權與安裝包</string>
     <string name="shortcut_wifi_short">WIFI 共享螢幕</string>
     <string name="shortcut_wifi_long">開啟 WIFI 共享螢幕外掛</string>
+    <string name="shortcut_scan_short">掃一掃</string>
+    <string name="shortcut_scan_long">用相機當場掃二維碼或名片碼</string>
+    <string name="shortcut_card_short">我的二維碼</string>
+    <string name="shortcut_card_long">直接打開我的名片二維碼大圖</string>
     <string name="link_copied">連結已複製</string>
     <string name="plugin12_name">強制賦予權限</string>
     <string name="plugin12_desc">用 Shizuku + AppOps 檢視並強制允許或拒絕任意應用的許可權，顯示忽略與拒絕記錄。</string>

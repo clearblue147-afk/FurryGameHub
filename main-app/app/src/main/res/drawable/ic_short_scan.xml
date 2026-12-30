@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快捷方式「扫一扫」：四角取景框 + 中间一条扫描线，跟扫码页的取景框形状对应 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M6,6h12v4h-8v8h-4z M30,6h12v12h-4v-8h-8z M6,30h4v8h8v4h-12z M38,30h4v12h-12v-4h8z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M9,22h30v3h-30z" />
+</vector>

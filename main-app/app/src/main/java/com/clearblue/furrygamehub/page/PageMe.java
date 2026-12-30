@@ -309,6 +309,21 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                     }
                 });
 
+        row(a, body, L10n.tr(a, "我的二维码", "我的二維碼", "My QR"),
+                L10n.tr(a, "打开就是一张大码，能保存、能分享", "打開就是一張大碼，能儲存、能分享",
+                        "Open a full-size code; save it or share it"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        CardQrActivity.open(a, ProfileStore.id(a), ProfileStore.name(a));
+                    }
+                });
+        row(a, body, L10n.tr(a, "扫一扫", "掃一掃", "Scan"),
+                L10n.tr(a, "用摄像头当场扫二维码、合集码或名片码", "用相機當場掃二維碼、合集碼或名片碼",
+                        "Scan a code, collection or card with the camera"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) { QrScanActivity.open(a); }
+                });
+
         row(a, body, L10n.tr(a, "我的名片链接与二维码", "我的名片連結與 QR Code", "My card link & QR"),
                 L10n.tr(a, "复制一条链接，别人点开就能进你的个人页", "複製一條連結，別人點開就能進你的個人頁",
                         "Copy a link; anyone can open your profile with it"),

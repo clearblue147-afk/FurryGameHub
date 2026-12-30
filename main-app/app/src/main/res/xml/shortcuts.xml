@@ -39,4 +39,30 @@
             <extra android:name="action" android:value="wifi" />
         </intent>
     </shortcut>
+    <shortcut
+        android:shortcutId="scan_qr"
+        android:enabled="true"
+        android:icon="@drawable/ic_short_scan"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.clearblue.furrygamehub"
+            android:targetClass="com.clearblue.furrygamehub.core.ShortcutLaunchActivity">
+            <extra android:name="action" android:value="scan" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="my_card"
+        android:enabled="true"
+        android:icon="@drawable/ic_short_card"
+        android:shortcutShortLabel="@string/shortcut_card_short"
+        android:shortcutLongLabel="@string/shortcut_card_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.clearblue.furrygamehub"
+            android:targetClass="com.clearblue.furrygamehub.core.ShortcutLaunchActivity">
+            <extra android:name="action" android:value="card" />
+        </intent>
+    </shortcut>
 </shortcuts>

@@ -3,10 +3,20 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0872（versionCode 876）**
+- 版本：**1.7.0873（versionCode 877）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0873（877）· 实况扫一扫、桌面快捷「扫一扫/我的二维码」、名片二维码独立页
+
+- **扫一扫改成实况预览**：不再「拍一张再等缩略图解码」（很多人以为坏了）。新建 `ui/CameraScanView`，`android.hardware.Camera` 预览 + 四角取景框 + 来回扫描线；NV21 帧只拷一次甩给单线程 `fgh-scan`，**上一帧没解完直接丢这帧**，绝不排队；只解画面中间那块正方形（`PlanarYUVLuminanceSource` 中心裁剪），边缘的手与桌面全排除；预览尺寸优选 ≤1280 且尽量大那档；连续对焦 + 手电筒开关；相机打不开时回调一句人话而不是黑屏。
+- **权限与兜底**：清单加 `CAMERA` 权限 + `camera/autofocus` 的 `uses-feature(required=false)`；无相机/未授权给说明页和「去授权」，仍可走相册（先 `inJustDecodeBounds` 再 2 的幂 `inSampleSize` 压到 ≤1600px 再解）。结果层保留打开合集/名片、复制、继续扫。
+- **桌面长按图标多两项**：`shortcuts.xml` 加 `scan_qr`、`my_card`，`ShortcutLaunchActivity` 加 `scan`/`card` 分支；图标是新画的两枚 vector（取景框、名片+码），文案三套 strings 同改。
+- **名片二维码独立页**：新建 `page/CardQrActivity`，大图为白底 + 48px 留白（贴边的码很多相机认不出），带保存图片/分享图片/复制深链/打开名片/右上角扫一扫；本机没注册时给提示不白屏。二维码出图与分享提成 `ui/QrShare`，名片页与独立页共用一份，别改一处忘一处。
+- **入口**：「用户」页新增「我的二维码」「扫一扫」两行；`QrScanActivity.open(Activity)` 作统一入口，`Maintenance` 里原有的扫一扫入口行为变成直接开实况扫描。
+- **系统栏**：扫码页顶部栏补 `SystemBars.left/right`，手电筒与提示让出 `SystemBars.bottom()`，横屏刘海不再压返回键。
+- **`fitPreview()` 独立**：原来借 `surfaceChanged` 回调硬塞一个假的 `format=0`（lint `WrongConstant`），拆成独立方法后 lint 回到 `No issues found.`。
 
 ## 1.7.0872（876）· 云端读写统一进任务池
 

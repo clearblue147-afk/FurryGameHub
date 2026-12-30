@@ -413,6 +413,10 @@ Privacy: images are transmitted only within the LAN, without author servers, wit
     <string name="shortcut_doctor_long">Check plugins, privileges and installation packages</string>
     <string name="shortcut_wifi_short">WIFI Shared Screen</string>
     <string name="shortcut_wifi_long">Open WIFI shared screen plugin</string>
+    <string name="shortcut_scan_short">Scan</string>
+    <string name="shortcut_scan_long">Scan a code or card with the camera</string>
+    <string name="shortcut_card_short">My QR</string>
+    <string name="shortcut_card_long">Open my card QR full screen</string>
     <string name="link_copied">Link copied</string>
     <string name="plugin12_name">Permission Force</string>
     <string name="plugin12_desc">Inspect and force allow or deny any app permission with Shizuku and AppOps, including ignored and denied records.</string>

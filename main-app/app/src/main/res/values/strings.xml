@@ -436,6 +436,10 @@ TXT 导入导出：读全文，翻译后写到原目录，文件名加 _翻译�
     <string name="shortcut_doctor_long">检查插件、权限与安装包</string>
     <string name="shortcut_wifi_short">WIFI 共享屏幕</string>
     <string name="shortcut_wifi_long">打开 WIFI 共享屏幕插件</string>
+    <string name="shortcut_scan_short">扫一扫</string>
+    <string name="shortcut_scan_long">用摄像头当场扫二维码或名片码</string>
+    <string name="shortcut_card_short">我的二维码</string>
+    <string name="shortcut_card_long">直接打开我的名片二维码大图</string>
     <string name="link_copied">链接已复制</string>
 
     <string name="plugin12_name">强制赋予权限</string>

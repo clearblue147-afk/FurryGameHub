@@ -35,6 +35,12 @@ public class ShortcutLaunchActivity extends Activity {
                 i.putExtra("open_doctor", true);
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(i);
+            } else if ("scan".equals(action)) {
+                Intent i = new Intent(this, com.clearblue.furrygamehub.ui.QrScanActivity.class);
+                startActivity(i);
+            } else if ("card".equals(action)) {
+                /* 本机还没注册的话，这一页自己会提示「先完成注册」，不在这里拦 */
+                CardQrActivity.open(this, null, null);
             } else if ("wifi".equals(action)) {
                 PluginWare.Item item = PluginWare.byKey("wifiscreen");
                 if (item.isInstalled(this)) {

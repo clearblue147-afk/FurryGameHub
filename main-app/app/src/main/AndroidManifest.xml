@@ -4,6 +4,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 扫一扫要开相机。加 uses-feature 是为了「没相机的设备」仍能安装（可用相册识别兜底）。 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <!-- 指纹解锁要用到这两个。它们都是 normal 权限，装机就生效、不用弹窗申请；
          以前漏声明，FingerprintManager 一调就抛 SecurityException 被 catch 吞掉，
          结果是「改密码处写着可以用指纹」但功能永远是灰的。 -->
@@ -158,6 +162,12 @@
     </receiver>
     <activity android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" android:name="com.clearblue.furrygamehub.ui.QrScanActivity" android:exported="false" 
             android:windowSoftInputMode="adjustResize" />
+    <activity
+        android:name="com.clearblue.furrygamehub.page.CardQrActivity"
+        android:exported="false"
+        android:resizeableActivity="true"
+        android:parentActivityName=".core.MainActivity"
+        android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" />
     <receiver android:name="com.clearblue.furrygamehub.data.DownloadActionReceiver" android:exported="false" />
     <service
         android:name="com.clearblue.furrygamehub.link.LinkHealthService"
