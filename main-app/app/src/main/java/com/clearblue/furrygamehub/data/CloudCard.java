@@ -547,6 +547,23 @@ public final class CloudCard {
         }
     }
 
+    /**
+     * 静默写一份小文件到 Gitee（称号 / 统计 / 全局开关这类单条数据走这里）。
+     * 成功返回 null，失败返回一句原因，从不抛。
+     */
+    private static String gtWriteQuiet(Context c, String path, byte[] bytes, String msg) {
+        if (GtKey.tampered(c)) return GtKey.TAMPERED;
+        if (gtToken(c).length() == 0) return "没有 Gitee 令牌";
+        try {
+            gtPut(c, path, bytes, msg);
+            return null;
+        } catch (Throwable t) {
+            com.clearblue.furrygamehub.core.AppLog.add("publish",
+                    "Gitee 小文件 " + path + " 失败：" + t.getMessage());
+            return t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
+        }
+    }
+
     /** 设置页「测试连接」用：一句人话结果。 */
     public static String gtProbe(Context c) {
         String bad = gtCheck(c);
@@ -919,6 +936,25 @@ public final class CloudCard {
                     com.clearblue.furrygamehub.core.AppLog.add("publish",
                             "Gitee 发布用时 " + (System.currentTimeMillis() - t0) + "ms，云端="
                                     + (mqErr == null ? "ok" : mqErr));
+                    /* 第三路：填了 GitHub token 就顺带镜像一份，慢也好失败也好，都不影响这次发布 */
+                    final String ghTk = token(c);
+                    if (ghTk.length() > 0) {
+                        final JSONObject mirror = all;
+                        new Thread(new Runnable() {
+                            @Override public void run() {
+                                try {
+                                    putFile(c, ghTk, "u/" + id + "/all.json",
+                                            mirror.toString().getBytes("UTF-8"), "all " + id);
+                                    putFile(c, ghTk, "u/" + id + "/card.json",
+                                            profile.toString().getBytes("UTF-8"), "card " + id);
+                                    com.clearblue.furrygamehub.core.AppLog.add("publish", "GitHub 镜像完成 " + id);
+                                } catch (Throwable t) {
+                                    com.clearblue.furrygamehub.core.AppLog.add("publish",
+                                            "GitHub 镜像没成（不影响）：" + t.getMessage());
+                                }
+                            }
+                        }, "gh-mirror").start();
+                    }
                     int off = offCount(c);
                     String tail = off == 0 ? "" : "；有 " + off + " 栏没开公开，发的是空的";
                     done.ok(mqErr == null
@@ -2826,6 +2862,15 @@ public final class CloudCard {
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
                 boolean ok = false;
+                /* 全局开关也先落一份到 Gitee：云端不通时至少仓库里是准的 */
+                boolean gtOk = false;
+                try {
+                    JSONObject w = new JSONObject();
+                    w.put("v", on ? 1 : 0);
+                    w.put("at", System.currentTimeMillis());
+                    w.put("sg", Sig.sign("wm|" + (on ? "1" : "0")));
+                    gtOk = gtWriteQuiet(c, "wm.json", w.toString().getBytes("UTF-8"), "wm") == null;
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
                 int tries = 0;
                 for (String hp : orderLive(c)) {
                     if (tries++ >= 9) break;
@@ -2842,9 +2887,9 @@ public final class CloudCard {
                         if (m != null) m.close();
                     }
                 }
-                final boolean got = ok;
+                final boolean got = ok || gtOk;
                 if (cb != null) {
-                    final String msg = got ? "ok" : "fail";
+                    final String msg = got ? (ok ? "ok" : "gitee") : "fail";
                     new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
                         @Override public void run() {
                             if (got) cb.ok(msg);
@@ -2861,6 +2906,16 @@ public final class CloudCard {
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
                 try {
+                    /* Gitee 那份是首选：国内直连，读不到再退回云端保留消息 */
+                    JSONObject g = readJson(c, raw(c) + "wm.json");
+                    if (g != null) {
+                        String val = String.valueOf(g.optInt("v", 0));
+                        String sg = g.optString("sg", "");
+                        if (sg.length() == 0 || Sig.ok("wm|" + val, sg)) {
+                            com.clearblue.furrygamehub.data.PhotoStore.setForced(c, "1".equals(val));
+                            return;
+                        }
+                    }
                     int tries = 0;
                     for (String hp : orderLive(c)) {
                         if (tries++ >= 9) break;
@@ -2913,6 +2968,7 @@ public final class CloudCard {
                     o.put("at", at);
                     byte[] payload = o.toString().getBytes("UTF-8");
                     String topic = stTopic(id);
+                    String gtErr = gtWriteQuiet(c, "s/" + id + ".json", payload, "stats " + id);
                     int tries = 0;
                     for (String hp : orderLive(c)) {
                         if (tries++ >= 9) break;
@@ -2924,13 +2980,18 @@ public final class CloudCard {
                             m = Mq.openAuto(host, port, 2500);
                             m.publishRetained(topic, payload);
                             noteMqGood(c, hp);
-                            if (cb != null) cb.ok("已同步 " + host);
+                            if (cb != null) cb.ok(gtErr == null
+                                    ? "已同步（Gitee 优先 + 云端 " + host + "）"
+                                    : "已同步到云端 " + host + "（Gitee 这次没写成）");
                             return;
                         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); } finally {
                             if (m != null) m.close();
                         }
                     }
-                    if (cb != null) cb.fail("云端没连上，先记在本机");
+                    if (cb != null) {
+                        if (gtErr == null) cb.ok("已同步到 Gitee（云端没连上，不影响别人看）");
+                        else cb.fail("Gitee 和云端都没通：" + gtErr);
+                    }
                 } catch (Throwable t) {
                     if (cb != null) cb.fail(t.getClass().getSimpleName());
                 }
@@ -3187,6 +3248,12 @@ public final class CloudCard {
                     o.put("sg", Sig.sign("ti|" + id + "|" + want + "|" + at));
                     byte[] payload = o.toString().getBytes("UTF-8");
                     String topic = tiTopic(id);
+                    /* 先落 Gitee 一份：称号/等级这类单条数据以前只发云端，
+                       云端一不通就「不知道是好是坏」，现在仓库里先有一份。 */
+                    String gtErr = gtWriteQuiet(c, "t/" + id + ".json", payload, "title " + id);
+                    if (gtErr == null) {
+                        com.clearblue.furrygamehub.core.AppLog.add("publish", "称号 → Gitee " + id);
+                    }
                     String firstOk = "";
                     String err = "";
                     /* 所有服务器都要发：大家连的 broker 不是同一台，只发一台＝别的手机永远收不到称号 */
@@ -3206,16 +3273,25 @@ public final class CloudCard {
                             if (m != null) m.close();
                         }
                     }
-                    if (firstOk.length() > 0) {
-                        /* 云端已经是这一条了：本机缓存跟着改，撤销就是整份忘掉 */
+                    if (gtErr == null || firstOk.length() > 0) {
+                        /* 有一路已经写成了：本机缓存跟着改，撤销就是整份忘掉 */
                         if (want.length() == 0) com.clearblue.furrygamehub.data.TitleStore.forget(c, id);
                         else com.clearblue.furrygamehub.data.TitleStore.setRemote(c, id, want,
                                 TitleStore.style(c, id));
                         touchIndexTitle(c, id, want, packed, exp);
                         patchUserCacheTitle(c, id, want, packed);
-                        if (cb != null) cb.ok((want.length() == 0 ? "已撤销云端称号 · " : "称号已发到云端 · ") + firstOk);
+                        if (cb != null) {
+                            String head = want.length() == 0 ? "已撤销称号" : "称号已发布";
+                            if (gtErr == null) {
+                                cb.ok(head + " · 先落 Gitee，云端"
+                                        + (firstOk.length() > 0 ? "也在同步" : "暂未通（不影响别人看到）"));
+                            } else {
+                                cb.ok(head + " · 云端 " + firstOk + "（Gitee 这次没写成：" + gtErr + "）");
+                            }
+                        }
                     } else if (cb != null) {
-                        cb.fail(err.length() == 0 ? "没有可用的云端服务器" : err);
+                        cb.fail("Gitee 和云端都没写成：" + gtErr
+                                + (err.length() == 0 ? "" : " · 云端 " + err));
                     }
                 } catch (Throwable t) {
                     if (cb != null) cb.fail(t.getClass().getSimpleName());
@@ -3379,6 +3455,16 @@ public final class CloudCard {
         /* 每台 broker 各存一份保留消息，谁先被读到不代表谁最新。
            以前读到第一台就 return，撤销发在新的一台上、旧称号留在一台上，
            读的人永远读到旧的那台 —— 这就是「撤不掉 / 别人看不到」。这里全读，按 at 取最新。 */
+        /* 先读 Gitee 那份（国内直连），有且签名对就直接用它，读不到再走八台 broker */
+        try {
+            JSONObject g = readJson(c, raw(c) + "t/" + id + ".json");
+            if (g != null) {
+                String sg = g.optString("sg", "");
+                String tv = "ti|" + g.optString("id", "") + "|" + g.optString("t", "")
+                        + "|" + g.optLong("at", 0);
+                if (sg.length() == 0 || Sig.ok(tv, sg)) return g;
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
         final String topic = tiTopic(id);
         final java.util.ArrayList<String> hosts = new java.util.ArrayList<>();
         final java.util.ArrayList<Integer> ports = new java.util.ArrayList<>();

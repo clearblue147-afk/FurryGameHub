@@ -3,10 +3,24 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0889（versionCode 893）**
+- 版本：**1.7.0890（versionCode 894）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0890（894）· 称号 / 统计 / 全局开关也走「Gitee 优先 → 云端 → GitHub」
+
+- 之前只有名片与四栏走 Gitee，称号（含等级）、下载统计、水印开关仍是「只有云端」，
+  在 GitHub 与公共 broker 都不通的网络里等于没法验证。这一版全部补齐。
+- 新增 `gtWriteQuiet(c, path, bytes, msg)`：静默写一份小文件到 Gitee，成功返回 null、失败返回原因，从不抛。
+- `publishTitle`：先写 `t/<id>.json`（payload 与云端那条完全一致、含签名），再发各台 broker；
+  任一路成功即算发布，回调文案直接说清「先落 Gitee，云端也在同步 / 云端暂未通」。
+- `publishStats`：先写 `s/<id>.json`，再发云端；Gitee 成了就 `ok("已同步（Gitee 优先 + 云端 …）")`。
+- `publishWm`：先写 `wm.json`（`{v, at, sg}`），再逐台发保留消息；`ok` 判定改为「云端或 Gitee 任一成功」。
+- 读取侧同步改成 Gitee 优先：`fetchTitle` 先读 `t/<id>.json`（验签通过才用，读不到再走八台 broker）；
+  `applyWm` 先读 `wm.json`，读不到再退回保留消息。
+- `publishGitee` 末尾补第三路：填了 GitHub token 时另起线程把 `all.json` / `card.json` 镜像到 GitHub，
+  慢或失败都不影响本次发布结果。
 
 ## 1.7.0889（893）· 内置令牌改成加密文件，被改过就拒绝使用
 
