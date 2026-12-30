@@ -8,11 +8,15 @@
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
 
-## 1.7.0868（872）· 转盘内容扩到 8 条（仍 16 格）+ 功能一览九格可点 + 转盘逐帧减负
+## 1.7.0869（873）· 只清理看不见的开销：常驻逐帧回调改成按需
 
-- **转盘**：内容 4 条 → 8 条，`GROUPS` 4 → 2，`TOTAL` 仍是 16；新增 个人中心 / 用户广场 / 等级签到 / 设置 四条，签到那条单独 `SignActivity.open`（`OPEN_SIGN=-1` 标记）。转速、22.5° 步进、620ms 过渡未改。
-- **功能一览**：一行五格 → 三行三列九格，色块按行换行滑动、走完第九格右下出左上进；九格全部可点（签到 → 签到页、我的合集 → `ColActivity.open`、其余切页签）；玻璃与新春两套列表同步九条并可点。
-- **流畅度**：`CardBoard.place()` 跳过 alpha≤0.02 的格子（每帧只处理 3–4 条）；`paint()` 颜色/字号先比对再写；`getChildDrawingOrder` 排序由「每子 View 一次」改成每帧一次；功能格描边 `Drawable` 缓存复用。
+- **`ui/Perf`**：常驻 `Choreographer` 自排队回调（进程活着就一直 60Hz 唤醒）→ 改为 `OnDrawListener`，且只在 `onActivityResumed` 挂、`onActivityPaused` 摘，视图引用用 `WeakReference`。
+- **`ui/FrameWatch`**：同上，`begin(View, name)` 改签名，`end()` 先摘回调再结算。
+- **`data/UiWatch`**：新增 `setForeground()`；后台停主线程 1s 心跳、线程 `LOCK.wait` park 住。
+- **`core/MainActivity`**：被注销巡检 `killTick`（每 45 秒一次云端读 + 新线程）改为 `onResume` 挂、`onPause` 摘。
+- **`link/LinkHealthService`**：通知只在 done/total/paused 变化时重建，不再每秒无条件 `notify()`。
+- **`ui/Anim` / `ui/GlassAnim`**：`revealVisibleNow` 返回「是否已全部露出」，露完即 `removeOnScrollChangedListener`。
+- **`ui/TinyBob`**：`onDetachedFromWindow` 里停掉无限位移动画。
 
 ## 编译
 

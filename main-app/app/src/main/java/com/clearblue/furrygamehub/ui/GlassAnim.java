@@ -86,22 +86,33 @@ public final class GlassAnim {
             }
             return;
         }
-        final Runnable pass = new Runnable() {
-            @Override public void run() { revealVisibleNow(content); }
-        };
-        scroller.getViewTreeObserver().addOnScrollChangedListener(
+        /* 全部露完后摘掉监听：之后的滚动不再逐帧扫子 View */
+        final android.view.ViewTreeObserver.OnScrollChangedListener scroll =
                 new android.view.ViewTreeObserver.OnScrollChangedListener() {
-                    @Override public void onScrollChanged() { pass.run(); }
-                });
-        scroller.post(pass);
+                    @Override public void onScrollChanged() {
+                        if (revealVisibleNow(content)) {
+                            try { scroller.getViewTreeObserver().removeOnScrollChangedListener(this); }
+                            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassAnim"); }
+                        }
+                    }
+                };
+        scroller.getViewTreeObserver().addOnScrollChangedListener(scroll);
+        scroller.post(new Runnable() {
+            @Override public void run() {
+                if (revealVisibleNow(content)) {
+                    try { scroller.getViewTreeObserver().removeOnScrollChangedListener(scroll); }
+                    catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassAnim"); }
+                }
+            }
+        });
     }
 
-    public static void revealVisibleNow(ViewGroup content) {
-        if (content == null) return;
+    public static boolean revealVisibleNow(ViewGroup content) {
+        if (content == null) return true;
         View scroller = findScroller(content);
-        if (scroller == null) return;
+        if (scroller == null) return true;
         float factor = LocaleHelper.animFactor(content.getContext());
-        if (factor <= 0f) return;
+        if (factor <= 0f) return true;
         int top = scroller.getScrollY();
         int bottom = top + Math.max(1, scroller.getHeight());
         int played = 0;
@@ -114,6 +125,7 @@ public final class GlassAnim {
                 played++;
             }
         }
+        return played >= content.getChildCount();
     }
 
     public static void revealListNow(ListView list) {

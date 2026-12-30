@@ -1,6 +1,8 @@
 package com.clearblue.furrygamehub.ui;
 
-import android.view.Choreographer;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
 /**
  * 性能自保：盯着每一帧花了多久，跟不上就一级一级往下退。
@@ -24,6 +26,9 @@ public final class Perf {
 
     private static volatile int level;
     private static boolean installed;
+    /** 当前挂着测量的那棵视图树（只有一个页面在前台，所以只需要一个）。 */
+    /** 弱引用：只在页面活着的时候需要它，页面没了就允许回收（静态强引用会拖住整棵树）。 */
+    private static java.lang.ref.WeakReference<View> tracked;
     private static long sum;
     private static int count;
     private static long lastFrameAt;
@@ -44,20 +49,51 @@ public final class Perf {
         GlassQuality.autoDrop(0);
     }
 
+    /**
+     * 只装开关，不挂任何循环。
+     *
+     * 以前这里是一层常驻的 Choreographer 帧回调：它每帧都要重新排队一次，
+     * 于是**只要进程活着**（包括在后台、包括停在一个完全静止的页面上），
+     * 屏幕的 60Hz 每帧都会把主线程叫醒一次——什么也不画，也要醒。
+     * 现在改成挂在「这一屏真的在画」的时候（见 {@link #attach}）：
+     * 页面静止就没有一次回调，页面在动才测量。
+     */
     public static void install() {
-        if (installed) return;
         installed = true;
+    }
+
+    /** 有页面回到前台：挂上当前这棵视图树的绘制回调。 */
+    public static void attach(Activity a) {
+        if (a == null || !installed) return;
+        detach();
         try {
-            Choreographer.getInstance().postFrameCallback(new Choreographer.FrameCallback() {
-                @Override public void doFrame(long ns) {
-                    try { tick(ns); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
-                    Choreographer.getInstance().postFrameCallback(this);
-                }
-            });
+            View root = a.getWindow().getDecorView();
+            root.getViewTreeObserver().addOnDrawListener(DRAW);
+            tracked = new java.lang.ref.WeakReference<View>(root);
+            lastFrameAt = 0L;
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
     }
 
-    private static void tick(long ns) {
+    /** 页面退到后台：把回调摘掉，静止期间一次都不再被叫醒。 */
+    public static void detach() {
+        View root = tracked == null ? null : tracked.get();
+        tracked = null;
+        lastFrameAt = 0L;
+        if (root == null) return;
+        try {
+            ViewTreeObserver vt = root.getViewTreeObserver();
+            if (vt.isAlive()) vt.removeOnDrawListener(DRAW);
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
+    }
+
+    /** 只在真的画了一帧时才进来一次：没有绘制就没有测量，也不会有任何唤醒。 */
+    private static final ViewTreeObserver.OnDrawListener DRAW = new ViewTreeObserver.OnDrawListener() {
+        @Override public void onDraw() {
+            try { tick(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
+        }
+    };
+
+    private static void tick() {
         long now = System.nanoTime();
         if (lastFrameAt != 0L) {
             long d = (now - lastFrameAt) / 1000000L;

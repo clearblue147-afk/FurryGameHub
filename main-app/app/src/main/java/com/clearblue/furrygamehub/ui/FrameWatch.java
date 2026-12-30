@@ -2,7 +2,8 @@ package com.clearblue.furrygamehub.ui;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.view.Choreographer;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -26,6 +27,8 @@ public final class FrameWatch {
     private static final long SLOW_NS = 40L * 1000L * 1000L;
 
     private static boolean running;
+    /** 弱引用：只在页面活着的时候需要它，页面没了就允许回收（静态强引用会拖住整棵树）。 */
+    private static java.lang.ref.WeakReference<View> tracked;
     private static long lastNs;
     private static long frames;
     private static long slowFrames;
@@ -34,8 +37,16 @@ public final class FrameWatch {
 
     private FrameWatch() {}
 
-    private static final Choreographer.FrameCallback CB = new Choreographer.FrameCallback() {
-        @Override public void doFrame(long ns) {
+    /**
+     * 只在「真的画了一帧」时被叫一次。
+     *
+     * 以前这里是一层往 Choreographer 里不断重排的帧回调：停在任何一个静止页面上，
+     * 它也会把每一帧都要回来一次，等于拿 60Hz 的唤醒换一份统计。
+     * 改成挂在绘制回调上之后，页面不动就没有一次回调，动起来才逐帧量。
+     */
+    private static final ViewTreeObserver.OnDrawListener CB = new ViewTreeObserver.OnDrawListener() {
+        @Override public void onDraw() {
+            long ns = System.nanoTime();
             if (!running) return;
             if (lastNs > 0) {
                 long gap = ns - lastNs;
@@ -46,15 +57,13 @@ public final class FrameWatch {
                 }
             }
             lastNs = ns;
-            try {
-                Choreographer.getInstance().postFrameCallback(this);
-            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FrameWatch"); }
         }
     };
 
-    /** 页面可见时开始量；同一页面重复调用不会重复挂回调。 */
-    public static void begin(String pageName) {
+    /** 页面可见时开始量：挂到这一屏的视图树上；同一页面重复调用不会重复挂。 */
+    public static void begin(View root, String pageName) {
         if (running) return;
+        if (root == null) return;
         running = true;
         page = pageName == null ? "" : pageName;
         lastNs = 0;
@@ -62,14 +71,25 @@ public final class FrameWatch {
         slowFrames = 0;
         worstNs = 0;
         try {
-            Choreographer.getInstance().postFrameCallback(CB);
+            ViewTreeObserver vt = root.getViewTreeObserver();
+            vt.addOnDrawListener(CB);
+            tracked = new java.lang.ref.WeakReference<View>(root);
         } catch (Throwable t) {
+            tracked = null;
             running = false;
         }
     }
 
-    /** 页面不可见时收尾：够长的一段才记，避免只是闪一下就写一条。 */
+    /** 页面不可见时收尾：先把回调摘掉，再判断这段够不够长。 */
     public static void end(Context c) {
+        View root = tracked == null ? null : tracked.get();
+        tracked = null;
+        if (root != null) {
+            try {
+                ViewTreeObserver vt = root.getViewTreeObserver();
+                if (vt.isAlive()) vt.removeOnDrawListener(CB);
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FrameWatch"); }
+        }
         if (!running) return;
         running = false;
         long f = frames;

@@ -128,30 +128,40 @@ public final class Anim {
             return;
         }
 
-        final Runnable pass = new Runnable() {
+        /* 全部内容都露出来以后就把监听摘掉：后半程怎么滚都不再逐帧跑一遍子 View */
+        final android.view.ViewTreeObserver.OnScrollChangedListener scroll =
+                new android.view.ViewTreeObserver.OnScrollChangedListener() {
+                    @Override
+                    public void onScrollChanged() {
+                        if (revealVisibleNow(content)) {
+                            try {
+                                scroller.getViewTreeObserver().removeOnScrollChangedListener(this);
+                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Anim"); }
+                        }
+                    }
+                };
+        scroller.getViewTreeObserver().addOnScrollChangedListener(scroll);
+        /* 首屏：等布局完成后再补一次 */
+        scroller.post(new Runnable() {
             @Override
             public void run() {
-                revealVisibleNow(content);
-            }
-        };
-        scroller.getViewTreeObserver().addOnScrollChangedListener(new android.view.ViewTreeObserver.OnScrollChangedListener() {
-            @Override
-            public void onScrollChanged() {
-                pass.run();
+                if (revealVisibleNow(content)) {
+                    try {
+                        scroller.getViewTreeObserver().removeOnScrollChangedListener(scroll);
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Anim"); }
+                }
             }
         });
-        /* 首屏：等布局完成后再补一次 */
-        scroller.post(pass);
     }
 
-    /** 对此刻已经进入可见区域的条目做一次入场处理（滚动时内部调用，也是首屏的补播入口）。 */
-    public static void revealVisibleNow(ViewGroup content) {
-        if (content == null) return;
+    /** 对此刻已经进入可见区域的条目做一次入场处理；返回 true 表示这一屏已经全部露完。 */
+    public static boolean revealVisibleNow(ViewGroup content) {
+        if (content == null) return true;
         View scroller = findScroller(content);
-        if (scroller == null) return;
+        if (scroller == null) return true;
         float factor = LocaleHelper.animFactor(content.getContext());
-        if (factor <= 0f) return;
-        revealVisible(content, scroller, factor);
+        if (factor <= 0f) return true;
+        return revealVisible(content, scroller, factor);
     }
 
     /** 列表（应用页 / furry 网站页）：行进入可见区域时才播，回收复用的行重新进入时也按新条目处理。 */
@@ -191,7 +201,7 @@ public final class Anim {
         revealListChildren(list, factor);
     }
 
-    private static void revealVisible(ViewGroup content, View scroller, float factor) {
+    private static boolean revealVisible(ViewGroup content, View scroller, float factor) {
         int top = scroller.getScrollY();
         int bottom = top + Math.max(1, scroller.getHeight());
         int played = 0;
@@ -207,6 +217,7 @@ public final class Anim {
                 played++;
             }
         }
+        return played >= content.getChildCount();
     }
 
     private static void revealListChildren(AbsListView list, float factor) {

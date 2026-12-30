@@ -79,6 +79,11 @@ public class LinkHealthService extends Service {
         return START_NOT_STICKY;
     }
 
+    /* 上一次发出去的那张通知的内容：进度与暂停状态都没变就不再重建 */
+    private int lastDone = -1;
+    private int lastTotal = -1;
+    private boolean lastPaused;
+
     private void tick() {
         if (ticking) return;
         ticking = true;
@@ -95,7 +100,18 @@ public class LinkHealthService extends Service {
         }, 1000L);
     }
 
+    /**
+     * 只有进度或暂停状态真的变了才重建通知。
+     * 以前是一秒一次无条件 notify()：一次扫描几分钟下来，就是几百次白重画系统通知栏。
+     */
     private void update() {
+        int done = LinkHealth.progressDone();
+        int total = LinkHealth.progressTotal();
+        boolean paused = LinkHealth.isPaused();
+        if (done == lastDone && total == lastTotal && paused == lastPaused) return;
+        lastDone = done;
+        lastTotal = total;
+        lastPaused = paused;
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) nm.notify(NOTIFICATION_ID, build());
     }

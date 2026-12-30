@@ -4,6 +4,16 @@ Furry Game Hub（兽游聚集）是给兽圈（Furry）用的 Android 应用索�
 
 **本仓库只放主软件本体的完整源码。** 应用库（`core.db` 及其图标）单独以压缩包分发，不进仓库；26 个插件各有独立工程，也不在这里。这样 clone 下来只有几 MB，不会因为几十万张图标变成几百 MB。
 
+## 1.7.0869（873）· 只清理看不见的开销：常驻逐帧回调改成按需
+
+- **`ui/Perf`**：常驻 `Choreographer` 自排队回调（进程活着就一直 60Hz 唤醒）→ 改为 `OnDrawListener`，且只在 `onActivityResumed` 挂、`onActivityPaused` 摘，视图引用用 `WeakReference`。
+- **`ui/FrameWatch`**：同上，`begin(View, name)` 改签名，`end()` 先摘回调再结算。
+- **`data/UiWatch`**：新增 `setForeground()`；后台停主线程 1s 心跳、线程 `LOCK.wait` park 住。
+- **`core/MainActivity`**：被注销巡检 `killTick`（每 45 秒一次云端读 + 新线程）改为 `onResume` 挂、`onPause` 摘。
+- **`link/LinkHealthService`**：通知只在 done/total/paused 变化时重建，不再每秒无条件 `notify()`。
+- **`ui/Anim` / `ui/GlassAnim`**：`revealVisibleNow` 返回「是否已全部露出」，露完即 `removeOnScrollChangedListener`。
+- **`ui/TinyBob`**：`onDetachedFromWindow` 里停掉无限位移动画。
+
 ## 1.7.0868（872）· 转盘内容扩到 8 条（仍 16 格）+ 功能一览九格可点 + 转盘逐帧减负
 
 - **转盘**：内容 4 条 → 8 条，`GROUPS` 4 → 2，`TOTAL` 仍是 16；新增 个人中心 / 用户广场 / 等级签到 / 设置 四条，签到那条单独 `SignActivity.open`（`OPEN_SIGN=-1` 标记）。转速、22.5° 步进、620ms 过渡未改。

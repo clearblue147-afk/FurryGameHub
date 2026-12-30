@@ -3184,6 +3184,8 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         /* 退到后台就不再轮询公告，回到前台 onResume 会重新开始 */
         annForeground = false;
         stopAnnPoll();
+        /* 被注销巡检也一起停：后台每 45 秒一次云端读取，纯属白耗电 */
+        try { prepHandler.removeCallbacks(killTick); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 浏览记录是五分钟合并的，退到后台前把攒着的那一批补发掉 */
         try { com.clearblue.furrygamehub.data.CloudCard.flushHistory(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         super.onPause();
@@ -3391,6 +3393,12 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
     protected void onResume() {
         super.onResume();
         markWhereAndWatch();
+        /* 「有没有被管理层注销」的巡检：只在开着软件时每 45 秒问一次，
+           退到后台就摘掉（见 onPause），不再在后台替一个看不见的界面轮询云端 */
+        try {
+            prepHandler.removeCallbacks(killTick);
+            prepHandler.postDelayed(killTick, 45000L);
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         try { com.clearblue.furrygamehub.data.Online.setBackground(false); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 等级：经验只在「签到」页按一下才给，打开应用不送；
            顺带把管理层改过的等级从云端拉回来一次 */
@@ -3689,7 +3697,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             String tabName = current >= 0 && current < TAB_COUNT
                     ? getString(TAB_TITLES[current]) : getString(R.string.app_name);
             com.clearblue.furrygamehub.ui.Breadcrumb.add(tabName);
-            com.clearblue.furrygamehub.ui.FrameWatch.begin(tabName);
+            com.clearblue.furrygamehub.ui.FrameWatch.begin(getWindow().getDecorView(), tabName);
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 

@@ -61,6 +61,13 @@ public class TinyBob extends LinearLayout {
         label.startAnimation(bob);
     }
 
+    /** 从窗口上摘下来时把动画停掉：挂着一个无限循环的位移动画，看不见也照样每帧重画。 */
+    @Override
+    protected void onDetachedFromWindow() {
+        stop();
+        super.onDetachedFromWindow();
+    }
+
     public void stop() {
         if (bob != null) {
             bob.cancel();

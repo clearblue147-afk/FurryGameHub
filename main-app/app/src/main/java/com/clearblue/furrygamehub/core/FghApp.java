@@ -62,9 +62,16 @@ public class FghApp extends Application {
                 @Override public void onActivityResumed(android.app.Activity a) {
                     /* 从系统设置里改完深浅色再回来，也重新算一次 */
                     try { Bars.sync(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
+                    /* 帧时间自保只在「真的有页面在画」时挂上：静止的页面、退到后台都不再被逐帧叫醒 */
+                    try { com.clearblue.furrygamehub.ui.Perf.attach(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
+                    /* 界面卡死看门狗同步改成前台才转 */
+                    try { com.clearblue.furrygamehub.data.UiWatch.setForeground(true); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
                 }
 
-                @Override public void onActivityPaused(android.app.Activity a) { }
+                @Override public void onActivityPaused(android.app.Activity a) {
+                    try { com.clearblue.furrygamehub.ui.Perf.detach(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
+                    try { com.clearblue.furrygamehub.data.UiWatch.setForeground(false); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
+                }
 
                 @Override public void onActivityStopped(android.app.Activity a) { }
 
