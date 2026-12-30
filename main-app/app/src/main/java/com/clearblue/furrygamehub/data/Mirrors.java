@@ -30,8 +30,12 @@ public final class Mirrors {
             "fgh/on/v1/", "fgh/rel/v1"
     };
 
-    /** 太大的载荷（名片带图）镜像成本高，交给各自通道。 */
-    private static final int MAX_BYTES = 200 * 1024;
+    /**
+     * 载荷上限。以前卡在 200KB，报错上报（带设备信息与堆栈）、合集（带条目）经常整条超限，
+     * 结果恰恰是「网络差的时候最需要的那份日志」永远传不上 Gitee。
+     * 名片带图那类本来就走自己的 u/ 通道（OWN 列表），不受这里影响，所以上限放到 1.5MB。
+     */
+    private static final int MAX_BYTES = 1536 * 1024;
 
     /** 同主题同内容 90 秒内不重复写：业务代码常常逐台 broker 循环，会调很多次。 */
     private static final long DEDUPE_MS = 90 * 1000L;
@@ -56,6 +60,9 @@ public final class Mirrors {
             new java.util.HashMap<String, Long>();
     /** 写失败的主题也记一笔：逐台 broker 循环时别再对着同一个写不通的主题连打 8 次。 */
     private static final java.util.HashMap<String, Long> FAIL =
+            new java.util.HashMap<String, Long>();
+    /** 失败时那份内容的哈希：内容换了就不再按失败去重挡住 */
+    private static final java.util.HashMap<String, Long> FAIL_HASH =
             new java.util.HashMap<String, Long>();
 
     private Mirrors() {}
@@ -129,13 +136,17 @@ public final class Mirrors {
         }
         synchronized (FAIL) {
             Long f = FAIL.get(topic);
-            if (f != null && System.currentTimeMillis() - f < 2 * 60 * 1000L) return false;
+            /* 只有「同一条内容刚刚失败过」才压掉；内容变了说明是新状态，必须立刻再试一次 */
+            Long fh = FAIL_HASH.get(topic);
+            boolean sameContent = fh != null && fh.longValue() == h;
+            if (f != null && sameContent && System.currentTimeMillis() - f < 2 * 60 * 1000L) return false;
         }
         String err = CloudCard.mirrorPut(c, path(topic), body);
         if (err != null) {
             synchronized (FAIL) {
-                if (FAIL.size() > 400) FAIL.clear();
+                if (FAIL.size() > 400) { FAIL.clear(); FAIL_HASH.clear(); }
                 FAIL.put(topic, System.currentTimeMillis());
+                FAIL_HASH.put(topic, h);
             }
             com.clearblue.furrygamehub.core.AppLog.add("publish",
                     "Gitee 镜像 " + topic + " 没成：" + err);
@@ -145,6 +156,17 @@ public final class Mirrors {
             if (WROTE.size() > 400) WROTE.clear();
             WROTE.put(topic, new Mark(h, System.currentTimeMillis()));
         }
+        /* 刚写进去的这份就是最新值：读缓存立刻换成它，并把「查空 5 分钟」的记录清掉，
+           否则「保存完马上回读」会读到旧内容甚至读到「没有」。 */
+        synchronized (MEMO) {
+            if (MEMO.size() > 400) { MEMO.clear(); MEMO_AT.clear(); }
+            MEMO.put(topic, body.clone());
+            MEMO_AT.put(topic, System.currentTimeMillis());
+        }
+        synchronized (MISS) { MISS.remove(topic); }
+        synchronized (FAIL) { FAIL.remove(topic); FAIL_HASH.remove(topic); }
+        /* 报错主题顺手登记进 Gitee 索引：否则这些记录写进去了，页面上却列不出来 */
+        if (topic.startsWith(CRASH_PREFIX)) touchCrashIndex(c, topic);
         /* 第三路：GitHub 只做附带镜像，失败不影响任何结论 */
         try { CloudCard.mirrorGithub(c, path(topic), body); } catch (Throwable ignored) {
             com.clearblue.furrygamehub.core.Err.silent(ignored, "Mirrors");
@@ -197,6 +219,49 @@ public final class Mirrors {
         synchronized (WROTE) {
             return WROTE.size();
         }
+    }
+
+    /** 崩溃/报错主题前缀：这类记录云端靠通配读，Gitee 读不了通配，所以要自己记一份索引。 */
+    private static final String CRASH_PREFIX = "fgh/crash/v1/";
+    private static final String CRASH_INDEX = "r/_crash_index.json";
+
+    /** 把刚镜像成功的报错主题登记进 Gitee 索引（最多 60 条，新的排前面）。 */
+    private static void touchCrashIndex(Context c, String topic) {
+        try {
+            java.util.ArrayList<String> topics = crashTopics(c);
+            topics.remove(topic);
+            topics.add(0, topic);
+            while (topics.size() > 60) topics.remove(topics.size() - 1);
+            org.json.JSONArray arr = new org.json.JSONArray();
+            for (String t : topics) arr.put(t);
+            org.json.JSONObject box = new org.json.JSONObject();
+            box.put("t", arr);
+            box.put("at", System.currentTimeMillis());
+            CloudCard.mirrorPut(c, CRASH_INDEX, box.toString().getBytes("UTF-8"));
+            synchronized (MEMO) {
+                MEMO.put(CRASH_INDEX, box.toString().getBytes("UTF-8"));
+                MEMO_AT.put(CRASH_INDEX, System.currentTimeMillis());
+            }
+        } catch (Throwable t) {
+            com.clearblue.furrygamehub.core.Err.silent(t, "Mirrors");
+        }
+    }
+
+    /** 从 Gitee 索引里读出已镜像的报错主题（新的在前）。 */
+    public static java.util.ArrayList<String> crashTopics(Context c) {
+        java.util.ArrayList<String> out = new java.util.ArrayList<String>();
+        try {
+            byte[] raw = CloudCard.mirrorRead(c, CRASH_INDEX);
+            if (raw == null || raw.length == 0) return out;
+            org.json.JSONObject box = new org.json.JSONObject(new String(raw, "UTF-8"));
+            org.json.JSONArray arr = box.optJSONArray("t");
+            if (arr == null) return out;
+            for (int i = 0; i < arr.length(); i++) {
+                String t = arr.optString(i, "");
+                if (t.length() > 0 && !out.contains(t)) out.add(t);
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Mirrors"); }
+        return out;
     }
 
     /** 本机刚才是不是真的把这条写进过 Gitee（用来给「已写入哪里」一个实在的说法）。 */

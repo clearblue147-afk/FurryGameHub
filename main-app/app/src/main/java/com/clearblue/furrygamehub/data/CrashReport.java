@@ -352,6 +352,21 @@ public final class CrashReport {
                 if (m != null) try { m.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashReport"); }
             }
         }
+        /* 云端通配读不到时，Gitee 那边是「一条主题一个文件」，靠镜像时登记的索引列出来。
+           两边都读、按主题去重，谁的 at 新用谁 —— 这样断网/云端全挂也能看到报错记录。 */
+        try {
+            java.util.ArrayList<String> topics = com.clearblue.furrygamehub.data.Mirrors.crashTopics(c);
+            for (String t : topics) {
+                JSONObject o = com.clearblue.furrygamehub.data.Mirrors.json(c, t);
+                if (o == null || o.optString("id", "").length() == 0) continue;   /* 跳过墓碑 */
+                boolean dup = false;
+                for (JSONObject x : out) {
+                    if (x.optString("id", "").equals(o.optString("id", ""))
+                            && x.optLong("at", 0L) == o.optLong("at", 0L)) { dup = true; break; }
+                }
+                if (!dup) out.add(o);
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashReport"); }
         java.util.Collections.sort(out, new java.util.Comparator<JSONObject>() {
             @Override public int compare(JSONObject x, JSONObject y) {
                 return Long.compare(y.optLong("at", 0L), x.optLong("at", 0L));

@@ -3,10 +3,19 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0899（versionCode 903）**
+- 版本：**1.8.0900（versionCode 904）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0900（904）· 1.8：全软件上传口统一 Gitee 优先
+
+- 复查全部写入口：业务数据统一经 `Mq.publishRetained`（Gitee `r/` 镜像 → 云端 → GitHub 镜像），
+  名录侧 `u/ i/ t/ s/ wm.json v/latest.json` 各有独立 Gitee 读写；全工程无其他直连上传通道。
+- 镜像文件上限 200KB → **1.5MB**：报错上报、整合集以前经常超限，恰好网络最差时传不上去。
+- 失败去重改按「同主题 + 同内容」，内容一变立即重试；写成功后立刻刷新读缓存（原来会读到旧值/查空）。
+- 报错日志新增 Gitee 索引 `r/_crash_index.json`：云端靠通配读，Gitee 没有通配，
+  之前写进去了却列不出来；现在每次写入登记主题（留 60 条），读取时云端 + Gitee 合并去重、跳墓碑。
 
 ## 1.7.0899（903）· 更新锁等内容补齐 Gitee 读侧
 
