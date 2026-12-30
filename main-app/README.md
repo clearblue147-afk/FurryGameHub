@@ -8,6 +8,13 @@
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
 
+## 1.7.0863（867）· 体验优先
+
+- **全局防连点**：`Ui.once` / `Ui.onceTap`，已接留言「发出」「点赞」、注册/改密、名片、合集、详情、云端名片「保存」。留言每处只有 2 条额度，重一点就白吃一条。
+- **弹窗键盘遮挡**：`Sheet` / `GlassSheet` 的 Dialog 窗口补 `SOFT_INPUT_ADJUST_RESIZE`（Dialog 不继承 Activity 的软键盘策略）。
+- **空态说清原因**：留言页空态 +「只看回复我的」筛空给一键恢复；应用库搜索无结果文案分三种（原来两个分支同一个字符串）。
+- **长名排版**：应用库/字海名字 2 行 + 省略号。
+
 ## 编译
 
 签名口令、keystore 与激活盐值都不入库。在根目录 `local.properties` 里配置：

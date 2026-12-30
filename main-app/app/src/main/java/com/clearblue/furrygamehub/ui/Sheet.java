@@ -197,7 +197,13 @@ public final class Sheet {
         d.setContentView(shell);
         d.setCanceledOnTouchOutside(true);
         Window pre = d.getWindow();
-        if (pre != null) pre.setBackgroundDrawable(new ColorDrawable(0x00000000));
+        if (pre != null) {
+            pre.setBackgroundDrawable(new ColorDrawable(0x00000000));
+            /* 弹窗没有继承 Activity 的软键盘策略：改密码、写留言、改名这些输入框
+               会被键盘直接盖住看不见自己打的字。弹窗窗口也要求「顶上去」。 */
+            pre.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                    | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
+        }
         LAST = new WeakReference<Dialog>(d);
         /* Activity 正在 finish / 已 destroy 时 show() 会抛 BadTokenException。
            启动公告、条款、从通知返回等场景都可能撞上，这里统一吞掉，不让弹窗把进程带崩。 */

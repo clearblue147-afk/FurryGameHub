@@ -264,6 +264,7 @@ public class PageFurry extends FrameLayout {
 
                 h.name = Ui.tv(a, "", spring ? 15.5f : 15, p.text, true);
                 if (spring) h.name.setTypeface(SpringStyle.typeface(a, true));
+                h.name.setMaxLines(2);
                 h.sub = Ui.tv(a, "", spring ? 11.5f : 12.5f, p.textSub);
                 if (spring) h.sub.setTypeface(SpringStyle.typeface(a, false));
                 h.sub.setMaxLines(2);

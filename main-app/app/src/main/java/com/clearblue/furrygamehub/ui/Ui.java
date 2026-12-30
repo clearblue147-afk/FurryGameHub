@@ -69,6 +69,47 @@ public final class Ui {
         return l;
     }
 
+    /**
+     * 提交类控件防连点。
+     *
+     * 留言每处只有 2 条额度、注册/发布都会写云端：手指重一点、或网络慢以为没点上再点一次，
+     * 就会白白吃掉一次额度、甚至重复发布。这里点一次先把控件置灰，900ms 后自动恢复。
+     * 只作用于「这一下」，不影响同页面别的按钮。
+     */
+    /** 把任意点击监听包一层防连点，写法只需把 `new View.OnClickListener(){…}` 换成 `Ui.onceTap(new …{…})`。 */
+    public static View.OnClickListener onceTap(final View.OnClickListener inner) {
+        return new View.OnClickListener() {
+            @Override public void onClick(final View v) {
+                once(v, new Runnable() {
+                    @Override public void run() { inner.onClick(v); }
+                });
+            }
+        };
+    }
+
+    public static void once(final View v, final Runnable r) {
+        if (v == null || r == null) return;
+        if (!v.isEnabled()) return;
+        v.setEnabled(false);
+        final float was = v.getAlpha();
+        v.setAlpha(0.5f);
+        try {
+            r.run();
+        } catch (Throwable t) {
+            com.clearblue.furrygamehub.core.Err.silent(t, "Ui.once");
+        }
+        v.postDelayed(new Runnable() {
+            @Override public void run() {
+                try {
+                    v.setEnabled(true);
+                    v.setAlpha(was);
+                } catch (Throwable t) {
+                    com.clearblue.furrygamehub.core.Err.silent(t, "Ui.once-restore");
+                }
+            }
+        }, 900L);
+    }
+
     public static LinearLayout row(Context c) {
         LinearLayout l = new LinearLayout(c);
         l.setOrientation(LinearLayout.HORIZONTAL);

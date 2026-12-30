@@ -390,13 +390,13 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
                     }
                     final android.app.Dialog[] holder = new android.app.Dialog[1];
                     LinearLayout save = Sheet.row(DetailActivity.this, p, L10n.tr(DetailActivity.this, "保存", "儲存", "Save"), null, p.primary);
-                    save.setOnClickListener(new View.OnClickListener() {
+                    save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             NoteStore.save(DetailActivity.this, ft, detailIndex, "", note.getText().toString());
                             android.widget.Toast.makeText(DetailActivity.this, L10n.tr(DetailActivity.this, "已保存备注", "已儲存備註", "Note saved"), android.widget.Toast.LENGTH_SHORT).show();
                             if (holder[0] != null) holder[0].dismiss();
                         }
-                    });
+                    }));
                     b.addView(save);
                     LinearLayout cancel = Sheet.row(DetailActivity.this, p, L10n.tr(DetailActivity.this, "取消", "取消", "Cancel"), null, p.textSub);
                     cancel.setOnClickListener(new View.OnClickListener() {

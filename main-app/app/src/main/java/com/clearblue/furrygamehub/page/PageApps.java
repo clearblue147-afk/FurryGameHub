@@ -1764,7 +1764,17 @@ public class PageApps extends FrameLayout {
         slicePage(0);
         pageNo = 0;
         if (empty != null) {
-            empty.setText(filtersOn() ? R.string.apps_empty : R.string.apps_empty);
+            /* 搜了却没结果，还写「暂无软件」会让人以为整库空了：按「在搜什么」分开说。
+               之前这里两个分支都是同一个字符串，等于没判。 */
+            if (q != null && q.length() > 0) {
+                empty.setText(L10n.tr(a, "没搜到「" + q + "」相关的应用", "沒搜到「" + q + "」相關的應用",
+                        "Nothing matches \"" + q + "\""));
+            } else if (filtersOn()) {
+                empty.setText(L10n.tr(a, "当前筛选条件下没有应用", "目前篩選條件下沒有應用",
+                        "No apps match the current filters"));
+            } else {
+                empty.setText(R.string.apps_empty);
+            }
             empty.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
             if (shown.isEmpty() && q != null && q.length() > 0) {
                 empty.setAction(L10n.tr(a, "清空搜索", "清除搜尋", "Clear search"), new View.OnClickListener() {
@@ -1865,6 +1875,10 @@ public class PageApps extends FrameLayout {
                 LinearLayout text = Ui.col(a);
                 h.name = Ui.tv(a, "", springRow ? 15.5f : 16,
                         springRow ? SpringStyle.ink(a) : p.text, true);
+                /* 名字很长（带版本号、带后缀）时会自动折行，行数一多整行被撑高、列表跟着跳；
+                   限制两行并加省略号，完整名字在详情页里看。 */
+                h.name.setMaxLines(2);
+                h.name.setEllipsize(TextUtils.TruncateAt.END);
                 if (springRow) h.name.setTypeface(SpringStyle.typeface(a, true));
                 h.meta = Ui.tv(a, "", springRow ? 10.5f : 11,
                         springRow ? SpringStyle.subInk(a) : p.textSub);

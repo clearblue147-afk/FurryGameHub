@@ -251,6 +251,9 @@ public final class GlassSheet {
             attrs.dimAmount = 0.12f;
             win.setAttributes(attrs);
             win.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            /* 同上：玻璃弹层是全屏窗口，必须自己要求键盘顶上来，否则底部输入框被遮。 */
+            win.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                    | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
             win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
         try {

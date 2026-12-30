@@ -214,10 +214,15 @@ public class MsgBoardActivity extends Activity {
         bar.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 /* 点赞不看等级：随时可以点。只有留言需要 10 级 */
+                /* 连点两下会「点赞 + 取消赞」来回发两次云端请求，这里也挡一下 */
+                Ui.once(bar, new Runnable() {
+                    @Override public void run() {
                 status.setText(tr("正在提交…", "正在提交…", "Sending…"));
                 Msg.toggleLike(MsgBoardActivity.this, root, key, new CloudCard.Done() {
                     @Override public void ok(String msg) { reload(); }
                     @Override public void fail(String msg) { status.setText(why(msg)); }
+                });
+                    }
                 });
             }
         });
@@ -325,6 +330,28 @@ public class MsgBoardActivity extends Activity {
             }
         }
 
+        /* 一条都没显示时别留一片空白：用户会以为留言没加载出来。
+           「只看回复我的」筛空了是另一句，别混成「还没有人留言」。 */
+        if (shown == 0) {
+            LinearLayout none = Ui.col(this);
+            none.setPadding(Ui.dp(this, 12), Ui.dp(this, 18), Ui.dp(this, 12), Ui.dp(this, 18));
+            none.setBackground(Pages.cardBg(this, p, 12));
+            none.addView(Ui.tv(this, onlyToMe
+                            ? tr("还没有人回复你", "還沒有人回覆你", "No replies to you yet")
+                            : tr("这里还没有留言，说第一句吧", "這裡還沒有留言，說第一句吧",
+                            "No messages here yet — be the first"),
+                    12.5f, p.textSub));
+            if (onlyToMe) {
+                TextView all2 = Ui.tv(this, tr("看全部留言", "看全部留言", "Show all messages"), 11.5f, p.primary, true);
+                all2.setPadding(0, Ui.dp(this, 8), 0, 0);
+                all2.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) { onlyToMe = false; renderBody(); }
+                });
+                none.addView(all2);
+            }
+            listBox.addView(none);
+        }
+
         // 底部：写留言
         foot.removeAllViews();
         if (allow && lv >= Xp.UNLOCK) {
@@ -361,6 +388,9 @@ public class MsgBoardActivity extends Activity {
             foot.addView(send);
             btn.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
+                    /* 每处只有 2 条额度：手指重一下就会白白用掉一条，所以这一下要防连点 */
+                    Ui.once(btn, new Runnable() {
+                        @Override public void run() {
                     String t = input.getText() == null ? "" : input.getText().toString();
                     if (t.trim().length() == 0) return;
                     status.setText(tr("正在发出…", "正在發出…", "Sending…"));
@@ -380,6 +410,8 @@ public class MsgBoardActivity extends Activity {
                     };
                     if (ru.length() == 0) Msg.send(MsgBoardActivity.this, root, key, t, done);
                     else Msg.reply(MsgBoardActivity.this, root, key, t, ru, rn, done);
+                        }
+                    });
                 }
             });
         } else if (allow) {

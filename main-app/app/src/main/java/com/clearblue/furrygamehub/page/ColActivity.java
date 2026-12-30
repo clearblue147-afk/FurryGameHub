@@ -216,7 +216,7 @@ public class ColActivity extends Activity {
         byId.addView(input, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView look = Ui.tv(this, tr("查看", "查看", "Open"), 13, p.primary, true);
         look.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 4), Ui.dp(this, 8));
-        look.setOnClickListener(new View.OnClickListener() {
+        look.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String code = input.getText() == null ? "" : input.getText().toString().trim();
                 if (code.length() == 0) return;
@@ -233,7 +233,7 @@ public class ColActivity extends Activity {
                     }
                 });
             }
-        });
+        }));
         byId.addView(look);
         body.addView(byId);
 
@@ -374,7 +374,7 @@ public class ColActivity extends Activity {
         in.setMinLines(4);
         box.addView(in);
         LinearLayout ok = Sheet.row(this, p, tr("合并进来", "合併進來", "Merge"), null, p.primary);
-        ok.setOnClickListener(new View.OnClickListener() {
+        ok.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String txt = in.getText() == null ? "" : in.getText().toString();
                 int n = Col.importText(ColActivity.this, txt);
@@ -386,7 +386,7 @@ public class ColActivity extends Activity {
                         Toast.LENGTH_LONG).show();
                 render();
             }
-        });
+        }));
         box.addView(ok);
         LinearLayout cancel = Sheet.row(this, p, tr("取消", "取消", "Cancel"), null, p.textSub);
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -468,7 +468,7 @@ public class ColActivity extends Activity {
         tagIn.setHintTextColor(p.textSub);
         box.addView(tagIn);
         final LinearLayout ok = Sheet.row(this, p, tr("建好了", "建好了", "Create"), null, p.primary);
-        ok.setOnClickListener(new View.OnClickListener() {
+        ok.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String n = name.getText() == null ? "" : name.getText().toString().trim();
                 String d = note.getText() == null ? "" : note.getText().toString().trim();
@@ -481,7 +481,7 @@ public class ColActivity extends Activity {
                 if (tag.length() > 0) fillByTag(o.uid, tag, pub[0]);
                 else if (o.pub) publish(o.uid);
             }
-        });
+        }));
         box.addView(ok);
         LinearLayout cancel = Sheet.row(this, p, tr("取消", "取消", "Cancel"), null, p.textSub);
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -684,7 +684,7 @@ public class ColActivity extends Activity {
         note.setHintTextColor(p.textSub);
         box.addView(note);
         LinearLayout ok = Sheet.row(this, p, tr("保存", "儲存", "Save"), null, p.primary);
-        ok.setOnClickListener(new View.OnClickListener() {
+        ok.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String n = name.getText() == null ? "" : name.getText().toString().trim();
                 String d = note.getText() == null ? "" : note.getText().toString().trim();
@@ -695,7 +695,7 @@ public class ColActivity extends Activity {
                 Col.One now = Col.byUid(ColActivity.this, uid);
                 if (now != null && now.pub) publish(uid);
             }
-        });
+        }));
         box.addView(ok);
         LinearLayout cancel = Sheet.row(this, p, tr("取消", "取消", "Cancel"), null, p.textSub);
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -739,7 +739,7 @@ public class ColActivity extends Activity {
         cover.setHintTextColor(p.textSub);
         box.addView(cover);
         LinearLayout ok = Sheet.row(this, p, tr("保存", "儲存", "Save"), null, p.primary);
-        ok.setOnClickListener(new View.OnClickListener() {
+        ok.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String cv = cover.getText() == null ? "" : cover.getText().toString().trim();
                 if (cv.length() > 2) cv = cv.substring(0, 2);
@@ -747,7 +747,7 @@ public class ColActivity extends Activity {
                 Sheet.dismissTop(ColActivity.this);
                 render();
             }
-        });
+        }));
         box.addView(ok);
         LinearLayout cancel = Sheet.row(this, p, tr("取消", "取消", "Cancel"), null, p.textSub);
         cancel.setOnClickListener(new View.OnClickListener() {

@@ -566,13 +566,13 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
 
             /* 按钮排在云行下面、工具行上面（这里的字段都是后面才声明的，所以先建后插） */
             TextView save = pill(tr("保存", "儲存", "Save"), false);
-            save.setOnClickListener(new View.OnClickListener() {
+            save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     saveAll(relayField, relayBackup, mirrorField, mqField, ownerField, repoField, token);
                     Toast.makeText(CloudCardActivity.this, tr("已保存", "已儲存", "Saved"),
                             Toast.LENGTH_SHORT).show();
                 }
-            });
+            }));
             actions.addView(save);
             actions.addView(Ui.hspacer(this, 8));
 
@@ -936,7 +936,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         out.setPadding(0, Ui.dp(this, 8), 0, 0);
         body.addView(out);
 
-        save.setOnClickListener(new View.OnClickListener() {
+        save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 java.io.File f = saveQrPng(id, link);
                 if (f == null) {
@@ -947,7 +947,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 out.setText(tr("已保存：" + f.getAbsolutePath(), "已儲存：" + f.getAbsolutePath(),
                         "Saved to " + f.getAbsolutePath()));
             }
-        });
+        }));
         share.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 java.io.File f = saveQrPng(id, link);

@@ -246,14 +246,14 @@ public final class ProfileEdit {
         limit(input, 24);
         body.addView(input, fieldLp(a));
         LinearLayout save = Sheet.row(a, p, L10n.tr(a, "保存", "儲存", "Save"), null, p.primary);
-        save.setOnClickListener(new View.OnClickListener() {
+        save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String v2 = input.getText() == null ? "" : input.getText().toString();
                 ProfileStore.setName(a, v2);
                 h.dismiss();
                 if (refresh != null) refresh.run();
             }
-        });
+        }));
         body.addView(save);
         /* 改成乱七八糟之后想退回 ID，不用手打一遍 */
         LinearLayout reset = Sheet.row(a, p, L10n.tr(a, "恢复默认（用我的 ID）", "恢復預設（用我的 ID）",
@@ -287,13 +287,13 @@ public final class ProfileEdit {
         limitLen(input, 200);
         body.addView(input, fieldLp(a));
         LinearLayout save = Sheet.row(a, p, L10n.tr(a, "保存", "儲存", "Save"), null, p.primary);
-        save.setOnClickListener(new View.OnClickListener() {
+        save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 ProfileStore.setBio(a, input.getText() == null ? "" : input.getText().toString());
                 h.dismiss();
                 if (refresh != null) refresh.run();
             }
-        });
+        }));
         body.addView(save);
         LinearLayout clear = Sheet.row(a, p, L10n.tr(a, "清空简介", "清空簡介", "Clear bio"), null, p.textSub);
         clear.setOnClickListener(new View.OnClickListener() {
@@ -432,13 +432,13 @@ public final class ProfileEdit {
         body.addView(add);
 
         LinearLayout save = Sheet.row(a, p, L10n.tr(a, "保存", "儲存", "Save"), null, p.primary);
-        save.setOnClickListener(new View.OnClickListener() {
+        save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 ProfileStore.setTags(a, current);
                 h.dismiss();
                 if (refresh != null) refresh.run();
             }
-        });
+        }));
         body.addView(save);
         body.addView(cancelRow(a, p, h));
         h.dialog = Sheet.show(a, p, body, Sheet.heightDp(a, 0.82f));
@@ -574,13 +574,13 @@ public final class ProfileEdit {
         body.addView(input, fieldLp(a));
 
         LinearLayout save = Sheet.row(a, p, L10n.tr(a, "保存推荐", "儲存推薦", "Save pick"), null, p.primary);
-        save.setOnClickListener(new View.OnClickListener() {
+        save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 ProfileStore.putRec(a, type, index, title, input.getText() == null ? "" : input.getText().toString());
                 h.dismiss();
                 if (refresh != null) refresh.run();
             }
-        });
+        }));
         body.addView(save);
         if (ProfileStore.hasRec(a, type, index)) {
             LinearLayout del = Sheet.row(a, p, L10n.tr(a, "删除这条推荐", "刪除這條推薦", "Remove this pick"),
