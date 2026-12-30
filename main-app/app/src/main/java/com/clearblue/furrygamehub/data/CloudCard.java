@@ -91,12 +91,12 @@ public final class CloudCard {
     private static final String KEY_MQ_STATE = "mq_state";
 
     /** 云端快速通道：MQTT 保留消息。GitHub 那份照样传，两条通道内容一致。 */
-    public static final String MQ_DEFAULT = "test.mosquitto.org:1883\n"
-            + "test.mosquitto.org:8886\n"
-            + "broker.emqx.io:1883\n"
+    public static final String MQ_DEFAULT = "broker.emqx.io:1883\n"
+            + "broker.codenow.cn:1883\n"
             + "broker.emqx.io:8883\n"
             + "public.mqtthq.com:1883\n"
-            + "mqtt.p2hp.com:1883\n"
+            + "test.mosquitto.org:1883\n"
+            + "test.mosquitto.org:8886\n"
             + "mqtt.eclipseprojects.io:8883\n"
             + "broker.hivemq.com:8883";
 
@@ -1541,9 +1541,15 @@ public final class CloudCard {
     public static String mqServers(Context c) {
         String v = sp(c).getString(KEY_MQ, "");
         if (v == null || v.trim().length() == 0) return MQ_DEFAULT;
-        /* 上一版存下来的默认列表（只有两条）自动换成现在这一批，省得用户自己清 */
-        String old = "test.mosquitto.org:8886\nbroker.emqx.io:8883";
-        if (v.trim().equals(old)) return MQ_DEFAULT;
+        /* 以前存下来的默认列表自动换成现在这一批（国内入口排前面），省得用户自己清 */
+        String t = v.trim();
+        if (t.equals("test.mosquitto.org:8886\nbroker.emqx.io:8883")) return MQ_DEFAULT;
+        if (t.equals("test.mosquitto.org:1883\ntest.mosquitto.org:8886\nbroker.emqx.io:1883\n"
+                + "broker.emqx.io:8883\npublic.mqtthq.com:1883\nmqtt.p2hp.com:1883\n"
+                + "mqtt.eclipseprojects.io:8883\nbroker.hivemq.com:8883")) return MQ_DEFAULT;
+        if (t.equals("broker.emqx.io:1883\nbroker.emqx.io:8883\npublic.mqtthq.com:1883\n"
+                + "mqtt.p2hp.com:1883\nmqtt.eclipseprojects.io:8883\n"
+                + "broker.hivemq.com:8883")) return MQ_DEFAULT;
         return v;
     }
 

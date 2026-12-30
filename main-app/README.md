@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0882（versionCode 886）**
+- 版本：**1.7.0883（versionCode 887）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0883（887）· 云端默认入口国内优先
+
+- `MQ_DEFAULT` 改为 `broker.emqx.io:1883` → `broker.codenow.cn:1883` → `broker.emqx.io:8883` → …，
+  前两个国内入口匿名可连、支持保留消息（实测握手成功、保留消息可发可读）。
+- 去掉 `mqtt.p2hp.com:1883` 与 `broker-cn.emqx.io`：两者实测 TCP 可连但 MQTT 握手被直接断开，已不提供服务。
+- `mqServers` 的旧默认自动迁移扩展到八条版、六条版；用户自定义名单不动。
 
 ## 1.7.0882（886）· 云端接口逐台逐端口实测
 
