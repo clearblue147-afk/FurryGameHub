@@ -3,10 +3,16 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0905（versionCode 909）**
+- 版本：**1.8.0906（versionCode 910）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0906（910）· 已读回执兜底与主线程误报
+
+- 公告已读回执：写入侧登记 `r/_annr_index.json`，云端全不通时按索引读 Gitee 镜像兜底，不再显示 0 已读。
+- 主线程上传时镜像排到后台，云端再失败不再误报「上传失败」。
+
 ## 1.8.0905
 
 - 新春风格子页补入场动效（卷轴/竹简/折扇等，按设置里的动效走；动效关闭时不动）。

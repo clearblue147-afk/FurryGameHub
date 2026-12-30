@@ -175,6 +175,7 @@ public final class Mirrors {
         synchronized (FAIL) { FAIL.remove(topic); FAIL_HASH.remove(topic); }
         /* 报错主题顺手登记进 Gitee 索引：否则这些记录写进去了，页面上却列不出来 */
         if (topic.startsWith(CRASH_PREFIX)) touchCrashIndex(c, topic);
+        else if (topic.startsWith(READ_PREFIX)) touchReadIndex(c, topic);
         /* 第三路：GitHub 只做附带镜像，失败不影响任何结论 */
         try { CloudCard.mirrorGithub(c, path(topic), body); } catch (Throwable ignored) {
             com.clearblue.furrygamehub.core.Err.silent(ignored, "Mirrors");
@@ -259,6 +260,48 @@ public final class Mirrors {
         } catch (Throwable t) {
             com.clearblue.furrygamehub.core.Err.silent(t, "Mirrors");
         }
+    }
+
+    /** 公告已读回执前缀：和报错一样，Gitee 读不了通配，只能自己记一份主题索引。 */
+    private static final String READ_PREFIX = "fgh/annr/v1/";
+    private static final String READ_INDEX = "r/_annr_index.json";
+    private static final Object READ_INDEX_LOCK = new Object();
+
+    /** 把刚镜像成功的已读回执登记进索引（最多 80 条，新的在前），台账要能列出来。 */
+    private static void touchReadIndex(Context c, String topic) {
+        try {
+            java.util.ArrayList<String> topics = readTopics(c);
+            topics.remove(topic);
+            topics.add(0, topic);
+            while (topics.size() > 80) topics.remove(topics.size() - 1);
+            org.json.JSONArray arr = new org.json.JSONArray();
+            for (String t : topics) arr.put(t);
+            org.json.JSONObject box = new org.json.JSONObject();
+            box.put("t", arr);
+            box.put("at", System.currentTimeMillis());
+            synchronized (READ_INDEX_LOCK) {
+                CloudCard.gtPutMerged(c, READ_INDEX, "t", "", box, "read index");
+            }
+        } catch (Throwable t) {
+            com.clearblue.furrygamehub.core.Err.silent(t, "Mirrors");
+        }
+    }
+
+    /** 从 Gitee 索引里读出已镜像的已读回执主题（新的在前）。 */
+    public static java.util.ArrayList<String> readTopics(Context c) {
+        java.util.ArrayList<String> out = new java.util.ArrayList<String>();
+        try {
+            byte[] raw = CloudCard.mirrorRead(c, READ_INDEX);
+            if (raw == null || raw.length == 0) return out;
+            org.json.JSONObject box = new org.json.JSONObject(new String(raw, "UTF-8"));
+            org.json.JSONArray arr = box.optJSONArray("t");
+            if (arr == null) return out;
+            for (int i = 0; i < arr.length(); i++) {
+                String t = arr.optString(i, "");
+                if (t.length() > 0 && !out.contains(t)) out.add(t);
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Mirrors"); }
+        return out;
     }
 
     /** 从 Gitee 索引里读出已镜像的报错主题（新的在前）。 */

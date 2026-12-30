@@ -303,6 +303,9 @@ public final class Mq {
            再发云端；填了 GitHub token 会再附带镜像一份。
            Gitee 已经落下去了，云端这条失败就不算失败——这正是「Gitee 优先」的意思。 */
         boolean mirrored = false;
+        /* 主线程分支只是「把镜像排到后台」，这里记一笔：云端再失败也不能当成上传失败，
+           否则会出现「屏幕上说没传上去，实际上 Gitee 那份已经写好了」。 */
+        boolean mirrorQueued = false;
         android.content.Context app = com.clearblue.furrygamehub.core.AppLog.ctx();
         if (app != null) {
             final android.content.Context ac = app;
@@ -310,6 +313,7 @@ public final class Mq {
             final byte[] pl = payload;
             if (com.clearblue.furrygamehub.data.Mirrors.onMainThread()) {
                 /* 主线程只丢后台去做镜像，绝不让一次 Gitee 上传把界面卡住 */
+                mirrorQueued = true;
                 com.clearblue.furrygamehub.core.Bg.run("mirror", new Runnable() {
                     @Override public void run() {
                         try { com.clearblue.furrygamehub.data.Mirrors.put(ac, tp, pl); }
@@ -331,7 +335,8 @@ public final class Mq {
             send(0x31, vh.toByteArray());   // 0x30 的 retain 位置 1
             out.flush();
         } catch (IOException e) {
-            if (mirrored) return;           /* Gitee 上已经有了，调用方按成功处理 */
+            /* Gitee 上已经有了，或镜像已经排进后台：调用方按成功处理 */
+            if (mirrored || mirrorQueued) return;
             throw e;
         }
     }

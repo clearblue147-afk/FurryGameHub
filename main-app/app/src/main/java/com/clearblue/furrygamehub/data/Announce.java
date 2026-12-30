@@ -345,6 +345,27 @@ public final class Announce {
                 if (m != null) try { m.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Announce"); }
             }
         }
+        /* 云端一台都没给出结果时，再从 Gitee 的回执镜像补一遍：
+           回执上传时本来就镜像了一份（主题 fgh/annr/v1/<id>），但 Gitee 读不了通配，
+           所以写入侧顺手登记了 r/_annr_index.json，这里按索引逐条读。 */
+        if (byUser.isEmpty()) {
+            java.util.ArrayList<String> mirrorTopics = com.clearblue.furrygamehub.data.Mirrors.readTopics(c);
+            int scanned = 0;
+            for (String tp : mirrorTopics) {
+                if (scanned++ >= 40) break;      /* 索引最多 80 条，这里再收一半，别让管理层干等 */
+                if (!tp.startsWith(READ_ROOT)) continue;
+                try {
+                    byte[] raw = com.clearblue.furrygamehub.data.Mirrors.get(c, tp);
+                    if (raw == null || raw.length == 0) continue;
+                    JSONObject o = new JSONObject(new String(raw, "UTF-8"));
+                    if (!annId.equals(o.optString("id"))) continue;
+                    String u = o.optString("u", "");
+                    if (u.length() == 0) continue;
+                    JSONObject had = byUser.get(u);
+                    if (had == null || o.optLong("at", 0) > had.optLong("at", 0)) byUser.put(u, o);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Announce"); }
+            }
+        }
         java.util.List<JSONObject> out = new java.util.ArrayList<JSONObject>(byUser.values());
         java.util.Collections.sort(out, new java.util.Comparator<JSONObject>() {
             @Override public int compare(JSONObject a, JSONObject b) {
