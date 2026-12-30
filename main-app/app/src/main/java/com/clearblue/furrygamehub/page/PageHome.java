@@ -69,7 +69,7 @@ public class PageHome extends FrameLayout {
             right.addView(Ui.spacer(a, 12));
             right.addView(detailCard(a, p, cfg));
             right.addView(Ui.spacer(a, 12));
-            right.addView(featuresCard(a, p));
+            right.addView(featuresCard(a, p, host));
             right.addView(Ui.spacer(a, 12));
             right.addView(Editions.card(a, p));
 
@@ -91,7 +91,7 @@ public class PageHome extends FrameLayout {
 
             col.addView(detailCard(a, p, cfg));
             col.addView(Ui.spacer(a, 12));
-            col.addView(featuresCard(a, p));
+            col.addView(featuresCard(a, p, host));
             col.addView(Ui.spacer(a, 12));
             col.addView(Editions.card(a, p));
         }
@@ -281,21 +281,62 @@ public class PageHome extends FrameLayout {
         return card;
     }
 
-    /** 液态玻璃功能一览：不沿用薄荷的自动流光色块，改成编号 + 标题 + 说明的留白列表。 */
-    private View glassFeatures(Activity a, Palette p) {
-        LinearLayout card = GlassPages.card(a, p);
-        card.addView(sectionHead(a, p, a.getString(R.string.home_features_title)));
-        String[][] items = {
+    /* ---------------- 九格功能一览 ---------------- */
+
+    private static final int FEAT_COLS = 3;
+    private static final int FEAT_ROWS = 3;
+    private static final int FEAT_N = FEAT_COLS * FEAT_ROWS;
+    private static final int FEAT_CELL_D = 82;    /* dp：一格高 */
+    private static final int FEAT_GAP_D = 5;      /* dp：列间隙 */
+    private static final int FEAT_ROWGAP_D = 6;   /* dp：行间隙 */
+    private static final int FEAT_TOP_D = 12;     /* dp：舞台顶部留白 */
+
+    /** 这两格不是切页签，而是单独开一页：签到、我的合集。 */
+    private static final int FEAT_SIGN = -1;
+    private static final int FEAT_COL = -2;
+    private static final int[] FEAT_TAB = {
+            Pages.TAB_APPS, Pages.TAB_AI, Pages.TAB_FURRY,
+            Pages.TAB_PLUGINS, Pages.TAB_ME, Pages.TAB_USERS,
+            FEAT_SIGN, Pages.TAB_SETTINGS, FEAT_COL};
+
+    private static String[][] featItems(Activity a) {
+        return new String[][]{
                 {a.getString(R.string.feat_1_title), a.getString(R.string.feat_1_desc)},
                 {a.getString(R.string.feat_2_title), a.getString(R.string.feat_2_desc)},
                 {a.getString(R.string.feat_3_title), a.getString(R.string.feat_3_desc)},
                 {a.getString(R.string.feat_4_title), a.getString(R.string.feat_4_desc)},
-                {a.getString(R.string.feat_5_title), a.getString(R.string.feat_5_desc)}
-        };
+                {a.getString(R.string.feat_5_title), a.getString(R.string.feat_5_desc)},
+                {a.getString(R.string.feat_6_title), a.getString(R.string.feat_6_desc)},
+                {a.getString(R.string.feat_7_title), a.getString(R.string.feat_7_desc)},
+                {a.getString(R.string.feat_8_title), a.getString(R.string.feat_8_desc)},
+                {a.getString(R.string.feat_9_title), a.getString(R.string.feat_9_desc)}};
+    }
+
+    /** 点某一格：多半是切底栏页签，签到与我的合集各自开页。 */
+    private static void openFeat(Activity a, Pages.Host host, int slot) {
+        int tab = FEAT_TAB[((slot % FEAT_N) + FEAT_N) % FEAT_N];
+        if (tab == FEAT_SIGN) {
+            SignActivity.open(a);
+            return;
+        }
+        if (tab == FEAT_COL) {
+            ColActivity.open(a);
+            return;
+        }
+        if (host != null) host.openTab(tab);
+    }
+
+    /** 液态玻璃功能一览：留白列表，九条都能点。 */
+    private View glassFeatures(Activity a, Palette p, final Pages.Host host) {
+        LinearLayout card = GlassPages.card(a, p);
+        card.addView(sectionHead(a, p, a.getString(R.string.home_features_title)));
+        String[][] items = featItems(a);
         for (int i = 0; i < items.length; i++) {
             LinearLayout row = Ui.row(a);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(0, Ui.dp(a, i == 0 ? 14 : 11), 0, Ui.dp(a, 11));
+            row.setClickable(true);
+            row.setFocusable(true);
             TextView num = Ui.tv(a, String.format(java.util.Locale.US, "0%d", i + 1), 10.5f, p.primary, true);
             num.setLetterSpacing(0.08f);
             row.addView(num, new LinearLayout.LayoutParams(Ui.dp(a, 34),
@@ -309,18 +350,24 @@ public class PageHome extends FrameLayout {
             text.addView(desc);
             row.addView(text, new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(Ui.tv(a, "›", 15, p.primary, false));
+            final int slot = i;
+            row.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
+                @Override public void onClick(View v) { openFeat((Activity) v.getContext(), host, slot); }
+            }));
+            Ui.glassPress(a, row);
             card.addView(row);
         }
         return card;
     }
 
     /**
-     * 五格功能一览：高亮不是一个格子「变底色」，而是一块色块按上面的节奏往下一格滑过去——
-     * 滑到位先停一下，边缘轻轻弹一下（0.3 秒），再停住等下一轮；
-     * 走到最右边那一格之后直接回到第一格，然后继续一格一格往右推。
+     * 九格功能一览（3 × 3）：高亮不是某一格「变底色」，而是一块色块按上面的节奏一格一格滑过去，
+     * 走到行尾接着换到下一行第一格，走完第九格从右下溜出画面、同时从左上再滑进来一块接上第一格；
+     * 滑到位先停一下，边缘轻轻弹一下（0.3 秒），再停住等下一轮。九格各自可点。
      */
-    private View featuresCard(Activity a, Palette p) {
-        if (GlassStyle.on(a)) return glassFeatures(a, p);
+    private View featuresCard(Activity a, Palette p, final Pages.Host host) {
+        if (GlassStyle.on(a)) return glassFeatures(a, p, host);
         LinearLayout card = Ui.col(a);
         card.setBackground(Ui.bg(a, p.surface, 18));
         card.setPadding(Ui.dp(a, 16), Ui.dp(a, 16), Ui.dp(a, 16), Ui.dp(a, 16));
@@ -330,21 +377,31 @@ public class PageHome extends FrameLayout {
         /* 不再给 stage 加内边距：色块和格子必须在同一套坐标里，否则会差出一截 */
         FrameLayout stage = new FrameLayout(a);
 
-        final LinearLayout strip = Ui.row(a);
-        final Cell[] cells = new Cell[5];
-        cells[0] = cell(strip, a, p, a.getString(R.string.feat_1_title),
-                a.getString(R.string.feat_1_desc), 0);
-        cells[1] = cell(strip, a, p, a.getString(R.string.feat_2_title),
-                a.getString(R.string.feat_2_desc), 5);
-        cells[2] = cell(strip, a, p, a.getString(R.string.feat_3_title),
-                a.getString(R.string.feat_3_desc), 5);
-        cells[3] = cell(strip, a, p, a.getString(R.string.feat_4_title),
-                a.getString(R.string.feat_4_desc), 5);
-        cells[4] = cell(strip, a, p, a.getString(R.string.feat_5_title),
-                a.getString(R.string.feat_5_desc), 5);
+        final LinearLayout grid = Ui.col(a);
+        String[][] items = featItems(a);
+        final Cell[] cells = new Cell[FEAT_N];
+        for (int r = 0; r < FEAT_ROWS; r++) {
+            LinearLayout line = Ui.row(a);
+            line.setGravity(Gravity.TOP);
+            if (r > 0) line.setPadding(0, Ui.dp(a, FEAT_ROWGAP_D), 0, 0);
+            for (int c = 0; c < FEAT_COLS; c++) {
+                final int idx = r * FEAT_COLS + c;
+                if (c > 0) line.addView(Ui.hspacer(a, FEAT_GAP_D));
+                cells[idx] = cell(a, p, items[idx][0], items[idx][1]);
+                View root = cells[idx].root;
+                root.setClickable(true);
+                root.setFocusable(true);
+                root.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
+                    @Override public void onClick(View v) { openFeat((Activity) v.getContext(), host, idx); }
+                }));
+                Ui.glassPress(a, root);
+                line.addView(root, new LinearLayout.LayoutParams(0, Ui.dp(a, FEAT_CELL_D), 1f));
+            }
+            grid.addView(line, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
 
-        /* 色块垫在格子下面：格子本身只有细描边、没有底色，色块滑过时就像水在五个框下面流 */
-        /* 两块一样的色块交替用：一块滑出去的时候另一块从左边滑进来，接上第一格 */
+        /* 两块一样的色块交替用：一块溜出去的时候另一块从左上滑进来，接上第一格 */
         final View[] glows = new View[2];
         for (int i = 0; i < glows.length; i++) {
             View g = new View(a);
@@ -354,10 +411,10 @@ public class PageHome extends FrameLayout {
             glows[i] = g;
         }
 
-        FrameLayout.LayoutParams stripLp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 82));
-        stripLp.topMargin = Ui.dp(a, 12);
-        stage.addView(strip, stripLp);
+        FrameLayout.LayoutParams gridLp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        gridLp.topMargin = Ui.dp(a, FEAT_TOP_D);
+        stage.addView(grid, gridLp);
         card.addView(stage);
 
         final Handler ui = new Handler(Looper.getMainLooper());
@@ -368,20 +425,20 @@ public class PageHome extends FrameLayout {
         final Runnable snap = new Runnable() {
             @Override
             public void run() {
-                if (cells[0].root.getWidth() < Ui.dp((Activity) cells[0].root.getContext(), 30)) {
+                if (grid.getWidth() < Ui.dp((Activity) grid.getContext(), 30)) {
                     ui.postDelayed(this, 30);
                     return;
                 }
-                applyGlowBox(glows[0], glowBox(a, strip, 0));
+                applyGlowBox(glows[0], glowBox(a, grid, 0, 0));
                 lit[0] = 0;
                 carrier[0] = 0;
                 glows[1].setAlpha(0f);
-                styleCell(cells, p, 0);
+                styleCell(a, cells, p, 0);
                 glows[0].setAlpha(1f);
                 final Runnable settle = new Runnable() {
                     @Override
                     public void run() {
-                        applyGlowBox(glows[0], glowBox(a, strip, 0));
+                        applyGlowBox(glows[0], glowBox(a, grid, 0, 0));
                     }
                 };
                 ui.postDelayed(settle, 80);
@@ -394,12 +451,12 @@ public class PageHome extends FrameLayout {
             @Override
             public void run() {
                 int from = lit[0];
-                int to = (from + 1) % cells.length;
+                int to = (from + 1) % FEAT_N;
                 View now = glows[carrier[0]];
                 View next = glows[1 - carrier[0]];
-                if (to == 0) sweepGlow(a, now, next, cells, p, lit, carrier);
-                else moveGlow(a, now, cells, p, from, to, lit);
-                /* 节奏固定：一格滑完（0.7 秒）+ 弹一下（0.3 秒）+ 停住，等下一个 1.5 秒周期 */
+                if (to == 0) sweepGlow(a, grid, now, next, cells, p, lit, carrier);
+                else moveGlow(a, grid, now, cells, p, from, to, lit);
+                /* 节奏固定：一格滑完（0.9 秒）+ 弹一下（0.3 秒）+ 停住，等下一个 1.5 秒周期 */
                 ui.postDelayed(this, CardBoard.PERIOD_MS);
             }
         };
@@ -425,19 +482,17 @@ public class PageHome extends FrameLayout {
 
     /**
      * 色块滑到下一格：移动中先横向拉长、纵向压扁（像一块果冻被推着走），
-     * 带着惯性冲过格子再收回来，到位后余劲抖两下；文字颜色跟着色块覆盖的位置渐变，
-     * 块盖住哪格哪格才变白，块一挪开那格立刻回深色，就像在上面盖了一层移动的蒙版。
+     * 带着惯性冲过格子再收回来，到位后余劲抖两下；行尾滑到下一行时纵向也要走一段。
+     * 文字颜色跟着色块覆盖的位置渐变，块盖住哪格哪格才变白，块一挪开那格立刻回深色。
      */
-    private void moveGlow(final Activity a, final View glow, final Cell[] cells,
+    private void moveGlow(final Activity a, final View grid, final View glow, final Cell[] cells,
                           final Palette p, final int from, final int to, final int[] lit) {
-        View stripView = (View) cells[to].root.getParent();
-        int[] fromBox = glowBox(a, stripView, from);
-        int[] toBox = glowBox(a, stripView, to);
-        final int startX = fromBox[0];
-        final int targetX = toBox[0];
+        int[] fromBox = glowBox(a, grid, from);
+        int[] toBox = glowBox(a, grid, to);
+        final int spanX = toBox[0] - fromBox[0];
+        final int spanY = toBox[1] - fromBox[1];
         applyGlowBox(glow, fromBox);
 
-        final float span = targetX - startX;
         final ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
         final boolean glass = GlassStyle.on(a);
         anim.setDuration(glass ? 560 : 900);
@@ -451,7 +506,8 @@ public class PageHome extends FrameLayout {
                 float q = moveT - 1f;
                 float e = glass ? GlassAnim.ease().getInterpolation(moveT)
                         : 1f + 2.15f * q * q * q + 1.15f * q * q;
-                glow.setTranslationX(span * e);
+                glow.setTranslationX(spanX * e);
+                glow.setTranslationY(spanY * e);
 
                 float squash;
                 if (t < SLIDE_PART) {
@@ -473,10 +529,10 @@ public class PageHome extends FrameLayout {
         anim.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator v) {
-                placeGlow(glow, targetX);
+                placeGlow(glow, toBox[0], toBox[1]);
                 glow.setScaleX(1f);
                 glow.setScaleY(1f);
-                styleCell(cells, p, to);
+                styleCell(a, cells, p, to);
                 lit[0] = to;
             }
         });
@@ -484,17 +540,16 @@ public class PageHome extends FrameLayout {
     }
 
     /**
-     * 走到最右边之后不是跳回第一格，而是接着往右滑出画面：同一时间，
-     * 左边再滑进来一块新的落到第一格上，两块一进一出正好接上，看起来就是一整排在循环。
+     * 走完第九格之后不是跳回第一格，而是接着往右滑出画面：同一时间，
+     * 左上再滑进来一块新的落到第一格上，一进一出正好接上，看起来就是一整块在循环。
      */
-    private void sweepGlow(final Activity a, final View out, final View in,
+    private void sweepGlow(final Activity a, final View grid, final View out, final View in,
                            final Cell[] cells, final Palette p,
                            final int[] lit, final int[] carrier) {
-        View strip = (View) cells[0].root.getParent();
-        int[] aBox = glowBox(a, strip, 4);       /* 现在待的地方 */
-        int[] bBox = glowBox(a, strip, 5);       /* 右边外面 */
-        int[] cBox = glowBox(a, strip, -1);      /* 左边外面 */
-        int[] dBox = glowBox(a, strip, 0);       /* 要接上的第一格 */
+        int[] aBox = glowBox(a, grid, FEAT_COLS - 1, FEAT_ROWS - 1);       /* 现在待的地方 */
+        int[] bBox = glowBox(a, grid, FEAT_COLS, FEAT_ROWS - 1);           /* 右边外面 */
+        int[] cBox = glowBox(a, grid, -1, 0);                              /* 左上外面 */
+        int[] dBox = glowBox(a, grid, 0, 0);                               /* 要接上的第一格 */
 
         applyGlowBox(out, aBox);
         applyGlowBox(in, cBox);
@@ -533,8 +588,8 @@ public class PageHome extends FrameLayout {
                 in.setScaleY(1f - 0.105f * squash);
 
                 float k = Math.min(1f, Math.max(0f, (Math.min(e, 1f) - 0.10f) / 0.70f));
-                tint(cells[4], p, 1f - k);   /* 旧的盖住的那格慢慢褪回深字 */
-                tint(cells[0], p, k);        /* 新滑进来的那块把第一格顶成白字 */
+                tint(cells[FEAT_N - 1], p, 1f - k);   /* 旧的盖住的那格慢慢褪回深字 */
+                tint(cells[0], p, k);                 /* 新滑进来的那块把第一格顶成白字 */
             }
         });
         anim.addListener(new AnimatorListenerAdapter() {
@@ -542,10 +597,11 @@ public class PageHome extends FrameLayout {
             public void onAnimationEnd(Animator v) {
                 out.setAlpha(0f);
                 out.setTranslationX(0);
+                out.setTranslationY(0);
                 out.setScaleX(1f);
                 out.setScaleY(1f);
-                applyGlowBox(in, dBox);
-                styleCell(cells, p, 0);
+                placeGlow(in, dBox[0], dBox[1]);
+                styleCell(a, cells, p, 0);
                 lit[0] = 0;
                 carrier[0] = 1 - carrier[0];
             }
@@ -554,15 +610,21 @@ public class PageHome extends FrameLayout {
     }
 
     /**
-     * 色块在第 index 格上的几何位置：按格数直接算出来（等宽分格子 + 4 道 5dp 间隙），
-     * 不去读 getWidth()——首帧尚未量完，量到的旧尺寸会让色块比格子小一圈。
+     * 色块在某格上的几何位置：按行、列直接算出来（等宽分列 + 固定列间隙，等高分行 + 固定行间隙），
+     * 不去读 getWidth() 之外的东西——首帧尚未量完时量到的旧尺寸会让色块比格子小一圈。
+     * col / row 允许越界一格（-1 或 = 列数 / 行数），那是「画面外」的位置。
      */
-    private static int[] glowBox(Activity a, View strip, int index) {
-        int gaps = Ui.dp(a, 5) * 4;
-        int cw = Math.max(1, (strip.getWidth() - gaps) / 5);
-        int gap = Ui.dp(a, 5);
-        int left = index * (cw + gap);
-        return new int[]{left, Ui.dp(a, 12), cw, Ui.dp(a, 82)};
+    private static int[] glowBox(Activity a, View grid, int col, int row) {
+        int gap = Ui.dp(a, FEAT_GAP_D);
+        int cw = Math.max(1, (grid.getWidth() - gap * (FEAT_COLS - 1)) / FEAT_COLS);
+        int left = col * (cw + gap);
+        int top = Ui.dp(a, FEAT_TOP_D) + row * (Ui.dp(a, FEAT_CELL_D) + Ui.dp(a, FEAT_ROWGAP_D));
+        return new int[]{left, top, cw, Ui.dp(a, FEAT_CELL_D)};
+    }
+
+    private static int[] glowBox(Activity a, View grid, int index) {
+        int i = ((index % FEAT_N) + FEAT_N) % FEAT_N;
+        return glowBox(a, grid, i % FEAT_COLS, i / FEAT_COLS);
     }
 
     private static void applyGlowBox(View glow, int[] box) {
@@ -573,9 +635,9 @@ public class PageHome extends FrameLayout {
         lp.height = box[3];
         glow.setLayoutParams(lp);
         glow.setTranslationX(0);
+        glow.setTranslationY(0);
     }
 
-    /** 把色块落到某一格的左边：改 margin 定位置，同时清掉过渡位移，避免两次位移叠加。 */
     /** 功能格上那块深色：一层实底 + 一层从顶部往下淡出的高光，看着像一块半透明的果冻。 */
     private static Drawable featureGlow(Activity a, Palette p) {
         GradientDrawable fill = Ui.bg(a, p.deep, 14);
@@ -585,15 +647,20 @@ public class PageHome extends FrameLayout {
         return new LayerDrawable(new Drawable[]{fill, shine});
     }
 
-    private static void placeGlow(View glow, int left) {
+    /** 把色块落到某一格：改 margin 定位置，同时清掉过渡位移，避免两次位移叠加。 */
+    private static void placeGlow(View glow, int left, int top) {
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) glow.getLayoutParams();
         lp.leftMargin = left;
+        lp.topMargin = top;
         glow.setLayoutParams(lp);
         glow.setTranslationX(0);
+        glow.setTranslationY(0);
     }
 
     /** 按「被色块盖住的程度」上色：on=1 白字，on=0 深字，中间就是过渡。 */
     private void tint(Cell c, Palette p, float on) {
+        if (c.on == on) return;
+        c.on = on;
         c.title.setTextColor(mix(p.text, 0xFFFFFFFF, on));
         c.desc.setTextColor(mix(p.textSub, 0xCCFFFFFF, on));
     }
@@ -614,16 +681,15 @@ public class PageHome extends FrameLayout {
         TextView title;
         Deco.DashLine rule;
         TextView desc;
+        Drawable stroke;
+        float on = -1f;
     }
 
-    private Cell cell(LinearLayout strip, Activity a, Palette p, String title, String desc,
-                      int gap) {
-        if (gap > 0) strip.addView(Ui.hspacer(a, gap));
-
+    private Cell cell(Activity a, Palette p, String title, String desc) {
         Cell out = new Cell();
         LinearLayout box = Ui.col(a);
         box.setPadding(Ui.dp(a, 5), Ui.dp(a, 9), Ui.dp(a, 5), Ui.dp(a, 9));
-        box.setMinimumHeight(Ui.dp(a, 82));
+        box.setMinimumHeight(Ui.dp(a, FEAT_CELL_D));
         out.root = box;
 
         TextView t = Ui.tv(a, title, 9.5f, p.text, true);
@@ -645,19 +711,16 @@ public class PageHome extends FrameLayout {
         d.setPadding(0, Ui.dp(a, 4), 0, 0);
         out.desc = d;
         box.addView(d);
-
-        strip.addView(box, new LinearLayout.LayoutParams(0, Ui.dp(a, 82), 1f));
         return out;
     }
 
     /** 高亮格白字，其余深字；格子只画细描边，深色底由底下那块滑动的色块负责。 */
-    private void styleCell(Cell[] cells, Palette p, int lit) {
-        Activity a = (Activity) cells[0].root.getContext();
+    private void styleCell(Activity a, Cell[] cells, Palette p, int lit) {
         for (int i = 0; i < cells.length; i++) {
             Cell c = cells[i];
-            c.root.setBackground(Ui.bgStroke(a, 0x00000000, 14, p.divider, 1));
+            if (c.stroke == null) c.stroke = Ui.bgStroke(a, 0x00000000, 14, p.divider, 1);
+            if (c.root.getBackground() != c.stroke) c.root.setBackground(c.stroke);
             tint(c, p, i == lit ? 1f : 0f);
-            c.rule.setVisibility(View.VISIBLE);
         }
     }
 
@@ -692,7 +755,7 @@ public class PageHome extends FrameLayout {
         col.addView(Ui.spacer(a, SpringStyle.dp(a, cfg.landscape ? 16 : 24)));
         col.addView(springDetail(a, p, cfg));
         col.addView(Ui.spacer(a, SpringStyle.dp(a, cfg.landscape ? 16 : 24)));
-        col.addView(springFeatures(a, p));
+        col.addView(springFeatures(a, p, host));
         col.addView(Ui.spacer(a, SpringStyle.dp(a, 14)));
         col.addView(Editions.card(a, p));
         Fx.appearOnScroll(col, LocaleHelper.animFactor(a));
@@ -885,17 +948,11 @@ public class PageHome extends FrameLayout {
         return block;
     }
 
-    /** 功能谱：编号退到页边，标题与说明一高一低，最后一条不画分隔线。 */
-    private View springFeatures(Activity a, Palette p) {
+    /** 功能谱：编号退到页边，标题与说明一高一低，九条都能点（点哪条进哪一页）。 */
+    private View springFeatures(Activity a, Palette p, final Pages.Host host) {
         LinearLayout block = Ui.col(a);
         block.addView(springSection(a, a.getString(R.string.home_features_title)));
-        String[][] items = {
-                {a.getString(R.string.feat_1_title), a.getString(R.string.feat_1_desc)},
-                {a.getString(R.string.feat_2_title), a.getString(R.string.feat_2_desc)},
-                {a.getString(R.string.feat_3_title), a.getString(R.string.feat_3_desc)},
-                {a.getString(R.string.feat_4_title), a.getString(R.string.feat_4_desc)},
-                {a.getString(R.string.feat_5_title), a.getString(R.string.feat_5_desc)}
-        };
+        String[][] items = featItems(a);
         for (int i = 0; i < items.length; i++) {
             LinearLayout row = Ui.row(a);
             row.setGravity(Gravity.TOP);
@@ -920,6 +977,13 @@ public class PageHome extends FrameLayout {
             text.addView(de);
             row.addView(text, new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(Ui.tv(a, "→", 11, SpringStyle.accent(a), false));
+            final int slot = i;
+            row.setClickable(true);
+            row.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
+                @Override public void onClick(View v) { openFeat((Activity) v.getContext(), host, slot); }
+            }));
+            Ui.glassPress(a, row);
             block.addView(row);
         }
         return block;

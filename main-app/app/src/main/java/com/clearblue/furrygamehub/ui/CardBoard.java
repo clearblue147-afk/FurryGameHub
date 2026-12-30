@@ -42,10 +42,10 @@ public class CardBoard extends FrameLayout {
     /** 那 4 条内容的顺序。 */
     public static final int[] CYCLE_ORDER = {0, 1, 2, 3};
 
-    /** 一组几条。 */
-    public static final int GROUP_SIZE = 4;
-    /** 一共几组，也就是同一份内容复制几遍。 */
-    public static final int GROUPS = 4;
+    /** 一组几条：8 条不同内容。 */
+    public static final int GROUP_SIZE = 8;
+    /** 一共几组，也就是同一份内容复制几遍：2 组 × 8 条 = 仍旧 16 格。 */
+    public static final int GROUPS = 2;
     /** 圈上的位置数：4 × 4 = 16。 */
     public static final int TOTAL = GROUP_SIZE * GROUPS;
 
@@ -55,17 +55,25 @@ public class CardBoard extends FrameLayout {
     /** 转动过渡时长（乘「设置 → 动画速度」）。 */
     private static final long TRANSITION_MS = 620;
 
-    /** 就这 4 条文案，复制 4 遍排成 16 条。 */
+    /** 8 条文案，复制 2 遍排成 16 条。 */
     private static final int[] TITLE_RES = {
             R.string.card_title_apps, R.string.card_title_ai,
-            R.string.card_title_furry, R.string.card_title_plug};
+            R.string.card_title_furry, R.string.card_title_plug,
+            R.string.card_title_me, R.string.card_title_users,
+            R.string.card_title_sign, R.string.card_title_set};
     private static final int[] DESC_RES = {
             R.string.card_apps_desc, R.string.card_ai_desc,
-            R.string.card_furry_desc, R.string.card_plug_desc};
+            R.string.card_furry_desc, R.string.card_plug_desc,
+            R.string.card_me_desc, R.string.card_users_desc,
+            R.string.card_sign_desc, R.string.card_set_desc};
 
-    /** 每条点开哪一栏，按它在 4 条里的位置。 */
+    /** 这一格单独开页（不是切底栏页签）时的标记。 */
+    private static final int OPEN_SIGN = -1;
+
+    /** 每条点开哪一栏，按它在 8 条里的位置。 */
     public static final int[] TAB = {
-            Pages.TAB_APPS, Pages.TAB_AI, Pages.TAB_FURRY, Pages.TAB_PLUGINS};
+            Pages.TAB_APPS, Pages.TAB_AI, Pages.TAB_FURRY, Pages.TAB_PLUGINS,
+            Pages.TAB_ME, Pages.TAB_USERS, OPEN_SIGN, Pages.TAB_SETTINGS};
 
     /** 一条文字的宽度（相对面板宽）。 */
     private static final float ITEM_W = 0.340f;
@@ -139,6 +147,13 @@ public class CardBoard extends FrameLayout {
         setClipToPadding(false);
 
         /* 轮到哪里是记着的：切到别的页面再回来，还停在上次那一格继续转 */
+        java.util.Arrays.fill(wasTitle, 1);
+        java.util.Arrays.fill(wasDesc, 1);
+        java.util.Arrays.fill(wasTag, 1);
+        java.util.Arrays.fill(wasTsize, -1f);
+        java.util.Arrays.fill(wasDsize, -1f);
+        java.util.Arrays.fill(wasGsize, -1f);
+
         active = ((lastActive % TOTAL) + TOTAL) % TOTAL;
         for (int i = 0; i < TOTAL; i++) {
             angle[i] = focusDeg() - active * STEP_DEG + i * STEP_DEG;
@@ -165,7 +180,7 @@ public class CardBoard extends FrameLayout {
         box.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (host != null) host.openTab(TAB[index % GROUP_SIZE]);
+                open(index);
             }
         });
         /* 只有按住的时候才浮出一层浅底，一松手就撤掉 */
@@ -214,6 +229,16 @@ public class CardBoard extends FrameLayout {
         title.setText(a.getString(TITLE_RES[index % GROUP_SIZE]));
         desc.setText(a.getString(DESC_RES[index % GROUP_SIZE]));
         return box;
+    }
+
+    /** 点某一格：大部分是切底栏页签，「签到」那条单独开签到页。 */
+    private void open(int index) {
+        int tab = TAB[((index % GROUP_SIZE) + GROUP_SIZE) % GROUP_SIZE];
+        if (tab == OPEN_SIGN) {
+            SignActivity.open(activity);
+            return;
+        }
+        if (host != null) host.openTab(tab);
     }
 
     private android.graphics.drawable.Drawable pressed() {
@@ -405,6 +430,15 @@ public class CardBoard extends FrameLayout {
             }
 
             View v = items[i];
+            float alpha = alphaOf(i);
+            if (alpha <= 0.02f) {
+                /* 已经透明到看不见：不再排位置、不再设缩放，
+                   转盘每帧要跑 60 次，这一步省下来的正是最贵的那部分 */
+                if (v.getVisibility() != INVISIBLE) v.setVisibility(INVISIBLE);
+                continue;
+            }
+            if (v.getVisibility() != VISIBLE) v.setVisibility(VISIBLE);
+
             boolean isFocus = Math.abs(u) <= 0.5f;
             int iw = leftFocus || isFocus ? iwBig : iwSmall;
             int ivh = leftFocus || isFocus ? ih : ihSide;
@@ -412,30 +446,51 @@ public class CardBoard extends FrameLayout {
             int top = Math.round(ay - ivh / 2f);
             v.layout(left, top, left + iw, top + ivh);
 
-            float alpha = alphaOf(i);
             v.setScaleX(scaleOf(i));
             v.setScaleY(scaleOf(i));
             v.setAlpha(alpha);
-            int vis = alpha <= 0.02f ? INVISIBLE : VISIBLE;
-            if (v.getVisibility() != vis) v.setVisibility(vis);
         }
+        stamp++;
         paint();
     }
 
-    /** 焦点那条用最重的字色，旁边的淡一些。 */
+    /* 上一次写进去的颜色与字号：值没变就不重复 set（setTextSize 会触发重新测量） */
+    private final int[] wasTitle = new int[TOTAL];
+    private final int[] wasDesc = new int[TOTAL];
+    private final int[] wasTag = new int[TOTAL];
+    private final float[] wasTsize = new float[TOTAL];
+    private final float[] wasDsize = new float[TOTAL];
+    private final float[] wasGsize = new float[TOTAL];
+
+    /** 焦点那条用最重的字色，旁边的淡一些。看不见的那几条不碰，省的正是重新排版。 */
     private void paint() {
+        int descBase = blend(palette.textSub, palette.surface, 0.35f);
+        float tf = leftFocus ? 21f : 20f;
         for (int i = 0; i < TOTAL; i++) {
-            float k = 1f - Math.min(1f, Math.abs(relative(i)));
-            titles[i].setTextColor(blend(palette.textSub, palette.text, k));
-            descs[i].setTextColor(blend(
-                    blend(palette.textSub, palette.surface, 0.35f), palette.textSub, k));
-            tags[i].setTextColor(blend(palette.textSub, palette.primary, k));
+            if (alphaOf(i) <= 0.02f) continue;
+            float u = Math.abs(relative(i));
+            float k = 1f - Math.min(1f, u);
+            setColor(titles[i], blend(palette.textSub, palette.text, k), wasTitle, i);
+            setColor(descs[i], blend(descBase, palette.textSub, k), wasDesc, i);
+            setColor(tags[i], blend(palette.textSub, palette.primary, k), wasTag, i);
             /* 旁边两条占的地方窄，字号跟着收一点，免得字被裁掉 */
-            boolean focus = Math.abs(relative(i)) <= 0.5f;
-            titles[i].setTextSize(focus ? (leftFocus ? 21f : 20f) : 15f);
-            descs[i].setTextSize(focus ? 12.5f : 9.5f);
-            tags[i].setTextSize(focus ? 10f : 9f);
+            boolean focus = u <= 0.5f;
+            setSize(titles[i], focus ? tf : 15f, wasTsize, i);
+            setSize(descs[i], focus ? 12.5f : 9.5f, wasDsize, i);
+            setSize(tags[i], focus ? 10f : 9f, wasGsize, i);
         }
+    }
+
+    private static void setColor(TextView tv, int color, int[] was, int i) {
+        if (was[i] == color) return;
+        was[i] = color;
+        tv.setTextColor(color);
+    }
+
+    private static void setSize(TextView tv, float size, float[] was, int i) {
+        if (was[i] == size) return;
+        was[i] = size;
+        tv.setTextSize(size);
     }
 
     private static int blend(int from, int to, float k) {
@@ -495,19 +550,29 @@ public class CardBoard extends FrameLayout {
         place();
     }
 
-    /** 淡的先画、焦点后画，视觉上焦点压在上面。 */
+    /**
+     * 淡的先画、焦点后画，视觉上焦点压在上面。
+     * 排序结果每帧只算一次（以前每个子 View 各排一遍，16 个就是 16 次双层循环）。
+     */
+    private int stamp;
+    private int sortedStamp = -1;
+
     @Override
     protected int getChildDrawingOrder(int childCount, int drawingPosition) {
-        for (int i = 0; i < TOTAL; i++) order[i] = i;
-        for (int i = 0; i < TOTAL - 1; i++) {
-            for (int j = 0; j < TOTAL - 1 - i; j++) {
-                if (alphaOf(order[j]) > alphaOf(order[j + 1])) {
-                    int tmp = order[j];
-                    order[j] = order[j + 1];
-                    order[j + 1] = tmp;
+        if (sortedStamp != stamp) {
+            sortedStamp = stamp;
+            for (int i = 0; i < TOTAL; i++) order[i] = i;
+            for (int i = 1; i < TOTAL; i++) {
+                int cur = order[i];
+                float a = alphaOf(cur);
+                int j = i - 1;
+                while (j >= 0 && alphaOf(order[j]) > a) {
+                    order[j + 1] = order[j];
+                    j--;
                 }
+                order[j + 1] = cur;
             }
         }
-        return order[drawingPosition];
+        return order[Math.min(drawingPosition, TOTAL - 1)];
     }
 }
