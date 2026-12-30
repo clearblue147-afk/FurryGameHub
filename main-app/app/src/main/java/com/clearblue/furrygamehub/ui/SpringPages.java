@@ -54,6 +54,7 @@ public final class SpringPages {
         /* 入场动效：子页以前完全没有，只有主界面有；这里挂在滚动容器上，
            只做一次位移 + 淡入，不额外加绘制层，也不改排版。 */
         enterLater(sv, a);
+        attachPattern(host);
         return col;
     }
 
@@ -82,7 +83,27 @@ public final class SpringPages {
         s.root.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         enterLater(s.root, a);
+        attachPattern(host);
         return s;
+    }
+
+    /**
+     * 新春的窗棂角线：只画四个角的短线（见 {@link SpringStyle.Pattern}），
+     * 以前只在主界面有（`SpringStyle.install` 里加在内容下面），子页整片素纸。
+     * 这里铺在页面容器上，不挡点击（View 本身不可点），也不改任何排版。
+     */
+    private static void attachPattern(android.widget.FrameLayout host) {
+        if (host == null) return;
+        try {
+            if (host.findViewWithTag("fgh_spring_pattern") != null) return;
+            SpringStyle.Pattern pattern = new SpringStyle.Pattern(host.getContext());
+            pattern.setClickable(false);
+            pattern.setFocusable(false);
+            pattern.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            host.addView(pattern, new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SpringPages"); }
     }
 
     /** 页面根第一次量出尺寸后再跑入场动效，避免以左上角为轴心乱缩。 */
