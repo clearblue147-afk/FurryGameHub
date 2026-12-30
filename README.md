@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0910（versionCode 914）**
+- 版本：**1.8.0911（versionCode 915）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0911（915）· 画质档缓存 + 如实显示 + 全量自检
+
+- `GlassQuality.effective` 加 2 秒缓存，改档/自动降档立即失效（原来每帧都要读设置＋问 ActivityManager）。
+- `GlassQuality.label` 显示实际生效档位，被自动降级时标注「（自动降级）」。
+- 流光停跑时唤醒间隔 500ms → 2s。
+- 自检：上传链路全部经 `Mq.publishRetained` 先 Gitee 后云端；23 页玻璃壁纸齐；主线程无睡眠。
 
 ## 1.8.0910（914）· 流光接画质档 + 输入框去阴影 + 保存防连点
 

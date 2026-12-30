@@ -68,7 +68,8 @@ public final class GlassSheenView extends View {
     private final Runnable step = new Runnable() {
         @Override public void run() {
             if (!isAttachedToWindow() || !isShown() || !allowed(getContext())) {
-                h.postDelayed(this, STEP_MS * 4);
+                /* 停跑时别再每 500ms 醒一次「看看能不能跑」，2 秒一次足够（恢复也在 2 秒内生效） */
+                h.postDelayed(this, 2000L);
                 return;
             }
             if (startedAt == 0L) startedAt = android.os.SystemClock.uptimeMillis();

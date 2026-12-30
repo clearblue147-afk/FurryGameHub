@@ -40,26 +40,48 @@ public final class GlassQuality {
 
     public static void autoDrop(int n) {
         autoDrop = Math.max(0, Math.min(3, n));
+        EFF_AT = 0L;      /* 档位变了，缓存立刻作废 */
     }
 
-    /** 真正画的时候用的档位：用户选的档位减去自动退让。 */
+    /**
+     * 真正画的时候用的档位：用户选的档位减去自动退让。
+     *
+     * 这个值被玻璃光泽、流光、透镜每帧/每节拍读，而 {@link #get} 每次都要读 SharedPreferences
+     * 并问一次 ActivityManager——一秒十几次纯属白烧主线程。这里缓 2 秒，
+     * 用户改档（{@link #set}）与自动降档（{@link #autoDrop}）都会立刻把缓存打掉。
+     */
     public static int effective(Context c) {
-        return Math.max(SMOOTH, get(c) - autoDrop);
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - EFF_AT < 2000L) return EFF_VAL;
+        int v = Math.max(SMOOTH, get(c) - autoDrop);
+        EFF_VAL = v;
+        EFF_AT = now;
+        return v;
     }
+
+    private static long EFF_AT;
+    private static int EFF_VAL = STANDARD;
+
+    /** 当前是否被自动降过档（设置页要如实显示，不能骗人说还是原档）。 */
+    public static int dropped() { return autoDrop; }
 
     public static void set(Context c, int v) {
         /* 用户手动改档＝重新给了性能预算，自动退让全部清零 */
         try { Perf.reset(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassQuality"); }
         SharedPreferences.Editor e = c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE).edit();
         e.putInt(PREF, Math.max(SMOOTH, Math.min(EXPERIMENTAL, v))).apply();
+        EFF_AT = 0L;
     }
 
     public static String label(Context c) {
         int lang = LocaleHelper.langIndex(c);
-        int v = get(c);
-        if (lang == 2) return v == SMOOTH ? "Smooth" : v == ULTRA ? "Ultra" : v == EXPERIMENTAL ? "Experimental" : "Standard";
-        if (lang == 1) return v == SMOOTH ? "流暢" : v == ULTRA ? "極致" : v == EXPERIMENTAL ? "實驗級" : "標準";
-        return v == SMOOTH ? "流畅" : v == ULTRA ? "极致" : v == EXPERIMENTAL ? "实验级" : "标准";
+        /* 显示「实际在跑的档」：系统自动降档之后，设置页还写着「极致」就是在骗人 */
+        int v = effective(c);
+        String base = lang == 2 ? (v == SMOOTH ? "Smooth" : v == ULTRA ? "Ultra" : v == EXPERIMENTAL ? "Experimental" : "Standard")
+                : lang == 1 ? (v == SMOOTH ? "流暢" : v == ULTRA ? "極致" : v == EXPERIMENTAL ? "實驗級" : "標準")
+                : (v == SMOOTH ? "流畅" : v == ULTRA ? "极致" : v == EXPERIMENTAL ? "实验级" : "标准");
+        if (autoDrop <= 0) return base;
+        return base + (lang == 2 ? " (auto-lowered)" : lang == 1 ? "（自動降級）" : "（自动降级）");
     }
 
     public static String[] labels(Context c) {
