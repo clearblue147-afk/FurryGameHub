@@ -79,9 +79,28 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     /** 两条通道各自的那份，同一个 ID 只算一个人，顶部可以切换看哪份。 */
     private JSONObject mqCard;
     private TextView cloudLine;
+    /* 「自动上传状态」「上次上传」「还没发出去的 N 份」三行，补发结束后要原地刷新，
+       不能只改顶部那句状态，否则会出现「正在自动补发」跟「还没上传过」同时挂着。 */
+    private TextView autoLine, lastLine, pendLine;
 
     /** 状态行：手机现在实际走的是哪条云端服务器，以及上次通的时间。 */
     /** 「上次上传：3 分钟前」/「还没上传过」。 */
+    /** 补发/发布结束后重读三行状态：自动上传结果、上次上传时间、队列还剩几份。 */
+    private void refreshStateRows() {
+        if (autoLine != null) {
+            String a = CloudCard.autoState(this);
+            autoLine.setText(a);
+            autoLine.setVisibility(a.length() == 0 ? View.GONE : View.VISIBLE);
+        }
+        if (lastLine != null) lastLine.setText(lastPushText());
+        if (pendLine != null) {
+            String t = CloudCard.pendingText(this);
+            pendLine.setText(t.length() == 0 ? "" : t);
+            pendLine.setVisibility(t.length() == 0 ? View.GONE : View.VISIBLE);
+        }
+        if (cloudLine != null) cloudLine.setText(cloudText());
+    }
+
     private String lastPushText() {
         long at = CloudCard.lastPushed(this);
         if (at <= 0) return tr("还没上传过 · 改完资料点一下发布，之后就会自己传",
@@ -332,12 +351,14 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             STATUS_SPINS.put(status, statusSpin);
 
             final TextView autoView = Ui.tv(this, CloudCard.autoState(this), 11.5f, p.textSub);
+            autoLine = autoView;
             autoView.setPadding(0, Ui.dp(this, 4), 0, 0);
             autoView.setVisibility(CloudCard.autoState(this).length() == 0 ? View.GONE : View.VISIBLE);
             if (glass) GlassPages.legible(this, p, autoView);
             mine.addView(autoView);
 
             TextView lastView = Ui.tv(this, lastPushText(), 11.5f, p.textSub);
+            lastLine = lastView;
             lastView.setPadding(0, Ui.dp(this, 4), 0, 0);
             if (glass) GlassPages.legible(this, p, lastView);
             mine.addView(lastView);
@@ -346,6 +367,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             String pend = CloudCard.pendingText(this);
             if (pend.length() > 0) {
                 final TextView pendView = Ui.tv(this, pend, 11.5f, p.primary);
+                pendLine = pendView;
                 pendView.setPadding(0, Ui.dp(this, 4), 0, 0);
                 pendView.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
@@ -362,10 +384,11 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                                 runOnUiThread(new Runnable() {
                                     @Override public void run() {
                                         pendView.setText(m);
+                                        refreshStateRows();
                                     }
                                 });
                             }
-                        });
+                        }, true);   /* 用户亲手点的，无视节流立刻试 */
                     }
                 });
                 if (glass) GlassPages.legible(this, p, pendView);
@@ -644,12 +667,18 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 CloudCard.retryPending(this, new CloudCard.Done() {
                     @Override public void ok(final String msg) {
                         runOnUiThread(new Runnable() {
-                            @Override public void run() { setStatus(status, msg); }
+                            @Override public void run() {
+                                setStatus(status, msg);
+                                refreshStateRows();
+                            }
                         });
                     }
                     @Override public void fail(final String msg) {
                         runOnUiThread(new Runnable() {
-                            @Override public void run() { setStatus(status, msg); }
+                            @Override public void run() {
+                                setStatus(status, msg);
+                                refreshStateRows();
+                            }
                         });
                     }
                 });

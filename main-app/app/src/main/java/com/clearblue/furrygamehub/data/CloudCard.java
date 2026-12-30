@@ -584,7 +584,9 @@ public final class CloudCard {
             return;
         }
         com.clearblue.furrygamehub.data.Account.syncName(c);
-        if (relay(c).length() > 0) {
+        /* 中转刚被判定不可用（503 那种），而用户手上有 token：直接走直传，
+           别让他因为一个挂掉的内置中转传不上去。 */
+        if (relay(c).length() > 0 && !(relayRecentlyBad(c) && token(c).length() > 0)) {
             publishRelay(c, prog, done);
             return;
         }
@@ -669,15 +671,55 @@ public final class CloudCard {
                     done.ok(mqErr == null ? "已发布：云端和 GitHub 都更新了"
                             : "已发布到 GitHub；云端这次没通（" + mqErr + "），不影响别人按 ID 查看。");
                 } else {
-                    savePending(c, payload);
                     com.clearblue.furrygamehub.core.AppLog.add("publish",
                             "中转全失败：" + err);
-                    done.ok(mqErr == null
-                            ? "云端已更新（别人现在就能看到新简介）；GitHub 这次没连上，内容已存在手机上，联网后回来自动补发。"
-                            : "已暂存：云端和 GitHub 都没连通（" + err + "）。内容已存在手机上，联网后回到这一页会自动补发。");
+                    if (mqErr == null) {
+                        /* 云端那条通道已经发出去了，别人按 ID 就能看到——
+                           「上传时间」得按这个算，否则界面会一直说「还没上传过」，
+                           用户会以为整份内容都没出去。 */
+                        com.clearblue.furrygamehub.data.Account.markUploaded(c);
+                        setAutoState(c, "云端已更新 · " + When.stamp(System.currentTimeMillis())
+                                + "\nGitHub 那一路没通：" + err);
+                        /* 云端已经发出去了，就不再往队列里塞：否则每次进页面都要为
+                           「GitHub 镜像」白等一轮，用户看到永远清不掉的「N 份没发出去」。 */
+                        clearPending(c);
+                        done.ok("云端已更新，别人现在就能按 ID 看到；GitHub 那一路没通（" + err
+                                + "），不影响别人查看。");
+                    } else {
+                        savePending(c, payload);
+                        armRetry(c);
+                        done.ok("已暂存：云端和 GitHub 都没连通（" + err + "）。内容存在手机上，"
+                                + waitText(sp(c).getLong(KEY_RETRY_AT, 0L)) + "后自动再试。");
+                    }
                 }
             }
         });
+    }
+
+    private static final String KEY_RELAY_BAD = "relay_bad";
+    private static final long RELAY_BAD_TTL = 10 * 60 * 1000L;
+
+    /** 记下「这个中转现在不可用」：10 分钟内优先走别的通道，别再让它挡住发布。 */
+    private static void noteRelayBad(Context c, String url, int code, String msg) {
+        sp(c).edit().putString(KEY_RELAY_BAD, System.currentTimeMillis() + "|" + url
+                + "|HTTP " + code + (msg == null || msg.length() == 0 ? "" : "：" + msg)).apply();
+    }
+
+    /** 最近一次中转不可用的说明（空串表示中转没出过问题）。 */
+    public static String relayBadText(Context c) {
+        String v = sp(c).getString(KEY_RELAY_BAD, "");
+        if (v == null || v.length() == 0) return "";
+        String[] parts = v.split("\\|", 3);
+        if (parts.length < 3) return "";
+        long at = 0;
+        try { at = Long.parseLong(parts[0]); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+        if (at <= 0 || System.currentTimeMillis() - at > RELAY_BAD_TTL) return "";
+        return parts[2];
+    }
+
+    /** 中转刚坏（10 分钟内）返回 true。 */
+    private static boolean relayRecentlyBad(Context c) {
+        return relayBadText(c).length() > 0;
     }
 
     /** 依次尝试所有中转，成功返回 null，全失败返回最后一条错误。 */
@@ -702,6 +744,13 @@ public final class CloudCard {
                 try {
                     msg = new JSONObject(text).optString("error", text);
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                if (code >= 500) {
+                    /* 5xx 是中转自己挂了（Cloudflare 那边 upstream 超时、Worker 被停用等），
+                       跟手机网络无关，重试同一个地址也是白等，直接换下一个并记下这个状态。 */
+                    noteRelayBad(c, url, code, msg);
+                    last = "中转暂不可用（HTTP " + code + (msg.length() == 0 ? "" : "：" + msg) + "）";
+                    break;
+                }
                 last = code == 0 ? "网络不通" : ("HTTP " + code + (msg.length() == 0 ? "" : "：" + msg));
                 if (code > 0 && code < 500) break;   // 4xx 是内容或口令问题，换中转也没用
                 try {
@@ -800,7 +849,20 @@ public final class CloudCard {
      * 中途一旦失败就停（后面那份更旧，先发出去反而会覆盖成旧内容），剩下的留到下次。
      */
     public static void retryPending(final Context c, final Done done) {
+        retryPending(c, done, false);
+    }
+
+    /**
+     * @param force true = 用户自己点的，无视节流立刻试；false = 进页面顺带补发，
+     *              上次失败后要等到下次排期，不然每进一次页面都要白等几个 20 秒超时。
+     */
+    public static void retryPending(final Context c, final Done done, boolean force) {
         if (!hasPending(c)) return;
+        long at = sp(c).getLong(KEY_RETRY_AT, 0L);
+        if (!force && at > System.currentTimeMillis()) {
+            if (done != null) done.fail(pendingText(c) + "（" + waitText(at) + "后自动再试）");
+            return;
+        }
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
                 int ok = 0;
@@ -835,6 +897,7 @@ public final class CloudCard {
                     }
                 }
                 if (lastErr == null) {
+                    sp(c).edit().putInt(KEY_RETRY_N, 0).putLong(KEY_RETRY_AT, 0L).apply();
                     if (ok > 0) {
                         clearPending(c);
                         setAutoState(c, com.clearblue.furrygamehub.L10n.tr(c, "已自动补发 · ", "已自動補發 · ", "Resent · ")
@@ -843,7 +906,10 @@ public final class CloudCard {
                     }
                 } else {
                     setAutoState(c, "自动上传未完成：" + lastErr + "，内容已暂存");
-                    if (done != null) done.fail("补发还没成功（" + lastErr + "），内容仍留在手机上。");
+                    armRetry(c);
+                    long at = sp(c).getLong(KEY_RETRY_AT, 0L);
+                    if (done != null) done.fail("还没发出去：" + lastErr + "。内容留在手机上，"
+                            + waitText(at) + "后再试。");
                 }
             }
         });
@@ -1026,14 +1092,33 @@ public final class CloudCard {
         e.apply();
     }
 
+    /** 「约 3 分钟」这种倒计时说法，给节流提示用。 */
+    private static String waitText(long at) {
+        long ms = at - System.currentTimeMillis();
+        if (ms <= 0) return "马上";
+        long min = (ms + 59999L) / 60000L;
+        return min <= 1 ? "约 1 分钟" : ("约 " + min + " 分钟");
+    }
+
+    /** 补发失败后排下一次自动重试（1、2、5、15、30 分钟逐次拉长）。 */
+    private static void armRetry(Context c) {
+        int n = sp(c).getInt(KEY_RETRY_N, 0);
+        long gap = RETRY_GAP[Math.min(n, RETRY_GAP.length - 1)];
+        sp(c).edit().putInt(KEY_RETRY_N, n + 1)
+                .putLong(KEY_RETRY_AT, System.currentTimeMillis() + gap).apply();
+    }
+
     /** 「还有 N 份没发出去」这类提示；队列空着返回空串。 */
     public static String pendingText(Context c) {
         int n = pendingCount(c);
         if (n <= 0) return "";
         java.util.List<String> ids = Drafts.pendingIds(c);
         String who = ids.isEmpty() ? "" : ids.get(0);
+        /* 点这一行就是「立刻再试一遍」，所以别再说「联网后自动补发」——
+           中转自己挂掉的时候，联网也不会自己好。 */
+        String bad = relayBadText(c);
         return n + " 份内容还没发出去" + (who.length() > 0 ? "（含 " + who + "）" : "")
-                + "，联网后回到这一页会自动补发";
+                + " · 点这里立刻重试" + (bad.length() == 0 ? "" : "（中转 " + bad + "）");
     }
 
     /** 最近一次上传成功的时间戳（0 表示还没传过）。 */

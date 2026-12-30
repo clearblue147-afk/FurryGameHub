@@ -3,10 +3,19 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0883（versionCode 887）**
+- 版本：**1.7.0884（versionCode 888）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0884（888）· 中转 503 不再拖住发布
+
+- `postRelays`：5xx 归为「中转暂不可用（HTTP 5xx）」并 `noteRelayBad` 记录 10 分钟，同一地址不重试。
+- `publish`：中转刚坏且填了 token 时改走直传（`relayRecentlyBad` + token 判定）。
+- `publishRelay`：云端（MQTT）成功即 `Account.markUploaded` 并写「云端已更新」状态，且**不再入队**；
+  只有云端也没通才 `savePending` + `armRetry`。
+- `retryPending(c, done, force)`：进页面走节流（`KEY_RETRY_AT`），用户点「立刻重试」传 `force=true`。
+- 云名片页三行状态（自动上传 / 上次上传 / 队列剩余）补发结束后一起 `refreshStateRows()` 刷新。
 
 ## 1.7.0883（887）· 云端默认入口国内优先
 
