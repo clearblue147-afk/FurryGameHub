@@ -46,14 +46,14 @@ public final class GlassWallpaperView extends View {
     }
 
     public void setResolved(WallpaperStore.Resolved resolved) {
-        Bitmap old = bitmap;
-        bitmap = decode(getContext(), resolved);
+        bitmap = decode(getContext(), resolved, keyOf(resolved));
         requestLayout();
         if (getWidth() > 0 && getHeight() > 0) {
             updateMatrix(getWidth(), getHeight());
             syncBackdrop(getWidth(), getHeight());
         }
-        if (old != null && old != bitmap) old.recycle();
+        /* 换壁纸时不再 recycle 旧图：解码结果现在进程内共享（缓存），
+           回收会让同时开着的另一页「用已回收的位图」直接崩。丢掉引用交给 GC 就行。 */
         invalidate();
     }
 
@@ -190,8 +190,34 @@ public final class GlassWallpaperView extends View {
         return null;
     }
 
-    private static Bitmap decode(Context c, WallpaperStore.Resolved r) {
+    /** 进程内最多留两张解码结果：壁纸是全局同一张，各页重复解码纯属浪费（每次 2~4MB 在主线程）。 */
+    private static final java.util.LinkedHashMap<String, Bitmap> CACHE =
+            new java.util.LinkedHashMap<String, Bitmap>(4, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, Bitmap> e) {
+                    /* 淘汰只丢引用：还挂着的页面自己拿着强引用，位图不会被回收 */
+                    return size() > 2;
+                }
+            };
+
+    private static String keyOf(WallpaperStore.Resolved r) {
+        if (r == null) return "";
+        return r.resId != 0 ? ("res:" + r.resId) : ("file:" + (r.file == null ? "" : r.file.getAbsolutePath()));
+    }
+
+    private static Bitmap decode(Context c, WallpaperStore.Resolved r, String key) {
         if (r == null) return null;
+        synchronized (CACHE) {
+            Bitmap hit = CACHE.get(key);
+            if (hit != null && !hit.isRecycled()) return hit;
+        }
+        Bitmap made = decodeRaw(c, r);
+        if (made != null && key != null && key.length() > 0) {
+            synchronized (CACHE) { CACHE.put(key, made); }
+        }
+        return made;
+    }
+
+    private static Bitmap decodeRaw(Context c, WallpaperStore.Resolved r) {
         try {
             /* 壁纸只用来铺底，不需要全屏原图：最长边限制到 1600，并用 RGB_565，
                1080p/2K 屏上一张从 ~10MB 降到 ~2~4MB，显著降低启动 OOM 概率。 */

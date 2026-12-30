@@ -201,6 +201,13 @@ public final class Ui {
      */
     public static Drawable pressTint(Context c, float radiusDp, int tint) {
         int r = dp(c, radiusDp);
+        /* 玻璃面板本身是半透明的，12% 的按压色压在壁纸上几乎看不出来；
+           这里只在玻璃下把透明度提到「按下去有反应」的档位，颜色不变。 */
+        if (GlassStyle.on(c)) {
+            int a = (tint >>> 24) & 0xFF;
+            int want = GlassStyle.dark(c) ? 0x33 : 0x1F;
+            if (a < want) tint = (want << 24) | (tint & 0x00FFFFFF);
+        }
         GradientDrawable normal = new GradientDrawable();
         normal.setColor(0x00000000);
         normal.setCornerRadius(r);
