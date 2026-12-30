@@ -3,10 +3,18 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0881（versionCode 885）**
+- 版本：**1.7.0882（versionCode 886）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0882（886）· 云端接口逐台逐端口实测
+
+- **不再固定 8883**：`CloudCard.candidateServers` 把配置里的 host:port 原样保留，再给前三台主机补上
+  8883 / 1883 / 8886 / 1884 中没写到的端口（去重）。某台封了 8883 时还能走它的 1883。
+- **实测改并发**：`probeServers` 从串行改为三台一波并发、单次预算 4.5s 握手 + 4.5s 读，
+  十几个端口不再要两分钟；测完只把通的写回 `KEY_MQ`，最快的排第一并记为 `mq_good`。
+- 读云端（名单 / 名片 / 版本 / 索引）统一走这份实测顺序，坏端口在 5 分钟 TTL 内被跳过。
 
 ## 1.7.0881（885）· 可清理本机用户名单快照
 

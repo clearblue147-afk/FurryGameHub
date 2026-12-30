@@ -1341,29 +1341,56 @@ public final class CloudCard {
     public static void probeServers(final Context c, final Probe cb) {
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
-                String host = "fgh/idx/v1/" + ProfileStore.id(c);
-                String good = mqGood(c);
-                for (String hp : orderLive(c)) {
-                    if (hp.length() == 0) continue;
-                    String h = hostOf(hp);
-                    int port = portOf(hp);
-                    long t0 = System.currentTimeMillis();
-                    Mq mq = null;
-                    try {
-                        mq = Mq.openAuto(h, port, 6000);
-                        byte[] b = mq.fetchRetained(host, 6000);
-                        long ms = System.currentTimeMillis() - t0;
-                        if (good.length() == 0) { noteMqGood(c, hp); good = hp; }
-                        cb.line(hp, true, ms + "ms" + (b == null
-                                ? " · 自己还没发过，读不到是正常"
-                                : " · 读回 " + b.length + " 字节"));
-                    } catch (Throwable t) {
-                        long ms = System.currentTimeMillis() - t0;
-                        cb.line(hp, false, ms + "ms · " + (t.getMessage() == null
-                                ? t.getClass().getSimpleName() : t.getMessage()));
-                    } finally {
-                        try { if (mq != null) mq.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                final String topic = "fgh/idx/v1/" + ProfileStore.id(c);
+                final java.util.List<String> list = candidateServers(c);
+                final java.util.List<String> okList = java.util.Collections.synchronizedList(
+                        new java.util.ArrayList<String>());
+                /* 三台一起测（再多会把弱机主线程饿住），每台最多等 4.5s 握手 + 4.5s 读，
+                   十几个端口两分钟太久。测完把通的排前面、记下最快的那条。 */
+                for (int base = 0; base < list.size(); base += 3) {
+                    java.util.List<Thread> wave = new java.util.ArrayList<Thread>();
+                    for (int i = base; i < Math.min(list.size(), base + 3); i++) {
+                        final String hp = list.get(i);
+                        if (hp.length() == 0) continue;
+                        Thread t = new Thread(new Runnable() {
+                            @Override public void run() {
+                                String h = hostOf(hp);
+                                int port = portOf(hp);
+                                long t0 = System.currentTimeMillis();
+                                Mq mq = null;
+                                try {
+                                    mq = Mq.openAuto(h, port, 4500);
+                                    byte[] b = mq.fetchRetained(topic, 4500);
+                                    long ms = System.currentTimeMillis() - t0;
+                                    okList.add(hp);
+                                    cb.line(hp, true, ms + "ms" + (b == null
+                                            ? " · 连上了，自己还没发过所以读不到"
+                                            : " · 读回 " + b.length + " 字节"));
+                                } catch (Throwable ex) {
+                                    long ms = System.currentTimeMillis() - t0;
+                                    cb.line(hp, false, ms + "ms · " + (ex.getMessage() == null
+                                            ? ex.getClass().getSimpleName() : ex.getMessage()));
+                                } finally {
+                                    if (mq != null) try { mq.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                                }
+                            }
+                        });
+                        wave.add(t);
+                        t.start();
                     }
+                    for (Thread t : wave) {
+                        try { t.join(11000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    }
+                }
+                /* 只把通的写回配置（不通的不留在名单里白等），最快的排第一 */
+                if (!okList.isEmpty()) {
+                    StringBuilder b = new StringBuilder();
+                    for (String hp : okList) {
+                        if (b.length() > 0) b.append('\n');
+                        b.append(hp);
+                    }
+                    setMqServers(c, b.toString());
+                    noteMqGood(c, okList.get(0));
                 }
                 cb.done();
             }
@@ -1430,8 +1457,39 @@ public final class CloudCard {
      * 一次读八台就是几十秒的空转，主线程被这些握手挤得没有空——表现就是「一读云端就卡」。
      * 现在连不上的先跳过，通了的那台排最前，读取快了一大截；全部被标记时仍按原顺序全试。
      */
+    /** 每台主机上值得一试的端口：8883/8886 是 TLS，1883/1884 是明文。
+        某台机器封了 8883，不代表它的 1883 也不通；固定只连一个端口，一封就整条通道死掉。 */
+    private static final int[] FALLBACK_PORTS = {8883, 1883, 8886, 1884};
+
+    /**
+     * 真正要连的候选清单：配置里写的每条 host:port 原样保留；
+     * 再给前三台主机补上没写到的常用端口（封 8883 时可以走 1883），去重后返回。
+     */
+    public static List<String> candidateServers(Context c) {
+        List<String> out = new java.util.ArrayList<String>();
+        List<String> lines = splitLines(mqServers(c));
+        for (String hp : lines) {
+            String hpv = hp.trim();
+            if (hpv.length() == 0 || hostOf(hpv).length() == 0) continue;
+            String one = hostOf(hpv) + ":" + portOf(hpv);
+            if (!out.contains(one)) out.add(one);
+        }
+        int hosts = 0;
+        java.util.LinkedHashSet<String> seenHost = new java.util.LinkedHashSet<String>();
+        for (String hp : lines) {
+            String host = hostOf(hp);
+            if (host.length() == 0 || !seenHost.add(host)) continue;
+            if (++hosts > 3) break;
+            for (int port : FALLBACK_PORTS) {
+                String one = host + ":" + port;
+                if (!out.contains(one)) out.add(one);
+            }
+        }
+        return out;
+    }
+
     public static List<String> orderLive(Context c) {
-        List<String> all = mqOrder(c);
+        List<String> all = candidateServers(c);
         List<String> live = new java.util.ArrayList<String>();
         for (String hp : all) {
             if (!Mq.isBad(hostOf(hp), portOf(hp))) live.add(hp);
