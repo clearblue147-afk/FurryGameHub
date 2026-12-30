@@ -69,6 +69,7 @@ public class ColActivity extends Activity {
         Bars.edgeToEdge(getWindow());
         try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         String code = getIntent() == null ? "" : getIntent().getStringExtra(EXTRA_CODE);
         if (code != null && code.trim().length() > 0) {
             final String c0 = code.trim();

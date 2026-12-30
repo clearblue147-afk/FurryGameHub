@@ -73,6 +73,7 @@ public class AboutActivity extends Activity implements Pages.Host {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         GlassPages.legibleTree(this, p, root);
         setContentView(root);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
 
         /* 页面内容等系统栏尺寸出来再建：页头是按 SystemBars.top() 让位的，
            先建会顶到状态栏里，等 insets 到了又不会再排一次。 */

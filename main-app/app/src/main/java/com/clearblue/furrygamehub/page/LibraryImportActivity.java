@@ -57,6 +57,7 @@ public class LibraryImportActivity extends Activity {
         android.view.View content = build();
         GlassPages.legibleTree(this, p, content);
         setContentView(content);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         refreshInfo();
     }
 

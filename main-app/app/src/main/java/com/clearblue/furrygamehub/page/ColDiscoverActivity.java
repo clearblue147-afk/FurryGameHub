@@ -74,6 +74,7 @@ public class ColDiscoverActivity extends Activity {
         Bars.edgeToEdge(getWindow());
         try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColDiscoverActivity"); }
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         load(false);
     }
 

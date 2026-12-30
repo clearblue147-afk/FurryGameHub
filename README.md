@@ -3,10 +3,15 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0907（versionCode 911）**
+- 版本：**1.8.0908（versionCode 912）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0908（912）· 液态玻璃独立页补壁纸底层
+
+- 新增 `ui/GlassLayer`：`setContentView` 后调用一次就补上「壁纸 + 光泽」层并清掉纯色底，23 个独立页接上。
+- 只清纯色底，页面自绘的纸纹/图片背景不动；整页文字补柔和阴影。
 
 ## 1.8.0907（911）· 新春子页窗棂角线
 

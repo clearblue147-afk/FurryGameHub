@@ -156,6 +156,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         LayoutCfg cfg = LayoutCfg.compute(this);
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
     }
 
     /** 折叠展开、转屏、换字号档：整页按新宽度重算，不然卡片和格子会卡在旧尺寸上。 */

@@ -127,6 +127,7 @@ public class CardQrActivity extends Activity {
             tip.setPadding(0, Ui.dp(this, 10), 0, 0);
             col.addView(tip);
             setContentView(page);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
             GlassPages.legibleTree(this, p, page);
             return;
         }

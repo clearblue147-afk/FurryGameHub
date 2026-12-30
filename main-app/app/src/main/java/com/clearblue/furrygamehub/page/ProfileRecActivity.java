@@ -54,6 +54,7 @@ public class ProfileRecActivity extends Activity implements com.clearblue.furryg
         cfg = LayoutCfg.compute(this);
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         render();
     }
 

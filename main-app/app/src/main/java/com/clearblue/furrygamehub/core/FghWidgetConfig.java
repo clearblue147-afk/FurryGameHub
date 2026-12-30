@@ -54,6 +54,7 @@ public class FghWidgetConfig extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT));
         GlassPages.legibleTree(this, p, page);
         setContentView(page);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
     }
 
     private TextView choice(String label, final int target) {

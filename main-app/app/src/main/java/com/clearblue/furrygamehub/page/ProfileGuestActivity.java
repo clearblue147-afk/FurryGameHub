@@ -67,6 +67,7 @@ public class ProfileGuestActivity extends Activity implements com.clearblue.furr
         cfg = LayoutCfg.compute(this);
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
     }
 
     @Override protected void onResume() {

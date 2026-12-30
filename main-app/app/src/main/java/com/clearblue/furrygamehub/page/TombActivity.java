@@ -50,6 +50,7 @@ public class TombActivity extends Activity {
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
         if (!Mgmt.on(this)) {
             setContentView(buildDenied());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
             return;
         }
         setContentView(build());

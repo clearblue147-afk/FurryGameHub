@@ -122,6 +122,7 @@ public class OpenSourceActivity extends Activity implements com.clearblue.furryg
         android.view.View content = build(cfg);
         GlassPages.legibleTree(this, p, content);
         setContentView(content);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
     }
 
     @Override

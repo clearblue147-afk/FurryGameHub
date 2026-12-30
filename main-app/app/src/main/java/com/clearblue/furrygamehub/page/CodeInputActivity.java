@@ -155,6 +155,7 @@ public class CodeInputActivity extends Activity {
         analyze(input.getText() == null ? "" : input.getText().toString());
 
         setContentView(page);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         GlassPages.legibleTree(this, p, page);
         input.requestFocus();
     }

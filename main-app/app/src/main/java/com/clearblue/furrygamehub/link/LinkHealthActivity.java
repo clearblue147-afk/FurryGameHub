@@ -317,6 +317,7 @@ public class LinkHealthActivity extends Activity implements com.clearblue.furryg
         if (glass) GlassPageCapture.attach(sv);
         GlassPages.legibleTree(this, p, root);
         setContentView(root);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         /* 页面落地之后再把浮层挂到页面根容器上，保证它真的在屏幕上、且盖在内容之上。 */
         gate = new LoadingGate(this, p, root);
         gate.show(L10n.tr(this, "正在加载全部链接", "正在載入全部連結", "Loading all links"));

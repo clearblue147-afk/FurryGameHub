@@ -104,6 +104,7 @@ public class MsgBoardActivity extends Activity {
         allow = getIntent().getBooleanExtra(EXTRA_ALLOW, true);
         if (root == null || root.length() == 0) root = Msg.CARD;
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         reload();
     }
 

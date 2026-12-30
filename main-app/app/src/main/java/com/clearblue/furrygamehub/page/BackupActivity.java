@@ -56,6 +56,7 @@ public class BackupActivity extends Activity {
         Bars.edgeToEdge(getWindow());
         try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupActivity"); }
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
     }
 
     private View build() {

@@ -112,6 +112,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
             android.view.View content = build(cfg, false);
             GlassPages.legibleTree(this, p, content);
             setContentView(content);
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
         }
     }
 

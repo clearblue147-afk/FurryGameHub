@@ -47,6 +47,7 @@ public class WipeActivity extends Activity {
         LayoutCfg cfg = LayoutCfg.compute(this);
         Ui.setScale(cfg.textScale * LocaleHelper.fontFactor(this));
         setContentView(build());
+        com.clearblue.furrygamehub.ui.GlassLayer.attach(this);
     }
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
