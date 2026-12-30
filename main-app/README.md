@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0871（versionCode 875）**
+- 版本：**1.7.0872（versionCode 876）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0872（876）· 云端读写统一进任务池
+
+- **不再每调一次 new Thread**：`data/CloudCard` 18 处、`Msg` 3 处、`Col` 3 处、`Stats` 1 处全部改走 `core/Bg`。点赞/留言/对账/名片同步以前一次点击能冒出七八条线程抢 TLS 握手，主线程被饿住就是「点着点着无响应」。
+- **刻意留在池外的两类**：`data/Online` 的在线人数心跳（要走完一串 broker，占住工人会拖慢用户操作）、`CloudCard.loadBoth`（内部两条通道并行 + join，进同池会互等）。代码里已写明原因。
+- **任务池**：工人 4 → 6（一次广播要挨台发 9 台，4 个会被全占死）；`Bg.ui/later` 共用一个 Handler，不再每次 new；超 600ms 记 `bg:slow:<名> <ms>`，队列 ≥12 记 `bg:backlog`（10s 内只记一次）；新增 `Bg.cancel(Runnable)`。
+- **仓库补齐 data 层源码**：根 `.gitignore` 的 `data/` 误伤 `.../furrygamehub/data/`，导致此前上传一直缺这一层（53 个文件），已改成 `/data/`。
 
 ## 1.7.0871（875）· 横屏侧栏让出系统栏、正文左右留边可调
 
