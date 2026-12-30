@@ -326,7 +326,7 @@ public class UpdateLockActivity extends Activity {
         LinearLayout card3 = card();
         TextView save = pill(tr("保存（Gitee 优先）", "儲存（Gitee 優先）", "Save (Gitee first)"), true);
         save.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { save(); }
+            @Override public void onClick(View v) { save(v); }
         });
         card3.addView(save);
         TextView hint = Ui.tv(this, tr("保存后，被锁住的账号最多一分钟内就不会再收到更新提示；已打开更新页的，装完才会没有。",
@@ -804,10 +804,12 @@ public class UpdateLockActivity extends Activity {
         });
     }
 
-    private void save() {
+    private void save(View btn) {
         if (!loaded) return;
         if (spin != null) spin.setVisibility(View.VISIBLE);
         state.setText(tr("正在保存…", "正在儲存…", "Saving…"));
+        /* 这次保存要动 Gitee 和云端，前后可能好几秒：期间这个按钮不再响应，免得越点越堵 */
+        Clicks.hold(btn, 6000);
         UpdateLock.save(this, on, ids, capCode, capName, capUrl, fbUrl, fbPwd, new CloudCard.Done() {
             @Override public void ok(final String m) {
                 runOnUiThread(new Runnable() {

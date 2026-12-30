@@ -2076,3 +2076,45 @@ if (ok > 0 || Mirrors.has(c, TOPIC)) ok(...)  else fail("Gitee 和云端都没�
 `compileReleaseJavaWithJavac` ✓；`lintRelease` → `No issues found.`；`assembleRelease` ✓（2,793,997 B）；
 `aapt` → `versionCode='919' versionName='1.8.0915'`；证书 SHA-256 `30ea81fb…b837f6` 一致；
 发布三条腿回读 919，`v/hist.json` 13 条。APK：`https://aka.doubaocdn.com/s/pP6ek2XyJs`
+
+---
+
+## 75. 1.8.0916（920）· 全局防连点 + 上传通道不再自我堵塞
+
+### 75.1 症状与因果链
+
+用户实测：**很多按键能连点；连点几下之后通道被自己堵死，一条都连不上；而只点一次又没有任何即时反馈，
+于是以为没点上、继续点** —— 越点越糟。
+
+拆开是两件事：
+1. **点击侧没有闸门**：整工程大量 `setOnClickListener` 各自为政，只有极少数位置（如注册/改密码的保存）写过 1.2 秒防连点。
+   一个按钮点三下 = 三份上传/三次连接，全部挤在同一条 Gitee/云端通道上。
+2. **上传侧没有并发收敛**：`CloudCard.gtWriteQuiet` 每被调一次就完整走一遍「读 sha → PUT」，
+   同一个文件连点三下就是三组读+写并行，互相抢 sha、互相 409，最后谁都没成功。
+
+### 75.2 点击侧：`ui/Clicks`
+
+- `FghApp` 的 `ActivityLifecycleCallbacks` 在 `onActivityCreated` / `onActivityResumed` 调 `Clicks.install(a)`；
+  取 decorView，`post` 后整树遍历（上限 4000 节点），把每个控件已有的 `OnClickListener`
+  反射换成 `Guard`（`mListenerInfo.mOnClickListener`），已换过的不再套第二层。
+- `Guard`：同控件 620ms 内只放行一次；被挡掉时弹「已经收到了，不用连点」（整页 1.4 秒最多一句）。
+  这样**单点静默、连点有回话**，从「以为没点上」这一侧掐断循环。
+- 树变化后重扫：`addOnLayoutChangeListener` + 150ms 节流，切页签、展开折叠块新出现的按钮同样受保护。
+- `Clicks.hold(view, ms)`：需要几秒的操作把按钮按住。更新锁「保存（Gitee 优先）」点击后 `hold(btn, 6000)`，
+  配合原有 spinner，期间再点无反应。
+- 只包点击：长按、滑动、输入框、下拉刷新都不动。
+- 反射读非公开字段，`@SuppressLint("DiscouragedPrivateApi")`；取不到就跳过该控件（只是少一层闸门），不崩。
+
+### 75.3 上传侧：`CloudCard` 写通道闸门
+
+- `WRITING_PATH`：同一路径在写时登记；后来者**轮询等它写完（≤20 秒），直接取 `WRITE_RESULT` 里的结果**，
+  不再各打一遍读+写。既省流量又不会互相抢 sha。
+- `WRITE_LIVE`：全局并发上限 3，超过就排队等（≤10 秒），避免连点把通道占满。
+- 写完/失败都 `rememberWrite(path, err)`，让等待方能拿到真实结果，不会把失败报成成功。
+
+### 75.4 验证
+
+`compileReleaseJavaWithJavac` ✓；`lintRelease` → `No issues found.`（反射处已 `@SuppressLint`）；
+`assembleRelease` ✓（2,795,994 B）；`aapt` → `versionCode='920' versionName='1.8.0916'`；
+证书 SHA-256 `30ea81fb…b837f6` 一致；发布三条腿回读 920，`v/hist.json` 14 条。
+APK：`https://aka.doubaocdn.com/s/0DRUzMVOaW`

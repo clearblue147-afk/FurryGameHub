@@ -3,10 +3,20 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0915（versionCode 919）**
+- 版本：**1.8.0916（versionCode 920）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0916（920）· 全局防连点 + 上传通道不再自我堵塞
+
+- 新增 `ui/Clicks`：`FghApp` 在每个 Activity 建好/回到前台时给整页按钮装闸门（反射取 `mListenerInfo.mOnClickListener` 换成 `Guard`），
+  **同一个控件 620ms 内只放行一次**；被挡掉的那次弹一句「已经收到了，不用连点」（整页 1.4 秒最多一句）。
+  视图树变化（切页签、折叠块展开）后自动重扫，新按钮同样受保护。长按、滑动、输入框不受影响。
+- `Clicks.hold(view, ms)`：跑一次要好几秒的操作时把这个按钮按住不响应。更新锁「保存（Gitee 优先）」点击后锁 6 秒，
+  期间 spinner 可见，避免「以为没点上」再补点。
+- `CloudCard.gtWriteQuiet` 加写通道闸门：**同一路径正在写时，后来的等它写完直接拿它的结果，不再重复请求**；
+  全局同时在飞的 Gitee 写请求上限 3 个。连点再也打不出好几条并行上传。
 
 ## 1.8.0915（919）· 更新锁保存改「先 Gitee 后云端」+ 云盘提取码
 

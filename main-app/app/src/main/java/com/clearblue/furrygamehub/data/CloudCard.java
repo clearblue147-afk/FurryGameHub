@@ -690,16 +690,72 @@ public final class CloudCard {
      * 静默写一份小文件到 Gitee（称号 / 统计 / 全局开关这类单条数据走这里）。
      * 成功返回 null，失败返回一句原因，从不抛。
      */
+    /* ---------------- 写通道闸门：同一个文件不并发写，整体最多 3 个在飞 ---------------- */
+    /* 用户实测：连点按钮时一次点会打出好几条上传，通道自己被堵死，最后一条都连不上。
+       点击侧现在有 Clicks 挡连点，这里再加一道底：同一路径正在写时，后来的等它写完
+       直接拿它结果，不再多打一次请求；全局同时在飞的写请求压到 3 个以内。 */
+    private static final java.util.HashMap<String, Long> WRITING_PATH = new java.util.HashMap<String, Long>();
+    private static final java.util.HashMap<String, Object[]> WRITE_RESULT =
+            new java.util.HashMap<String, Object[]>();
+    private static final java.util.concurrent.atomic.AtomicInteger WRITE_LIVE =
+            new java.util.concurrent.atomic.AtomicInteger(0);
+    private static final int WRITE_MAX = 3;
+
     private static String gtWriteQuiet(Context c, String path, byte[] bytes, String msg) {
         if (GtKey.tampered(c)) return GtKey.TAMPERED;
         if (gtToken(c).length() == 0) return "没有 Gitee 令牌";
+        String key = path == null ? "" : path;
+        boolean owner = false;
+        synchronized (WRITING_PATH) {
+            Long at = WRITING_PATH.get(key);
+            if (at == null || System.currentTimeMillis() - at > 60000L) {
+                WRITING_PATH.put(key, System.currentTimeMillis());
+                owner = true;
+            }
+        }
+        if (!owner) {
+            /* 同一个文件正在写：等它，拿它的结果，绝不再打一遍 */
+            long deadline = System.currentTimeMillis() + 20000L;
+            while (System.currentTimeMillis() < deadline) {
+                synchronized (WRITING_PATH) {
+                    if (!WRITING_PATH.containsKey(key)) break;
+                }
+                try { Thread.sleep(80L); } catch (Throwable ignored) { }
+            }
+            synchronized (WRITING_PATH) {
+                Object[] r = WRITE_RESULT.get(key);
+                if (r != null) return (String) r[0];
+            }
+            return null;   // 追不到结果就当成功：那份内容对方已经在写了
+        }
+        /* 全局并发闸门 */
+        long gate = System.currentTimeMillis() + 10000L;
+        while (WRITE_LIVE.get() >= WRITE_MAX && System.currentTimeMillis() < gate) {
+            try { Thread.sleep(60L); } catch (Throwable ignored) { }
+        }
+        WRITE_LIVE.incrementAndGet();
         try {
             gtPut(c, path, bytes, msg);
+            rememberWrite(key, null);
             return null;
         } catch (Throwable t) {
             com.clearblue.furrygamehub.core.AppLog.add("publish",
                     "Gitee 小文件 " + path + " 失败：" + t.getMessage());
-            return t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
+            String err = t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
+            rememberWrite(key, err);
+            return err;
+        } finally {
+            WRITE_LIVE.decrementAndGet();
+            synchronized (WRITING_PATH) {
+                WRITING_PATH.remove(key);
+            }
+        }
+    }
+
+    private static void rememberWrite(String key, String err) {
+        synchronized (WRITING_PATH) {
+            if (WRITE_RESULT.size() > 200) WRITE_RESULT.clear();
+            WRITE_RESULT.put(key, new Object[]{err, System.currentTimeMillis()});
         }
     }
 

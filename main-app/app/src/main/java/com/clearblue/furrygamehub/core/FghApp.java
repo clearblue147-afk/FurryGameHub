@@ -56,6 +56,9 @@ public class FghApp extends Application {
                     act.getWindow().getDecorView().post(new Runnable() {
                         @Override public void run() { Bars.sync(act); }
                     });
+                    /* 全局防连点：整页按钮 620ms 内只放行一次，连点会回一句「已经收到了」 */
+                    try { com.clearblue.furrygamehub.ui.Clicks.install(act); }
+                    catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
                 }
 
                 @Override public void onActivityStarted(android.app.Activity a) { }
@@ -63,6 +66,9 @@ public class FghApp extends Application {
                 @Override public void onActivityResumed(android.app.Activity a) {
                     /* 从系统设置里改完深浅色再回来，也重新算一次 */
                     try { Bars.sync(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
+                    /* 回到前台时再扫一遍视图树：这期间新建的控件也要加闸门 */
+                    try { com.clearblue.furrygamehub.ui.Clicks.install(a); }
+                    catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
                     /* 帧时间自保只在「真的有页面在画」时挂上：静止的页面、退到后台都不再被逐帧叫醒 */
                     try { com.clearblue.furrygamehub.ui.Perf.attach(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
                     /* 界面卡死看门狗同步改成前台才转 */
