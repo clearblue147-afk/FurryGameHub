@@ -139,6 +139,8 @@ public class PageApps extends FrameLayout {
     private ListView list;
     private SearchEditText searchBox;
     private FrameLayout listBox;
+    /** 横屏的左下功能抽屉；竖屏为 null。 */
+    private com.clearblue.furrygamehub.ui.EdgeDrawer drawer;
     private EmptyStateView empty;
     private Adapter adapter;
     private TextView countLine;
@@ -382,21 +384,25 @@ public class PageApps extends FrameLayout {
 
         buildSelectedBar(page);
         if (split) {
-            LinearLayout content = Ui.row(a);
-            content.setClipChildren(false);
-            int sideW = Math.min(Ui.dp(a, 320),
-                    Math.round(getResources().getDisplayMetrics().widthPixels * 0.38f));
-            page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), Ui.dp(a, 14), 0);
-            content.addView(page, new LinearLayout.LayoutParams(sideW, ViewGroup.LayoutParams.MATCH_PARENT));
-            LinearLayout listPage = Ui.col(a);
-            content.addView(listPage, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-            root.addView(content, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-            buildListArea(listPage);
+            /* 横屏：左栏（标题/搜索/排序/标签/翻页）整块收进「左下往上划」的抽屉，
+               列表自己占满整屏，不再被顶栏压成一条缝。
+               抽屉拉出来时列表整体往右让一格，收起时退回去（见 ui/EdgeDrawer）。 */
+            page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), Ui.dp(a, 14), Ui.dp(a, 12));
+            page.setBackground(Ui.bg(a, p.surface, 16));
+            buildListArea(root);
         } else {
             buildListArea(root);
         }
         addView(root, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        if (split) {
+            /* 抽屉里的内容比横屏高度长，包一层滚动，免得底下的翻页条够不到 */
+            ScrollView panelScroll = Ui.scroll(a);
+            panelScroll.setFillViewport(true);
+            panelScroll.setClipToPadding(false);
+            panelScroll.addView(page, new ScrollView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            drawer = EdgeDrawer.install(a, this, panelScroll, root, EdgeDrawer.widthFor(a), p);
+        }
         buildSheet();
         applyFilter();
     }
