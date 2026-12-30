@@ -77,6 +77,8 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         kw.setSingleLine(true);
         kw.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         kw.setPadding(0, Ui.dp(a, 6), 0, Ui.dp(a, 6));
+        /* 同一行右侧还有「命中 N 项」；横屏或窄窗时给输入框留个下限 */
+        kw.setMinWidth(Ui.dp(a, 96));
         srow.addView(kw, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView hitInfo = Ui.tv(a, "", 10.5f, p.textSub);
         srow.addView(hitInfo);

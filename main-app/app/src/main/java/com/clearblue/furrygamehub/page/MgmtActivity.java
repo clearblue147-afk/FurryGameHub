@@ -241,6 +241,22 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         }
         TextView h = secHead.get(key);
         if (h != null) h.setText((open ? "▾ " : "▸ ") + secName.get(key));
+        /* 展开以后把这一块的标题顶到可见处：块长一点的话，内容是从屏幕下方长出来的，
+           点完只看见标题没变、以为没反应。收起时不动位置，免得页面往上跳。 */
+        if (open && scroll != null && h != null) {
+            final View head = h;
+            scroll.postDelayed(new Runnable() {
+                @Override public void run() {
+                    if (scroll == null || head.getParent() == null) return;
+                    int[] hp = new int[2];
+                    int[] sp = new int[2];
+                    head.getLocationOnScreen(hp);
+                    scroll.getLocationOnScreen(sp);
+                    int top = hp[1] - sp[1] + scroll.getScrollY() - Ui.dp(MgmtActivity.this, 8);
+                    scroll.smoothScrollTo(0, Math.max(0, top));
+                }
+            }, 260L);
+        }
     }
 
     /** 块的占位行：一行会转的圈 + 文字，别让人以为卡死了。 */

@@ -377,4 +377,11 @@ public class LibraryImportActivity extends Activity {
                 "匯入失敗：請確認檔案可讀後重試",
                 "Import failed; check the file and try again");
     }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
+        super.onConfigurationChanged(nc);
+        /* 清单里声明了 configChanges，系统不会重建；不重建的话横屏后还是竖屏那套宽度，
+           内容被拉扁、搜索框被挤。这里主动按新窗口重算一次。 */
+        Ui.rebuildOnConfigChange(this);
+    }
 }

@@ -324,6 +324,8 @@ public class PageApps extends FrameLayout {
                     : Ui.bgStroke(a, p.surfaceAlt, 9, p.divider, 1));
         }
         search.setPadding(Ui.dp(a, 13), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
+        /* 横屏/窄窗口时这一行还有三个方块按钮，别让搜索框被压到只剩几 dp */
+        search.setMinWidth(Ui.dp(a, 120));
         tools.addView(search, new LinearLayout.LayoutParams(0, Ui.dp(a, 44), 1f));
         SearchBox.fix(a, search);
         if (query.length() > 0) { search.setText(query); search.setSelection(query.length()); }

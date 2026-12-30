@@ -38,6 +38,14 @@ public class PageFurry extends FrameLayout {
     private final DataStore d;
 
     private final List<DataStore.FurrySite> current = new ArrayList<DataStore.FurrySite>();
+    /** 每个站点在整库里的全局序号：过滤/分段之后仍然按它定位，不靠列表位置。 */
+    private final java.util.IdentityHashMap<DataStore.FurrySite, Integer> idxOf =
+            new java.util.IdentityHashMap<DataStore.FurrySite, Integer>();
+    /** 当前已经放到列表里的条数：146/85 条一次全建太浪费，按段往后追加。 */
+    private int limit = 30;
+    private static final int SEG = 30;
+    private String query = "";
+
     private static int section = 0;
     private static int scrollPos = 0;
 
@@ -50,6 +58,7 @@ public class PageFurry extends FrameLayout {
     private ListView list;
     private EmptyStateView empty;
     private Adapter adapter;
+    private SearchEditText search;
 
     public PageFurry(Activity a, Palette p, LayoutCfg cfg, Pages.Host host) {
         super(a);
@@ -83,6 +92,34 @@ public class PageFurry extends FrameLayout {
         root.addView(tabs, tp);
         root.addView(Ui.spacer(a, 10));
 
+        /* 搜索框：站点多的时候按名称/简介/链接找，比一路滑到底快得多。
+           横屏窄高时搜索框被挤成一条 —— 这里给最小宽度，不允许被压到看不见字。 */
+        search = new SearchEditText(a);
+        search.setSingleLine(true);
+        search.setTextSize(13.5f);
+        search.setTextColor(p.text);
+        search.setHintTextColor(p.textSub);
+        search.setHint(L10n.tr(a, "搜索站点：名称 / 简介 / 链接", "搜尋站點：名稱 / 簡介 / 連結",
+                "Search sites: name, intro, link"));
+        search.setBackground(glass ? GlassStyle.row(a, p.primary)
+                : spring ? SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 0)
+                : Ui.bgStroke(a, p.surfaceAlt, 9, p.divider, 1));
+        search.setPadding(Ui.dp(a, 13), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
+        search.setMinWidth(Ui.dp(a, 120));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 42));
+        sp.topMargin = Ui.dp(a, 2);
+        root.addView(search, sp);
+        root.addView(Ui.spacer(a, 8));
+        SearchBox.fix(a, search);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int st, int cnt, int af) {}
+            @Override public void onTextChanged(CharSequence c, int st, int b, int cnt) {}
+            @Override public void afterTextChanged(android.text.Editable e) {
+                setQuery(e == null ? "" : e.toString().trim());
+            }
+        });
+
         list = new ListView(a);
         list.setDivider(null);
         list.setDividerHeight(0);
@@ -99,6 +136,11 @@ public class PageFurry extends FrameLayout {
             @Override public void onScrollStateChanged(android.widget.AbsListView v, int st) {}
             @Override public void onScroll(android.widget.AbsListView v, int first, int visible, int total) {
                 scrollPos = first;
+                /* 滑到已显示部分的底部附近就再放一段出来；数据已经在本机，追加不卡 */
+                if (total > 0 && first + visible >= total - 3 && limit < current.size()) {
+                    limit = Math.min(current.size(), limit + SEG);
+                    adapter.notifyDataSetChanged();
+                }
             }
         });
         list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -106,8 +148,9 @@ public class PageFurry extends FrameLayout {
             public void onItemClick(AdapterView<?> parent, View v, int pos, long id) {
                 if (pos < 0 || pos >= current.size()) return;
                 DataStore.FurrySite s = current.get(pos);
-                int index = section == 0 ? pos : PageFurry.this.d.domestic.size() + pos;
-                DetailActivity.open(PageFurry.this.a, DetailActivity.TYPE_FURRY, index, s.name);
+                Integer gi = idxOf.get(s);
+                DetailActivity.open(PageFurry.this.a, DetailActivity.TYPE_FURRY,
+                        gi == null ? 0 : gi.intValue(), s.name);
             }
         });
 
@@ -150,10 +193,18 @@ public class PageFurry extends FrameLayout {
     private void setSection(int idx) {
         section = idx;
         buildTabs();
-        current.clear();
-        current.addAll(idx == 0 ? d.domestic : d.foreign);
-        adapter.notifyDataSetChanged();
+        /* 全局序号表：过滤和分段都会打乱列表位置，详情页要的还是整库里的那一条 */
+        idxOf.clear();
+        int base = idx == 0 ? 0 : d.domestic.size();
+        List<DataStore.FurrySite> src = idx == 0 ? d.domestic : d.foreign;
+        for (int i = 0; i < src.size(); i++) idxOf.put(src.get(i), Integer.valueOf(base + i));
+        applyQuery(src);
         Fx.revealOnScroll(list, LocaleHelper.animFactor(a));
+        if (current.isEmpty()) {
+            empty.setText(query.length() == 0 ? a.getString(R.string.furry_empty)
+                    : L10n.tr(a, "没搜到「" + query + "」相关的站点", "沒搜到「" + query + "」相關的站點",
+                    "No sites match \"" + query + "\""));
+        }
         empty.setVisibility(current.isEmpty() ? View.VISIBLE : View.GONE);
         if (current.isEmpty()) {
             empty.randomize();
@@ -169,6 +220,40 @@ public class PageFurry extends FrameLayout {
             MainActivity.foreignWarned = true;
             warningDialog();
         }
+    }
+
+    /** 按当前关键字过滤本段站点，并回到第一段。 */
+    private void applyQuery(List<DataStore.FurrySite> src) {
+        current.clear();
+        String q = query == null ? "" : query.toLowerCase(java.util.Locale.ROOT);
+        for (int i = 0; i < src.size(); i++) {
+            DataStore.FurrySite s = src.get(i);
+            if (q.length() == 0) {
+                current.add(s);
+                continue;
+            }
+            String hay = (nz(s.name) + " " + nz(s.desc) + " " + nz(s.en) + " " + nz(s.link))
+                    .toLowerCase(java.util.Locale.ROOT);
+            if (hay.contains(q)) current.add(s);
+        }
+        limit = Math.min(current.size(), Math.max(SEG, limit));
+        if (limit < SEG) limit = Math.min(current.size(), SEG);
+        adapter.notifyDataSetChanged();
+        if (list != null && q.length() > 0) list.setSelection(0);
+    }
+
+    /** 搜索框改一个字就重排一次；空字符串等于恢复整段。 */
+    private void setQuery(String q) {
+        String v = q == null ? "" : q.trim();
+        if (v.equals(query)) return;
+        query = v;
+        List<DataStore.FurrySite> src = section == 0 ? d.domestic : d.foreign;
+        applyQuery(src);
+        empty.setText(query.length() == 0 ? getContext().getString(R.string.furry_empty)
+                : L10n.tr(a, "没搜到「" + query + "」相关的站点", "沒搜到「" + query + "」相關的站點",
+                "No sites match \"" + query + "\""));
+        empty.setVisibility(current.isEmpty() ? View.VISIBLE : View.GONE);
+        empty.hideAction();
     }
 
     private void warningDialog() {
@@ -222,7 +307,8 @@ public class PageFurry extends FrameLayout {
     private class Adapter extends BaseAdapter {
         @Override
         public int getCount() {
-            return current.size();
+            /* 只放出 limit 条：146/85 条的整段一次全建，滚动会一顿一顿的 */
+            return Math.min(limit, current.size());
         }
 
         @Override
@@ -307,7 +393,8 @@ public class PageFurry extends FrameLayout {
                 h.url.setVisibility(View.GONE);
             }
 
-            int globalIndex = section == 0 ? position : d.domestic.size() + position;
+            Integer giBox = idxOf.get(s);
+            int globalIndex = giBox == null ? 0 : giBox.intValue();
             h.badge.setVisibility(SeenStore.isSeen(a, DetailActivity.TYPE_FURRY, globalIndex)
                     ? View.GONE : View.VISIBLE);
             if (GlassStyle.on(a)) {

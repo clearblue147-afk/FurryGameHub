@@ -637,4 +637,11 @@ public class ProfileGuestActivity extends Activity implements com.clearblue.furr
     static void open(Activity a) {
         a.startActivity(new android.content.Intent(a, ProfileGuestActivity.class));
     }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
+        super.onConfigurationChanged(nc);
+        /* 清单里声明了 configChanges，系统不会重建；不重建的话横屏后还是竖屏那套宽度，
+           内容被拉扁、搜索框被挤。这里主动按新窗口重算一次。 */
+        Ui.rebuildOnConfigChange(this);
+    }
 }

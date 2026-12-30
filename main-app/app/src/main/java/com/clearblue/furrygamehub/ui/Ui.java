@@ -76,6 +76,37 @@ public final class Ui {
      * 就会白白吃掉一次额度、甚至重复发布。这里点一次先把控件置灰，900ms 后自动恢复。
      * 只作用于「这一下」，不影响同页面别的按钮。
      */
+    /** 已在排队重建的页面，防止一次转屏连撞两次 onConfigurationChanged 时重建两遍。 */
+    private static final java.util.WeakHashMap<android.app.Activity, Boolean> CFG_REBUILD =
+            new java.util.WeakHashMap<android.app.Activity, Boolean>();
+
+    /**
+     * 转屏 / 改字号 / 切深浅色后的整页重算。
+     *
+     * 这些 Activity 在清单里声明了 configChanges，系统**不会**自己重建，
+     * 于是页面还是竖屏时算出来的那套宽度：横过来之后内容被拉扁、搜索框被挤成一条、
+     * 按钮挤在一起。这里主动重建一次，让页面按新窗口重新量。延后 120ms 是为了
+     * 等窗口尺寸回调走完，否则重建时拿到的还是旧宽度。
+     */
+    public static void rebuildOnConfigChange(final android.app.Activity a) {
+        if (a == null || a.isFinishing()) return;
+        if (CFG_REBUILD.containsKey(a)) return;
+        CFG_REBUILD.put(a, Boolean.TRUE);
+        android.view.View root = a.getWindow() != null ? a.getWindow().getDecorView() : null;
+        if (root == null) { CFG_REBUILD.remove(a); return; }
+        root.postDelayed(new Runnable() {
+            @Override public void run() {
+                CFG_REBUILD.remove(a);
+                if (a.isFinishing() || a.isDestroyed()) return;
+                try {
+                    a.recreate();
+                } catch (Throwable t) {
+                    com.clearblue.furrygamehub.core.Err.silent(t, "Ui.cfgRebuild");
+                }
+            }
+        }, 120L);
+    }
+
     /** 把任意点击监听包一层防连点，写法只需把 `new View.OnClickListener(){…}` 换成 `Ui.onceTap(new …{…})`。 */
     public static View.OnClickListener onceTap(final View.OnClickListener inner) {
         return new View.OnClickListener() {

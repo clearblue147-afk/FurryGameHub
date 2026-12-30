@@ -444,4 +444,11 @@ public class SignActivity extends Activity {
         lp.setMargins(Ui.dp(this, 2), Ui.dp(this, 1), Ui.dp(this, 2), Ui.dp(this, 1));
         row.addView(t, lp);
     }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
+        super.onConfigurationChanged(nc);
+        /* 清单里声明了 configChanges，系统不会重建；不重建的话横屏后还是竖屏那套宽度，
+           内容被拉扁、搜索框被挤。这里主动按新窗口重算一次。 */
+        Ui.rebuildOnConfigChange(this);
+    }
 }
