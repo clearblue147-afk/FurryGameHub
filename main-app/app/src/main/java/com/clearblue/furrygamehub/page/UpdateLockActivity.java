@@ -48,6 +48,10 @@ public class UpdateLockActivity extends Activity {
     private TextView state;
 
     private boolean on;
+    /* 版本上限：0 = 跟随最新；>0 时所有人检测更新都停在这一版 */
+    private int capCode;
+    private String capName = "";
+    private String capUrl = "";
     private ArrayList<String> ids = new ArrayList<String>();
     private boolean loaded;
 
@@ -188,6 +192,10 @@ public class UpdateLockActivity extends Activity {
                         } else {
                             ids.addAll(UpdateLock.cachedInvited(UpdateLockActivity.this));
                         }
+                        capCode = got != null ? Math.max(0, got.optInt("cap", 0)) : UpdateLock.capCode(UpdateLockActivity.this);
+                        capName = got != null ? got.optString("cname", "") : UpdateLock.capName(UpdateLockActivity.this);
+                        capUrl = got != null ? got.optString("curl", "") : UpdateLock.capUrl(UpdateLockActivity.this);
+                        if (capCode <= 0 || capUrl.length() == 0) { capCode = 0; capName = ""; capUrl = ""; }
                         loaded = true;
                         if (spin != null) spin.setVisibility(View.GONE);
                         state.setText(got == null
@@ -323,6 +331,51 @@ public class UpdateLockActivity extends Activity {
         hint.setPadding(0, Ui.dp(this, 8), 0, 0);
         card3.addView(hint);
         box.addView(card3);
+
+        /* ── 版本上限：全部更新到哪一版 ── */
+        LinearLayout cardCap = card();
+        cardCap.addView(Ui.tv(this, tr("全部更新到哪一版", "全部更新到哪一版", "Everyone updates to"), 15, p.text, true));
+        TextView capNow = Ui.tv(this, capCode > 0
+                        ? tr("当前锁定：" + capName + "（" + capCode + "）",
+                        "目前鎖定：" + capName + "（" + capCode + "）",
+                        "Locked to " + capName + " (" + capCode + ")")
+                        : tr("当前：跟随最新", "目前：跟隨最新", "Now: follow latest"),
+                12.5f, p.primary, true);
+        capNow.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 4));
+        cardCap.addView(capNow);
+        TextView capSub = Ui.tv(this, tr("定下来之后，所有人点检测更新只会看到这一版，也只能更新到这一版；之后再发新版都不会越过它。"
+                                + "要放开就把下面选成「跟随最新」，或者换到下一版。",
+                        "定下來之後，所有人點檢測更新只會看到這一版，也只能更新到這一版；之後再發新版都不會越過它。"
+                                + "要放開就把下面選成「跟隨最新」，或者換到下一版。",
+                        "Once set, everyone's update check stops at this version and can only install this one; "
+                                + "later releases stay hidden until you switch back to follow-latest or pick the next version."),
+                11.5f, p.textSub);
+        capSub.setPadding(0, 0, 0, Ui.dp(this, 8));
+        cardCap.addView(capSub);
+
+        LinearLayout capRow = Ui.row(this);
+        capRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView capPick = pill(tr("选一个版本…", "選一個版本…", "Pick a version"), true);
+        capPick.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { versionSheet(); }
+        });
+        capRow.addView(capPick);
+        capRow.addView(Ui.hspacer(this, 8));
+        TextView capFree = pill(tr("跟随最新", "跟隨最新", "Follow latest"), false);
+        capFree.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                capCode = 0;
+                capName = "";
+                capUrl = "";
+                render();
+                Toast.makeText(UpdateLockActivity.this,
+                        tr("已改成跟随最新，记得点最下面的保存", "已改成跟隨最新，記得點最下面的儲存",
+                                "Set to follow latest — remember to tap Save"), Toast.LENGTH_SHORT).show();
+            }
+        });
+        capRow.addView(capFree);
+        cardCap.addView(capRow);
+        box.addView(cardCap);
 
         /* ── 最低版本（强制更新）── */
         LinearLayout card4 = card();
@@ -461,6 +514,71 @@ public class UpdateLockActivity extends Activity {
     }
 
     /** 从云端用户列表里挑人加进邀请名单。 */
+    /** 列历史版本让人挑一个当「全部更新到」的目标。 */
+    private void versionSheet() {
+        final LinearLayout sheet = Sheet.body(this, p);
+        sheet.addView(Sheet.title(this, p, tr("更新到哪一版", "更新到哪一版", "Update to")));
+        sheet.addView(Sheet.note(this, p, tr("清单来自发布记录（Gitee 优先）。挑一个之后要点最下面的保存才会下发。",
+                "清單來自發布記錄（Gitee 優先）。挑一個之後要點最下面的儲存才會下發。",
+                "The list comes from release records (Gitee first). Tap Save at the bottom to publish.")));
+        final android.app.Dialog d = Sheet.show(this, p, sheet);
+        final LinearLayout listBox = Ui.col(this);
+        listBox.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
+        sheet.addView(listBox);
+        TextView loading = Ui.tv(this, tr("正在读版本清单…", "正在讀版本清單…", "Loading versions…"), 12, p.textSub);
+        listBox.addView(loading);
+        Updater.history(this, new Updater.Hist() {
+            @Override public void done(JSONArray list) {
+                listBox.removeAllViews();
+                if (list == null || list.length() == 0) {
+                    listBox.addView(Ui.tv(UpdateLockActivity.this,
+                            tr("没读到版本清单。可以先用「最低版本」那一栏手填 versionCode。",
+                                    "沒讀到版本清單。可以先用「最低版本」那一欄手填 versionCode。",
+                                    "No release list. You can still type a versionCode under Minimum version."),
+                            11.5f, p.textSub));
+                    return;
+                }
+                for (int i = 0; i < list.length() && i < 60; i++) {
+                    final JSONObject r = list.optJSONObject(i);
+                    if (r == null) continue;
+                    final int code = r.optInt("code", 0);
+                    final String name = r.optString("name", "");
+                    final String url = r.optString("url", "");
+                    if (code <= 0 || url.length() == 0) continue;
+                    boolean cur = code == capCode;
+                    final LinearLayout row = Sheet.row(UpdateLockActivity.this, p,
+                            (name.length() == 0 ? String.valueOf(code) : name) + "（" + code + "）"
+                                    + (cur ? tr(" · 当前锁定", " · 目前鎖定", " · locked now") : ""),
+                            r.optString("at", "").length() > 0 ? "" : "", p.text);
+                    row.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            capCode = code;
+                            capName = name;
+                            capUrl = url;
+                            Sheet.dismissTop(UpdateLockActivity.this);
+                            render();
+                            Toast.makeText(UpdateLockActivity.this,
+                                    tr("已选 " + (name.length() == 0 ? code : name) + "，记得点最下面的保存",
+                                            "已選 " + (name.length() == 0 ? code : name) + "，記得點最下面的儲存",
+                                            "Picked " + (name.length() == 0 ? String.valueOf(code) : name) + " — tap Save"),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    listBox.addView(row);
+                    listBox.addView(Ui.spacer(UpdateLockActivity.this, 4));
+                }
+            }
+        });
+        TextView close = pill(tr("关闭", "關閉", "Close"), false);
+        close.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { if (d != null) d.dismiss(); }
+        });
+        LinearLayout wrap = Ui.row(this);
+        wrap.setPadding(0, Ui.dp(this, 8), 0, 0);
+        wrap.addView(close);
+        sheet.addView(wrap);
+    }
+
     private void pickSheet() {
         if (spin != null) spin.setVisibility(View.VISIBLE);
         state.setText(tr("正在拉用户列表…", "正在拉使用者列表…", "Loading users…"));
@@ -591,7 +709,7 @@ public class UpdateLockActivity extends Activity {
         if (!loaded) return;
         if (spin != null) spin.setVisibility(View.VISIBLE);
         state.setText(tr("正在保存…", "正在儲存…", "Saving…"));
-        UpdateLock.save(this, on, ids, new CloudCard.Done() {
+        UpdateLock.save(this, on, ids, capCode, capName, capUrl, new CloudCard.Done() {
             @Override public void ok(final String m) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {

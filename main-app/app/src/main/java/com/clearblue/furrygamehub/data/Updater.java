@@ -22,6 +22,7 @@ import com.clearblue.furrygamehub.ui.Palette;
 import com.clearblue.furrygamehub.ui.Sheet;
 import com.clearblue.furrygamehub.ui.Ui;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -52,6 +53,13 @@ public final class Updater {
     /** Gitee 上同一份 latest.json：国内直连，GitHub 全挂时靠它拿到新版本号。 */
     private static final String GITEE =
             "https://gitee.com/clearbluefgh/furrygamehubyouju/raw/master/v/latest.json";
+    /** 历史版本清单（发布脚本每次都往里补一条）：管理层选「更新到哪一版」时用它列版本。 */
+    private static final String HIST_GT =
+            "https://gitee.com/clearbluefgh/furrygamehubyouju/raw/master/v/hist.json";
+    private static final String HIST_RAW =
+            "https://raw.githubusercontent.com/clearblue147-afk/fgh-cards/main/v/hist.json";
+    private static final String HIST_JSD =
+            "https://cdn.jsdelivr.net/gh/clearblue147-afk/fgh-cards@main/v/hist.json";
     private static final String[] MIRRORS = {
             "gitee", "", "https://gh-proxy.com/", "https://ghproxy.net/", "jsd"
     };
@@ -156,10 +164,106 @@ public final class Updater {
                     }
                 }
                 JSONObject good = trusted(o) ? o : null;
+                good = applyCap(c, good);
                 sp(c).edit().putLong("upd_checked", System.currentTimeMillis())
                         .putString("upd_src", good == null ? "" : (mqNewer ? "MQTT" : "GitHub"))
                         .putInt("upd_code", good == null ? 0 : good.optInt("code", 0)).apply();
                 if (cb != null) cb.done(good, err);
+            }
+        }).start();
+    }
+
+    /**
+     * 版本上限：管理层把「全部更新到哪一版」定下来之后，任何人再点检测更新都只能看到那一版。
+     * 之后的发布都不会越过它，直到管理层解除或者换到下一版。
+     * 上限地址只认白名单域名；地址不可信时当没设上限处理。
+     */
+    private static JSONObject applyCap(Context c, JSONObject o) {
+        if (o == null) return null;
+        try {
+            if (UpdateLock.isMgmt(c)) return o;
+            int cap = UpdateLock.capCode(c);
+            String capUrl = UpdateLock.capUrl(c);
+            if (cap <= 0 || capUrl.length() == 0) return o;
+            if (!trustedUrl(capUrl)) return o;
+            if (o.optInt("code", 0) <= cap) return o;
+            JSONObject z = new JSONObject();
+            z.put("code", cap);
+            z.put("name", UpdateLock.capName(c));
+            z.put("url", capUrl);
+            z.put("note", L10n.tr(c, "管理层锁定的版本", "管理層鎖定的版本", "Version set by the team"));
+            z.put("cap", 1);
+            return z;
+        } catch (Throwable t) {
+            return o;
+        }
+    }
+
+    public interface Hist { void done(JSONArray list); }
+
+    /** 历史版本清单：Gitee → GitHub 直连 → jsDelivr，读到就缓存一份。 */
+    public static void history(final Context c, final Hist cb) {
+        String cached = sp(c).getString("hist_json", "");
+        if (cached.length() > 0 && cb != null) {
+            try { cb.done(new JSONArray(cached)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater"); }
+        }
+        new Thread(new Runnable() {
+            @Override public void run() {
+                JSONArray list = null;
+                String[] urls = {HIST_GT, HIST_RAW, HIST_JSD};
+                for (String base : urls) {
+                    String url = base + (base.indexOf('?') >= 0 ? "&" : "?") + "t=" + System.currentTimeMillis();
+                    HttpURLConnection hc = null;
+                    try {
+                        hc = (HttpURLConnection) new URL(url).openConnection();
+                        hc.setConnectTimeout(3000);
+                        hc.setReadTimeout(3500);
+                        hc.setInstanceFollowRedirects(true);
+                        hc.setUseCaches(false);
+                        if (hc.getResponseCode() != 200) continue;
+                        InputStream in = hc.getInputStream();
+                        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                        byte[] buf = new byte[2048];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                        in.close();
+                        String text = new String(bo.toByteArray(), "UTF-8");
+                        JSONArray arr = new JSONArray(text);
+                        /* 只留「带可信地址」的条目：清单被人改过也塞不进安装包 */
+                        JSONArray keep = new JSONArray();
+                        java.util.ArrayList<JSONObject> rows = new java.util.ArrayList<JSONObject>();
+                        for (int i = 0; i < arr.length(); i++) {
+                            JSONObject r = arr.optJSONObject(i);
+                            if (r == null) continue;
+                            if (r.optInt("code", 0) <= 0) continue;
+                            if (!trustedUrl(r.optString("url", ""))) continue;
+                            rows.add(r);
+                        }
+                        java.util.Collections.sort(rows, new java.util.Comparator<JSONObject>() {
+                            @Override public int compare(JSONObject x, JSONObject y) {
+                                return y.optInt("code", 0) - x.optInt("code", 0);
+                            }
+                        });
+                        for (JSONObject r : rows) keep.put(r);
+                        list = keep;
+                        sp(c).edit().putString("hist_json", keep.toString()).apply();
+                        break;
+                    } catch (Throwable ignored) {
+                        com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater");
+                    } finally {
+                        if (hc != null) hc.disconnect();
+                    }
+                }
+                if (list != null && cb != null) {
+                    final JSONArray out = list;
+                    if (c instanceof Activity) {
+                        ((Activity) c).runOnUiThread(new Runnable() {
+                            @Override public void run() { cb.done(out); }
+                        });
+                    } else {
+                        cb.done(out);
+                    }
+                }
             }
         }).start();
     }

@@ -22,6 +22,11 @@ public final class UpdateLock {
     private static final String K_ON = "on";
     private static final String K_IDS = "ids";
     private static final String K_AT = "at";
+    /* 版本上限：管理层选定「所有人都更新到这一版」，之后发再多新版都不越过它，
+       直到管理层解除或换到下一版。字段单独签名（sg2），老客户端不认识 cap 也不会因此丢掉整条锁。 */
+    private static final String K_CAP = "cap";
+    private static final String K_CAP_NAME = "cname";
+    private static final String K_CAP_URL = "curl";
 
     private UpdateLock() {
     }
@@ -32,6 +37,10 @@ public final class UpdateLock {
 
     static String sigText(boolean on, String ids, long at) {
         return "ulock|" + (on ? 1 : 0) + "|" + ids + "|" + at;
+    }
+
+    static String sigText2(int cap, long at) {
+        return "ulock2|" + cap + "|" + at;
     }
 
     /** 本机缓存里的开关（不联网）。 */
@@ -53,6 +62,24 @@ public final class UpdateLock {
 
     public static long cachedAt(Context c) {
         return sp(c).getLong(K_AT, 0L);
+    }
+
+    /** 本机缓存里的版本上限（0 = 不锁，跟随最新）。 */
+    public static int capCode(Context c) {
+        return sp(c).getInt(K_CAP, 0);
+    }
+
+    public static String capName(Context c) {
+        return sp(c).getString(K_CAP_NAME, "");
+    }
+
+    public static String capUrl(Context c) {
+        return sp(c).getString(K_CAP_URL, "");
+    }
+
+    /** 管理层给「全员更新」设的目标版本（0 = 跟随最新）。 */
+    public static boolean capped(Context c) {
+        return capCode(c) > 0 && capUrl(c).length() > 0;
     }
 
     /** 管理层自己永远能更新。 */
@@ -79,9 +106,18 @@ public final class UpdateLock {
 
     /** 顺手把状态写进缓存。 */
     private static void cache(Context c, boolean on, java.util.List<String> ids, long at) {
+        cache(c, on, ids, at, 0, "", "");
+    }
+
+    private static void cache(Context c, boolean on, java.util.List<String> ids, long at,
+                              int cap, String capName, String capUrl) {
         JSONArray arr = new JSONArray();
         for (String s : ids) arr.put(s);
-        sp(c).edit().putBoolean(K_ON, on).putString(K_IDS, arr.toString()).putLong(K_AT, at).apply();
+        sp(c).edit().putBoolean(K_ON, on).putString(K_IDS, arr.toString()).putLong(K_AT, at)
+                .putInt(K_CAP, Math.max(0, cap))
+                .putString(K_CAP_NAME, capName == null ? "" : capName)
+                .putString(K_CAP_URL, capUrl == null ? "" : capUrl)
+                .apply();
     }
 
     /** 联网读一次云端状态；读到就更新缓存，读不到就保持缓存。 */
@@ -106,6 +142,7 @@ public final class UpdateLock {
                         String idsText = joinIds(o.optJSONArray("ids"));
                         if (sg.length() > 0
                                 && !Sig.ok(sigText(o.optInt("on", 0) == 1, idsText, o.optLong("at", 0)), sg)) return;
+                        if (!capOk(o)) return;
                         synchronized (lock) {
                             if (best[0] == null || o.optLong("at", 0) > best[0].optLong("at", 0)) best[0] = o;
                         }
@@ -127,13 +164,30 @@ public final class UpdateLock {
             String idsText = joinIds(mir.optJSONArray("ids"));
             boolean sigOk = sg.length() == 0
                     || Sig.ok(sigText(mir.optInt("on", 0) == 1, idsText, mir.optLong("at", 0)), sg);
-            if (sigOk && (best[0] == null || mir.optLong("at", 0) >= best[0].optLong("at", 0))) best[0] = mir;
+            if (sigOk && capOk(mir)
+                    && (best[0] == null || mir.optLong("at", 0) >= best[0].optLong("at", 0))) best[0] = mir;
         }
         JSONObject got = best[0];
         if (got != null) {
-            cache(c, got.optInt("on", 0) == 1, listOf(got.optJSONArray("ids")), got.optLong("at", 0));
+            int cap = Math.max(0, got.optInt("cap", 0));
+            String cname = got.optString("cname", "");
+            String curl = got.optString("curl", "");
+            if (cap <= 0) { cname = ""; curl = ""; }
+            cache(c, got.optInt("on", 0) == 1, listOf(got.optJSONArray("ids")), got.optLong("at", 0),
+                    cap, cname, curl);
         }
         return got;
+    }
+
+    /**
+     * 上限那段必须自带签名，签名不对就当「没有上限」（= 跟最新），
+     * 而不是整条丢弃：整条丢了会让锁状态退回本机缓存，等于白同步。
+     */
+    private static boolean capOk(JSONObject o) {
+        int cap = Math.max(0, o.optInt("cap", 0));
+        if (cap <= 0) return true;
+        String sg2 = o.optString("sg2", "");
+        return sg2.length() > 0 && Sig.ok(sigText2(cap, o.optLong("at", 0)), sg2);
     }
 
     /** 超过 maxAge 才去刷新（前台定期调用，别每次都连 8 台）。 */
@@ -149,6 +203,13 @@ public final class UpdateLock {
     /** 管理层保存：每台 broker 都发一份，再回读确认。 */
     public static void save(final Context c, final boolean on, final java.util.List<String> ids,
                             final CloudCard.Done cb) {
+        /* 老的调用口：保持当前已经生效的上限不变 */
+        save(c, on, ids, capCode(c), capName(c), capUrl(c), cb);
+    }
+
+    public static void save(final Context c, final boolean on, final java.util.List<String> ids,
+                            final int cap, final String capName, final String capUrl,
+                            final CloudCard.Done cb) {
         new Thread(new Runnable() {
             @Override public void run() {
                 int ok = 0;
@@ -162,6 +223,13 @@ public final class UpdateLock {
                     o.put("ids", arr);
                     o.put("at", at);
                     o.put("sg", Sig.sign(sigText(on, idsText, at)));
+                    int useCap = Math.max(0, cap);
+                    if (useCap > 0 && capUrl != null && capUrl.length() > 0) {
+                        o.put("cap", useCap);
+                        o.put("cname", capName == null ? "" : capName);
+                        o.put("curl", capUrl);
+                        o.put("sg2", Sig.sign(sigText2(useCap, at)));
+                    }
                     byte[] payload = o.toString().getBytes("UTF-8");
                     for (String hp : Announce.allHosts(c)) {
                         String host = CloudCard.hostOf(hp);
@@ -176,17 +244,25 @@ public final class UpdateLock {
                             if (m != null) try { m.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
                         }
                     }
-                    if (ok > 0) cache(c, on, listOf(arr), at);
+                    if (ok > 0) {
+                        boolean keep = cap > 0 && capUrl != null && capUrl.length() > 0;
+                        cache(c, on, listOf(arr), at, keep ? cap : 0,
+                                keep ? capName : "", keep ? capUrl : "");
+                    }
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
                 try {
                     com.clearblue.furrygamehub.core.AppLog.add("ULOCK", "更新锁 -> "
-                            + (on ? "全员可更新" : "仅邀请可更新") + " · 邀请 " + ids.size() + " 人");
+                            + (on ? "全员可更新" : "仅邀请可更新") + " · 邀请 " + ids.size() + " 人"
+                            + " · 上限 " + (cap > 0 ? cap + " / " + capName : "跟随最新"));
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
                 if (cb != null) {
                     boolean onGitee = com.clearblue.furrygamehub.data.Mirrors.has(c, TOPIC);
                     if (ok > 0 || onGitee) {
                         String where = (onGitee ? "Gitee" : "") + (onGitee && ok > 0 ? " + " : "") + (ok > 0 ? ok + " 台云端" : "");
-                        cb.ok(on ? "已开启全员更新（已写入 " + where + "）" : "已关闭全员更新（已写入 " + where + "）");
+                        String tail = cap > 0 && capUrl != null && capUrl.length() > 0
+                                ? "，全部更新到 " + (capName == null || capName.length() == 0 ? String.valueOf(cap) : capName)
+                                : "，版本跟随最新";
+                        cb.ok((on ? "已开启全员更新" : "已关闭全员更新") + tail + "（已写入 " + where + "）");
                     } else {
                         cb.fail("Gitee 和云端都没写成功，没保存成功");
                     }
