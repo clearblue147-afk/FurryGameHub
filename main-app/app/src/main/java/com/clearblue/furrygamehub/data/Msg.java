@@ -216,6 +216,17 @@ public final class Msg {
                         if (m != null) m.close();
                     }
                 }
+                /* 云端全挂时也要能在 Gitee 镜像上看到留言：写入是先落 r/ 再发云端的，
+                   那一份就在仓库里，只是这里以前没去读。 */
+                if (got == null) {
+                    try {
+                        byte[] mir = com.clearblue.furrygamehub.data.Mirrors.get(c, root + key);
+                        if (mir != null && mir.length > 0) {
+                            Board b = parse(root, key, mir);
+                            if (b != null) got = b;
+                        }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Msg"); }
+                }
                 final Board out = got != null ? got : cached(c, root, key);
                 final String me = ProfileStore.id(c);
                 if (out != null) {

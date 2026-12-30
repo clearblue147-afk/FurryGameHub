@@ -253,14 +253,18 @@ final class MgmtOverviewPanel {
                 state.setTextColor(next ? a.p.primary : a.p.textSub);
                 CloudCard.publishWm(a, next, new CloudCard.Done() {
                     @Override public void ok(String msg) {
-                        Toast.makeText(a, a.tr("已下发到云端", "已下發到雲端", "Pushed to cloud"),
-                                Toast.LENGTH_SHORT).show();
+                        final String line = a.tr("已下发到云端", "已下發到雲端", "Pushed to cloud");
+                        Bg.ui(new Runnable() { @Override public void run() {
+                            Toast.makeText(a, line, Toast.LENGTH_SHORT).show();
+                        } });
                     }
                     @Override public void fail(String msg) {
-                        Toast.makeText(a, a.tr("云端没连上，本机先生效，下次再发",
-                                        "雲端沒連上，本機先生效，下次再發",
-                                        "Cloud unreachable: applied locally, will retry"),
-                                Toast.LENGTH_LONG).show();
+                        final String line = a.tr("云端没连上，本机先生效，下次再发",
+                                "雲端沒連上，本機先生效，下次再發",
+                                "Cloud unreachable: applied locally, will retry");
+                        Bg.ui(new Runnable() { @Override public void run() {
+                            Toast.makeText(a, line, Toast.LENGTH_LONG).show();
+                        } });
                     }
                 });
             }
@@ -408,7 +412,12 @@ final class MgmtOverviewPanel {
         }
         if (revokedView != null) revokedView.setText(String.valueOf(revoked));
         if (photoView != null) photoView.setText(String.valueOf(withPhoto));
-        if (onlineView != null) onlineView.setText(String.valueOf(online));
+        if (onlineView != null) {
+            /* 在线靠云端心跳：云端不通时这里不是「0 人在线」，而是「算不出来」，得说清 */
+            onlineView.setText(com.clearblue.furrygamehub.data.Online.reachable()
+                    ? String.valueOf(online)
+                    : a.tr("—（云端没通）", "—（雲端沒通）", "— (cloud down)"));
+        }
         if (regView != null) regView.setText(String.valueOf(reg));
         if (unknownView != null) {
             if (unknown > 0) {

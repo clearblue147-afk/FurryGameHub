@@ -1,5 +1,7 @@
 package com.clearblue.furrygamehub.page;
 
+import com.clearblue.furrygamehub.core.Bg;
+
 import com.clearblue.furrygamehub.L10n;
 import com.clearblue.furrygamehub.data.AppDb;
 import com.clearblue.furrygamehub.data.CloudCard;
@@ -1153,17 +1155,22 @@ public class ColActivity extends Activity {
         final Col.One o = Col.byUid(this, uid);
         if (o == null) return;
         status.setText(tr("正在发布…", "正在發布…", "Publishing…"));
+        /* 回调是从后台线程回来的：这里要动界面，必须先回主线程 */
         Col.publish(this, o, new CloudCard.Done() {
             @Override public void ok(String msg) {
-                status.setText(tr("已发布：别人用合集号就能读到",
-                        "已發布：別人用合集號就能讀到", "Published: readable by its code"));
-                com.clearblue.furrygamehub.data.Audit.noteLocal(ColActivity.this,
-                        com.clearblue.furrygamehub.data.Audit.COL_PUB,
-                        tr("合集 ", "合集 ", "Collection ") + uid + " · " + o.items.size() + tr(" 条", " 條", " items"));
+                final String line = tr("已发布：别人用合集号就能读到",
+                        "已發布：別人用合集號就能讀到", "Published: readable by its code");
+                Bg.ui(new Runnable() { @Override public void run() {
+                    status.setText(line);
+                    com.clearblue.furrygamehub.data.Audit.noteLocal(ColActivity.this,
+                            com.clearblue.furrygamehub.data.Audit.COL_PUB,
+                            tr("合集 ", "合集 ", "Collection ") + uid + " · " + o.items.size() + tr(" 条", " 條", " items"));
+                } });
             }
             @Override public void fail(String msg) {
-                status.setText(tr("没发出去，检查网络或云端服务器设置",
-                        "沒發出去，檢查網路或雲端伺服器設定", "Not published; check the network or MQ servers"));
+                final String line = tr("没发出去，检查网络或云端服务器设置",
+                        "沒發出去，檢查網路或雲端伺服器設定", "Not published; check the network or MQ servers");
+                Bg.ui(new Runnable() { @Override public void run() { status.setText(line); } });
             }
         });
     }
@@ -1172,13 +1179,17 @@ public class ColActivity extends Activity {
         status.setText(tr("正在撤下…", "正在撤下…", "Removing…"));
         Col.unpublish(this, uid, new CloudCard.Done() {
             @Override public void ok(String msg) {
-                status.setText(tr("已从云端撤下", "已從雲端撤下", "Removed from the cloud"));
-                com.clearblue.furrygamehub.data.Audit.noteLocal(ColActivity.this,
-                        com.clearblue.furrygamehub.data.Audit.COL_UNPUB,
-                        tr("合集 ", "合集 ", "Collection ") + uid);
+                final String line = tr("已从云端撤下", "已從雲端撤下", "Removed from the cloud");
+                Bg.ui(new Runnable() { @Override public void run() {
+                    status.setText(line);
+                    com.clearblue.furrygamehub.data.Audit.noteLocal(ColActivity.this,
+                            com.clearblue.furrygamehub.data.Audit.COL_UNPUB,
+                            tr("合集 ", "合集 ", "Collection ") + uid);
+                } });
             }
             @Override public void fail(String msg) {
-                status.setText(tr("撤回失败，稍后再试", "撤回失敗，稍後再試", "Could not remove; try again later"));
+                final String line = tr("撤回失败，稍后再试", "撤回失敗，稍後再試", "Could not remove; try again later");
+                Bg.ui(new Runnable() { @Override public void run() { status.setText(line); } });
             }
         });
     }

@@ -1,5 +1,7 @@
 package com.clearblue.furrygamehub.page;
 
+import com.clearblue.furrygamehub.core.Bg;
+
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -116,14 +118,20 @@ final class MgmtXpPanel {
         final long totalFinal = total;
         com.clearblue.furrygamehub.data.Xp.publish(a, id, totalFinal, level, new com.clearblue.furrygamehub.data.CloudCard.Done() {
             @Override public void ok(String msg) {
-                android.widget.Toast.makeText(a, a.tr("已发到云端，等那台手机启动时拉取",
-                        "已發到雲端，等那台手機啟動時拉取", "Sent; that phone picks it up next launch"),
-                        android.widget.Toast.LENGTH_SHORT).show();
+                final String line = a.tr("已发到云端，等那台手机启动时拉取",
+                        "已發到雲端，等那台手機啟動時拉取", "Sent; that phone picks it up next launch");
+                Bg.ui(new Runnable() { @Override public void run() {
+                    android.widget.Toast.makeText(a, line,
+                            android.widget.Toast.LENGTH_SHORT).show();
+                } });
             }
             @Override public void fail(String msg) {
-                android.widget.Toast.makeText(a, a.tr("没发出去，检查网络",
-                        "沒發出去，檢查網路", "Not sent; check the network"),
-                        android.widget.Toast.LENGTH_SHORT).show();
+                final String line = a.tr("没发出去，检查网络",
+                        "沒發出去，檢查網路", "Not sent; check the network");
+                Bg.ui(new Runnable() { @Override public void run() {
+                    android.widget.Toast.makeText(a, line,
+                            android.widget.Toast.LENGTH_SHORT).show();
+                } });
             }
         });
     }

@@ -356,7 +356,13 @@ public final class CrashReport {
            两边都读、按主题去重，谁的 at 新用谁 —— 这样断网/云端全挂也能看到报错记录。 */
         try {
             java.util.ArrayList<String> topics = com.clearblue.furrygamehub.data.Mirrors.crashTopics(c);
-            for (String t : topics) {
+            /* 一条主题一次请求：索引最多 60 条，全读在网络差时要转好几分钟，
+               这里只补最近 20 条，并且整体给 8 秒预算，超了就先把已经拿到的显示出来。 */
+            long t0 = System.currentTimeMillis();
+            int cap = Math.min(topics.size(), 20);
+            for (int ti = 0; ti < cap; ti++) {
+                if (System.currentTimeMillis() - t0 > 8000L) break;
+                String t = topics.get(ti);
                 JSONObject o = com.clearblue.furrygamehub.data.Mirrors.json(c, t);
                 if (o == null || o.optString("id", "").length() == 0) continue;   /* 跳过墓碑 */
                 boolean dup = false;

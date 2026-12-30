@@ -534,6 +534,25 @@ public final class Col {
     }
 
     /** 读别人的合集：拿到一条就回，签名不对的回 null。 */
+    /** 把云端或镜像里的原始字节解析成一条合集：签名不对、不是公开的都当没有。 */
+    private static One parseSigned(Context c, byte[] raw) {
+        try {
+            JSONObject p = new JSONObject(new String(raw, "UTF-8"));
+            One o = One.of(p);
+            String sg = p.optString("sg", "");
+            String sg2 = p.optString("sg2", "");
+            boolean signed;
+            if (sg2.length() > 0) signed = Sig.ok(sigText2(o), sg2);
+            else signed = sg.length() > 0 && Sig.ok(sigText(o), sg);
+            if (!signed) return null;
+            if (!o.pub) return null;
+            checkNames(o, p.optString("sg3", ""));
+            return o;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static void fetch(final Context c, final String uid, final OnCol cb) {
         if (uid == null || uid.trim().length() == 0) {
             if (cb != null) cb.done(null);
@@ -556,21 +575,21 @@ public final class Col {
                         if (list == null || list.isEmpty()) continue;
                         byte[] raw = list.get(list.size() - 1);
                         if (raw == null || raw.length == 0) continue;
-                        JSONObject p = new JSONObject(new String(raw, "UTF-8"));
-                        One o = One.of(p);
-                        String sg = p.optString("sg", "");
-                        String sg2 = p.optString("sg2", "");
-                        boolean signed;
-                        if (sg2.length() > 0) signed = Sig.ok(sigText2(o), sg2);
-                        else signed = sg.length() > 0 && Sig.ok(sigText(o), sg);
-                        if (!signed) continue;
-                        if (!o.pub) continue;
-                        checkNames(o, p.optString("sg3", ""));
+                        One o = parseSigned(c, raw);
+                        if (o == null) continue;
                         found = o;
                         break;
                     } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Col"); } finally {
                         if (m != null) m.close();
                     }
+                }
+                /* 云端一台都没拿到：合集的 Gitee 镜像里其实有这一份（发布时先落的 r/），
+                   不补这一读，云端不通时别人拿合集号就永远读不到。 */
+                if (found == null) {
+                    try {
+                        byte[] mir = com.clearblue.furrygamehub.data.Mirrors.get(c, TOPIC_ROOT + clean);
+                        if (mir != null && mir.length > 0) found = parseSigned(c, mir);
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Col"); }
                 }
                 final One out = found;
                 new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {

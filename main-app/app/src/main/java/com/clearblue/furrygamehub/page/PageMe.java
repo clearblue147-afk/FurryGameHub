@@ -1,5 +1,7 @@
 package com.clearblue.furrygamehub.page;
 
+import com.clearblue.furrygamehub.core.Bg;
+
 import com.clearblue.furrygamehub.*;
 import com.clearblue.furrygamehub.core.*;
 import com.clearblue.furrygamehub.data.*;
@@ -1012,11 +1014,16 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                         Toast.LENGTH_SHORT).show();
                 CloudCard.wipeMine(a, new CloudCard.Done() {
                     @Override public void ok(String msg) {
-                        Toast.makeText(a, msg, Toast.LENGTH_LONG).show();
+                        final String line = msg;
+                        Bg.ui(new Runnable() { @Override public void run() {
+                            Toast.makeText(a, line, Toast.LENGTH_LONG).show();
+                        } });
                     }
                     @Override public void fail(String msg) {
-                        Toast.makeText(a, L10n.tr(a, "撤回失败：", "撤回失敗：", "Failed: ") + msg,
-                                Toast.LENGTH_LONG).show();
+                        final String line = L10n.tr(a, "撤回失败：", "撤回失敗：", "Failed: ") + msg;
+                        Bg.ui(new Runnable() { @Override public void run() {
+                            Toast.makeText(a, line, Toast.LENGTH_LONG).show();
+                        } });
                     }
                 });
             }
@@ -1650,13 +1657,18 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                         com.clearblue.furrygamehub.data.Msg.remove(a, root, key, at,
                                 new com.clearblue.furrygamehub.data.CloudCard.Done() {
                             @Override public void ok(String msg) {
-                                Sheet.dismissTop(a);
-                                showMyMsgs(a, p);
+                                Bg.ui(new Runnable() { @Override public void run() {
+                                    Sheet.dismissTop(a);
+                                    showMyMsgs(a, p);
+                                } });
                             }
                             @Override public void fail(String why) {
-                                android.widget.Toast.makeText(a, L10n.tr(a, "没删掉，过会儿再试",
-                                        "沒刪掉，過會兒再試", "Not deleted; try again"),
-                                        android.widget.Toast.LENGTH_SHORT).show();
+                                final String line = L10n.tr(a, "没删掉，过会儿再试",
+                                        "沒刪掉，過會兒再試", "Not deleted; try again");
+                                Bg.ui(new Runnable() { @Override public void run() {
+                                    android.widget.Toast.makeText(a, line,
+                                            android.widget.Toast.LENGTH_SHORT).show();
+                                } });
                             }
                         });
                     }

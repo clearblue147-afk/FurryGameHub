@@ -408,6 +408,122 @@ public final class CloudCard {
         }
     }
 
+    /** 单次写入尝试：返回 HTTP 码（200/201 成功），失败不抛，交给上层决定要不要合并重试。 */
+    private static int gtPutOnce(Context c, String path, byte[] bytes, String msg)
+            throws Exception {
+        Object[] cur = gtResult(c, path);
+        String sha = (String) cur[0];
+        JSONObject body = new JSONObject();
+        body.put("access_token", gtToken(c));
+        body.put("content", Base64.encodeToString(bytes, Base64.NO_WRAP));
+        body.put("message", msg == null ? "update " + path : msg);
+        body.put("branch", GT_BRANCH);
+        if (sha != null && sha.length() > 0) body.put("sha", sha);
+        HttpURLConnection put = null;
+        try {
+            put = (HttpURLConnection) new URL(gtApi(c) + path).openConnection();
+            put.setRequestMethod(sha == null || sha.length() == 0 ? "POST" : "PUT");
+            put.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            put.setDoOutput(true);
+            put.setConnectTimeout(10000);
+            put.setReadTimeout(20000);
+            OutputStream os = put.getOutputStream();
+            os.write(body.toString().getBytes("UTF-8"));
+            os.flush();
+            os.close();
+            int code = put.getResponseCode();
+            if (code != 200 && code != 201) {
+                String detail = "";
+                try {
+                    java.io.InputStream es = put.getErrorStream();
+                    if (es != null) detail = gtMessage(read(es));
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                com.clearblue.furrygamehub.core.AppLog.add("publish",
+                        "Gitee PUT " + path + " HTTP " + code + " " + detail);
+            }
+            return code;
+        } finally {
+            if (put != null) put.disconnect();
+        }
+    }
+
+    /** 索引类文件的写入串行锁：同进程里两个索引写不能各自读-改-写，否则后写的会吃掉前一条。 */
+    private static final Object INDEX_LOCK = new Object();
+
+    /**
+     * 合并型写入（目录索引 i/、统计索引 s/_index、报错索引 r/_crash_index 这类「一份文件装一列条目」的）。
+     * 读 → 把对方新增的条目并进来 → 写，整段在锁里做；撞上 409/422 就重读再并一次，
+     * 最多三次。这样两台手机同时在写同一份索引时，不会互相把对方的条目覆盖掉。
+     *
+     * @param field 条目数组所在的字段名（e / ids / t）
+     * @param key   对象条目的主键字段（如 id）；传空串表示数组元素本身就是字符串
+     */
+    public static void gtPutMerged(Context c, String path, String field, String key,
+                                   JSONObject mine, String msg) throws Exception {
+        synchronized (INDEX_LOCK) {
+            JSONObject box = mine;
+            for (int attempt = 0; attempt < 3; attempt++) {
+                try {
+                    Object[] cur = gtResult(c, path);
+                    byte[] oldRaw = (byte[]) cur[1];
+                    if (oldRaw != null && oldRaw.length > 0 && attempt > 0) {
+                        try {
+                            box = mergeIndex(new JSONObject(new String(oldRaw, "UTF-8")),
+                                    box, field, key);
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    }
+                    int code = gtPutOnce(c, path, box.toString().getBytes("UTF-8"), msg);
+                    if (code == 200 || code == 201) return;
+                    if (code == 409 || code == 422) {
+                        try { Thread.sleep(300L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                        continue;   /* 别人刚写过：重读、并进来、再写 */
+                    }
+                    throw new Exception("写 Gitee 失败 HTTP " + code + " @ " + path);
+                } catch (java.io.IOException io) {
+                    if (attempt >= 2) throw io;
+                    try { Thread.sleep(500L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                }
+            }
+            throw new Exception("索引一直在被别人同时改写，稍后再点一次");
+        }
+    }
+
+    /** 把 old 里我没有的条目补到 box 前面（老的在后，不改变我这条的权威性）。 */
+    private static JSONObject mergeIndex(JSONObject old, JSONObject box, String field, String key)
+            throws Exception {
+        JSONArray mine = box.optJSONArray(field);
+        if (mine == null) mine = new JSONArray();
+        JSONArray theirs = old.optJSONArray(field);
+        if (theirs == null) return box;
+        java.util.HashSet<String> have = new java.util.HashSet<String>();
+        for (int i = 0; i < mine.length(); i++) {
+            if (key.length() == 0) {
+                have.add(mine.optString(i, "\u0000#" + i));
+            } else {
+                JSONObject e = mine.optJSONObject(i);
+                if (e != null) have.add(e.optString(key, ""));
+            }
+        }
+        JSONArray merged = new JSONArray();
+        for (int i = 0; i < theirs.length(); i++) {
+            String k;
+            if (key.length() == 0) {
+                k = theirs.optString(i, "");
+                if (k.length() == 0 || have.contains(k)) continue;
+            } else {
+                JSONObject e = theirs.optJSONObject(i);
+                if (e == null) continue;
+                k = e.optString(key, "");
+                if (k.length() == 0 || have.contains(k)) continue;
+            }
+            merged.put(theirs.get(i));
+            have.add(k);
+        }
+        for (int i = 0; i < mine.length(); i++) merged.put(mine.get(i));
+        box.put(field, merged);
+        return box;
+    }
+
     /** 写一份文件到 Gitee：没有就新建、有就更新，sha 冲突重取一次再写。 */
     private static void gtPut(Context c, String path, byte[] bytes, String msg) throws Exception {
         Object[] cur = gtResult(c, path);
@@ -516,7 +632,7 @@ public final class CloudCard {
         JSONObject box = new JSONObject();
         box.put("e", out);
         box.put("at", System.currentTimeMillis());
-        gtPut(c, path, box.toString().getBytes("UTF-8"), "index " + id);
+        gtPutMerged(c, path, "e", "id", box, "index " + id);
     }
 
     /**
@@ -3455,7 +3571,13 @@ public final class CloudCard {
             for (int i = 0; i < ids.size(); i++) arr.put(ids.get(i));
             out.put("ids", arr);
             out.put("at", System.currentTimeMillis());
-            gtWriteQuiet(c, "s/_index.json", out.toString().getBytes("UTF-8"), "stats index");
+            if (GtKey.tampered(c) || gtToken(c).length() == 0) return;
+            try {
+                gtPutMerged(c, "s/_index.json", "ids", "", out, "stats index");
+            } catch (Throwable t) {
+                com.clearblue.furrygamehub.core.AppLog.add("publish",
+                        "统计索引写不上：" + t.getMessage());
+            }
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
     }
 

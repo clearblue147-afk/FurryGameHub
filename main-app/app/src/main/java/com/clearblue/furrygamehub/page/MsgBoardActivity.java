@@ -1,5 +1,7 @@
 package com.clearblue.furrygamehub.page;
 
+import com.clearblue.furrygamehub.core.Bg;
+
 import com.clearblue.furrygamehub.L10n;
 import com.clearblue.furrygamehub.data.CloudCard;
 import com.clearblue.furrygamehub.data.Msg;
@@ -219,8 +221,13 @@ public class MsgBoardActivity extends Activity {
                     @Override public void run() {
                 status.setText(tr("正在提交…", "正在提交…", "Sending…"));
                 Msg.toggleLike(MsgBoardActivity.this, root, key, new CloudCard.Done() {
-                    @Override public void ok(String msg) { reload(); }
-                    @Override public void fail(String msg) { status.setText(why(msg)); }
+                    @Override public void ok(String msg) {
+                        Bg.ui(new Runnable() { @Override public void run() { reload(); } });
+                    }
+                    @Override public void fail(String msg) {
+                        final String line = why(msg);
+                        Bg.ui(new Runnable() { @Override public void run() { status.setText(line); } });
+                    }
                 });
                     }
                 });
@@ -398,15 +405,20 @@ public class MsgBoardActivity extends Activity {
                     final String rn = replyName;
                     CloudCard.Done done = new CloudCard.Done() {
                         @Override public void ok(String msg) {
-                            com.clearblue.furrygamehub.data.Audit.noteLocal(MsgBoardActivity.this,
-                                    com.clearblue.furrygamehub.data.Audit.MSG_SEND,
-                                    (ru.length() == 0 ? tr("在 ", "在 ", "On ")
-                                            : tr("回复 ", "回覆 ", "Reply on ")) + key);
-                            replyUid = "";
-                            replyName = "";
-                            reload();
+                            Bg.ui(new Runnable() { @Override public void run() {
+                                com.clearblue.furrygamehub.data.Audit.noteLocal(MsgBoardActivity.this,
+                                        com.clearblue.furrygamehub.data.Audit.MSG_SEND,
+                                        (ru.length() == 0 ? tr("在 ", "在 ", "On ")
+                                                : tr("回复 ", "回覆 ", "Reply on ")) + key);
+                                replyUid = "";
+                                replyName = "";
+                                reload();
+                            } });
                         }
-                        @Override public void fail(String msg) { status.setText(why(msg)); }
+                        @Override public void fail(String msg) {
+                            final String line = why(msg);
+                            Bg.ui(new Runnable() { @Override public void run() { status.setText(line); } });
+                        }
                     };
                     if (ru.length() == 0) Msg.send(MsgBoardActivity.this, root, key, t, done);
                     else Msg.reply(MsgBoardActivity.this, root, key, t, ru, rn, done);
@@ -449,15 +461,18 @@ public class MsgBoardActivity extends Activity {
                 com.clearblue.furrygamehub.data.Msg.remove(MsgBoardActivity.this, root, key, at,
                         new com.clearblue.furrygamehub.data.CloudCard.Done() {
                     @Override public void ok(String msg) {
-                        status.setText("");
-                        com.clearblue.furrygamehub.data.Audit.noteLocal(MsgBoardActivity.this,
-                                com.clearblue.furrygamehub.data.Audit.MSG_DEL,
-                                tr("在 ", "在 ", "On ") + key + tr(" 删了一条", " 刪了一條", " deleted one"));
-                        reload();
+                        Bg.ui(new Runnable() { @Override public void run() {
+                            status.setText("");
+                            com.clearblue.furrygamehub.data.Audit.noteLocal(MsgBoardActivity.this,
+                                    com.clearblue.furrygamehub.data.Audit.MSG_DEL,
+                                    tr("在 ", "在 ", "On ") + key + tr(" 删了一条", " 刪了一條", " deleted one"));
+                            reload();
+                        } });
                     }
                     @Override public void fail(String why) {
-                        status.setText(tr("没删掉：网络不通，过会儿再试", "沒刪掉：網路不通，過會兒再試",
-                                "Not deleted: network issue, try again"));
+                        final String line = tr("没删掉：网络不通，过会儿再试", "沒刪掉：網路不通，過會兒再試",
+                                "Not deleted: network issue, try again");
+                        Bg.ui(new Runnable() { @Override public void run() { status.setText(line); } });
                     }
                 });
             }

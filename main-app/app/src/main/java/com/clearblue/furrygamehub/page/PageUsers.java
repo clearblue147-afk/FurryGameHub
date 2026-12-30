@@ -710,9 +710,20 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
             }
         }
         if (shown == 0) {
-            card.addView(Ui.tv(a, L10n.tr(a, "这一批里没有符合筛选的人，换一页或者切回「全部」。",
-                            "這一批裡沒有符合篩選的人，換一頁或者切回「全部」。",
-                            "nobody in this batch matches the filter; try another page or switch back to All."),
+            /* 「在线」这一档靠云端心跳：云端一台都连不上时它必然是空的，
+               与其让人以为「没人用」，不如说清为什么空、该怎么看。 */
+            boolean onlineFilter = "on".equals(userFilter)
+                    && !com.clearblue.furrygamehub.data.Online.reachable();
+            card.addView(Ui.tv(a, onlineFilter
+                            ? L10n.tr(a, "「在线」要云端通道才算得出来：现在云端没通，所以这里是空的。"
+                                    + "想看谁最近来过，切到「三天内来过」就行。",
+                                    "「在線」要雲端通道才算得出來：現在雲端沒通，所以這裡是空的。"
+                                    + "想看誰最近來過，切到「三天內來過」就行。",
+                                    "Online needs the cloud channel; it is unreachable right now, so this "
+                                    + "list is empty. Use \"Seen in 3 days\" instead.")
+                            : L10n.tr(a, "这一批里没有符合筛选的人，换一页或者切回「全部」。",
+                                    "這一批裡沒有符合篩選的人，換一頁或者切回「全部」。",
+                                    "nobody in this batch matches the filter; try another page or switch back to All."),
                     11.5f, p.textSub));
         }
         list.addView(card);

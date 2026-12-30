@@ -3,10 +3,21 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0900（versionCode 904）**
+- 版本：**1.8.0901（versionCode 905）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0901（905）· 全工程自检：修掉一批真问题
+
+- `Online.pulse()` 的两条线程从来没 `.start()`：心跳一次没发过，`busy` 永久为 true，在线功能整块假死。
+- 9 处 `CloudCard.Done` 回调在后台线程直接改界面（合集发布/撤下、水印下发、留言板点赞/发送/删除、
+  我的页撤回与删留言、设置页撤回、管理层改等级、合集分享状态行）→ 全部回主线程再动界面。
+- `Col.fetch`、`Msg.fetch`、`Xp.pull` 只读 broker，云端一断就「写进去了读不出来」；
+  现在补读 Gitee `r/` 镜像，签名校验同一套。
+- 索引类文件（`i/`、`s/_index.json`、`r/_crash_index.json`）新增 `gtPutMerged`：加锁串行 + 409 重读并合并，
+  两台手机同时写不再互相覆盖。
+- 读缓存只存 ≤64KB 载荷（上限提到 1.5MB 后原策略会吃几百 MB）；报错页补读 Gitee 限 20 条 / 8 秒预算。
 
 ## 1.8.0900（904）· 1.8：全软件上传口统一 Gitee 优先
 

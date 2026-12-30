@@ -308,29 +308,49 @@ public final class Xp {
                         byte[] raw = list.get(list.size() - 1);
                         if (raw == null || raw.length == 0) continue;
                         JSONObject o = new JSONObject(new String(raw, "UTF-8"));
-                        String sg = o.optString("sg", "");
-                        String want = "lvl|" + uid + "|" + o.optInt("lv") + "|" + o.optLong("xp")
-                                + "|" + o.optLong("at");
-                        if (sg.length() == 0 || !Sig.ok(want, sg)) continue;
-                        long xp = o.optLong("xp", -1L);
-                        if (xp < 0) xp = 0;
-                        long remoteAt = o.optLong("at", 0L);
-                        long localAt = 0L;
-                        try {
-                            JSONObject mine = table(c).optJSONObject(uid);
-                            if (mine != null) localAt = mine.optLong("at", 0L);
-                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Xp"); }
-                        /* 本机在管理层那次改动之后又签到过，就以本机为准，不要把新经验冲掉 */
-                        if (localAt > 0L && remoteAt > 0L && localAt > remoteAt) return;
-                        long before = total(c, uid);
-                        setTotal(c, uid, xp);
-                        log(c, uid, (int) (xp - before), "管理层调整");
+                        if (applyRemote(c, uid, o)) return;
                     } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Xp"); } finally {
                         if (m != null) m.close();
                     }
                 }
+                /* 云端一台都没读到：管理层那次改动也写进了 Gitee 镜像（先落 r/ 再发云端），
+                   不补这一读，云端不通时「管理层改等级」永远到不了对方手机。 */
+                try {
+                    org.json.JSONObject mir = com.clearblue.furrygamehub.data.Mirrors.json(c, TOPIC_ROOT + uid);
+                    if (mir != null) applyRemote(c, uid, mir);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Xp"); }
             }
         }).start();
+    }
+
+    /**
+     * 把一条云端/镜像里的等级记录用到本机：签名不对就丢掉；本机在那次改动之后又签到过就以本机为准。
+     * 返回 true 表示这条被采纳了（外层据此停止继续找）。
+     */
+    private static boolean applyRemote(Context c, String uid, org.json.JSONObject o) {
+        try {
+            String sg = o.optString("sg", "");
+            String want = "lvl|" + uid + "|" + o.optInt("lv") + "|" + o.optLong("xp")
+                    + "|" + o.optLong("at");
+            if (sg.length() == 0 || !Sig.ok(want, sg)) return false;
+            long xp = o.optLong("xp", -1L);
+            if (xp < 0) xp = 0;
+            long remoteAt = o.optLong("at", 0L);
+            long localAt = 0L;
+            try {
+                org.json.JSONObject mine = table(c).optJSONObject(uid);
+                if (mine != null) localAt = mine.optLong("at", 0L);
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Xp"); }
+            /* 本机在管理层那次改动之后又签到过，就以本机为准，不要把新经验冲掉 */
+            if (localAt > 0L && remoteAt > 0L && localAt > remoteAt) return true;
+            long before = total(c, uid);
+            if (before == xp) return true;
+            setTotal(c, uid, xp);
+            log(c, uid, (int) (xp - before), "管理层调整");
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** 一句人话，页面直接用。 */

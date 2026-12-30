@@ -1,5 +1,7 @@
 package com.clearblue.furrygamehub.ui;
 
+import com.clearblue.furrygamehub.core.Bg;
+
 import com.clearblue.furrygamehub.*;
 import com.clearblue.furrygamehub.core.*;
 import com.clearblue.furrygamehub.data.*;
@@ -73,14 +75,20 @@ public final class ColShare {
             cloud.setText("正在确认云端副本…");
             Col.ensureCloud(a, o, new CloudCard.Done() {
                 @Override public void ok(String msg) {
-                    if (a.isFinishing()) return;
-                    cloud.setText("upload".equals(msg)
+                    final String line = "upload".equals(msg)
                             ? "已上传到云端：对方扫码就能看到这条合集，不用等你在线。"
-                            : "云端已有这份合集：对方扫码直接从云端读，不用等你在线。");
+                            : "云端已有这份合集：对方扫码直接从云端读，不用等你在线。";
+                    Bg.ui(new Runnable() { @Override public void run() {
+                        if (a.isFinishing() || cloud == null) return;
+                        cloud.setText(line);
+                    } });
                 }
                 @Override public void fail(String msg) {
-                    if (a.isFinishing()) return;
-                    cloud.setText("云端没发成功（网络或服务器忙），对方扫了可能看不到。稍后再点一次分享即可。");
+                    final String line = "云端没发成功（网络或服务器忙），对方扫了可能看不到。稍后再点一次分享即可。";
+                    Bg.ui(new Runnable() { @Override public void run() {
+                        if (a.isFinishing() || cloud == null) return;
+                        cloud.setText(line);
+                    } });
                 }
             });
         }

@@ -37,6 +37,12 @@ public final class Mirrors {
      */
     private static final int MAX_BYTES = 1536 * 1024;
 
+    /**
+     * 读缓存只放小载荷。上限提到 1.5MB 之后，若还照着「400 条」缓存整份正文，
+     * 极端情况能占到几百 MB 直接 OOM；超过这个字节数的只在本次调用里用，不进缓存。
+     */
+    private static final int MEMO_MAX_BYTES = 64 * 1024;
+
     /** 同主题同内容 90 秒内不重复写：业务代码常常逐台 broker 循环，会调很多次。 */
     private static final long DEDUPE_MS = 90 * 1000L;
 
@@ -158,10 +164,12 @@ public final class Mirrors {
         }
         /* 刚写进去的这份就是最新值：读缓存立刻换成它，并把「查空 5 分钟」的记录清掉，
            否则「保存完马上回读」会读到旧内容甚至读到「没有」。 */
-        synchronized (MEMO) {
-            if (MEMO.size() > 400) { MEMO.clear(); MEMO_AT.clear(); }
-            MEMO.put(topic, body.clone());
-            MEMO_AT.put(topic, System.currentTimeMillis());
+        if (body.length <= MEMO_MAX_BYTES) {
+            synchronized (MEMO) {
+                if (MEMO.size() > 400) { MEMO.clear(); MEMO_AT.clear(); }
+                MEMO.put(topic, body.clone());
+                MEMO_AT.put(topic, System.currentTimeMillis());
+            }
         }
         synchronized (MISS) { MISS.remove(topic); }
         synchronized (FAIL) { FAIL.remove(topic); FAIL_HASH.remove(topic); }
@@ -206,10 +214,14 @@ public final class Mirrors {
             String text = new String(raw, "UTF-8").trim();
             if (text.startsWith("{\"d\":1")) value = new byte[0];   /* 墓碑：这条已经被清掉 */
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Mirrors"); }
-        synchronized (MEMO) {
-            if (MEMO.size() > 400) { MEMO.clear(); MEMO_AT.clear(); }
-            MEMO.put(topic, value);
-            MEMO_AT.put(topic, now);
+        if (value.length <= MEMO_MAX_BYTES) {
+            synchronized (MEMO) {
+                if (MEMO.size() > 400) { MEMO.clear(); MEMO_AT.clear(); }
+                MEMO.put(topic, value);
+                MEMO_AT.put(topic, now);
+            }
+        } else if (value.length == 0) {
+            synchronized (MEMO) { MEMO.put(topic, value); MEMO_AT.put(topic, now); }
         }
         return value.clone();
     }
@@ -225,6 +237,9 @@ public final class Mirrors {
     private static final String CRASH_PREFIX = "fgh/crash/v1/";
     private static final String CRASH_INDEX = "r/_crash_index.json";
 
+    /** 同一进程里同时来两条报错，索引的读-改-写要排好队，否则后写的会把前一条挤掉。 */
+    private static final Object CRASH_INDEX_LOCK = new Object();
+
     /** 把刚镜像成功的报错主题登记进 Gitee 索引（最多 60 条，新的排前面）。 */
     private static void touchCrashIndex(Context c, String topic) {
         try {
@@ -237,10 +252,9 @@ public final class Mirrors {
             org.json.JSONObject box = new org.json.JSONObject();
             box.put("t", arr);
             box.put("at", System.currentTimeMillis());
-            CloudCard.mirrorPut(c, CRASH_INDEX, box.toString().getBytes("UTF-8"));
-            synchronized (MEMO) {
-                MEMO.put(CRASH_INDEX, box.toString().getBytes("UTF-8"));
-                MEMO_AT.put(CRASH_INDEX, System.currentTimeMillis());
+            synchronized (CRASH_INDEX_LOCK) {
+                /* 用合并写入：另一台手机刚登记的主题会被并进来，不会被这次覆盖掉 */
+                CloudCard.gtPutMerged(c, CRASH_INDEX, "t", "", box, "crash index");
             }
         } catch (Throwable t) {
             com.clearblue.furrygamehub.core.Err.silent(t, "Mirrors");

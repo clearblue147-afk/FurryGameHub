@@ -36,6 +36,10 @@ public final class Online {
     private static final Handler H = new Handler(Looper.getMainLooper());
     private static boolean started = false;
     private static boolean busy = false;
+    /** 每次 pulse 递增；兜底闸只清「自己那一轮」的 busy，不误清后来新起的一轮。 */
+    private static volatile int pulseSeq = 0;
+    /** 上一次心跳真正走通的时间（发出去过或读到过别人的）。0 表示这台手机上从没通过。 */
+    private static volatile long lastOk = 0L;
 
     private Online() {
     }
@@ -91,25 +95,36 @@ public final class Online {
     public static void pulse(final Context c) {
         if (busy) return;
         busy = true;
+        final int seq = ++pulseSeq;
         final Context app = c.getApplicationContext();
         /* 心跳是「长时间走完一串服务器」的后台漫步：占着 Bg 的 4 个工人之一会让点一下的
            点赞/留言排在它后面，所以这两条仍留在自己的短命线程里，不进池子。 */
-        new Thread(new Runnable() {
+        /* 这两条以前漏了 .start()：线程对象建出来就扔了，心跳一次都没真正发过，
+           busy 也再没被放回去 —— 表现就是「在线」永远空、别人也看不到我在线。 */
+        Thread up = new Thread(new Runnable() {
             @Override public void run() {
                 try { upload(app); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Online"); }
             }
-        });
-        new Thread(new Runnable() {
+        }, "fgh-online-up");
+        up.start();
+        Thread down = new Thread(new Runnable() {
             @Override public void run() {
                 try {
                     /* 稍等一下，让自己的心跳和别人的都落上去再读 */
                     Thread.sleep(1200L);
                     pull(app);
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Online"); } finally {
-                    busy = false;
+                    if (seq == pulseSeq) busy = false;
                 }
             }
-        });
+        }, "fgh-online-down");
+        down.start();
+        /* 兜底闸：万一这两条卡在握手上一去不回，也不能让 busy 永久为 true 把之后的心跳全挡掉 */
+        H.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (seq == pulseSeq) busy = false;
+            }
+        }, 60 * 1000L);
     }
 
     private static void upload(Context c) {
@@ -141,7 +156,10 @@ public final class Online {
                     if (m != null) m.close();
                 }
             }
-            if (ok > 0) mark(c, id, System.currentTimeMillis());
+            if (ok > 0) {
+                mark(c, id, System.currentTimeMillis());
+                lastOk = System.currentTimeMillis();
+            }
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Online"); }
     }
 
@@ -173,6 +191,7 @@ public final class Online {
                 if (m != null) m.close();
             }
         }
+        if (servers > 0) lastOk = System.currentTimeMillis();
         if (table.length() > 0) merge(c, table);
     }
 
@@ -185,6 +204,14 @@ public final class Online {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /**
+     * 在线这条通道最近是不是真的通过（十分钟内发出去过或读到过）。
+     * 云端一台都连不上时它就是 false —— 界面据此说明「在线」为什么是空的，而不是让人以为没人用。
+     */
+    public static boolean reachable() {
+        return System.currentTimeMillis() - lastOk < 10 * 60 * 1000L;
     }
 
     /* ------------------------------------------------------------ 表 */
