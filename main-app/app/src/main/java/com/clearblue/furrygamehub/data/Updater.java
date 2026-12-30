@@ -49,8 +49,11 @@ public final class Updater {
             "https://raw.githubusercontent.com/clearblue147-afk/fgh-cards/main/v/latest.json";
     private static final String JSD =
             "https://cdn.jsdelivr.net/gh/clearblue147-afk/fgh-cards@main/v/latest.json";
+    /** Gitee 上同一份 latest.json：国内直连，GitHub 全挂时靠它拿到新版本号。 */
+    private static final String GITEE =
+            "https://gitee.com/clearbluefgh/furrygamehubyouju/raw/master/v/latest.json";
     private static final String[] MIRRORS = {
-            "", "https://gh-proxy.com/", "https://ghproxy.net/", "jsd"
+            "gitee", "", "https://gh-proxy.com/", "https://ghproxy.net/", "jsd"
     };
 
     /** 自己的签名指纹，下载完比对。 */
@@ -225,7 +228,8 @@ public final class Updater {
         for (String m : MIRRORS) if (!order.contains(m)) order.add(m);
         for (String m : order) {
             if (System.currentTimeMillis() > deadline) break;
-            String base = "jsd".equals(m) ? JSD : (m.length() == 0 ? RAW : m + RAW);
+            String base = "gitee".equals(m) ? GITEE
+                    : ("jsd".equals(m) ? JSD : (m.length() == 0 ? RAW : m + RAW));
             String url = base + (base.indexOf('?') >= 0 ? "&" : "?") + "t=" + System.currentTimeMillis();
             HttpURLConnection hc = null;
             try {

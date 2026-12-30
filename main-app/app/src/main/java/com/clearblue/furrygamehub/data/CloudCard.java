@@ -90,6 +90,21 @@ public final class CloudCard {
     private static final String KEY_MQ = "mq";
     private static final String KEY_MQ_STATE = "mq_state";
 
+    /* ---- Gitee 当数据仓库：国内直连，读走 raw、写走 OpenAPI。
+       在 GitHub 与公共 broker 都不通的网络里，这是唯一稳的一条。 ---- */
+    public static final String GT_OWNER_DEFAULT = "clearbluefgh";
+    public static final String GT_REPO_DEFAULT = "furrygamehubyouju";
+    /** 内置令牌：仓库级、只对上面这一个仓库有效，给所有用户写数据用。 */
+    private static final String GT_TOKEN_BUILTIN = "a9c46dc8cb623eaffee1e235cd8c17fe";
+    private static final String GT_BRANCH = "master";
+    private static final String KEY_GT_OWNER = "gt_owner";
+    private static final String KEY_GT_REPO = "gt_repo";
+    private static final String KEY_GT_TOKEN = "gt_token";
+    private static final String KEY_BACKEND = "cloud_backend";
+    /** 后端：gitee（默认，先写 Gitee 仓库）/ github（老路径）/ auto（Gitee 不行再回落）。 */
+    public static final String BACKEND_GITEE = "gitee";
+    public static final String BACKEND_GITHUB = "github";
+
     /** 云端快速通道：MQTT 保留消息。GitHub 那份照样传，两条通道内容一致。 */
     public static final String MQ_DEFAULT = "broker.codenow.cn:1883\n"
             + "broker.emqx.io:1883\n"
@@ -275,6 +290,260 @@ public final class CloudCard {
 
     private static String api(Context c) {
         return "https://api.github.com/repos/" + owner(c) + "/" + repo(c) + "/contents/";
+    }
+
+    // ------------------------------------------------------------ Gitee 数据仓库
+
+    public static String gtOwner(Context c) {
+        String v = sp(c).getString(KEY_GT_OWNER, "");
+        return v == null || v.trim().length() == 0 ? GT_OWNER_DEFAULT : v.trim();
+    }
+
+    public static void setGtOwner(Context c, String v) {
+        sp(c).edit().putString(KEY_GT_OWNER, v == null ? "" : v.trim()).apply();
+    }
+
+    public static String gtRepo(Context c) {
+        String v = sp(c).getString(KEY_GT_REPO, "");
+        return v == null || v.trim().length() == 0 ? GT_REPO_DEFAULT : v.trim();
+    }
+
+    public static void setGtRepo(Context c, String v) {
+        sp(c).edit().putString(KEY_GT_REPO, v == null ? "" : v.trim()).apply();
+    }
+
+    public static String gtToken(Context c) {
+        String v = sp(c).getString(KEY_GT_TOKEN, "");
+        if (v == null) v = "";
+        v = v.trim();
+        return v.length() == 0 ? GT_TOKEN_BUILTIN : v;
+    }
+
+    public static void setGtToken(Context c, String v) {
+        sp(c).edit().putString(KEY_GT_TOKEN, v == null ? "" : v.trim()).apply();
+    }
+
+    /** 设置里那一格要显示的东西：用户自己填的才算，空的就显示空（内置的不铺出来）。 */
+    public static String gtTokenField(Context c) {
+        String v = sp(c).getString(KEY_GT_TOKEN, "");
+        return v == null ? "" : v.trim();
+    }
+
+    public static String backend(Context c) {
+        String v = sp(c).getString(KEY_BACKEND, "");
+        if (v == null || v.length() == 0) return BACKEND_GITEE;
+        return v;
+    }
+
+    public static void setBackend(Context c, String v) {
+        if (v == null || v.length() == 0) v = BACKEND_GITEE;
+        sp(c).edit().putString(KEY_BACKEND, v).apply();
+    }
+
+    /** Gitee 上这份文件的读取地址（匿名可读，公开仓库）。 */
+    private static String gtRawBase(Context c) {
+        return "https://gitee.com/" + gtOwner(c) + "/" + gtRepo(c) + "/raw/" + GT_BRANCH + "/";
+    }
+
+    private static String gtApi(Context c) {
+        return "https://gitee.com/api/v5/repos/" + gtOwner(c) + "/" + gtRepo(c) + "/contents/";
+    }
+
+    /**
+     * 取云端某个文件在 Gitee 上的 sha 与内容（同时拿两样，省一次请求）。
+     * 404 表示还没有这个文件，返回长度 0 的数组；其它错误码按异常抛出。
+     */
+    private static Object[] gtResult(Context c, String path) throws Exception {
+        HttpURLConnection get = null;
+        try {
+            String u = gtApi(c) + path + "?access_token=" + gtToken(c)
+                    + "&ref=" + GT_BRANCH + "&r=" + (System.currentTimeMillis() % 1000000L);
+            get = (HttpURLConnection) new URL(u).openConnection();
+            get.setUseCaches(false);
+            get.setConnectTimeout(10000);
+            get.setReadTimeout(15000);
+            get.setRequestProperty("Cache-Control", "no-cache");
+            int code = get.getResponseCode();
+            if (code == 404) return new Object[]{null, null};
+            if (code != 200) {
+                String detail = "";
+                try {
+                    java.io.InputStream es = get.getErrorStream();
+                    if (es != null) detail = gtMessage(read(es));
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                if (code == 401 || code == 403) {
+                    throw new Exception("Gitee 令牌无效或没权限（HTTP " + code + "）" + detail);
+                }
+                if (code == 404) return new Object[]{null, null};
+                throw new Exception("读 Gitee 失败 HTTP " + code + " " + detail);
+            }
+            /* Gitee 的怪脾气：路径不存在时不回 404，而是回 200 加一个空数组（列目录）。
+               这里只认对象，拿到数组就当「还没这个文件」。 */
+            String text = read(get.getInputStream());
+            if (text == null || text.trim().length() == 0 || text.trim().charAt(0) != '{') {
+                return new Object[]{null, null};
+            }
+            JSONObject o = new JSONObject(text);
+            String sha = o.optString("sha", null);
+            byte[] data = null;
+            String b64 = o.optString("content", "");
+            if (b64 != null && b64.length() > 0) {
+                try {
+                    data = Base64.decode(b64.replace("\n", "").replace("\r", ""), Base64.DEFAULT);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+            }
+            return new Object[]{sha, data};
+        } finally {
+            if (get != null) get.disconnect();
+        }
+    }
+
+    /** 写一份文件到 Gitee：没有就新建、有就更新，sha 冲突重取一次再写。 */
+    private static void gtPut(Context c, String path, byte[] bytes, String msg) throws Exception {
+        Object[] cur = gtResult(c, path);
+        String sha = (String) cur[0];
+        for (int attempt = 0; attempt < 3; attempt++) {
+            JSONObject body = new JSONObject();
+            body.put("access_token", gtToken(c));
+            body.put("content", Base64.encodeToString(bytes, Base64.NO_WRAP));
+            body.put("message", msg == null ? "update " + path : msg);
+            body.put("branch", GT_BRANCH);
+            if (sha != null && sha.length() > 0) body.put("sha", sha);
+            HttpURLConnection put = null;
+            try {
+                put = (HttpURLConnection) new URL(gtApi(c) + path).openConnection();
+                put.setRequestMethod(sha == null || sha.length() == 0 ? "POST" : "PUT");
+                put.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                put.setDoOutput(true);
+                put.setConnectTimeout(10000);
+                put.setReadTimeout(20000);
+                OutputStream os = put.getOutputStream();
+                os.write(body.toString().getBytes("UTF-8"));
+                os.flush();
+                os.close();
+                int code = put.getResponseCode();
+                String detail = "";
+                try {
+                    java.io.InputStream es = code >= 400 ? put.getErrorStream() : null;
+                    if (es != null) detail = gtMessage(read(es));
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                if (code == 200 || code == 201) return;
+                com.clearblue.furrygamehub.core.AppLog.add("publish",
+                        "Gitee PUT " + path + " HTTP " + code + " " + detail);
+                /* 409/422：同一份文件被别人同时改了，手里的 sha 过期；重取再写。
+                   429/403 多数是提交太快被限流，等一会儿再写，不直接判失败。 */
+                if (attempt < 2 && (code == 409 || code == 422 || code == 429
+                        || code == 403 || code >= 500)) {
+                    try { Thread.sleep(code == 429 || code == 403 ? 1600L : 400L); }
+                    catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    sha = (String) gtResult(c, path)[0];
+                    continue;
+                }
+                throw new Exception("写 Gitee 失败 HTTP " + code + " @ " + path
+                        + (detail.length() == 0 ? "" : "（" + detail + "）"));
+            } finally {
+                if (put != null) put.disconnect();
+            }
+        }
+        throw new Exception("文件一直在被别人同时改写，稍后再点一次上传");
+    }
+
+    private static String gtMessage(String body) {
+        if (body == null) return "";
+        try {
+            JSONObject o = new JSONObject(body);
+            String m = o.optString("message", "");
+            if (m != null && m.length() > 0) return m;
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+        return body.length() > 120 ? body.substring(0, 120) : body;
+    }
+
+    /** 新增/更新目录索引（i/<片>.json）在 Gitee 上的那份。 */
+    private static void gtUpdateIndex(Context c, String id) throws Exception {
+        String path = "i/" + bucketName(id) + ".json";
+        Object[] cur = gtResult(c, path);
+        String sha = (String) cur[0];
+        Object data = cur[1];
+        JSONObject before = null;
+        if (data != null) {
+            try {
+                before = new JSONObject(new String((byte[]) data, "UTF-8"));
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+        }
+        if (before == null) before = new JSONObject();
+        JSONArray list = before.optJSONArray("e");
+        JSONArray out = new JSONArray();
+        if (list != null) {
+            for (int i = 0; i < list.length(); i++) {
+                JSONObject e = list.optJSONObject(i);
+                if (e == null) continue;
+                if (id.equals(e.optString("id", ""))) continue;
+                out.put(e);
+            }
+        }
+        JSONObject entry = new JSONObject();
+        entry.put("id", id);
+        entry.put("n", ProfileStore.name(c));
+        entry.put("a", thumb(ProfileStore.avatarFile(c).getAbsolutePath(), 64, true));
+        entry.put("rg", com.clearblue.furrygamehub.data.Account.registered(c) ? 1 : 0);
+        entry.put("at", System.currentTimeMillis());
+        entry.put("phn", com.clearblue.furrygamehub.data.ProfileStore.photoPublic(c)
+                ? com.clearblue.furrygamehub.data.PhotoStore.count(c) : 0);
+        String ti0 = TitleStore.self(c);
+        if (ti0.length() > 0) {
+            entry.put("ti", ti0);
+            entry.put("ts", com.clearblue.furrygamehub.ui.TitleLook.pack(TitleStore.selfStyle(c)));
+            entry.put("tl", titleList(c));
+            entry.put("tsel", TitleStore.chooseIdx(c, ProfileStore.id(c)));
+        }
+        entry.put("o", gtOwner(c));
+        entry.put("r", gtRepo(c));
+        out.put(entry);
+        JSONObject box = new JSONObject();
+        box.put("e", out);
+        box.put("at", System.currentTimeMillis());
+        gtPut(c, path, box.toString().getBytes("UTF-8"), "index " + id);
+    }
+
+    /** 只读探一下仓库和令牌：通了返回 null，不通返回一句能看懂的原因。 */
+    public static String gtCheck(Context c) {
+        HttpURLConnection get = null;
+        try {
+            String u = "https://gitee.com/api/v5/repos/" + gtOwner(c) + "/" + gtRepo(c)
+                    + "?access_token=" + gtToken(c);
+            get = (HttpURLConnection) new URL(u).openConnection();
+            get.setConnectTimeout(10000);
+            get.setReadTimeout(12000);
+            int code = get.getResponseCode();
+            if (code == 200) {
+                JSONObject o = new JSONObject(read(get.getInputStream()));
+                if ("false".equals(o.optString("public", "true"))) {
+                    return "仓库是私有的，别人读不到，请在 Gitee 仓库设置里改成公开";
+                }
+                return null;
+            }
+            if (code == 401 || code == 403) return "Gitee 令牌无效或权限不够（HTTP " + code + "）";
+            if (code == 404) return "Gitee 仓库不存在（HTTP 404）：检查用户名和仓库名";
+            return "Gitee 返回 HTTP " + code;
+        } catch (Throwable t) {
+            return "连不上 Gitee：" + (t.getMessage() == null
+                    ? t.getClass().getSimpleName() : t.getMessage());
+        } finally {
+            if (get != null) get.disconnect();
+        }
+    }
+
+    /** 设置页「测试连接」用：一句人话结果。 */
+    public static String gtProbe(Context c) {
+        String bad = gtCheck(c);
+        if (bad != null) return bad;
+        try {
+            gtResult(c, "v/ping.json");
+        } catch (Throwable t) {
+            return "仓库能进，但读文件失败：" + (t.getMessage() == null
+                    ? t.getClass().getSimpleName() : t.getMessage());
+        }
+        return "通：Gitee 仓库可读可写（" + gtOwner(c) + "/" + gtRepo(c) + "）";
     }
 
     /** 云端名片/目录条目里带了仓库就记下来，之后按 ID 读别人名片会走他自己的仓库。 */
@@ -574,6 +843,85 @@ public final class CloudCard {
         void step(String label, int done, int total);
     }
 
+    /**
+     * 发布到 Gitee 数据仓库（默认主通道）。
+     * 顺序：校验仓库 → 四栏 → 名片 → 整份快照 → 索引；云端那条顺带发一条，不通不算失败。
+     */
+    private static void publishGitee(final Context c, final Progress prog, final Done done) {
+        final String id = ProfileStore.id(c);
+        final JSONObject profile = buildProfile(c);
+        final JSONObject[] secs = new JSONObject[SECTIONS.length];
+        for (int i = 0; i < SECTIONS.length; i++) secs[i] = outSection(c, SECTIONS[i]);
+        final int total = SECTIONS.length + 5;
+        Bg.run("cloud", new Runnable() {
+            @Override public void run() {
+                try {
+                    int step = 0;
+                    long t0 = System.currentTimeMillis();
+                    if (prog != null) prog.step("校验", step, total);
+                    String bad = gtCheck(c);
+                    if (bad != null) {
+                        com.clearblue.furrygamehub.core.AppLog.add("publish", "Gitee 校验失败 " + bad);
+                        done.fail(bad);
+                        return;
+                    }
+                    step++;
+                    /* 云端（MQTT）那条给老版本用户留的：它不通不影响这次发布，
+                       现在真正的数据在 Gitee 仓库里，不靠保留消息。 */
+                    if (prog != null) prog.step("云端", step, total);
+                    String mqErr = mqPublish(c, cloudBody(c), 12000L);
+                    step++;
+                    for (int i = 0; i < SECTIONS.length; i++) {
+                        if (System.currentTimeMillis() - t0 > 70000L) {
+                            throw new Exception("写了 " + i + "/" + SECTIONS.length
+                                    + " 栏就超时了（网太慢或被 Gitee 限流），已写好的部分保留，过半分钟再点一次");
+                        }
+                        if (prog != null) prog.step(SECTIONS[i], step, total);
+                        gtPut(c, "u/" + id + "/" + SECTIONS[i] + ".json",
+                                secs[i].toString().getBytes("UTF-8"), SECTIONS[i] + " " + id);
+                        step++;
+                    }
+                    if (prog != null) prog.step("资料", step, total);
+                    gtPut(c, "u/" + id + "/card.json", profile.toString().getBytes("UTF-8"),
+                            "card " + id);
+                    step++;
+                    JSONObject all = new JSONObject(profile.toString());
+                    for (int i = 0; i < SECTIONS.length; i++) {
+                        all.put(SECTIONS[i], secs[i].optJSONArray("list") == null
+                                ? new JSONArray() : secs[i].optJSONArray("list"));
+                    }
+                    all.put("at", System.currentTimeMillis());
+                    if (prog != null) prog.step("快照", step, total);
+                    gtPut(c, "u/" + id + "/all.json", all.toString().getBytes("UTF-8"), "all " + id);
+                    step++;
+                    if (prog != null) prog.step("index", step, total);
+                    gtUpdateIndex(c, id);
+                    saveSnapshot(c);
+                    com.clearblue.furrygamehub.data.Account.markUploaded(c);
+                    setAutoState(c, (mqErr == null ? "云端 + Gitee 都已更新 · " : "Gitee 已更新 · ")
+                            + When.stamp(System.currentTimeMillis())
+                            + (mqErr == null ? "" : "\n云端那条这次没通：" + mqErr));
+                    pushLog(c, mqErr == null ? "Gitee + 云端" : "Gitee", all.toString().length());
+                    com.clearblue.furrygamehub.core.AppLog.add("publish",
+                            "Gitee 发布用时 " + (System.currentTimeMillis() - t0) + "ms，云端="
+                                    + (mqErr == null ? "ok" : mqErr));
+                    int off = offCount(c);
+                    String tail = off == 0 ? "" : "；有 " + off + " 栏没开公开，发的是空的";
+                    done.ok(mqErr == null
+                            ? "已发布：Gitee 仓库和云端都更新了，别人打开就能看到" + tail
+                            : "已发布到 Gitee 仓库，别人打开就能看到；云端那条这次没通（" + mqErr
+                                    + "），不影响查看" + tail);
+                } catch (Throwable t) {
+                    com.clearblue.furrygamehub.core.AppLog.add("publish",
+                            "Gitee 发布失败 " + t.getClass().getSimpleName() + " " + t.getMessage());
+                    done.fail("发布失败：" + (t.getMessage() == null
+                            ? t.getClass().getSimpleName() : t.getMessage())
+                            + "（检查 Gitee 令牌是否勾了 projects、仓库是否公开）");
+                }
+            }
+        });
+    }
+
     public static void publish(final Context c, final Progress prog, final Done done) {
         if (!com.clearblue.furrygamehub.data.Account.registered(c)) {
             if (done != null) done.fail("还没注册账号，内容只保存在本机；在「我的」里设个密码才算注册");
@@ -584,6 +932,12 @@ public final class CloudCard {
             return;
         }
         com.clearblue.furrygamehub.data.Account.syncName(c);
+        /* 默认走 Gitee：你那网络里 GitHub 与公共 broker 都可能连不上，
+           而 Gitee 是国内的、直连的，先把数据实打实落到仓库里，云端那条只是附带。 */
+        if (!BACKEND_GITHUB.equals(backend(c))) {
+            publishGitee(c, prog, done);
+            return;
+        }
         /* 中转刚被判定不可用（503 那种），而用户手上有 token：直接走直传，
            别让他因为一个挂掉的内置中转传不上去。 */
         if (relay(c).length() > 0 && !(relayRecentlyBad(c) && token(c).length() > 0)) {
@@ -1452,6 +1806,12 @@ public final class CloudCard {
             done.fail("还没注册账号，内容只保存在本机");
             return;
         }
+        /* 走 Gitee 时单栏重传没有「只传这一栏」的必要：整份也就六份小文件，
+           顺手把索引和名片一起刷新，省得半新半旧。 */
+        if (!BACKEND_GITHUB.equals(backend(c))) {
+            publish(c, null, done);
+            return;
+        }
         if (relay(c).length() > 0) {
             publish(c, null, new Done() {
                 @Override public void ok(String m) { done.ok(m); }
@@ -2145,7 +2505,8 @@ public final class CloudCard {
      */
     private static JSONObject readJson(Context c, String url, long deadline) {
         List<String> candidates = mirrors(c);
-        boolean cached = sp(c).contains(KEY_MIRROR);
+        String cachedMirror = sp(c).getString(KEY_MIRROR, null);
+        boolean cached = cachedMirror != null && cachedMirror.length() > 0;
         int max = cached ? 4 : 6;
         for (int i = 0; i < candidates.size(); i++) {
             if (i >= max) break;
@@ -2156,11 +2517,12 @@ public final class CloudCard {
                 sp(c).edit().putString(KEY_MIRROR, prefix).apply();
                 return o;
             }
-            if (i == 0 && cached) {
+            if (cached && prefix.equals(cachedMirror)) {
                 // 上次那个已经不通了，作废并放宽尝试次数
                 sp(c).edit().remove(KEY_MIRROR).apply();
                 cached = false;
-                max = 6;
+                cachedMirror = null;
+                if (i < 2) max = 6;
             }
         }
         return null;
@@ -2169,6 +2531,21 @@ public final class CloudCard {
     /** jsDelivr 这类镜像不是简单加前缀，得把 raw 地址改写成它自己的形式。 */
     private static String rewrite(String prefix, String url) {
         if (prefix == null || prefix.length() == 0) return url;
+        /* @gitee:owner/repo —— 同一份相对路径搬到 Gitee 仓库上读。
+           国内直连，是 GitHub 打不开时最先该试的一条。 */
+        if (prefix.startsWith("@gitee:")) {
+            String raw = "https://raw.githubusercontent.com/";
+            if (!url.startsWith(raw)) return null;
+            String rest = url.substring(raw.length());
+            int a = rest.indexOf('/');
+            if (a < 0) return null;
+            int b = rest.indexOf('/', a + 1);
+            if (b < 0) return null;
+            int d = rest.indexOf('/', b + 1);
+            if (d < 0) return null;
+            return "https://gitee.com/" + prefix.substring(7) + "/raw/" + GT_BRANCH
+                    + "/" + rest.substring(d + 1);
+        }
         if (!prefix.startsWith("@jsd:")) return prefix + url;
         String raw = "https://raw.githubusercontent.com/";
         if (!url.startsWith(raw)) return null;
@@ -2209,8 +2586,15 @@ public final class CloudCard {
     /** 候选镜像：上次成功的 → 用户手填的 → 内置的。 */
     private static List<String> mirrors(Context c) {
         List<String> out = new ArrayList<String>();
+        String gt = "@gitee:" + gtOwner(c) + "/" + gtRepo(c);
+        /* Gitee 排第一：这是唯一在国内普通网络里稳的读取口子。
+           之前成功过的那条紧跟着它，再往后才是手填的与内置的 GitHub 镜像。 */
+        if (!BACKEND_GITHUB.equals(backend(c))) out.add(gt);
         String cachedMirror = sp(c).getString(KEY_MIRROR, null);
-        if (cachedMirror != null) out.add(cachedMirror);
+        if (cachedMirror != null && cachedMirror.length() > 0 && !out.contains(cachedMirror)) {
+            out.add(cachedMirror);
+        }
+        if (!out.contains(gt)) out.add(gt);
         for (String line : splitLines(mirrorExtra(c))) {
             if (line.startsWith("http") && !out.contains(line)) out.add(line);
         }

@@ -448,6 +448,90 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             more.setVisibility(View.GONE);
 
             more.addView(divider());
+            more.addView(label(tr("数据存哪一条通道", "資料存哪一條通道", "Which channel stores your data")));
+            final LinearLayout backRow = Ui.row(this);
+            backRow.setGravity(Gravity.CENTER_VERTICAL);
+            backRow.setPadding(0, Ui.dp(this, 8), 0, 0);
+            final TextView chipGt = pill(tr("Gitee（国内直连）", "Gitee（國內直連）", "Gitee (CN direct)"), false);
+            final TextView chipGh = pill("GitHub", false);
+            final boolean isGh = CloudCard.BACKEND_GITHUB.equals(CloudCard.backend(this));
+            paintChip(chipGt, !isGh);
+            paintChip(chipGh, isGh);
+            chipGt.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    CloudCard.setBackend(CloudCardActivity.this, CloudCard.BACKEND_GITEE);
+                    paintChip(chipGt, true);
+                    paintChip(chipGh, false);
+                }
+            });
+            chipGh.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    CloudCard.setBackend(CloudCardActivity.this, CloudCard.BACKEND_GITHUB);
+                    paintChip(chipGt, false);
+                    paintChip(chipGh, true);
+                }
+            });
+            backRow.addView(chipGt);
+            backRow.addView(Ui.hspacer(this, 8));
+            backRow.addView(chipGh);
+            more.addView(backRow);
+
+            more.addView(label(tr("Gitee 数据仓库", "Gitee 資料倉庫", "Gitee data repo")));
+            final EditText gtOwnerField = input(CloudCard.gtOwner(this),
+                    tr("Gitee 用户名", "Gitee 使用者名", "Gitee user"));
+            gtOwnerField.setSingleLine(true);
+            final EditText gtRepoField = input(CloudCard.gtRepo(this),
+                    tr("仓库名", "倉庫名", "Repository"));
+            gtRepoField.setSingleLine(true);
+            more.addView(gtOwnerField, wrapLp(this));
+            more.addView(gtRepoField, wrapLp(this));
+            final EditText gtTokenField = input(CloudCard.gtTokenField(this),
+                    tr("Gitee 令牌（已内置，留空即可）", "Gitee 權杖（已內建，留空即可）",
+                            "Gitee token (built in, leave empty)"));
+            gtTokenField.setSingleLine(true);
+            gtTokenField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            more.addView(gtTokenField, wrapLp(this));
+
+            final LinearLayout gtHelp = Ui.row(this);
+            gtHelp.setGravity(Gravity.CENTER_VERTICAL);
+            gtHelp.setPadding(0, Ui.dp(this, 10), 0, 0);
+            final TextView gtTest = pill(tr("测试连接", "測試連線", "Test"), false);
+            gtTest.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    CloudCard.setGtOwner(CloudCardActivity.this, text(gtOwnerField).trim());
+                    CloudCard.setGtRepo(CloudCardActivity.this, text(gtRepoField).trim());
+                    CloudCard.setGtToken(CloudCardActivity.this, text(gtTokenField).trim());
+                    setStatus(status, tr("正在测试 Gitee…", "正在測試 Gitee…", "Testing Gitee…"));
+                    new Thread(new Runnable() {
+                        @Override public void run() {
+                            final String r = CloudCard.gtProbe(CloudCardActivity.this);
+                            runOnUiThread(new Runnable() {
+                                @Override public void run() {
+                                    setStatus(status, r);
+                                }
+                            });
+                        }
+                    }).start();
+                }
+            });
+            final TextView gtTokenLink = pill(tr("去生成令牌", "去產生權杖", "Get a token"), false);
+            gtTokenLink.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    try {
+                        startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("https://gitee.com/profile/personal_access_tokens")));
+                    } catch (Throwable t) {
+                        Toast.makeText(CloudCardActivity.this, "gitee.com/profile/personal_access_tokens",
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+            gtHelp.addView(gtTest);
+            gtHelp.addView(Ui.hspacer(this, 8));
+            gtHelp.addView(gtTokenLink);
+            more.addView(gtHelp);
+
+            more.addView(divider());
             more.addView(label(tr("发布到哪个 GitHub 仓库", "發布到哪個 GitHub 倉庫", "Which GitHub repo")));
             LinearLayout which = Ui.row(this);
             which.setGravity(Gravity.CENTER_VERTICAL);
@@ -593,7 +677,8 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             TextView save = pill(tr("保存", "儲存", "Save"), false);
             save.setOnClickListener(Ui.onceTap(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    saveAll(relayField, relayBackup, mirrorField, mqField, ownerField, repoField, token);
+                    saveAll(relayField, relayBackup, mirrorField, mqField, ownerField, repoField, token,
+                            gtOwnerField, gtRepoField, gtTokenField);
                     Toast.makeText(CloudCardActivity.this, tr("已保存", "已儲存", "Saved"),
                             Toast.LENGTH_SHORT).show();
                 }
@@ -622,7 +707,8 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
 
             push.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    saveAll(relayField, relayBackup, mirrorField, mqField, ownerField, repoField, token);
+                    saveAll(relayField, relayBackup, mirrorField, mqField, ownerField, repoField, token,
+                            gtOwnerField, gtRepoField, gtTokenField);
                     push.setEnabled(false);
                     push.setText(tr("发布中…", "發布中…", "Publishing…"));
                     setStatus(status, tr("正在上传…（最多约 40 秒）", "正在上傳…（最多約 40 秒）",
@@ -890,7 +976,8 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
      */
     private void syncSection(final String key, final boolean on, final TextView status) {
         boolean can = Account.registered(this)
-                && (CloudCard.relay(this).length() > 0 || CloudCard.token(this).length() > 0);
+                && (!CloudCard.BACKEND_GITHUB.equals(CloudCard.backend(this))
+                || CloudCard.relay(this).length() > 0 || CloudCard.token(this).length() > 0);
         if (!can) {
             setStatus(status, tr("已记在本机；注册并填好 token 或中转后才会同步到云端。",
                     "已記在本機；註冊並填好 token 或中轉後才會同步到雲端。",
@@ -2098,7 +2185,8 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
 
     /** 保存这一页所有要填的东西（收起的也一起存，省得忘了点）。 */
     private void saveAll(EditText relayField, EditText relayBackup, EditText mirrorField,
-                         EditText mqField, EditText ownerField, EditText repoField, EditText token) {
+                         EditText mqField, EditText ownerField, EditText repoField, EditText token,
+                         EditText gtOwnerField, EditText gtRepoField, EditText gtTokenField) {
         CloudCard.setRelay(this, text(relayField));
         CloudCard.setRelayExtra(this, text(relayBackup));
         CloudCard.setMirrorExtra(this, text(mirrorField));
@@ -2107,6 +2195,11 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         String rp = text(repoField).trim();
         if (ow.length() > 0 && rp.length() > 0) CloudCard.setTarget(this, ow, rp);
         CloudCard.setToken(this, text(token));
+        String go = text(gtOwnerField).trim();
+        String gr = text(gtRepoField).trim();
+        if (go.length() > 0) CloudCard.setGtOwner(this, go);
+        if (gr.length() > 0) CloudCard.setGtRepo(this, gr);
+        CloudCard.setGtToken(this, text(gtTokenField));
     }
 
     private static String text(EditText e) {
