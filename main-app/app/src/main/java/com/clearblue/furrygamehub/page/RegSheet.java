@@ -238,6 +238,7 @@ public final class RegSheet {
         TextView save = pill(a, p, L10n.tr(a, "保存并注册", "儲存並註冊", "Save"), true);
         save.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                if (tooFastSave()) return;
                 String p1 = pw1.getText().toString();
                 String p2 = pw2.getText().toString();
                 if (p1.trim().length() < 6) {
@@ -1018,6 +1019,7 @@ public final class RegSheet {
         TextView save = pill(a, p, L10n.tr(a, "保存", "儲存", "Save"), true);
         save.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                if (tooFastChange()) return;
                 if (!viaBio[0] && !Account.verify(a, id, old1.getText().toString())) {
                     toast(a, L10n.tr(a, "原密码不对", "原密碼不對", "Current password is wrong"));
                     return;
@@ -1345,6 +1347,24 @@ public final class RegSheet {
         r.addView(t);
         r.addView(act);
         return r;
+    }
+
+    /* 保存/注册这两个按钮原来是「点一下发一次」：连点会走两遍注册流程、连发两次云端发布。
+       用一个时间戳挡掉 1.2 秒内的重复点击，比禁用按钮安全——校验失败返回时按钮不会卡死。 */
+    private static long lastSaveTap, lastChangeTap;
+
+    private static boolean tooFastSave() {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastSaveTap < 1200L) return true;
+        lastSaveTap = now;
+        return false;
+    }
+
+    private static boolean tooFastChange() {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastChangeTap < 1200L) return true;
+        lastChangeTap = now;
+        return false;
     }
 
     private static TextView pill(Activity a, Palette p, String text, boolean primary) {

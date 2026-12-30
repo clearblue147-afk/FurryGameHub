@@ -3,10 +3,16 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0909（versionCode 913）**
+- 版本：**1.8.0910（versionCode 914）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0910（914）· 流光接画质档 + 输入框去阴影 + 保存防连点
+
+- `GlassSheenView` 的全局开关接上 `GlassQuality.effective`：流畅档 / 自动降档时不跑流光。
+- `GlassPages.legible` 跳过 `EditText`，输入框文字不再描边。
+- `RegSheet` 注册与改密码两处「保存」加 1.2s 时间戳防连点（不禁用按钮，避免校验失败后卡灰）。
 
 ## 1.8.0909（913）· 壁纸解码共享 + 玻璃按压态提对比
 

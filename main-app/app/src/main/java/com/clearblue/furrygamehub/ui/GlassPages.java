@@ -79,6 +79,8 @@ public final class GlassPages {
     }
 
     public static void legible(Activity a, Palette p, TextView t) {
+        /* 输入框里的字要「清」，加一层阴影反而像没对上焦；提示文字本来就浅，也不描。 */
+        if (t instanceof android.widget.EditText) return;
         t.setShadowLayer(Ui.dp(a, 4), 0, Ui.dp(a, 1),
                 p.dark ? 0xCC000000 : 0xB8FFFFFF);
     }

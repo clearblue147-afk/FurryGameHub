@@ -38,6 +38,17 @@ public final class GlassSheenView extends View {
 
     public static void setGlobalOn(boolean on) { globalOn = on; }
 
+    /* 这个开关以前全工程没人调，等于白留。现在接上画质档：用户选「流畅」或系统自动降到底档时，
+       流光直接不跑——它整屏每 125ms 重绘，是玻璃里最吃帧的东西。 */
+    private static boolean allowed(Context c) {
+        if (!globalOn) return false;
+        try {
+            return GlassQuality.effective(c) > GlassQuality.SMOOTH;
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
 
     /** 一帧走多少毫秒：8fps，够顺，也不占主线程。 */
     private static final long STEP_MS = 125L;
@@ -56,7 +67,7 @@ public final class GlassSheenView extends View {
     private long startedAt;
     private final Runnable step = new Runnable() {
         @Override public void run() {
-            if (!isAttachedToWindow() || !isShown() || !globalOn) {
+            if (!isAttachedToWindow() || !isShown() || !allowed(getContext())) {
                 h.postDelayed(this, STEP_MS * 4);
                 return;
             }
@@ -91,6 +102,7 @@ public final class GlassSheenView extends View {
     @Override protected void onDraw(Canvas canvas) {
         int w = getWidth(), h = getHeight();
         if (w <= 0 || h <= 0) return;
+        if (!allowed(getContext())) return;
         boolean dark = GlassStyle.dark(getContext());
         int core = dark ? 0x1CFFFFFF : 0x24FFFFFF;
         int soft = dark ? 0x0AFFFFFF : 0x0EFFFFFF;
