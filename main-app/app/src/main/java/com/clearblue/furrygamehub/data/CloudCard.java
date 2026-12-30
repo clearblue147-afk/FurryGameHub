@@ -91,8 +91,8 @@ public final class CloudCard {
     private static final String KEY_MQ_STATE = "mq_state";
 
     /** 云端快速通道：MQTT 保留消息。GitHub 那份照样传，两条通道内容一致。 */
-    public static final String MQ_DEFAULT = "broker.emqx.io:1883\n"
-            + "broker.codenow.cn:1883\n"
+    public static final String MQ_DEFAULT = "broker.codenow.cn:1883\n"
+            + "broker.emqx.io:1883\n"
             + "broker.emqx.io:8883\n"
             + "public.mqtthq.com:1883\n"
             + "test.mosquitto.org:1883\n"
@@ -860,7 +860,8 @@ public final class CloudCard {
         if (!hasPending(c)) return;
         long at = sp(c).getLong(KEY_RETRY_AT, 0L);
         if (!force && at > System.currentTimeMillis()) {
-            if (done != null) done.fail(pendingText(c) + "（" + waitText(at) + "后自动再试）");
+            if (done != null) done.fail("上次没发出去 · " + waitText(at)
+                    + "后自动再试（点下面那行可以立刻重试）");
             return;
         }
         Bg.run("cloud", new Runnable() {
@@ -1271,9 +1272,13 @@ public final class CloudCard {
                     @Override public void ok(final String msg) {
                         autoRunning = false;
                         if (hasPending(c)) {
-                            // 只有云端通了、GitHub 没通：内容已经存到手机上，等下次补发
-                            setAutoState(c, "自动上传未完成：GitHub 没连上，内容已暂存，联网后自动补发");
-                            toast(c, "自动上传失败：GitHub 没连上，已暂存待补发");
+                            /* 原因由 publish 那一步写好了（哪条通道、什么报错），
+                               这里不要再硬写一句「GitHub 没连上」，容易跟真实原因对不上。 */
+                            String st = autoState(c);
+                            if (st.length() == 0) {
+                                setAutoState(c, "自动上传未完成：内容已暂存，稍后自动重试");
+                            }
+                            toast(c, "自动上传没完成，内容已暂存");
                         } else {
                             resetRetry(c);
                             setAutoState(c, com.clearblue.furrygamehub.L10n.tr(c, "已自动上传 · ", "已自動上傳 · ", "Uploaded · ")
@@ -1756,18 +1761,27 @@ public final class CloudCard {
             try {
                 m = Mq.openAuto(host, port, 2500);
                 m.publishRetained(mqTopic(id), payload);
+                /* 发出去不等于存住了：EMQX 那台公共 broker 实测收下 PUBLISH 却
+                   不保存保留消息（自己再订阅也读不回来）。所以必须当场回读一遍，
+                   读得到才算这台能用，否则别人永远看不到这张名片。 */
+                byte[] back = m.fetchRetained(mqTopic(id), 4000);
+                if (back == null || back.length == 0) {
+                    Mq.noteBad(host, port);
+                    last = hp + " 收下了却不保存（读不回来）";
+                    continue;
+                }
                 okCount++;
                 if (firstOk.length() == 0) {
                     firstOk = hp;
                     noteMqGood(c, hp);
                 }
+                if (okCount >= 2) break;   // 两台校验通过就够了，剩下的别人也能读到
             } catch (Throwable t) {
                 last = hp + " 不通（" + (t.getMessage() == null
                         ? t.getClass().getSimpleName() : t.getMessage()) + "）";
             } finally {
                 if (m != null) m.close();
             }
-            /* 不再「发够两条就停」：没发到的服务器上，别人永远看不到这张名片 */
         }
         if (okCount > 0) {
             mqPublishIndex(c, body);

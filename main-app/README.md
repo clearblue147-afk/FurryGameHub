@@ -3,10 +3,19 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0884（versionCode 888）**
+- 版本：**1.7.0885（versionCode 889）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0885（889）· 发布后回读校验，默认改用能存保留消息的 broker
+
+- 实测结论：`broker.emqx.io`（1883/8883）收下 PUBLISH 却**不保存保留消息**，同连接订阅亦读不回；
+  `broker.codenow.cn:1883` 正常（200B / 60KB 均可回读）。
+- `mqPublish`：每台 `publishRetained` 后立刻 `fetchRetained` 回读校验，读不到即 `Mq.noteBad` 并跳过；
+  两台校验通过即止（不再逐台白耗）。
+- `MQ_DEFAULT`：`broker.codenow.cn:1883` 提到首位，emqx 两个口留作后备。
+- `retryPending` 节流提示不再重复队列条数；`autoSync` 失败不再硬写「GitHub 没连上」。
 
 ## 1.7.0884（888）· 中转 503 不再拖住发布
 
