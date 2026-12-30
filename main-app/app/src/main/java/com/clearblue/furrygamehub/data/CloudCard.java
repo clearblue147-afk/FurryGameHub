@@ -860,7 +860,8 @@ public final class CloudCard {
         get.setRequestProperty("Accept", "application/vnd.github+json");
         get.setConnectTimeout(15000);
         get.setReadTimeout(15000);
-        if (get.getResponseCode() == 200) {
+        int getCode = get.getResponseCode();
+        if (getCode == 200) {
             JSONObject wrap = new JSONObject(read(get.getInputStream()));
             sha = wrap.optString("sha", null);
             String b64 = wrap.optString("content", "");
@@ -870,6 +871,11 @@ public final class CloudCard {
                     cur = new JSONObject(new String(raw, "UTF-8"));
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
             }
+        } else if (getCode != 404) {
+            /* 401 是 token 失效、403 是被限流、5xx 是 GitHub 自己抽风：
+               一律说清是哪一种，不要把「没读到 sha」当成「文件不存在」硬写一遍再报 422 */
+            get.disconnect();
+            throw new Exception(explain(getCode, "") + "（读索引 HTTP " + getCode + "）");
         }
         get.disconnect();
         if (cur == null) cur = new JSONObject();
@@ -924,32 +930,65 @@ public final class CloudCard {
 
     private static void putFile(Context c, String token, String path, byte[] bytes, String msg,
                                 String sha) throws Exception {
-        JSONObject body = new JSONObject();
-        body.put("message", msg);
-        body.put("content", Base64.encodeToString(bytes, Base64.NO_WRAP));
-        if (sha != null && sha.length() > 0) body.put("sha", sha);
-        HttpURLConnection put = (HttpURLConnection) new URL(api(c) + path).openConnection();
-        put.setRequestMethod("PUT");
-        put.setRequestProperty("Authorization", "token " + token);
-        put.setRequestProperty("Accept", "application/vnd.github+json");
-        put.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-        put.setDoOutput(true);
-        put.setConnectTimeout(15000);
-        put.setReadTimeout(30000);
-        OutputStream os = put.getOutputStream();
-        os.write(body.toString().getBytes("UTF-8"));
-        os.flush();
-        os.close();
-        int code = put.getResponseCode();
-        String detail = "";
-        try {
-            java.io.InputStream err = code >= 400 ? put.getErrorStream() : null;
-            if (err != null) detail = apiMessage(read(err));
-        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
-        put.disconnect();
-        if (code != 200 && code != 201) {
+        for (int attempt = 0; attempt < 3; attempt++) {
+            JSONObject body = new JSONObject();
+            body.put("message", msg);
+            body.put("content", Base64.encodeToString(bytes, Base64.NO_WRAP));
+            if (sha != null && sha.length() > 0) body.put("sha", sha);
+            HttpURLConnection put = (HttpURLConnection) new URL(api(c) + path).openConnection();
+            put.setRequestMethod("PUT");
+            put.setRequestProperty("Authorization", "token " + token);
+            put.setRequestProperty("Accept", "application/vnd.github+json");
+            put.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            put.setDoOutput(true);
+            put.setConnectTimeout(15000);
+            put.setReadTimeout(30000);
+            OutputStream os = put.getOutputStream();
+            os.write(body.toString().getBytes("UTF-8"));
+            os.flush();
+            os.close();
+            int code = put.getResponseCode();
+            String detail = "";
+            try {
+                java.io.InputStream err = code >= 400 ? put.getErrorStream() : null;
+                if (err != null) detail = apiMessage(read(err));
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+            put.disconnect();
+            if (code == 200 || code == 201) return;
+            /* 409/422：别的设备或中转刚好也在写同一个文件，手里这个 sha 过期了。
+               重新取一次 sha 再写，不该直接判「上传失败」。 */
+            if ((code == 409 || code == 422) && attempt < 2) {
+                com.clearblue.furrygamehub.core.AppLog.add("publish",
+                        "PUT " + path + " 冲突 HTTP " + code + "，重取 sha 再写（第 " + (attempt + 1) + " 次）");
+                sha = shaOf(c, token, path);
+                continue;
+            }
+            com.clearblue.furrygamehub.core.AppLog.add("publish",
+                    "PUT " + path + " 失败 HTTP " + code + " " + detail);
             throw new Exception(explain(code, detail) + "（HTTP " + code + " @ " + path + "）");
         }
+        /* 到这里说明三次都在冲突：给出能看懂的原因，不要只说「上传失败」 */
+        throw new Exception("文件一直在被别人同时改写（sha 冲突），稍后再点一次上传");
+    }
+
+    /** 只问一个文件当前的 sha：不存在返回 null；token/限流/服务器出错直接抛，别当成「没有这个文件」。 */
+    private static String shaOf(Context c, String token, String path) throws Exception {
+        HttpURLConnection get = (HttpURLConnection) new URL(api(c) + path).openConnection();
+        get.setRequestProperty("Authorization", "token " + token);
+        get.setRequestProperty("Accept", "application/vnd.github+json");
+        get.setConnectTimeout(15000);
+        get.setReadTimeout(15000);
+        int code = get.getResponseCode();
+        String sha = null;
+        if (code == 200) {
+            JSONObject cur = new JSONObject(read(get.getInputStream()));
+            sha = cur.optString("sha", null);
+        }
+        get.disconnect();
+        if (code != 200 && code != 404) {
+            throw new Exception(explain(code, "") + "（HTTP " + code + " @ " + path + "）");
+        }
+        return sha;
     }
 
     // ------------------------------------------------ 自动上传
@@ -1067,6 +1106,17 @@ public final class CloudCard {
                 + "\n直接看：" + cardUrl(c, id);
     }
 
+    private static final String KEY_AUTOOFF = "auto_off";
+
+    /** 自动上传是不是被用户关掉了：关掉之后只在手动点上传时发。 */
+    public static boolean autoOff(Context c) {
+        return sp(c).getBoolean(KEY_AUTOOFF, false);
+    }
+
+    public static void setAutoOff(Context c, boolean off) {
+        sp(c).edit().putBoolean(KEY_AUTOOFF, off).apply();
+    }
+
     /**
      * 自动上传总闸：新装第一次打开时先别传，等用户勾完条款、进到主页面之后
      * 由主界面过 5 秒再放行一次（见 MainActivity.scheduleFirstSync）。
@@ -1092,6 +1142,8 @@ public final class CloudCard {
         final Context c = ctx.getApplicationContext();
         autoCtx = c;
         if (!syncReady(c)) return;
+        /* 设置里关掉「自动上传」之后一个字节都不自动发；手动点上传不受影响 */
+        if (autoOff(c)) return;
         if (token(c).length() == 0 && relay(c).length() == 0) return;
         /* 没注册就一个字节都不上云：本地怎么改都行，注册后才会开始传 */
         if (!com.clearblue.furrygamehub.data.Account.registered(c)) {
@@ -1962,6 +2014,8 @@ public final class CloudCard {
                     for (int i = 0; i < BUCKETS; i++) order.add(i);
                     Collections.shuffle(order, new Random(System.nanoTime()));
                     List<JSONObject> found = new ArrayList<JSONObject>();
+                    java.util.Set<String> gone = null;
+                    try { gone = Wipe.goneIds(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
                     boolean any = false;
                     // 一条都读不到时最多等 9 秒，到点就把已经拿到的交出去，绝不让界面一直转圈
                     long deadline = System.currentTimeMillis() + 9000;
@@ -1976,7 +2030,12 @@ public final class CloudCard {
                         if (e == null) continue;
                         for (int k = 0; k < e.length(); k++) {
                             JSONObject it = e.optJSONObject(k);
-                            if (it != null) found.add(it);
+                            if (it == null) continue;
+                            /* GitHub 的索引分页是「谁传过名片」的旧账本：账号删了、名片撤了条目还在。
+                               超过 60 天没再上传、或已经彻底清号的 ID 直接不看，不然旧数据永远在列表里。 */
+                            if (it.optLong("at", 0L) < System.currentTimeMillis() - 60L * 86400000L) continue;
+                            if (gone != null && gone.contains(it.optString("id", ""))) continue;
+                            found.add(it);
                         }
                     }
                     Collections.shuffle(found, new Random(System.nanoTime()));
@@ -2021,7 +2080,7 @@ public final class CloudCard {
 
     /** 用户页右上角的那个选择：gh = 走 GitHub，mq = 走云端。 */
     public static String userSource(Context c) {
-        String v = sp(c).getString(KEY_USRC, "gh");
+        String v = sp(c).getString(KEY_USRC, "mq");
         return "mq".equals(v) ? "mq" : "gh";
     }
 
@@ -2921,8 +2980,30 @@ public final class CloudCard {
                         merged = kept;
                     }
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                /* 这次确实从云端读到了东西，那就以云端为准：本机快照里云端已经没有的
+                   （账号注销、名片撤回、当年开着 VPN 传上去的旧条目）一律收掉，只留自己。
+                   以前是「本机当底、云端只往上加」，于是早没了的人一遍遍被读回来、
+                   还跟着写回本机文件，列表就成了旧数据展览。 */
+                if (fresh.length() > 0) {
+                    java.util.HashSet<String> alive = new java.util.HashSet<String>();
+                    for (int i = 0; i < fresh.length(); i++) {
+                        JSONObject o = fresh.optJSONObject(i);
+                        if (o != null) alive.add(o.optString("id", ""));
+                    }
+                    String me = ProfileStore.id(c);
+                    JSONArray keep = new JSONArray();
+                    for (int i = 0; i < merged.length(); i++) {
+                        JSONObject o = merged.optJSONObject(i);
+                        if (o == null) continue;
+                        String uid = o.optString("id", "");
+                        if (alive.contains(uid) || (me.length() > 0 && uid.equals(me))) keep.put(o);
+                    }
+                    merged = keep;
+                }
                 boolean changed = !sameUserIndex(cache, merged);
                 if (merged.length() > 0 && changed) saveUserCache(c, merged);
+                /* 名单定下来之后，把每位的名片先存到本机：点开就不会扑空 */
+                prefetchCards(c, merged);
                 int newer = newerCount(cache, fresh);
 
                 if (merged.length() == 0) {
@@ -2952,6 +3033,67 @@ public final class CloudCard {
                 cb.ok(out);
             }
         });
+    }
+
+    private static long prefetchAt;
+
+    /**
+     * 名单读完之后顺手把每位的名片抓到本机：列表里有这个人，点开就一定能看到东西，
+     * 不用再等云端找一遍、也不会出现「列表还在、点开说没有」。
+     * 只抓最近没副本的那些，一次最多 12 张，十分钟内不重复跑。
+     */
+    public static void prefetchCards(final Context c, final JSONArray users) {
+        if (users == null || users.length() == 0) return;
+        final long now = System.currentTimeMillis();
+        if (now - prefetchAt < 10L * 60 * 1000) return;
+        prefetchAt = now;
+        Bg.run("cloud", new Runnable() {
+            @Override public void run() {
+                int done = 0;
+                for (int i = 0; i < users.length() && done < 12; i++) {
+                    JSONObject o = users.optJSONObject(i);
+                    if (o == null) continue;
+                    String id = o.optString("id", "");
+                    if (id.length() == 0 || id.equals(ProfileStore.id(c))) continue;
+                    JSONObject had = CardCache.get(c, id);
+                    if (had != null && now - had.optLong("__cached_at", 0L) < 12L * 3600 * 1000L) continue;
+                    JSONObject card = null;
+                    try {
+                        byte[] bytes = mqFetchBytes(c, "fgh/card/v1/" + id, 1400);
+                        if (bytes != null && bytes.length > 0 && bytes.length < 200000) {
+                            card = new JSONObject(new String(bytes, "UTF-8"));
+                        }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    if (card == null) {
+                        try {
+                            card = readJson(c, raw(c) + "u/" + id + "/all.json",
+                                    System.currentTimeMillis() + 4000);
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    }
+                    if (card != null) {
+                        CardCache.put(c, id, card);
+                        done++;
+                    }
+                }
+            }
+        });
+    }
+
+    /** 云端已经没这号人、本机也没副本：把这条从本机目录摘掉，列表不再挂一个点开是空的条目。 */
+    public static void hideUser(Context c, String id) {
+        if (id == null || id.length() == 0) return;
+        try {
+            JSONArray arr = loadUserCache(c);
+            JSONArray out = new JSONArray();
+            boolean touched = false;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o == null) continue;
+                if (id.equals(o.optString("id", ""))) { touched = true; continue; }
+                out.put(o);
+            }
+            if (touched) saveUserCache(c, out);
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
     }
 
     /** 目录里带 kl=1 的账号：管理层注销过、资料还没清的那些，管理层的「已注销用户」页要能看到。 */

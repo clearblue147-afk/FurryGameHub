@@ -63,6 +63,8 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     private String viewId;
     /** 这张名片是从本机快照显示出来的：顶部必须写清快照时间。 */
     private boolean fromCache;
+    /** 本机副本在、但两条通道都确认云端已经没有这号人（注销或撤回）。 */
+    private boolean goneFromCloud;
     private long cacheAt;
 
     private Palette p;
@@ -693,22 +695,27 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                             card = CardCache.get(CloudCardActivity.this, id);
                             if (card != null) {
                                 fromCache = true;
+                                goneFromCloud = true;
                                 cacheAt = card.optLong("__cached_at", 0);
                                 tab = firstTab(card);
                                 page = 0;
                                 renderCard();
                                 return;
                             }
+                            /* 两条通道都没有、本机也没副本：这个人确实已经不在了。
+                               顺手把本机目录里那条摘掉，回列表就不会再看到一个点开是空的条目。 */
+                            CloudCard.hideUser(CloudCardActivity.this, id);
                             resultBox.removeAllViews();
                             resultBox.addView(Ui.tv(CloudCardActivity.this,
-                                    tr("没有这个 ID 的名片，本机也没有它的离线副本",
-                                            "沒有這個 ID 的名片，本機也沒有它的離線副本",
-                                            "No card for this ID, and no offline copy on this phone"),
+                                    tr("没有这个 ID 的名片，本机也没有它的离线副本；可能对方已经注销或撤回，列表里的这一条也已经移掉了",
+                                            "沒有這個 ID 的名片，本機也沒有它的離線副本；可能對方已經註銷或撤回，列表裡的這一條也已經移掉了",
+                                            "No card for this ID and no offline copy; the account may be gone or withdrawn, and the entry has been removed from the list"),
                                     13, p.textSub));
                             return;
                         }
                         card = pickSource();
                         fromCache = false;
+                        goneFromCloud = false;
                         cacheAt = 0;
                         /* 每次成功取到就覆盖本机副本：只留最近一版，过期由 CardCache 自己清 */
                         CardCache.put(CloudCardActivity.this, id, card);
@@ -1246,7 +1253,11 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         if (glass) GlassPages.legible(this, p, t);
         box.addView(t);
 
-        TextView s = Ui.tv(this, tr("这次两条通道都没取到，先显示这台手机上上次打开时的内容；称号和简介可能已经变了。",
+        TextView s = Ui.tv(this, goneFromCloud
+                        ? tr("云端已经没有这份名片了（对方注销或撤回），下面是本机留着的最后一份；头像与称号按当时的算。",
+                        "雲端已經沒有這份名片了（對方註銷或撤回），下面是本機留著的最後一份；頭像與稱號按當時的算。",
+                        "The card is gone from the cloud (withdrawn or deleted); the copy below is what this phone kept. Avatar and titles are as of then.")
+                        : tr("这次两条通道都没取到，先显示这台手机上上次打开时的内容；称号和简介可能已经变了。",
                         "這次兩條通道都沒取到，先顯示這台手機上上次打開時的內容；稱號和簡介可能已經變了。",
                         "Both channels failed this time; showing what this phone saw last time. Titles or bio may have changed."),
                 11, p.textSub);
@@ -1293,6 +1304,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 src = key;
                 card = "mq".equals(key) ? mqCard : ghCard;
                 fromCache = false;
+                goneFromCloud = false;
                 cacheAt = 0;
                 if (card == null) return;
                 page = 0;
