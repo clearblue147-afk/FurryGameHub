@@ -137,6 +137,19 @@ public class QrScanActivity extends Activity {
         host.addView(bar, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP));
+        TextView manual = Ui.tv(this, L10n.tr(this, "码看不清？手动输入", "碼看不清？手動輸入",
+                "Code unreadable? Type it"), 12.5f, 0xFFFFFFFF, true);
+        manual.setGravity(Gravity.CENTER);
+        manual.setPadding(Ui.dp(this, 14), Ui.dp(this, 9), Ui.dp(this, 14), Ui.dp(this, 9));
+        manual.setBackground(Ui.bg(this, 0x33FFFFFF, 14));
+        manual.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { CodeInputActivity.open(QrScanActivity.this); }
+        });
+        FrameLayout.LayoutParams mlp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        mlp.bottomMargin = Ui.dp(this, 150) + SystemBars.bottom();
+        host.addView(manual, mlp);
 
         setContentView(host);
 
@@ -248,47 +261,45 @@ public class QrScanActivity extends Activity {
         if (scanner != null) scanner.release();
     }
 
-    /** 识别结果：能对上自家深链的直接给「打开」，其余给复制 / 应用内打开。 */
+    /** 识别结果：统一交给 DeepParse 判断类型，这里只摆按钮。 */
     private void showResult(String result) {
         if (result == null || result.length() == 0) return;
         resultOpen = true;
         if (scanner != null) scanner.stop();
+        final DeepParse dp = DeepParse.of(result);
         LinearLayout body = Sheet.body(this, p);
         body.addView(Sheet.title(this, p, L10n.tr(this, "识别结果", "識別結果", "Result")));
+        body.addView(Sheet.note(this, p, dp.describe(this)));
         body.addView(Sheet.note(this, p, result));
         final Dialog[] holder = new Dialog[1];
-        if (result.startsWith("furrygamehub://col/")) {
-            final String cuid = result.substring("furrygamehub://col/".length()).trim();
-            if (cuid.length() > 0) {
-                body.addView(action(L10n.tr(this, "打开这条合集", "打開這條合集", "Open this collection"), true,
-                        new Runnable() {
-                            @Override public void run() {
-                                ColActivity.openCode(QrScanActivity.this, cuid);
-                                finish();
-                            }
-                        }, holder));
-            }
-        }
-        if (result.startsWith("furrygamehub://card/")) {
-            final String cid = result.substring("furrygamehub://card/".length()).trim();
-            if (cid.length() > 0) {
-                body.addView(action(L10n.tr(this, "打开这张名片", "打開這張名片", "Open this card"), true,
-                        new Runnable() {
-                            @Override public void run() {
-                                CloudCardActivity.open(QrScanActivity.this, cid);
-                                finish();
-                            }
-                        }, holder));
-            }
-        }
-        if (result.startsWith("http://") || result.startsWith("https://")) {
-            final String url = result;
+        if (dp.kind == DeepParse.COL) {
+            body.addView(action(L10n.tr(this, "打开这条合集", "打開這條合集", "Open this collection"), true,
+                    new Runnable() {
+                        @Override public void run() {
+                            ColActivity.openCode(QrScanActivity.this, dp.value);
+                            finish();
+                        }
+                    }, holder));
+        } else if (dp.kind == DeepParse.CARD) {
+            body.addView(action(L10n.tr(this, "打开这张名片", "打開這張名片", "Open this card"), true,
+                    new Runnable() {
+                        @Override public void run() {
+                            CloudCardActivity.open(QrScanActivity.this, dp.value);
+                            finish();
+                        }
+                    }, holder));
+        } else if (dp.kind == DeepParse.WEB) {
             body.addView(action(L10n.tr(this, "在应用内打开", "在應用內打開", "Open in app"), true,
                     new Runnable() {
                         @Override public void run() {
                             WebSheet.openSingle(QrScanActivity.this, p,
-                                    L10n.tr(QrScanActivity.this, "扫码结果", "掃碼結果", "Scan result"), url);
+                                    L10n.tr(QrScanActivity.this, "扫码结果", "掃碼結果", "Scan result"), dp.value);
                         }
+                    }, holder));
+        } else if (dp.kind == DeepParse.APP) {
+            body.addView(action(L10n.tr(this, "在软件里打开", "在軟體裡打開", "Open in app"), true,
+                    new Runnable() {
+                        @Override public void run() { dp.open(QrScanActivity.this); finish(); }
                     }, holder));
         }
         body.addView(action(L10n.tr(this, "复制内容", "複製內容", "Copy"), false, new Runnable() {

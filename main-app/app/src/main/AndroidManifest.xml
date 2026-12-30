@@ -163,6 +163,13 @@
     <activity android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" android:name="com.clearblue.furrygamehub.ui.QrScanActivity" android:exported="false" 
             android:windowSoftInputMode="adjustResize" />
     <activity
+        android:name="com.clearblue.furrygamehub.page.CodeInputActivity"
+        android:exported="false"
+        android:resizeableActivity="true"
+        android:parentActivityName=".core.MainActivity"
+        android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection" />
+    <activity
         android:name="com.clearblue.furrygamehub.page.CardQrActivity"
         android:exported="false"
         android:resizeableActivity="true"

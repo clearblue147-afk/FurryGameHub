@@ -3496,6 +3496,16 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             }, 4000);
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 水印策略：管理层统一开关的那条保留消息，每次打开都读一次，读不到就沿用上次的。 */
+        /* 剪贴板里要是放着自家链接，进软件后轻轻问一句要不要打开；
+           1.4 秒后才查，给首屏、公告、更新弹层留出位置，别两层叠一起。 */
+        try {
+            getWindow().getDecorView().postDelayed(new Runnable() {
+                @Override public void run() {
+                    try { com.clearblue.furrygamehub.ui.ClipWatch.check(MainActivity.this); }
+                    catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+                }
+            }, 1400);
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         try { com.clearblue.furrygamehub.data.CloudCard.applyWm(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 统计记录：先把本地快照补回 pref，再按时间戳跟云端双向对一次（半小时最多一次）。 */
         try {

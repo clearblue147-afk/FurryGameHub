@@ -514,18 +514,10 @@ public class ColActivity extends Activity {
             }
         });
         addRow(box, tr("分享二维码 · 深链", "分享 QR Code · 深鏈", "QR code and link"), p.text, new Runnable() {
-            @Override public void run() {
-                String link = "furrygamehub://col/" + uid;
-                com.clearblue.furrygamehub.ui.QrShow.show(ColActivity.this, p,
-                        tr("合集「", "合集「", "Collection ") + (o.name.length() == 0
-                                ? tr("未命名", "未命名", "Untitled") : o.name) + "」", link);
-                try {
-                    android.content.ClipboardManager cm = (android.content.ClipboardManager)
-                            getSystemService(CLIPBOARD_SERVICE);
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("collection", link));
-                    Toast.makeText(ColActivity.this, tr("深链已复制", "深鏈已複製", "Link copied"),
-                            Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
+            @Override
+            public void run() {
+                /* 先确认云端有没有这一版（缺了才补），再出码；看码的人直接读云端那份 */
+                com.clearblue.furrygamehub.ui.ColShare.open(ColActivity.this, p, o);
             }
         });
         addRow(box, tr("复制文字清单", "複製文字清單", "Copy as text"), p.text, new Runnable() {

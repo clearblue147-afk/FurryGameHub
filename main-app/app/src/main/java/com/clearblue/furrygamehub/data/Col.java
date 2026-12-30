@@ -355,6 +355,36 @@ public final class Col {
     }
 
     /**
+     * 分享前先确认云端有没有这一版：有且不比本机旧就直接用，没有或更旧才发一次。
+     *
+     * 以前「分享二维码」是纯本地动作：链接给出去，对方扫了却读不到，因为作者从没点过
+     * 「发到云端」。现在把这一步并进分享里——只在缺的时候补一次，别每次分享都刷公共 broker。
+     * 回调 ok(msg)：msg 是 "cloud"（云端已经有）或 "upload"（刚发上去）；fail 表示发不出去。
+     */
+    public static void ensureCloud(final Context c, final One o, final CloudCard.Done cb) {
+        if (o == null) {
+            if (cb != null) cb.fail("null");
+            return;
+        }
+        if (!o.pub) {
+            if (cb != null) cb.fail("private");
+            return;
+        }
+        fetch(c, o.uid, new OnCol() {
+            @Override public void done(One remote) {
+                if (remote != null && remote.at >= o.at) {
+                    if (cb != null) cb.ok("cloud");
+                    return;
+                }
+                publish(c, o, cb == null ? null : new CloudCard.Done() {
+                    @Override public void ok(String msg) { cb.ok("upload"); }
+                    @Override public void fail(String msg) { cb.fail(msg); }
+                });
+            }
+        });
+    }
+
+    /**
      * 发到云端：每台 broker 各发一份，谁连哪台都能读到。
      * 只有公开的合集才允许发；私有的留在本机，别把私人清单落到公共 broker 上。
      */

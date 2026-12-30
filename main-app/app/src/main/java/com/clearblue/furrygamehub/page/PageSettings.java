@@ -418,6 +418,18 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                         }
                     }
                 });
+        row(a, col, L10n.tr(a, "剪贴板链接提示", "剪貼簿連結提示", "Clipboard link prompt"),
+                com.clearblue.furrygamehub.ui.ClipWatch.enabled(a)
+                        ? L10n.tr(a, "开", "開", "On") : L10n.tr(a, "关", "關", "Off"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        boolean on = !com.clearblue.furrygamehub.ui.ClipWatch.enabled(a);
+                        com.clearblue.furrygamehub.ui.ClipWatch.setEnabled(a, on);
+                        try { a.recreate(); } catch (Throwable ignored) {
+                            com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");
+                        }
+                    }
+                });
         row(a, col, L10n.tr(a, "横屏标签面板位置", "橫屏標籤面板位置", "Landscape tag panel side"),
                 com.clearblue.furrygamehub.data.DrawerCfg.tagsSide(a) == 1
                         ? L10n.tr(a, "左侧", "左側", "Left") : L10n.tr(a, "右侧", "右側", "Right"),
