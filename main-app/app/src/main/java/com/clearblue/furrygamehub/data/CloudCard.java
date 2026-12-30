@@ -2347,6 +2347,92 @@ public final class CloudCard {
     }
 
     /**
+     * 三条通道各读各的：Gitee、云端、GitHub。
+     * 界面上一人一份名片，但顶部要能看清「这份是从哪一条读来的」，
+     * 所以三条必须分开读，不能像以前那样把 Gitee 的内容混进 GitHub 那一路。
+     */
+    public interface All3 {
+        void ok(JSONObject mq, JSONObject gt, JSONObject gh, String mqErr);
+    }
+
+    public static void loadThree(final Context c, final String id, final All3 cb) {
+        final String clean = ProfileStore.clean(id, 32).replace(" ", "");
+        if (clean.length() == 0) {
+            cb.ok(null, null, null, "ID 不合法");
+            return;
+        }
+        Bg.run("cloud", new Runnable() {
+            @Override public void run() {
+                final JSONObject[] mq = new JSONObject[1];
+                final JSONObject[] gt = new JSONObject[1];
+                final JSONObject[] gh = new JSONObject[1];
+                final String[] mqErr = new String[]{""};
+
+                Thread t1 = new Thread(new Runnable() {
+                    @Override public void run() {
+                        try {
+                            mq[0] = mqLoad(c, clean);
+                            if (mq[0] == null) mqErr[0] = "云端没有这份";
+                        } catch (Throwable t) {
+                            mqErr[0] = "云端读取失败";
+                        }
+                    }
+                });
+                /* Gitee 那一路：只读 gitee.com 的 raw，不掺 GitHub 镜像 */
+                Thread t2 = new Thread(new Runnable() {
+                    @Override public void run() {
+                        try { gt[0] = gtCard(c, clean); }
+                        catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    }
+                });
+                /* GitHub 那一路：只读 raw.githubusercontent.com（对方自己的仓库优先） */
+                Thread t3 = new Thread(new Runnable() {
+                    @Override public void run() {
+                        try { gh[0] = ghCard(c, clean); }
+                        catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    }
+                });
+                t1.start();
+                t2.start();
+                t3.start();
+                try { t1.join(9000); } catch (InterruptedException ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                try { t2.join(9000); } catch (InterruptedException ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                try { t3.join(9000); } catch (InterruptedException ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                cb.ok(mq[0], gt[0], gh[0], mqErr[0]);
+            }
+        });
+    }
+
+    /** 只从 Gitee 仓库读这张名片（all.json 优先，没有再拼 card + 四栏）。 */
+    public static JSONObject gtCard(Context c, String id) {
+        String base = "@gitee:" + gtOwner(c) + "/" + gtRepo(c);
+        long deadline = System.currentTimeMillis() + 8000;
+        String url = rawFor(c, id);
+        JSONObject o = fetch(base, url + "u/" + id + "/all.json", deadline);
+        if (o != null && o.optString("id", "").length() > 0) return o;
+        JSONObject card = fetch(base, url + "u/" + id + "/card.json", deadline);
+        if (card == null) return null;
+        for (String key : SECTIONS) {
+            putSection(card, key, fetch(base, url + "u/" + id + "/" + key + ".json", deadline));
+        }
+        return card;
+    }
+
+    /** 只从 GitHub raw 读这张名片；对方自己的仓库（repoMap）优先。 */
+    public static JSONObject ghCard(Context c, String id) {
+        long deadline = System.currentTimeMillis() + 8000;
+        String url = rawFor(c, id);
+        JSONObject o = fetch("", url + "u/" + id + "/all.json", deadline);
+        if (o != null && o.optString("id", "").length() > 0) return o;
+        JSONObject card = fetch("", url + "u/" + id + "/card.json", deadline);
+        if (card == null) return null;
+        for (String key : SECTIONS) {
+            putSection(card, key, fetch("", url + "u/" + id + "/" + key + ".json", deadline));
+        }
+        return card;
+    }
+
+    /**
      * 一次把两条通道都读回来，界面据此合并成一个用户、顶部给个来源切换。
      * 两条都在就按时间新的那个当默认，只有一条就只用那一条。
      */
@@ -2716,9 +2802,23 @@ public final class CloudCard {
 
     /**
      * 随机逛人：按随机顺序读索引分片，凑够 want 条就停，最后打乱顺序返回。
-     * 不读全量索引，所以人再多打开也快。
+     * gitee=true 只读 Gitee 仓库的 i/ 分片，false 只读 GitHub 的 i/ 分片；
+     * 两条通道各读各的，界面上才能如实告诉用户「这份是从哪边读来的」。
      */
     public static void listUsers(final Context c, final int want, final ListDone cb) {
+        listFrom(c, want, false, cb);
+    }
+
+    /** 用户页「Gitee」那一条：只走 gitee.com 的 raw，不混 GitHub 镜像。 */
+    public static void gtListUsers(final Context c, final int want, final ListDone cb) {
+        listFrom(c, want, true, cb);
+    }
+
+    private static void listFrom(final Context c, final int want, final boolean gitee,
+                                 final ListDone cb) {
+        final String label = gitee ? "Gitee" : "GitHub";
+        final String base = gitee ? ("@gitee:" + gtOwner(c) + "/" + gtRepo(c)) : raw(c);
+        final String urls = raw(c);   /* 拼相对路径用 GitHub 的形状，Gitee 会在 rewrite 里换过去 */
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
                 try {
@@ -2735,7 +2835,7 @@ public final class CloudCard {
                         if (System.currentTimeMillis() > deadline) break;
                         int b = order.get(i);
                         String name = (b < 10 ? "0" : "") + b;
-                        JSONObject o = readJson(c, raw(c) + "i/" + name + ".json", deadline);
+                        JSONObject o = fetch(base, urls + "i/" + name + ".json", deadline);
                         if (o == null) continue;
                         any = true;
                         JSONArray e = o.optJSONArray("e");
@@ -2743,7 +2843,7 @@ public final class CloudCard {
                         for (int k = 0; k < e.length(); k++) {
                             JSONObject it = e.optJSONObject(k);
                             if (it == null) continue;
-                            /* GitHub 的索引分页是「谁传过名片」的旧账本：账号删了、名片撤了条目还在。
+                            /* 索引是「谁传过名片」的账本：账号删了、名片撤了条目还在。
                                超过 60 天没再上传、或已经彻底清号的 ID 直接不看，不然旧数据永远在列表里。 */
                             if (it.optLong("at", 0L) < System.currentTimeMillis() - 60L * 86400000L) continue;
                             if (gone != null && gone.contains(it.optString("id", ""))) continue;
@@ -2753,7 +2853,7 @@ public final class CloudCard {
                     Collections.shuffle(found, new Random(System.nanoTime()));
                     JSONArray out = new JSONArray();
                     for (int i = 0; i < found.size() && i < want; i++) out.put(found.get(i));
-                    /* 顺手把读到的这几位也收进本机快照：GitHub 那边哪天读不到，列表也不至于全空 */
+                    /* 顺手把读到的这几位也收进本机快照：这条通道哪天读不到，列表也不至于全空 */
                     JSONArray fresh = new JSONArray();
                     for (JSONObject o : found) fresh.put(o);
                     JSONArray base0 = loadUserCache(c);
@@ -2761,18 +2861,20 @@ public final class CloudCard {
                     if (merged.length() > 0 && !sameUserIndex(base0, merged)) saveUserCache(c, merged);
                     if (out.length() == 0) {
                         if (merged.length() > 0) {
-                            cb.status("本机存着 " + merged.length() + " 位 · 这次没核对上云端，可能不是最新", 2);
+                            cb.status("本机存着 " + merged.length() + " 位 · 这次没核对上" + label
+                                    + "，可能不是最新", 2);
                             JSONArray back = new JSONArray();
                             for (int i = 0; i < merged.length() && i < want; i++) back.put(merged.opt(i));
                             cb.ok(back);
                         } else {
                             cb.fail(any ? "还没有人发布名片"
-                                    : "GitHub 这边读不到，点右上角切到「云端」试试");
+                                    : label + " 这边读不到，点右上角换一条通道试试");
                         }
                     } else {
                         cb.status(!sameUserIndex(base0, merged) || merged.length() == 0
-                                ? "已同步 · 云端读到的 " + fresh.length() + " 条已跟本机核对，共 " + merged.length() + " 位"
-                                : "本机已是最新 · 云端 " + fresh.length() + " 条的日期跟本机完全一致", 0);
+                                ? "已同步 · " + label + " 读到的 " + fresh.length() + " 条已跟本机核对，共 "
+                                        + merged.length() + " 位"
+                                : "本机已是最新 · " + label + " 这 " + fresh.length() + " 条的日期跟本机完全一致", 0);
                         cb.ok(out);
                     }
                 } catch (Throwable t) {
@@ -2790,14 +2892,16 @@ public final class CloudCard {
 
     private static final String KEY_USRC = "usrc";
 
-    /** 用户页右上角的那个选择：gh = 走 GitHub，mq = 走云端。 */
+    /** 用户页右上角的那个选择：gt = 走 Gitee，gh = 走 GitHub，mq = 走云端。 */
     public static String userSource(Context c) {
-        String v = sp(c).getString(KEY_USRC, "mq");
-        return "mq".equals(v) ? "mq" : "gh";
+        String v = sp(c).getString(KEY_USRC, "gt");
+        if ("mq".equals(v) || "gh".equals(v) || "gt".equals(v)) return v;
+        return "gt";
     }
 
     public static void setUserSource(Context c, String v) {
-        sp(c).edit().putString(KEY_USRC, "mq".equals(v) ? "mq" : "gh").apply();
+        String k = ("mq".equals(v) || "gh".equals(v)) ? v : "gt";
+        sp(c).edit().putString(KEY_USRC, k).apply();
     }
 
     /**

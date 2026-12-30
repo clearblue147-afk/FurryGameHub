@@ -305,10 +305,23 @@ public final class Mq {
         boolean mirrored = false;
         android.content.Context app = com.clearblue.furrygamehub.core.AppLog.ctx();
         if (app != null) {
-            try {
-                mirrored = com.clearblue.furrygamehub.data.Mirrors.put(app, topic, payload);
-            } catch (Throwable ignored) {
-                com.clearblue.furrygamehub.core.Err.silent(ignored, "Mq");
+            final android.content.Context ac = app;
+            final String tp = topic;
+            final byte[] pl = payload;
+            if (com.clearblue.furrygamehub.data.Mirrors.onMainThread()) {
+                /* 主线程只丢后台去做镜像，绝不让一次 Gitee 上传把界面卡住 */
+                com.clearblue.furrygamehub.core.Bg.run("mirror", new Runnable() {
+                    @Override public void run() {
+                        try { com.clearblue.furrygamehub.data.Mirrors.put(ac, tp, pl); }
+                        catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Mq"); }
+                    }
+                });
+            } else {
+                try {
+                    mirrored = com.clearblue.furrygamehub.data.Mirrors.put(app, topic, payload);
+                } catch (Throwable ignored) {
+                    com.clearblue.furrygamehub.core.Err.silent(ignored, "Mq");
+                }
             }
         }
         ByteArrayOutputStream vh = new ByteArrayOutputStream();
@@ -332,7 +345,7 @@ public final class Mq {
         if (got != null) return got;
         /* 云端没有（或这台 broker 不通）时，看 Gitee 的 r/ 镜像有没有这份 */
         android.content.Context app = com.clearblue.furrygamehub.core.AppLog.ctx();
-        if (app != null) {
+        if (app != null && !com.clearblue.furrygamehub.data.Mirrors.onMainThread()) {
             try {
                 byte[] m = com.clearblue.furrygamehub.data.Mirrors.get(app, topic);
                 if (m != null) return m.length == 0 ? null : m;

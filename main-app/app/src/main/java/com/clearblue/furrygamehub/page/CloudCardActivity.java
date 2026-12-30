@@ -63,7 +63,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     private String viewId;
     /** 这张名片是从本机快照显示出来的：顶部必须写清快照时间。 */
     private boolean fromCache;
-    /** 本机副本在、但两条通道都确认云端已经没有这号人（注销或撤回）。 */
+    /** 本机副本在、但三条通道都确认已经没有这号人（注销或撤回）。 */
     private boolean goneFromCloud;
     private long cacheAt;
 
@@ -76,7 +76,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     private String tab = "rec";
     private int page;
     private JSONObject card;
-    /** 两条通道各自的那份，同一个 ID 只算一个人，顶部可以切换看哪份。 */
+    /** 三条通道各自的那份，同一个 ID 只算一个人，顶部可以切换看哪份。 */
     private JSONObject mqCard;
     private TextView cloudLine;
     /* 「自动上传状态」「上次上传」「还没发出去的 N 份」三行，补发结束后要原地刷新，
@@ -124,7 +124,10 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         if (cloudLine != null) cloudLine.setText(cloudText());
     }
     private JSONObject ghCard;
-    private String src = "gh";
+    /** 当前显示的是哪一条：gt = Gitee，mq = 云端，gh = GitHub。 */
+    private String src = "gt";
+    /** Gitee 那份（只从 gitee.com 读，不掺别的通道）。 */
+    private JSONObject gtCard;
 
     /** 顶部头图：跟个人页一样是一层背景，内容（返回、标题、卡片）都盖在它上面。 */
     private FrameLayout heroHost;
@@ -823,20 +826,22 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
 
     // ------------------------------------------------------------------ 读名片
 
-    /** 两条通道一起读：同一个 ID 只显示一个人，有分歧就在顶部切。 */
+    /** 三条通道（Gitee / 云端 / GitHub）各读各的：同一个 ID 只显示一个人，有分歧就在顶部切。 */
     private void loadCard(final String id) {
         resultBox.removeAllViews();
         resultBox.addView(Spin.row(this, p, tr("正在下载名片…", "正在下載名片…", "Downloading card…"),
                 13, Spin.colorOf(this, p)));
-        CloudCard.loadBoth(this, id, new CloudCard.Both() {
-            @Override public void ok(final JSONObject mq, final JSONObject gh, final String mqErr) {
+        CloudCard.loadThree(this, id, new CloudCard.All3() {
+            @Override public void ok(final JSONObject mq, final JSONObject gt, final JSONObject gh,
+                                    final String mqErr) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         mqCard = mq;
+                        gtCard = gt;
                         ghCard = gh;
                         CloudCard.noteRepo(CloudCardActivity.this, mq);
-                        if (mq == null && gh == null) {
-                            /* 两条通道都没有：先看本机有没有打开过这张名片的副本。
+                        if (mq == null && gt == null && gh == null) {
+                            /* 三条通道都没有：先看本机有没有打开过这张名片的副本。
                                有就照常显示，但顶上写明「离线副本 · 年月日时分」，不能装作是新的。 */
                             card = CardCache.get(CloudCardActivity.this, id);
                             if (card != null) {
@@ -848,7 +853,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                                 renderCard();
                                 return;
                             }
-                            /* 两条通道都没有、本机也没副本：这个人确实已经不在了。
+                            /* 三条通道都没有、本机也没副本：这个人确实已经不在了。
                                顺手把本机目录里那条摘掉，回列表就不会再看到一个点开是空的条目。 */
                             CloudCard.hideUser(CloudCardActivity.this, id);
                             resultBox.removeAllViews();
@@ -895,7 +900,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 || s.contains("Resending");
     }
 
-    /** 两条都有就选时间更新的那条当默认。 */
+    /** 有几条用几条，时间最新的那份当默认。 */
     /**
      * 公开设置：四栏各自一个开关（默认关）、浏览记录的公开粒度、单栏重传、分享与云端体检。
      * 这块放在云名片页可见区域，取代以前藏在个人页里的开关。
@@ -1345,37 +1350,67 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     }
 
     private JSONObject pickSource() {
-        if (mqCard != null && ghCard != null) {
-            long a = mqCard.optLong("at", 0);
-            long b = ghCard.optLong("at", 0);
-            src = a >= b ? "mq" : "gh";
-            return "mq".equals(src) ? mqCard : ghCard;
+        /* 三条都在就取更新时间最新的那份；只有一条就用那一条。
+           优先级只在「时间完全一样」时才起作用：Gitee → 云端 → GitHub。 */
+        JSONObject best = null;
+        String key = "";
+        long bestAt = Long.MIN_VALUE;
+        String[] order = new String[]{"gt", "mq", "gh"};
+        for (int i = 0; i < order.length; i++) {
+            JSONObject o = cardOf(order[i]);
+            if (o == null) continue;
+            long at = o.optLong("at", 0);
+            if (best == null || at > bestAt) {
+                best = o;
+                key = order[i];
+                bestAt = at;
+            }
         }
-        if (mqCard != null) {
-            src = "mq";
-            return mqCard;
-        }
-        src = "gh";
+        src = key.length() == 0 ? "gh" : key;
+        return best;
+    }
+
+    private JSONObject cardOf(String key) {
+        if ("gt".equals(key)) return gtCard;
+        if ("mq".equals(key)) return mqCard;
         return ghCard;
     }
 
-    /** 顶部来源条：两条通道都有才出现，点一下就换过来看。 */
+    /** 顶部来源条：两条以上通道都有才出现，点一下就换过来看。 */
     private void sourceBar() {
-        if (mqCard == null || ghCard == null) return;
+        int have = (gtCard == null ? 0 : 1) + (mqCard == null ? 0 : 1) + (ghCard == null ? 0 : 1);
+        if (have < 2) return;
         LinearLayout bar = Ui.row(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(0, 0, 0, Ui.dp(this, 10));
+        bar.setPadding(0, 0, Ui.dp(this, 6), Ui.dp(this, 10));
         /* 两边的更新时间都写全（年月日时分），不然跨天分不出哪份更新 */
-        bar.addView(srcChip(tr("云端 ", "雲端 ", "Cloud ")
-                + com.clearblue.furrygamehub.data.When.stamp(mqCard.optLong("at", 0)), "mq"));
-        bar.addView(Ui.hspacer(this, 8));
-        bar.addView(srcChip("GitHub "
-                + com.clearblue.furrygamehub.data.When.stamp(ghCard.optLong("at", 0)), "gh"));
-        resultBox.addView(bar);
+        boolean first = true;
+        if (gtCard != null) {
+            bar.addView(srcChip("Gitee " + com.clearblue.furrygamehub.data.When.stamp(
+                    gtCard.optLong("at", 0)), "gt"));
+            first = false;
+        }
+        if (mqCard != null) {
+            if (!first) bar.addView(Ui.hspacer(this, 8));
+            bar.addView(srcChip(tr("云端 ", "雲端 ", "Cloud ")
+                    + com.clearblue.furrygamehub.data.When.stamp(mqCard.optLong("at", 0)), "mq"));
+            first = false;
+        }
+        if (ghCard != null) {
+            if (!first) bar.addView(Ui.hspacer(this, 8));
+            bar.addView(srcChip("GitHub "
+                    + com.clearblue.furrygamehub.data.When.stamp(ghCard.optLong("at", 0)), "gh"));
+            first = false;
+        }
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        hs.addView(bar);
+        resultBox.addView(hs);
 
-        TextView note = Ui.tv(this, tr("这个 ID 两边都发布过，标签上是各自最后一次发布的年月日时分，点一下切换看哪一份。",
-                        "這個 ID 兩邊都發布過，標籤上是各自最後一次發布的年月日時分，點一下切換看哪一份。",
-                        "This ID published on both channels; each chip shows its last publish time (date included). Tap to switch."),
+        TextView note = Ui.tv(this, tr("这个 ID 在两条以上通道都有发布，标签上是各自最后一次发布的年月日时分，点一下切换看哪一份。",
+                        "這個 ID 在兩條以上通道都有發布，標籤上是各自最後一次發布的年月日時分，點一下切換看哪一份。",
+                        "This ID appears on more than one channel; each chip shows its last publish time (date included). Tap to switch."),
                 11, p.textSub);
         note.setPadding(0, 0, 0, Ui.dp(this, 10));
         if (glass) GlassPages.legible(this, p, note);
@@ -1404,9 +1439,9 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                         ? tr("云端已经没有这份名片了（对方注销或撤回），下面是本机留着的最后一份；头像与称号按当时的算。",
                         "雲端已經沒有這份名片了（對方註銷或撤回），下面是本機留著的最後一份；頭像與稱號按當時的算。",
                         "The card is gone from the cloud (withdrawn or deleted); the copy below is what this phone kept. Avatar and titles are as of then.")
-                        : tr("这次两条通道都没取到，先显示这台手机上上次打开时的内容；称号和简介可能已经变了。",
-                        "這次兩條通道都沒取到，先顯示這台手機上上次打開時的內容；稱號和簡介可能已經變了。",
-                        "Both channels failed this time; showing what this phone saw last time. Titles or bio may have changed."),
+                        : tr("这次三条通道都没取到，先显示这台手机上上次打开时的内容；称号和简介可能已经变了。",
+                        "這次三條通道都沒取到，先顯示這台手機上上次打開時的內容；稱號和簡介可能已經變了。",
+                        "None of the three channels answered this time; showing what this phone saw last time. Titles or bio may have changed."),
                 11, p.textSub);
         s.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
         if (glass) GlassPages.legible(this, p, s);
@@ -1449,7 +1484,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             @Override public void onClick(View v) {
                 if (key.equals(src)) return;
                 src = key;
-                card = "mq".equals(key) ? mqCard : ghCard;
+                card = cardOf(key);
                 fromCache = false;
                 goneFromCloud = false;
                 cacheAt = 0;

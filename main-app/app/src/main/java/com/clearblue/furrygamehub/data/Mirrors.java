@@ -54,8 +54,23 @@ public final class Mirrors {
             new java.util.HashMap<String, Long>();
     private static final java.util.HashMap<String, Long> MISS =
             new java.util.HashMap<String, Long>();
+    /** 写失败的主题也记一笔：逐台 broker 循环时别再对着同一个写不通的主题连打 8 次。 */
+    private static final java.util.HashMap<String, Long> FAIL =
+            new java.util.HashMap<String, Long>();
 
     private Mirrors() {}
+
+    /**
+     * 主线程上一次 Gitee 写入可能卡十几秒（连接 + 上传），那会直接触发「应用无响应」。
+     * 这些上传口正常都在后台线程，万一有谁在主线程发，就只做后台镜像，不当成同步结果。
+     */
+    public static boolean onMainThread() {
+        try {
+            return android.os.Looper.myLooper() == android.os.Looper.getMainLooper();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
 
     /** 这个主题本来就有自己的 Gitee 通道吗（名片、称号、统计、开关）。 */
     public static boolean ownChannel(String topic) {
@@ -112,8 +127,16 @@ public final class Mirrors {
                 return true;   /* 刚写过同一份，别再花一次往返 */
             }
         }
+        synchronized (FAIL) {
+            Long f = FAIL.get(topic);
+            if (f != null && System.currentTimeMillis() - f < 2 * 60 * 1000L) return false;
+        }
         String err = CloudCard.mirrorPut(c, path(topic), body);
         if (err != null) {
+            synchronized (FAIL) {
+                if (FAIL.size() > 400) FAIL.clear();
+                FAIL.put(topic, System.currentTimeMillis());
+            }
             com.clearblue.furrygamehub.core.AppLog.add("publish",
                     "Gitee 镜像 " + topic + " 没成：" + err);
             return false;

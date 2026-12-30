@@ -80,7 +80,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
     private TextView statusView;
     private EditText pageBox;
     private int gen;
-    /** 当前来源：gh = GitHub，mq = 云端。 */
+    /** 当前来源：gt = Gitee，gh = GitHub，mq = 云端。 */
     private String src;
     private final LinearLayout toggle;
 
@@ -192,6 +192,9 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
 
     private void paintToggle() {
         toggle.removeAllViews();
+        /* Gitee 排最前：这是国内普通网络里唯一稳的一条，先让人看到它 */
+        toggle.addView(srcChip("Gitee", "gt"));
+        toggle.addView(Ui.hspacer(a, 6));
         toggle.addView(srcChip("GitHub", "gh"));
         toggle.addView(Ui.hspacer(a, 6));
         toggle.addView(srcChip(L10n.tr(a, "云端", "雲端", "Cloud"), "mq"));
@@ -311,6 +314,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
             }
         };
         if ("mq".equals(src)) CloudCard.mqListUsers(a, PAGE, cb);
+        else if ("gt".equals(src)) CloudCard.gtListUsers(a, PAGE, cb);
         else CloudCard.listUsers(a, PAGE, cb);
     }
 

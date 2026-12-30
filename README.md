@@ -3,10 +3,21 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0893（versionCode 897）**
+- 版本：**1.7.0894（versionCode 898）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0894（898）· 用户页与云名片页：三条来源各读各的，Gitee 成为独立通道
+
+- 用户页右上角来源三枚：**Gitee / GitHub / 云端**，Gitee 排最前并作默认；三枚各读各的源，不再互相掺混
+  （新增 `CloudCard.gtListUsers`，`listFrom(c, want, gitee, cb)` 拆路）。
+- 云名片页新增 `CloudCard.loadThree` / `gtCard` / `ghCard`：同一 ID 三条通道分别读一次，
+  顶部来源条有几条画几个、各带发布年月日时分，点一下切换；默认取最新那份，同时间按 Gitee → 云端 → GitHub。
+- 来源条套横向滑动，三条带时间的标签在窄屏/横屏不会挤压；三条全无才显示离线副本，文案改为「这次三条通道都没取到」。
+- 修自查问题：Gitee 同步写入若在主线程会 ANR —— 主线程只把镜像丢后台；读兜底同样跳过主线程；
+  Gitee 写失败加 2 分钟失败去重，不再逐台 broker 反复重试同一主题。
+- 上传顺序（Gitee 优先 → 云端 → GitHub）、五层凭据加密、本机个人信息加密、插件链接均未动。
 
 ## 1.7.0893（897）· 第二批：注册凭据五层加密 + 统计索引
 
