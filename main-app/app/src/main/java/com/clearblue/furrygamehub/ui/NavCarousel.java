@@ -331,6 +331,11 @@ public class NavCarousel extends ViewGroup {
         anim.start();
     }
 
+    /** 无障碍：TalkBack 只认 performClick，覆写了 onTouchEvent 的类必须补上这一条，行为不变。 */
+    @Override public boolean performClick() {
+        return super.performClick();
+    }
+
     @Override public boolean onTouchEvent(MotionEvent e) {
         int action = e.getActionMasked();
         switch (action) {

@@ -1249,107 +1249,16 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     /** 本机账号：能发称号，看不到密码。 */
 
+    private MgmtAccountPanel accountPanel;
+
     private void buildAccounts() {
-        View mark = new View(this);
-        anchor("account", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("本机账号", "本機帳號", "Accounts on this device")));
-        TextView hint = Ui.tv(this, tr("可以给任意账号发称号；密码在这台设备上只存盐与哈希，管理层也读不出来。",
-                "可以給任意帳號發稱號；密碼在這台裝置上只存鹽與雜湊，管理層也讀不出來。",
-                "You can grant titles to any account. Passwords are stored only as salt + hash, unreadable even here."),
-                11, p.textSub);
-        hint.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 8));
-        if (glass) GlassPages.legible(this, p, hint);
-        box.addView(hint);
-
-        String cur = ProfileStore.id(this);
-        JSONArray all = Account.all(this);
-        for (int i = 0; all != null && i < all.length(); i++) {
-            JSONObject a = all.optJSONObject(i);
-            if (a == null) continue;
-            final String id = a.optString("id", "");
-            if (id.length() == 0) continue;
-            if (i > 0) box.addView(divider());
-            String name = a.optString("n", "");
-            if (name.length() == 0) name = id;
-            box.addView(accountRow(id, name, id.equals(cur), a.optLong("cre", a.optLong("at", 0))));
-        }
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
+        if (accountPanel == null) accountPanel = new MgmtAccountPanel(this);
+        accountPanel.buildAccounts();
     }
 
-    private View accountRow(final String id, String name, boolean isCur, long created) {
-        LinearLayout row = Ui.row(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, Ui.dp(this, 9), 0, Ui.dp(this, 9));
-        LinearLayout left = Ui.col(this);
-        TextView n = Ui.tv(this, name + (isCur ? tr(" · 当前", " · 目前", " · current") : ""),
-                13.5f, p.text, true);
-        String ti = TitleStore.shown(this, id);
-        TextView sub = Ui.tv(this, id + (ti.length() > 0 ? " · " + ti : "")
-                        + (created > 0 ? " · " + com.clearblue.furrygamehub.data.When.stamp(created).substring(0, 10) : ""),
-                11, p.textSub);
-        sub.setPadding(0, Ui.dp(this, 2), 0, 0);
-        if (glass) {
-            GlassPages.legible(this, p, n);
-            GlassPages.legible(this, p, sub);
-        }
-        LinearLayout nameLine = Ui.row(this);
-        nameLine.setGravity(Gravity.CENTER_VERTICAL);
-        nameLine.addView(com.clearblue.furrygamehub.data.Online.dot(this,
-                com.clearblue.furrygamehub.data.Online.isOnline(this, id)));
-        nameLine.addView(Ui.hspacer(this, 5));
-        nameLine.addView(n);
-        left.addView(nameLine);
-        left.addView(sub);
-        row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView b = pill(ti.length() > 0 ? tr("改称号", "改稱號", "Title") : tr("发称号", "發稱號", "Grant"),
-                ti.length() == 0);
-        b.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { titleSheet(id); }
-        });
-        row.addView(b);
-        TextView plus = pill("＋", false);
-        plus.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { titleSheet(id, true); }
-        });
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        plp.leftMargin = Ui.dp(this, 6);
-        row.addView(plus, plp);
-        return row;
-    }
-
-    /** 按 ID 发称号（本机没这个账号也行，等对方上传时就能对上）。 */
     private void buildGrant() {
-        View mark = new View(this);
-        anchor("titles", mark);
-        col.addView(mark);
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("按 ID 发称号", "按 ID 發稱號", "Grant by ID")));
-        final EditText idIn = input("", tr("对方用户 ID", "對方使用者 ID", "Their user ID"));
-        idIn.setSingleLine(true);
-        box.addView(idIn, wrapLp());
-        TextView go = pill(tr("按这个 ID 发称号", "按這個 ID 發稱號", "Grant to this ID"), true);
-        LinearLayout r = Ui.row(this);
-        r.setPadding(0, Ui.dp(this, 10), 0, 0);
-        r.addView(go);
-        box.addView(r);
-        go.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                String id = idIn.getText() == null ? "" : idIn.getText().toString().trim()
-                        .replace(" ", "");
-                if (id.length() < 3) {
-                    Toast.makeText(MgmtActivity.this, tr("ID 太短", "ID 太短", "ID is too short"),
-                            Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                titleSheet(id);
-            }
-        });
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
+        if (accountPanel == null) accountPanel = new MgmtAccountPanel(this);
+        accountPanel.buildGrant();
     }
 
     /** 已发出的称号，可以就地撤销。 */
@@ -1744,115 +1653,14 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
 
     /** 等级与经验：只改一个账号的数值，别的设置一律不动。 */
+    private MgmtXpPanel xpPanel;
+
     private void buildXpBox() {
-        LinearLayout box = card();
-        box.addView(sectionTitle(tr("等级与经验", "等級與經驗", "Levels & XP")));
-        TextView note = Ui.tv(this, tr("留言要 10 级才解锁（点赞不限等级，随时可以点）。这里可以直接改某个账号的等级或经验；改别人时会把数值发到云端，那台手机下次启动自己拉回来。只影响等级，不碰其他设置。",
-                        "留言要 10 級才解鎖（點讚不限等級，隨時可以點）。這裡可以直接改某個帳號的等級或經驗；改別人時會把數值發到雲端，那台手機下次啟動自己拉回來。只影響等級，不碰其他設定。",
-                        "Posting unlocks at level 10; liking is never gated. You can set a level or XP total here; for another account the value goes to the cloud and that phone picks it up next launch. Nothing else is touched."),
-                11.5f, p.textSub);
-        note.setPadding(0, Ui.dp(this, 2), 0, Ui.dp(this, 10));
-        note.setLineSpacing(Ui.dp(this, 3), 1f);
-        if (glass) GlassPages.legible(this, p, note);
-        box.addView(note);
-        TextView open = pill(tr("管理等级与经验", "管理等級與經驗", "Manage levels"), true);
-        open.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { showXpSheet(); }
-        });
-        box.addView(open);
-        col.addView(box);
-        col.addView(Ui.spacer(this, 12));
+        /* 主体在 MgmtXpPanel：直接改某个账号的等级与经验 */
+        if (xpPanel == null) xpPanel = new MgmtXpPanel(this);
+        xpPanel.build();
     }
 
-    private void showXpSheet() {
-        LinearLayout body = Sheet.body(this, p);
-        body.addView(Sheet.title(this, p, tr("等级与经验", "等級與經驗", "Levels & XP")));
-        body.addView(Sheet.note(this, p, tr("填账号 ID；等级按 1—100 算，经验是总经验。改别人会把数值发到云端。",
-                "填帳號 ID；等級按 1—100 算，經驗是總經驗。改別人會把數值發到雲端。",
-                "Enter an account ID; level is 1–100, XP is the running total. Editing someone else publishes it.")));
-        final String me = com.clearblue.furrygamehub.data.ProfileStore.id(this);
-        final EditText idIn = input(me, tr("账号 ID", "帳號 ID", "Account ID"));
-        idIn.setSingleLine(true);
-        body.addView(idIn);
-        final EditText lvIn = input("" + com.clearblue.furrygamehub.data.Xp.level(this, me),
-                tr("等级（1—100）", "等級（1—100）", "Level (1–100)"));
-        lvIn.setSingleLine(true);
-        lvIn.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        body.addView(lvIn);
-        final EditText xpIn = input("" + com.clearblue.furrygamehub.data.Xp.total(this, me),
-                tr("总经验", "總經驗", "Total XP"));
-        xpIn.setSingleLine(true);
-        xpIn.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        body.addView(xpIn);
-
-        TextView byLevel = pill(tr("按等级覆盖", "按等級覆蓋", "Apply level"), true);
-        byLevel.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                String id = idIn.getText() == null ? "" : idIn.getText().toString().trim();
-                if (id.length() == 0) return;
-                int lv;
-                try { lv = Integer.parseInt(lvIn.getText().toString().trim()); } catch (Throwable e) { lv = 1; }
-                applyXp(id, lv, -1L);
-                Sheet.dismissTop(MgmtActivity.this);
-            }
-        });
-        body.addView(byLevel);
-        TextView byXp = pill(tr("按经验覆盖", "按經驗覆蓋", "Apply XP"), false);
-        byXp.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                String id = idIn.getText() == null ? "" : idIn.getText().toString().trim();
-                if (id.length() == 0) return;
-                long xp;
-                try { xp = Long.parseLong(xpIn.getText().toString().trim()); } catch (Throwable e) { xp = 0L; }
-                applyXp(id, 0, xp);
-                Sheet.dismissTop(MgmtActivity.this);
-            }
-        });
-        body.addView(byXp);
-        TextView close = pill(tr("关闭", "關閉", "Close"), false);
-        close.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { Sheet.dismissTop(MgmtActivity.this); }
-        });
-        body.addView(close);
-        Sheet.show(this, p, body);
-    }
-
-    /** lv>0 按等级写；否则按总经验写。改自己就当场生效，改别人就发到云端等它启动拉。 */
-    private void applyXp(final String id, int lv, long xp) {
-        final String me = com.clearblue.furrygamehub.data.ProfileStore.id(this);
-        if (id.equals(me)) {
-            long before = com.clearblue.furrygamehub.data.Xp.total(this, id);
-            if (lv > 0) com.clearblue.furrygamehub.data.Xp.setLevel(this, id, lv);
-            else com.clearblue.furrygamehub.data.Xp.setTotal(this, id, xp);
-            com.clearblue.furrygamehub.data.Xp.log(this, id,
-                    (int) (com.clearblue.furrygamehub.data.Xp.total(this, id) - before), "管理层调整");
-            android.widget.Toast.makeText(this, tr("已改：", "已改：", "Done: ")
-                    + com.clearblue.furrygamehub.data.Xp.line(this, id), android.widget.Toast.LENGTH_SHORT).show();
-            return;
-        }
-        long total = lv > 0 ? 0L : Math.max(0L, xp);
-        if (lv > 0) {
-            for (int i = 1; i < Math.max(1, Math.min(100, lv)); i++) {
-                total += com.clearblue.furrygamehub.data.Xp.needFor(i);
-            }
-        }
-        final int level = lv > 0 ? lv : com.clearblue.furrygamehub.data.Xp.levelOf(total);
-        final long totalFinal = total;
-        com.clearblue.furrygamehub.data.Xp.publish(this, id, totalFinal, level, new com.clearblue.furrygamehub.data.CloudCard.Done() {
-            @Override public void ok(String msg) {
-                android.widget.Toast.makeText(MgmtActivity.this, tr("已发到云端，等那台手机启动时拉取",
-                        "已發到雲端，等那台手機啟動時拉取", "Sent; that phone picks it up next launch"),
-                        android.widget.Toast.LENGTH_SHORT).show();
-            }
-            @Override public void fail(String msg) {
-                android.widget.Toast.makeText(MgmtActivity.this, tr("没发出去，检查网络",
-                        "沒發出去，檢查網路", "Not sent; check the network"),
-                        android.widget.Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
-
-    /** 已注销用户：自己注销掉的账号都记在云端账本里，管理层去那一页手动清干净。 */
     private void buildTombBox() {
         LinearLayout box = card();
         box.addView(sectionTitle(tr("已注销用户", "已註銷使用者", "Revoked users")));

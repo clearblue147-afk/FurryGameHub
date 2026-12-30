@@ -102,6 +102,11 @@ public class BounceScrollView extends ScrollView {
         if (page != null) GlassPageCapture.requestScroll(page);
     }
 
+    /** 无障碍：TalkBack 只认 performClick，覆写了 onTouchEvent 的类必须补上这一条，行为不变。 */
+    @Override public boolean performClick() {
+        return super.performClick();
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
         View v = content();

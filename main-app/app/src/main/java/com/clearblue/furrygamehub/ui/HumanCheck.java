@@ -123,6 +123,11 @@ public class HumanCheck extends View {
         return (color & 0x00FFFFFF) | 0xCC000000;
     }
 
+    /** 无障碍：TalkBack 只认 performClick，覆写了 onTouchEvent 的类必须补上这一条，行为不变。 */
+    @Override public boolean performClick() {
+        return super.performClick();
+    }
+
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (done) return true;
         switch (e.getActionMasked()) {

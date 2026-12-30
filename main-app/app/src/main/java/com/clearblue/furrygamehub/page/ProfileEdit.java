@@ -910,6 +910,11 @@ public final class ProfileEdit {
             if (dx != 0 || dy != 0) m.postTranslate(dx, dy);
         }
 
+        /** 无障碍：TalkBack 只认 performClick；裁剪手势在 onTouchEvent 里处理，这里只补无障碍入口。 */
+        @Override public boolean performClick() {
+            return super.performClick();
+        }
+
         @Override public boolean onTouchEvent(MotionEvent e) {
             pinch.onTouchEvent(e);
             switch (e.getActionMasked()) {

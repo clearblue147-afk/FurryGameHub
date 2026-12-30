@@ -64,6 +64,11 @@ public class SearchEditText extends EditText {
         canvas.drawLine(cx + r, cy - r, cx - r, cy + r, xPaint);
     }
 
+    /** 无障碍：TalkBack 只认 performClick，覆写了 onTouchEvent 的类必须补上这一条，行为不变。 */
+    @Override public boolean performClick() {
+        return super.performClick();
+    }
+
     @Override public boolean onTouchEvent(MotionEvent e) {
         float x = e.getX(), y = e.getY();
         boolean inX = !clearOverlay && length() > 0 && x >= getWidth() - reserved - dp(4)
