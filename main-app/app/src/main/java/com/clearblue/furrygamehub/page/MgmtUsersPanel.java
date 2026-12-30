@@ -158,17 +158,21 @@ final class MgmtUsersPanel {
         load[0] = new Runnable() {
             @Override public void run() {
                 refresh.setEnabled(false);
-                a.setSpinText(state, a.tr("正在读云端目录…", "正在讀雲端目錄…", "Reading the cloud directory…"));
-                CloudCard.mqListUsers(a, 0, new CloudCard.ListDone() {
-                    @Override public void ok(final JSONArray users) {
+                a.setSpinText(state, a.tr("正在读目录（Gitee 优先）…", "正在讀目錄（Gitee 優先）…",
+                        "Reading directory (Gitee first)…"));
+                /* 管理层不用手动选来源，但必须按「Gitee → 云端 → GitHub」试：
+                   国内网络里 Gitee 最稳，云端常常连不上；三家都不通才报错。 */
+                CloudCard.listUsersAuto(a, 0, new CloudCard.ListAuto() {
+                    @Override public void ok(final JSONArray users, final String src) {
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() {
                                 refresh.setEnabled(true);
                                 renderUsers(list, users);
                                 a.refreshCounts(users);
                                 a.setSpinText(state, a.tr("共 ", "共 ", "") + a.aliveCount(users)
-                                        + a.tr(" 位（本机快照 + 云端合并）", " 位（本機快照 + 雲端合併）",
-                                        " people (local snapshot merged with cloud)"));
+                                        + a.tr(" 位 · 来源 ", " 位 · 來源 ", " people · from ") + src
+                                        + a.tr("（已跟本机快照合并）", "（已跟本機快照合併）",
+                                        " (merged with the local snapshot)"));
                             }
                         });
                     }
@@ -176,14 +180,13 @@ final class MgmtUsersPanel {
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() {
                                 refresh.setEnabled(true);
-                                a.setSpinText(state, a.tr("云端没连上：", "雲端沒連上：", "Cloud unreachable: ") + msg);
+                                a.setSpinText(state, a.tr("Gitee、云端、GitHub 都没读到：", "Gitee、雲端、GitHub 都沒讀到：",
+                                        "Gitee, cloud and GitHub all failed: ") + msg);
                                 JSONArray cache = CloudCard.loadUserCache(a);
                                 renderUsers(list, cache);
                                 a.refreshCounts(cache);
                             }
                         });
-                    }
-                    @Override public void note(final String text) {
                     }
                     @Override public void status(final String text, final int kind) {
                         a.runOnUiThread(new Runnable() {

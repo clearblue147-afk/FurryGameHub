@@ -2832,6 +2832,50 @@ public final class CloudCard {
         listFrom(c, want, false, cb);
     }
 
+    /**
+     * 自动按「Gitee → 云端 → GitHub」的优先级拉一次用户目录，给管理层用。
+     * 管理层不需要像用户页那样手动切来源，它只要拿到人就行；但必须按这个顺序试，
+     * 因为国内网络里 Gitee 最稳，云端常常连不上。
+     */
+    public interface ListAuto {
+        void ok(JSONArray users, String src);
+        void fail(String msg);
+        void status(String text, int kind);
+    }
+
+    public static void listUsersAuto(final Context c, final int want, final ListAuto cb) {
+        gtListUsers(c, want, new ListDone() {
+            @Override public void ok(JSONArray users) {
+                if (users != null && users.length() > 0) { cb.ok(users, "Gitee"); return; }
+                next();
+            }
+            @Override public void fail(String msg) { next(); }
+            @Override public void note(String text) { }
+            @Override public void status(String text, int kind) { cb.status(text, kind); }
+
+            private void next() {
+                mqListUsers(c, want, new ListDone() {
+                    @Override public void ok(JSONArray users) {
+                        if (users != null && users.length() > 0) { cb.ok(users, "云端"); return; }
+                        next2();
+                    }
+                    @Override public void fail(String msg) { next2(); }
+                    @Override public void note(String text) { }
+                    @Override public void status(String text, int kind) { cb.status(text, kind); }
+
+                    private void next2() {
+                        listUsers(c, want, new ListDone() {
+                            @Override public void ok(JSONArray users) { cb.ok(users, "GitHub"); }
+                            @Override public void fail(String msg) { cb.fail(msg); }
+                            @Override public void note(String text) { }
+                            @Override public void status(String text, int kind) { cb.status(text, kind); }
+                        });
+                    }
+                });
+            }
+        });
+    }
+
     /** 用户页「Gitee」那一条：只走 gitee.com 的 raw，不混 GitHub 镜像。 */
     public static void gtListUsers(final Context c, final int want, final ListDone cb) {
         listFrom(c, want, true, cb);

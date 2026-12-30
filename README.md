@@ -3,10 +3,18 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0897（versionCode 901）**
+- 版本：**1.7.0898（versionCode 902）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0898（902）· 管理层全面接入 Gitee
+
+- 管理层用户目录改用 `CloudCard.listUsersAuto`：按 **Gitee → 云端 → GitHub** 依次试，界面写明「共 N 位 · 来源 X」；
+  三条都不通才报错并退回本机快照（原来只读云端，云端不通就是空）。
+- 「数据健康」新增 **Gitee 数据通道**卡片：显示仓库、自动检测、可重新检测，并写明管理层所有上传播款先落 Gitee。
+- 写侧核对：公告/审计/封禁/清号/称号/等级/统计/报错/合集/更新锁/最低版本全部经 `Mq.publishRetained` → 先落 Gitee `r/`；
+  读取侧 `Mq.fetchRetained` 云端拿不到自动读 `r/` 镜像。
 
 ## 1.7.0897（901）· 同账号换 ID 后索引老条目自动让路
 

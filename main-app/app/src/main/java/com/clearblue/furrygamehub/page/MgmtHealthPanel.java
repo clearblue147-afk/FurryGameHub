@@ -12,6 +12,7 @@ import org.json.JSONObject;
 
 import com.clearblue.furrygamehub.core.Bg;
 import com.clearblue.furrygamehub.data.CloudCard;
+import com.clearblue.furrygamehub.ui.GlassPages;
 import com.clearblue.furrygamehub.ui.Sheet;
 import com.clearblue.furrygamehub.ui.Spin;
 import com.clearblue.furrygamehub.ui.Ui;
@@ -49,6 +50,60 @@ final class MgmtHealthPanel {
         /* 同上：健康这张卡原来没挂进 col，整块永远是空的 */
         a.col.addView(box);
         a.col.addView(Ui.spacer(a, 12));
+        /* ---- Gitee 数据通道：管理层所有上传口的第一站，通不通要在这里一眼看得出来 ---- */
+        LinearLayout gbox = a.card();
+        gbox.addView(a.sectionTitle(a.tr("Gitee 数据通道", "Gitee 資料通道", "Gitee data channel")));
+        gbox.addView(Ui.tv(a, a.tr("管理层所有上传（公告、审计、封禁、清号、称号、等级、统计、报错）都先落这里，再走云端与 GitHub。",
+                        "管理層所有上傳（公告、審計、封禁、清號、稱號、等級、統計、報錯）都先落這裡，再走雲端與 GitHub。",
+                        "Every management upload lands here first, then goes to the cloud and GitHub."),
+                11, a.p.textSub));
+        final TextView gName = Ui.tv(a, "", 11.5f, a.p.text);
+        gName.setPadding(0, Ui.dp(a, 6), 0, 0);
+        if (a.glass) GlassPages.legible(a, a.p, gName);
+        gbox.addView(gName);
+        final TextView gState = Ui.tv(a, a.tr("正在检测…", "正在檢測…", "Checking…"), 11.5f, a.p.textSub);
+        gState.setPadding(0, Ui.dp(a, 2), 0, Ui.dp(a, 6));
+        if (a.glass) GlassPages.legible(a, a.p, gState);
+        gbox.addView(gState);
+        final TextView gBtn = a.pill(a.tr("重新检测", "重新檢測", "Check again"), false);
+        gBtn.setTextSize(11.5f);
+        gbox.addView(gBtn);
+        a.col.addView(gbox);
+        a.col.addView(Ui.spacer(a, 12));
+        gName.setText(com.clearblue.furrygamehub.data.CloudCard.gtOwner(a) + "/"
+                + com.clearblue.furrygamehub.data.CloudCard.gtRepo(a));
+        final Runnable gCheck = new Runnable() {
+            @Override public void run() {
+                gBtn.setEnabled(false);
+                gState.setTextColor(a.p.textSub);
+                gState.setText(a.tr("正在连 gitee.com…", "正在連 gitee.com…", "Contacting gitee.com…"));
+                Bg.run("mgmt", new Runnable() {
+                    @Override public void run() {
+                        final String err = com.clearblue.furrygamehub.data.CloudCard.gtCheck(a);
+                        a.runOnUiThread(new Runnable() {
+                            @Override public void run() {
+                                gBtn.setEnabled(true);
+                                if (err == null) {
+                                    gState.setTextColor(a.p.primary);
+                                    gState.setText(a.tr("通了 · 令牌可用，读写都走这条", "通了 · 令牌可用，讀寫都走這條",
+                                            "OK · token works, reads and writes go through here"));
+                                } else {
+                                    gState.setTextColor(0xFFB8860B);
+                                    gState.setText(err);
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        };
+        gBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { gCheck.run(); }
+        });
+        new android.os.Handler(a.getMainLooper()).postDelayed(new Runnable() {
+            @Override public void run() { try { gCheck.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); } }
+        }, 900L);
+
         Bg.run("mgmt", new Runnable() {
             @Override public void run() {
                 final java.util.List<long[]> v = com.clearblue.furrygamehub.data.AppDb.healthCounts(a);
