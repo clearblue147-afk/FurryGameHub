@@ -52,6 +52,8 @@ public class UpdateLockActivity extends Activity {
     private int capCode;
     private String capName = "";
     private String capUrl = "";
+    /* 备用下载地址（云盘链接）：CDN 直连不通时，更新弹窗里给出这条让人用浏览器自己下 */
+    private String fbUrl = "";
     private ArrayList<String> ids = new ArrayList<String>();
     private boolean loaded;
 
@@ -196,6 +198,7 @@ public class UpdateLockActivity extends Activity {
                         capName = got != null ? got.optString("cname", "") : UpdateLock.capName(UpdateLockActivity.this);
                         capUrl = got != null ? got.optString("curl", "") : UpdateLock.capUrl(UpdateLockActivity.this);
                         if (capCode <= 0 || capUrl.length() == 0) { capCode = 0; capName = ""; capUrl = ""; }
+                        fbUrl = UpdateLock.fallbackUrl(UpdateLockActivity.this);
                         loaded = true;
                         if (spin != null) spin.setVisibility(View.GONE);
                         state.setText(got == null
@@ -376,6 +379,51 @@ public class UpdateLockActivity extends Activity {
         capRow.addView(capFree);
         cardCap.addView(capRow);
         box.addView(cardCap);
+
+        /* ── 备用下载地址（CDN 挂了时的兜底）── */
+        LinearLayout cardFb = card();
+        cardFb.addView(Ui.tv(this, tr("备用下载地址", "備用下載位址", "Backup download link"), 15, p.text, true));
+        TextView fbSub = Ui.tv(this, tr("填一条云盘直链。它不参与自动下载，只在「发现新版本」的弹窗里多出一行可点的链接——"
+                                + "CDN 短链下不动的时候，点它用浏览器自己去下。留空等于不设。",
+                        "填一條雲盤直鏈。它不參與自動下載，只在「發現新版本」的彈窗裡多出一行可點的連結——"
+                                + "CDN 短鏈下不動的時候，點它用瀏覽器自己去下。留空等於不設。",
+                        "A cloud-drive link. It is not auto-downloaded; the update sheet just shows a tappable line, "
+                                + "so people can grab the APK in a browser when the CDN stalls. Leave empty to unset."),
+                11.5f, p.textSub);
+        fbSub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
+        cardFb.addView(fbSub);
+
+        final EditText fbi = new EditText(this);
+        fbi.setHint(tr("https://…（云盘分享链接）", "https://…（雲盤分享連結）", "https://… (cloud drive link)"));
+        fbi.setText(fbUrl);
+        fbi.setTextSize(12.5f);
+        fbi.setSingleLine(true);
+        fbi.setInputType(android.text.InputType.TYPE_CLASS_TEXT);
+        fbi.setTextColor(p.text);
+        fbi.setHintTextColor(p.textSub);
+        fbi.setBackground(Ui.bg(this, p.surfaceAlt, 10));
+        fbi.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8));
+        cardFb.addView(fbi);
+        fbi.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(android.text.Editable e) {
+                fbUrl = e == null ? "" : e.toString().trim();
+            }
+        });
+
+        LinearLayout fbRow = Ui.row(this);
+        fbRow.setPadding(0, Ui.dp(this, 8), 0, 0);
+        TextView fbClear = pill(tr("清空（不设）", "清空（不設）", "Clear"), false);
+        fbClear.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                fbUrl = "";
+                fbi.setText("");
+            }
+        });
+        fbRow.addView(fbClear);
+        cardFb.addView(fbRow);
+        box.addView(cardFb);
 
         /* ── 最低版本（强制更新）── */
         LinearLayout card4 = card();
@@ -709,7 +757,7 @@ public class UpdateLockActivity extends Activity {
         if (!loaded) return;
         if (spin != null) spin.setVisibility(View.VISIBLE);
         state.setText(tr("正在保存…", "正在儲存…", "Saving…"));
-        UpdateLock.save(this, on, ids, capCode, capName, capUrl, new CloudCard.Done() {
+        UpdateLock.save(this, on, ids, capCode, capName, capUrl, fbUrl, new CloudCard.Done() {
             @Override public void ok(final String m) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {

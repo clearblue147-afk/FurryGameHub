@@ -3,10 +3,16 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0912（versionCode 916）**
+- 版本：**1.8.0913（versionCode 917）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0913（917）· 备用下载地址（云盘兜底）
+
+- `UpdateLock` 新增 `fb` 字段 + 独立签名 `sg3`；不参与自动下载，只作为可点链接。
+- 更新弹窗：有备用地址时展示一行可点链接，下载失败提示引导过去。
+- 更新锁页新增「备用下载地址」输入框，与锁状态一起下发。
 
 ## 1.8.0912（916）· 更新锁支持「全部更新到指定版本」
 

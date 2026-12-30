@@ -428,6 +428,33 @@ public final class Updater {
         status.setVisibility(View.GONE);
         body.addView(status);
 
+        /* 备用地址（云盘之类）：CDN 短链下不动的时候，点一下就用浏览器打开，自己去下。
+           它不参与自动下载，所以不做白名单校验，只挡非 http(s)。 */
+        final String fb = UpdateLock.fallbackUrl(a);
+        final TextView alt = Sheet.note(a, p, "");
+        if (fb.length() > 0) {
+            alt.setText(L10n.tr(a, "下载很慢或失败？用备用链接（浏览器打开）",
+                            "下載很慢或失敗？用備用連結（瀏覽器開啟）",
+                            "Download slow or failing? Use the backup link (opens in browser)")
+                    + "\n" + fb);
+            alt.setTextColor(p.primary);
+            alt.setPadding(0, Ui.dp(a, 10), 0, 0);
+            alt.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    try {
+                        Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(fb));
+                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        a.startActivity(it);
+                    } catch (Throwable t) {
+                        Toast.makeText(a, L10n.tr(a, "打不开这条链接，先复制它到浏览器里",
+                                        "打不開這條連結，先複製它到瀏覽器裡",
+                                        "Can't open it; copy the link into a browser"), Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+            body.addView(alt);
+        }
+
         /* 按钮用会自动换行的行容器：窄屏上三颗按钮放不下就落到第二行，
            不再把最右边那颗压成一条竖条。 */
         com.clearblue.furrygamehub.ui.FlowLayout row =
@@ -459,7 +486,12 @@ public final class Updater {
                             @Override public void run() {
                                 if (!ok) {
                                     status.setText(L10n.tr(a, "下载或校验失败：", "下載或校驗失敗：",
-                                            "Download or check failed: ") + msg);
+                                            "Download or check failed: ") + msg
+                                            + (fb.length() > 0
+                                            ? L10n.tr(a, "\n点上面的备用链接，用浏览器自己下载安装包。",
+                                                    "\n點上面的備用連結，用瀏覽器自己下載安裝包。",
+                                                    "\nTap the backup link above and grab the APK in your browser.")
+                                            : ""));
                                     go.setEnabled(true);
                                     go.setAlpha(1f);
                                     return;

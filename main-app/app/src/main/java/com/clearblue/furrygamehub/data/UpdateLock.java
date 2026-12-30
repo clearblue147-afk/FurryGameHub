@@ -27,6 +27,9 @@ public final class UpdateLock {
     private static final String K_CAP = "cap";
     private static final String K_CAP_NAME = "cname";
     private static final String K_CAP_URL = "curl";
+    /* 备用下载地址：CDN 短链挂了的时候给人一条能自己打开的链接（云盘之类）。
+       这条不做下载、只用来「用浏览器打开」，所以不套 CDN 白名单。 */
+    private static final String K_FB = "fb";
 
     private UpdateLock() {
     }
@@ -41,6 +44,10 @@ public final class UpdateLock {
 
     static String sigText2(int cap, long at) {
         return "ulock2|" + cap + "|" + at;
+    }
+
+    static String sigText3(String fb, long at) {
+        return "ulock3|" + (fb == null ? "" : fb.trim()) + "|" + at;
     }
 
     /** 本机缓存里的开关（不联网）。 */
@@ -77,6 +84,12 @@ public final class UpdateLock {
         return sp(c).getString(K_CAP_URL, "");
     }
 
+    /** 备用下载地址（云盘短链之类）：直连不通时给人手动打开，不参与自动下载。 */
+    public static String fallbackUrl(Context c) {
+        String s = sp(c).getString(K_FB, "");
+        return s == null ? "" : s.trim();
+    }
+
     /** 管理层给「全员更新」设的目标版本（0 = 跟随最新）。 */
     public static boolean capped(Context c) {
         return capCode(c) > 0 && capUrl(c).length() > 0;
@@ -106,17 +119,23 @@ public final class UpdateLock {
 
     /** 顺手把状态写进缓存。 */
     private static void cache(Context c, boolean on, java.util.List<String> ids, long at) {
-        cache(c, on, ids, at, 0, "", "");
+        cache(c, on, ids, at, 0, "", "", "");
     }
 
     private static void cache(Context c, boolean on, java.util.List<String> ids, long at,
                               int cap, String capName, String capUrl) {
+        cache(c, on, ids, at, cap, capName, capUrl, fallbackUrl(c));
+    }
+
+    private static void cache(Context c, boolean on, java.util.List<String> ids, long at,
+                              int cap, String capName, String capUrl, String fb) {
         JSONArray arr = new JSONArray();
         for (String s : ids) arr.put(s);
         sp(c).edit().putBoolean(K_ON, on).putString(K_IDS, arr.toString()).putLong(K_AT, at)
                 .putInt(K_CAP, Math.max(0, cap))
                 .putString(K_CAP_NAME, capName == null ? "" : capName)
                 .putString(K_CAP_URL, capUrl == null ? "" : capUrl)
+                .putString(K_FB, fb == null ? "" : fb.trim())
                 .apply();
     }
 
@@ -174,7 +193,7 @@ public final class UpdateLock {
             String curl = got.optString("curl", "");
             if (cap <= 0) { cname = ""; curl = ""; }
             cache(c, got.optInt("on", 0) == 1, listOf(got.optJSONArray("ids")), got.optLong("at", 0),
-                    cap, cname, curl);
+                    cap, cname, curl, fbOf(got));
         }
         return got;
     }
@@ -183,6 +202,16 @@ public final class UpdateLock {
      * 上限那段必须自带签名，签名不对就当「没有上限」（= 跟最新），
      * 而不是整条丢弃：整条丢了会让锁状态退回本机缓存，等于白同步。
      */
+    /** 备用地址也自带签名；签名不对就当没设，别把它当成一条能自动下载的地址。 */
+    private static String fbOf(JSONObject o) {
+        String fb = o.optString("fb", "").trim();
+        if (fb.length() == 0) return "";
+        if (!(fb.startsWith("https://") || fb.startsWith("http://"))) return "";
+        String sg3 = o.optString("sg3", "");
+        if (sg3.length() == 0 || !Sig.ok(sigText3(fb, o.optLong("at", 0)), sg3)) return "";
+        return fb;
+    }
+
     private static boolean capOk(JSONObject o) {
         int cap = Math.max(0, o.optInt("cap", 0));
         if (cap <= 0) return true;
@@ -203,16 +232,23 @@ public final class UpdateLock {
     /** 管理层保存：每台 broker 都发一份，再回读确认。 */
     public static void save(final Context c, final boolean on, final java.util.List<String> ids,
                             final CloudCard.Done cb) {
-        /* 老的调用口：保持当前已经生效的上限不变 */
-        save(c, on, ids, capCode(c), capName(c), capUrl(c), cb);
+        /* 老的调用口：保持当前已经生效的上限与备用地址不变 */
+        save(c, on, ids, capCode(c), capName(c), capUrl(c), fallbackUrl(c), cb);
     }
 
     public static void save(final Context c, final boolean on, final java.util.List<String> ids,
                             final int cap, final String capName, final String capUrl,
                             final CloudCard.Done cb) {
+        save(c, on, ids, cap, capName, capUrl, fallbackUrl(c), cb);
+    }
+
+    public static void save(final Context c, final boolean on, final java.util.List<String> ids,
+                            final int cap, final String capName, final String capUrl,
+                            final String fb, final CloudCard.Done cb) {
         new Thread(new Runnable() {
             @Override public void run() {
                 int ok = 0;
+                boolean fbOk = false;
                 try {
                     JSONArray arr = new JSONArray();
                     for (String s : ids) if (s != null && s.length() > 0) arr.put(s);
@@ -229,6 +265,14 @@ public final class UpdateLock {
                         o.put("cname", capName == null ? "" : capName);
                         o.put("curl", capUrl);
                         o.put("sg2", Sig.sign(sigText2(useCap, at)));
+                    }
+                    String useFb = fb == null ? "" : fb.trim();
+                    fbOk = useFb.length() > 0
+                            && (useFb.startsWith("https://") || useFb.startsWith("http://"));
+                    if (!fbOk) useFb = "";
+                    if (fbOk) {
+                        o.put("fb", useFb);
+                        o.put("sg3", Sig.sign(sigText3(useFb, at)));
                     }
                     byte[] payload = o.toString().getBytes("UTF-8");
                     for (String hp : Announce.allHosts(c)) {
@@ -247,13 +291,14 @@ public final class UpdateLock {
                     if (ok > 0) {
                         boolean keep = cap > 0 && capUrl != null && capUrl.length() > 0;
                         cache(c, on, listOf(arr), at, keep ? cap : 0,
-                                keep ? capName : "", keep ? capUrl : "");
+                                keep ? capName : "", keep ? capUrl : "", useFb);
                     }
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
                 try {
                     com.clearblue.furrygamehub.core.AppLog.add("ULOCK", "更新锁 -> "
                             + (on ? "全员可更新" : "仅邀请可更新") + " · 邀请 " + ids.size() + " 人"
-                            + " · 上限 " + (cap > 0 ? cap + " / " + capName : "跟随最新"));
+                            + " · 上限 " + (cap > 0 ? cap + " / " + capName : "跟随最新")
+                            + (fbOk ? " · 备用地址已设" : ""));
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
                 if (cb != null) {
                     boolean onGitee = com.clearblue.furrygamehub.data.Mirrors.has(c, TOPIC);
