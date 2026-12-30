@@ -1,6 +1,7 @@
 package com.clearblue.furrygamehub.ui;
 
 import com.clearblue.furrygamehub.L10n;
+import com.clearblue.furrygamehub.core.SystemBars;
 
 import android.app.Activity;
 import android.graphics.drawable.GradientDrawable;
@@ -17,11 +18,12 @@ import android.widget.TextView;
  *
  * 为什么要有它：横屏本来高度就少，搜索框、分类、排序、翻页这些控件全挤在顶上，
  * 列表只剩一条缝；再窄一点搜索框就被压得看不见字。
- * 这里把它们整体收进左侧抽屉：平时不占位，需要时往上划（或点左侧那颗箭头）拉出来，
+ * 这里把它们整体收进抽屉：平时不占位，需要时点底部那颗小条拉出来，
  * 拉出来的时候列表往右让一格，收起时再退回去。
  *
- * 手势导航的手机没有实体返回键，边缘上划很容易被系统抢走，所以左侧始终留一颗箭头，
- * 点一下就能开合，不依赖手势。
+ * 唤出的那颗小条放在**屏幕下沿**，不放左边缘：左侧是软件自己的侧边栏手势区，
+ * 贴着左边缘放一颗按钮就会和「从左边往右滑出侧栏」抢同一块地方。
+ * 放到下沿之后两边互不干涉，点一下或往上划都能开，不依赖系统手势。
  */
 public final class EdgeDrawer {
 
@@ -34,6 +36,7 @@ public final class EdgeDrawer {
     private boolean open;
     private boolean moving;
     private Runnable beforeOpen;
+    private TextView handle;
     /** 返回键的一层：抽屉开着时先吃一次返回，收起抽屉，不会直接把整页退掉。 */
     private final BackStack.Layer layer = new BackStack.Layer() {
         @Override public boolean back() {
@@ -82,6 +85,10 @@ public final class EdgeDrawer {
         plp.gravity = Gravity.START | Gravity.TOP;
         panel.setTranslationX(-width);
         host.addView(panel, plp);
+        /* 面板内容是从屏幕左沿、顶沿开始画的，得让它让开状态栏与挖孔，
+           否则横屏时标题正好压在左上角的时间上。
+           内边距加在**面板里的内容**上而不是面板本身：面板如果有底色，仍要铺满到屏幕边。 */
+        insetContent();
 
         FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -89,15 +96,15 @@ public final class EdgeDrawer {
         scrim.setTranslationX(0);
         host.addView(scrim, slp);
 
-        /* 左下角那颗箭头：位置固定、不吃内容宽度，点一下开合。 */
-        final TextView arrow = Ui.tv(a, "›", 15, p.primary, true);
+        /* 下沿那颗小条：贴着屏幕底部放，不碰左边缘（左边留给软件自己的侧栏手势）；点一下开合。 */
+        final TextView arrow = Ui.tv(a, "▲", 11, p.primary, true);
         arrow.setGravity(Gravity.CENTER);
         /* 三种风格都适配：新春用宣纸卡 + 墨色箭头，玻璃用玻璃行，薄荷用半透明白胶囊 */
         if (SpringStyle.on(a)) {
             arrow.setBackground(SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 14));
             arrow.setTextColor(SpringStyle.ink(a));
             arrow.setTypeface(SpringStyle.typeface(a, true));
-            arrow.setTextSize(15);
+            arrow.setTextSize(11);
         } else if (GlassStyle.on(a)) {
             arrow.setBackground(GlassStyle.row(a, p.primary));
         } else {
@@ -106,10 +113,13 @@ public final class EdgeDrawer {
             ab.setCornerRadius(Ui.dp(a, 14));
             arrow.setBackground(ab);
         }
-        FrameLayout.LayoutParams alp = new FrameLayout.LayoutParams(Ui.dp(a, 26), Ui.dp(a, 76));
-        alp.gravity = Gravity.START | Gravity.BOTTOM;
-        alp.bottomMargin = Ui.dp(a, 96);
+        /* 唤出条放在屏幕「下面正中」，不再贴左边缘：左边那条竖区要留给软件自己的侧栏手势，
+           两者叠在一起会互相抢触摸。横向 84 × 28dp 的小胶囊落在下沿中间，离系统导航条留出空档。 */
+        FrameLayout.LayoutParams alp = new FrameLayout.LayoutParams(Ui.dp(a, 84), Ui.dp(a, 28));
+        alp.gravity = Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM;
+        alp.bottomMargin = SystemBars.bottom() + Ui.dp(a, 8);
         host.addView(arrow, alp);
+        handle = arrow;
         arrow.setAlpha(0.92f);
         arrow.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -117,7 +127,7 @@ public final class EdgeDrawer {
             }
         });
 
-        /* 上划开、下划合：从箭头那一小条上划，不和列表滚动抢手势。 */
+        /* 往上划开、往下划合：只在那一小条上生效，不和列表滚动、也不和左侧侧栏抢手势。 */
         arrow.setOnTouchListener(new View.OnTouchListener() {
             private float downY;
             private boolean dragged;
@@ -131,7 +141,7 @@ public final class EdgeDrawer {
                         if (Math.abs(e.getY() - downY) > Ui.dp(a, 14)) dragged = true;
                         return false;
                     case MotionEvent.ACTION_UP:
-                        if (!dragged && Math.abs(e.getY() - downY) > Ui.dp(a, 14)) {
+                        if (dragged) {
                             if (e.getY() < downY) open(); else close();
                             return true;
                         }
@@ -141,6 +151,27 @@ public final class EdgeDrawer {
                 }
             }
         });
+    }
+
+    /** 给面板里的内容让出系统栏与挖孔的位置（见 {@link #insetContent} 的调用点）。 */
+    private void insetContent() {
+        View content = null;
+        if (panel instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) panel;
+            if (vg.getChildCount() > 0) content = vg.getChildAt(0);
+        }
+        /* 面板常常是「滚动的壳 + 里面真正带底色的列」：内边距要加在带底色的那一层，
+           加在壳上会在顶部留一条没底色的缝。 */
+        while (content instanceof ViewGroup && ((ViewGroup) content).getChildCount() == 1
+                && (content instanceof android.widget.ScrollView
+                || content instanceof android.widget.HorizontalScrollView)) {
+            content = ((ViewGroup) content).getChildAt(0);
+        }
+        if (content == null) return;
+        content.setPadding(Math.max(content.getPaddingLeft(), SystemBars.left() + Ui.dp(a, 10)),
+                Math.max(content.getPaddingTop(), SystemBars.top() + Ui.dp(a, 8)),
+                Math.max(content.getPaddingRight(), Ui.dp(a, 12)),
+                Math.max(content.getPaddingBottom(), SystemBars.bottom() + Ui.dp(a, 12)));
     }
 
     /** 拉出来：列表往右让一格，中间先让条目淡掉、原地浮一颗小动画，动画停在终点再放回来。 */
@@ -158,6 +189,7 @@ public final class EdgeDrawer {
         }
         open = true;
         moving = true;
+        if (handle != null) handle.setText("▼");
         BackStack.push(layer);
         final TinyBob bob = showBob();
         shift.animate().alpha(0f).setDuration(90).start();
@@ -176,6 +208,7 @@ public final class EdgeDrawer {
         if (!open || moving) return;
         open = false;
         moving = true;
+        if (handle != null) handle.setText("▲");
         BackStack.pop(layer);
         final TinyBob bob = showBob();
         shift.animate().alpha(0f).setDuration(90).start();

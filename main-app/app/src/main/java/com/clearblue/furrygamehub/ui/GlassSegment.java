@@ -96,6 +96,8 @@ public final class GlassSegment extends android.widget.FrameLayout {
             title.setGravity(Gravity.CENTER);
             TextView count = Ui.tv(a, counts[i], 10.5f, p.textSub, false);
             count.setGravity(Gravity.CENTER);
+            count.setSingleLine(true);
+            count.setEllipsize(android.text.TextUtils.TruncateAt.END);
             count.setAlpha(0.82f);
             cell.addView(title);
             cell.addView(count);

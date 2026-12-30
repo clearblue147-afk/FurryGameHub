@@ -510,8 +510,31 @@ public class PageApps extends FrameLayout {
                 "VPN"};
     }
     private String[] auditCounts() {
-        return new String[] {String.valueOf(DataStore.get(a).appTotal()), String.valueOf(countAudit(true)),
-                String.valueOf(countAudit(false)), String.valueOf(countVpn())};
+        int total = DataStore.get(a).appTotal();
+        int rev = countAudit(true);
+        int pend = countAudit(false);
+        int vpn = countVpn();
+        /* 抽屉里的分段窄得只有六十来 dp 一格：六位数照原文写就会被切开（「1073736」变成「10737」）。
+           横屏时改成「107.4万」这种短写，竖屏仍是完整数字。 */
+        if (cfg.landscape) {
+            return new String[]{shortCount(total), shortCount(rev), shortCount(pend), shortCount(vpn)};
+        }
+        return new String[]{String.valueOf(total), String.valueOf(rev), String.valueOf(pend),
+                String.valueOf(vpn)};
+    }
+
+    /** 窄格子里的计数：一万以上写成「1.2万」，英文用 k / M。 */
+    private String shortCount(int n) {
+        if (n < 10000) return String.valueOf(n);
+        boolean en = "en".equals(L10n.tr(a, "zh", "tw", "en"));
+        if (!en) return trimZero(n / 10000.0) + L10n.tr(a, "万", "萬", "万");
+        if (n >= 1000000) return trimZero(n / 1000000.0) + "M";
+        return trimZero(n / 1000.0) + "k";
+    }
+
+    private static String trimZero(double v) {
+        String s = String.format(java.util.Locale.US, "%.1f", v);
+        return s.endsWith(".0") ? s.substring(0, s.length() - 2) : s;
     }
 
     private int countVpnTag(String tag) {
@@ -737,9 +760,11 @@ public class PageApps extends FrameLayout {
             }
         });
 
-        pagerTotal = Ui.tv(a, "", 12, p.textSub, false);
+        pagerTotal = Ui.tv(a, "", compact ? 11 : 12, p.textSub, false);
         pagerTotal.setGravity(Gravity.CENTER);
         pagerTotal.setSingleLine(true);
+        /* 抽屉里那一行窄，页码/总数不许撑破：超了就给省略号，不把「跳」挤出去 */
+        pagerTotal.setEllipsize(TextUtils.TruncateAt.END);
         pagerBar.addView(pagerTotal, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 34)));
 
