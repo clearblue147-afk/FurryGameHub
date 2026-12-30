@@ -531,6 +531,23 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             gtHelp.addView(gtTokenLink);
             more.addView(gtHelp);
 
+            /* 内置令牌文件的健康状态：每次进页面都重新验一遍，被改过就直说 */
+            final boolean gtBad = CloudCard.gtTampered(this);
+            final boolean gtHas = CloudCard.gtToken(this).length() > 0;
+            String gtState = gtBad
+                    ? tr("内置令牌文件已被更改，请重新获取安装包",
+                    "內建權杖檔案已被更改，請重新取得安裝包",
+                    "Built-in token file has been modified — please get a fresh build")
+                    : (gtHas ? tr("内置令牌已校验通过（不用自己填）", "內建權杖已校驗通過（不用自己填）",
+                    "Built-in token verified (nothing to fill in)")
+                    : tr("没有内置令牌，需要自己填一份", "沒有內建權杖，需要自己填一份",
+                    "No built-in token — fill one in yourself"));
+            final TextView gtStateView = Ui.tv(this, gtState, 11,
+                    gtBad ? 0xFFFF6B6B : p.textSub);
+            gtStateView.setPadding(0, Ui.dp(this, 8), 0, 0);
+            if (glass) GlassPages.legible(this, p, gtStateView);
+            more.addView(gtStateView);
+
             more.addView(divider());
             more.addView(label(tr("发布到哪个 GitHub 仓库", "發布到哪個 GitHub 倉庫", "Which GitHub repo")));
             LinearLayout which = Ui.row(this);

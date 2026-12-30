@@ -3,10 +3,30 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0888（versionCode 892）**
+- 版本：**1.7.0889（versionCode 893）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0889（893）· 内置令牌改成加密文件，被改过就拒绝使用
+
+- 新增 `assets/gt.bin`（84 字节）与 `data/GtKey.java`：令牌不再写在源码里，改为四层文件——
+  `XOR 流密钥 → 字节置换 → RC4 → HMAC-SHA256(前 16 字节)`；文件头 `FGHK` + 版本号 2。
+- 每次使用前重新读一次并校验：任何字节被改（或换成别的文件），HMAC 对不上 →
+  界面直接显示「内置令牌文件已被更改，请重新获取安装包」，且**不发任何网络请求**；
+  `gtCheck` 与「测试连接」都走这条判定。
+- 读取优先级：设置里手填的 → 内置加密文件 → 默认值。`gtTokenField` 仍然只显示手填内容，内置的不铺出来。
+- `tools/make_gt_key.py`：生成/自检这份文件（`--owner/--repo/--token`，或 `--show` 解密查看）。
+- `publish.sh` 不再硬编码令牌，改为从 `gt.bin` 解密取，仓库里没有明文。
+- 真实验证：JVM 端解密同一份 `gt.bin` 得到 `clearbluefgh / furrygamehubyouju / a9c4…`；翻转第 30 字节后立刻 `DECODE_FAILED`。
+
+### 分库（用这份源码做自己的版本）
+
+- 直接构建也能跑，但内置令牌指向作者的仓库，你的用户数据会写进作者那份 `fgh-cards` 数据仓。
+- 正式发布前请生成自己的文件，代码一行不用改：
+  `python3 tools/make_gt_key.py --owner 你的用户名 --repo 你的仓库 --token 你的令牌`
+- 只想自己填令牌、不要内置文件，把 `app/src/main/assets/gt.bin` 删掉即可：
+  程序检测不到文件不会报错，只会在设置页提示「需要自己填一份」。
 
 ## 1.7.0888（892）· 云端换成 Gitee 数据仓库（国内直连）
 

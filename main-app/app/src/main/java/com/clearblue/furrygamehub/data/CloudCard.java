@@ -94,8 +94,8 @@ public final class CloudCard {
        在 GitHub 与公共 broker 都不通的网络里，这是唯一稳的一条。 ---- */
     public static final String GT_OWNER_DEFAULT = "clearbluefgh";
     public static final String GT_REPO_DEFAULT = "furrygamehubyouju";
-    /** 内置令牌：仓库级、只对上面这一个仓库有效，给所有用户写数据用。 */
-    private static final String GT_TOKEN_BUILTIN = "a9c46dc8cb623eaffee1e235cd8c17fe";
+    /* 内置令牌不在代码里：assets/gt.bin 是四层加密 + HMAC 校验的文件，
+       每次读取都重新验一遍，被改就直接拒绝（见 GtKey）。 */
     private static final String GT_BRANCH = "master";
     private static final String KEY_GT_OWNER = "gt_owner";
     private static final String KEY_GT_REPO = "gt_repo";
@@ -296,7 +296,9 @@ public final class CloudCard {
 
     public static String gtOwner(Context c) {
         String v = sp(c).getString(KEY_GT_OWNER, "");
-        return v == null || v.trim().length() == 0 ? GT_OWNER_DEFAULT : v.trim();
+        if (v != null && v.trim().length() > 0) return v.trim();
+        String b = GtKey.part(c, 0);
+        return b.length() == 0 ? GT_OWNER_DEFAULT : b;
     }
 
     public static void setGtOwner(Context c, String v) {
@@ -305,7 +307,9 @@ public final class CloudCard {
 
     public static String gtRepo(Context c) {
         String v = sp(c).getString(KEY_GT_REPO, "");
-        return v == null || v.trim().length() == 0 ? GT_REPO_DEFAULT : v.trim();
+        if (v != null && v.trim().length() > 0) return v.trim();
+        String b = GtKey.part(c, 1);
+        return b.length() == 0 ? GT_REPO_DEFAULT : b;
     }
 
     public static void setGtRepo(Context c, String v) {
@@ -316,7 +320,13 @@ public final class CloudCard {
         String v = sp(c).getString(KEY_GT_TOKEN, "");
         if (v == null) v = "";
         v = v.trim();
-        return v.length() == 0 ? GT_TOKEN_BUILTIN : v;
+        /* 用户手填的优先；没填就读内置加密文件；文件被改过就什么都给不出来 */
+        return v.length() == 0 ? GtKey.part(c, 2) : v;
+    }
+
+    /** 内置令牌文件被改过（或损坏）：界面上要明说，且不发出任何请求。 */
+    public static boolean gtTampered(Context c) {
+        return GtKey.tampered(c);
     }
 
     public static void setGtToken(Context c, String v) {
@@ -507,6 +517,10 @@ public final class CloudCard {
 
     /** 只读探一下仓库和令牌：通了返回 null，不通返回一句能看懂的原因。 */
     public static String gtCheck(Context c) {
+        if (GtKey.tampered(c)) return GtKey.TAMPERED;
+        if (gtToken(c).length() == 0) {
+            return "没有可用的 Gitee 令牌：内置文件缺失，请在设置里自己填一份";
+        }
         HttpURLConnection get = null;
         try {
             String u = "https://gitee.com/api/v5/repos/" + gtOwner(c) + "/" + gtRepo(c)
