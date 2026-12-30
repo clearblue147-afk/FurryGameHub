@@ -447,7 +447,10 @@ public final class PhotoPicks {
                             "Shown on card too (tap to keep it on your page only)")
                             : tr(a, "只在个人页显示（点一下改成名片也显示）", "只在個人頁顯示（點一下改成名片也顯示）",
                             "Your page only (tap to also show it on the card)"),
-                    0x1A16B98C, 0xFF0E8F6B, new Runnable() {
+                    Ui.tint(a, 0x1A16B98C),
+                    com.clearblue.furrygamehub.ui.SpringStyle.on(a)
+                            ? com.clearblue.furrygamehub.ui.SpringStyle.accent(a) : 0xFF0E8F6B,
+                    new Runnable() {
                         @Override public void run() {
                             boolean next = !PhotoStore.onCard(a, slot);
                             PhotoStore.setOnCard(a, slot, next);

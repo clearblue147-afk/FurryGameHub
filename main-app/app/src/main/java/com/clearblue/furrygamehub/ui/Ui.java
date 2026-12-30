@@ -213,6 +213,22 @@ public final class Ui {
         return sl;
     }
 
+    /**
+     * 淡色 tint 底（卡片里的小胶囊、开关的「已开」底色）。
+     *
+     * 页面里这类块长期写着「薄荷绿 + 某个透明度」两个字面值，薄荷主题下没问题，
+     * 一换到新春就变成宣纸上的一块薄荷绿、换到玻璃又是白底上的一块绿。
+     * 这里只换色相不换透明度：新春给金色、玻璃给白色，薄荷原样不动。
+     */
+    public static int tint(Context c, int mintArgb) {
+        int a = (mintArgb >>> 24) & 0xFF;
+        /* 只接管半透明淡块：实色块（警示红、主色底）是语义色，不能改 */
+        if (a == 0 || a > 0xE0) return mintArgb;
+        if (SpringStyle.on(c)) return (a << 24) | 0xA97832;
+        if (GlassStyle.on(c)) return (a << 24) | 0xFFFFFF;
+        return mintArgb;
+    }
+
     /** 颜色混合：t=0 保持原色，t=1 变成 toward。用于按压态变深/变亮。 */
     public static int mix(int color, int toward, float t) {
         float k = Math.max(0f, Math.min(1f, t));
@@ -390,6 +406,21 @@ public final class Ui {
      */
     public static void clickable(Context c, View v, Palette p, float radiusDp) {
         Drawable base = v.getBackground();
+        if (SpringStyle.on(c)) {
+            /* 新春不用薄荷的水面涟漪：按下去是宣纸上压一层金色，松手立刻回原样。
+               这里原来直接走薄荷分支，深色宣纸上会冒出一个绿色涟漪。 */
+            if (base instanceof android.graphics.drawable.StateListDrawable) return;
+            if (base instanceof RippleDrawable) base = null;
+            if (base == null) base = bg(c, p.raised(), radiusDp);
+            android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
+            sl.addState(new int[]{android.R.attr.state_pressed},
+                    SpringStyle.fill(c, SpringStyle.dark(c) ? 0x33241F18 : 0x22A97832, radiusDp));
+            sl.addState(new int[0], base);
+            v.setBackground(sl);
+            v.setClickable(true);
+            v.setFocusable(true);
+            return;
+        }
         if (GlassStyle.on(c)) {
             /* 液态玻璃不使用水面涟漪：按下去是轻微缩小 + 提亮，松手用 iOS 弹性回位。 */
             if (base instanceof RippleDrawable) base = null;
@@ -420,6 +451,20 @@ public final class Ui {
 
     /** 列表自身的按压涟漪：作为列表 selector 使用，不改变每一行的底色。 */
     public static Drawable pressRipple(Context c, Palette p, float radiusDp) {
+        if (SpringStyle.on(c)) {
+            /* 新春：宣纸色的透明底，按下去压一层金；不再出现薄荷绿涟漪 */
+            GradientDrawable normal = bg(c, 0x00000000, radiusDp);
+            android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
+            sl.addState(new int[]{android.R.attr.state_pressed},
+                    SpringStyle.fill(c, SpringStyle.dark(c) ? 0x33241F18 : 0x22A97832, radiusDp));
+            sl.addState(new int[0], normal);
+            return sl;
+        }
+        if (GlassStyle.on(c)) {
+            /* 玻璃不用涟漪：按压反馈由 GlassTouch 的缩小 + 提亮负责，这里给一层透明底兜住行。 */
+            GradientDrawable clear = bg(c, 0x00000000, radiusDp);
+            return clear;
+        }
         return ripple(c, bg(c, 0x00000000, radiusDp), p.dark ? 0x33FFFFFF : 0x3316B98C);
     }
 

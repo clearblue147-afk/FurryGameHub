@@ -60,7 +60,7 @@ public class BackupActivity extends Activity {
 
     private View build() {
         LinearLayout root = Ui.col(this);
-        root.setBackgroundColor(p.bg);
+        if (!com.clearblue.furrygamehub.ui.SpringStyle.paintPaper(this, root)) root.setBackgroundColor(p.bg);
 
         LinearLayout head = Ui.row(this);
         head.setGravity(Gravity.CENTER_VERTICAL);

@@ -263,7 +263,7 @@ public class ProfileRecActivity extends Activity implements com.clearblue.furryg
             t.setBackground(GlassStyle.button(this, p.primary, false));
             Ui.glassPress(this, t);
         } else {
-            t.setBackground(Ui.bg(this, p.dark ? 0x22FFFFFF : 0x1416B98C, 18f));
+            t.setBackground(Ui.bg(this, Ui.tint(this, p.dark ? 0x22FFFFFF : 0x1416B98C), 18f));
         }
         t.setPadding(Ui.dp(this, 14), Ui.dp(this, 7), Ui.dp(this, 14), Ui.dp(this, 7));
         t.setOnClickListener(l);

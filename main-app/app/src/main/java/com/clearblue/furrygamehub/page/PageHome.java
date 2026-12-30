@@ -119,7 +119,9 @@ public class PageHome extends FrameLayout {
 
         TextView title = Ui.tv(a, a.getString(R.string.app_name), compact ? 17 : 21, p.text, true);
         title.setGravity(Gravity.CENTER);
-        title.setTypeface(Typeface.create(title.getTypeface(), Typeface.BOLD));
+        /* 新春风格的标题是宋体，这里原来强行换成无衬线粗体，主页大标题就成了整页唯一一处不听话的字 */
+        title.setTypeface(SpringStyle.on(a) ? SpringStyle.typeface(a, true)
+                : Typeface.create(title.getTypeface(), Typeface.BOLD));
         text.addView(title);
 
         /* 标题下面这行是软件的态度，不是宣传语：三套语言各自写一遍 */

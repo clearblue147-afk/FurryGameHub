@@ -888,7 +888,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         } else if (spring) {
             r.setBackground(null);
         } else {
-            r.setBackground(Ui.pressTint(a, 10f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+            r.setBackground(Ui.pressTint(a, 10f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
         }
         r.setClickable(true);
         r.setFocusable(true);
@@ -958,7 +958,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             r.setBackground(null);
         } else {
             /* 按压底色：按住才浮出一层浅色，松开立刻消失，不扩散成大圆 */
-            r.setBackground(Ui.pressTint(a, 10f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+            r.setBackground(Ui.pressTint(a, 10f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
         }
         r.setClickable(true);
         r.setFocusable(true);

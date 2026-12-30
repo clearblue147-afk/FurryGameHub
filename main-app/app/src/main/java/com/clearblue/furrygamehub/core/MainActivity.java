@@ -568,7 +568,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     15, 0xFFFFFFFF, true);
             retry.setGravity(Gravity.CENTER);
             retry.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
-            retry.setBackground(Ui.bg(this, 0xFF16B98C, 14));
+            retry.setBackground(Ui.bg(this, p == null ? 0xFF16B98C : p.primary, 14));
             retry.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     getSharedPreferences("fgh_state", MODE_PRIVATE).edit()

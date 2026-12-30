@@ -72,7 +72,9 @@ public final class CopyHint {
         }
 
         final TextView chip = Ui.tv(a, L10n.tr(a, "复制", "複製", "Copy"), 12f,
-                p.dark ? 0xFF10221C : 0xFFFFFFFF, true);
+                SpringStyle.on(a) ? SpringStyle.onAccent(a)
+                        : GlassStyle.on(a) ? p.onPrimary
+                        : (p.dark ? 0xFF10221C : 0xFFFFFFFF), true);
         chip.setGravity(Gravity.CENTER);
         chip.setSingleLine(true);
         chip.setPadding(Ui.dp(a, 12), Ui.dp(a, 6), Ui.dp(a, 12), Ui.dp(a, 6));

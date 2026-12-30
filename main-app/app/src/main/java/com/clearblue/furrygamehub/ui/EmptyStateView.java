@@ -31,6 +31,7 @@ public class EmptyStateView extends LinearLayout {
             "U・ﻌ・U"
     };
 
+    private final Palette pal;
     private final TextView face;
     private final TextView label;
     private TextView action;
@@ -38,6 +39,7 @@ public class EmptyStateView extends LinearLayout {
 
     public EmptyStateView(Context c, Palette p) {
         super(c);
+        pal = p;
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER);
         setPadding(Ui.dp(c, 18), Ui.dp(c, 32), Ui.dp(c, 18), Ui.dp(c, 32));
@@ -70,11 +72,17 @@ public class EmptyStateView extends LinearLayout {
 
     public void setAction(CharSequence text, android.view.View.OnClickListener l) {
         if (action == null) {
-            action = Ui.tv(getContext(), "", 13, 0xFF1E8A68, true);
+            /* 原来写死薄荷绿字 + 淡绿底：新春风格下成了宣纸上一块绿胶囊，玻璃下也不像玻璃。
+               现在按当前风格取色：新春朱砂字 + 纸片，玻璃主色字 + 玻璃行。 */
+            Context sc = getContext();
+            int fg = SpringStyle.on(sc) ? SpringStyle.accent(sc)
+                    : GlassStyle.on(sc) ? pal.primary : 0xFF1E8A68;
+            action = Ui.tv(sc, "", 13, fg, true);
             action.setGravity(Gravity.CENTER);
-            action.setPadding(Ui.dp(getContext(), 14), Ui.dp(getContext(), 8),
-                    Ui.dp(getContext(), 14), Ui.dp(getContext(), 8));
-            action.setBackground(Ui.bg(getContext(), 0xFFDDF3E8, 12));
+            action.setPadding(Ui.dp(sc, 14), Ui.dp(sc, 8), Ui.dp(sc, 14), Ui.dp(sc, 8));
+            action.setBackground(SpringStyle.on(sc) ? SpringStyle.fill(sc, SpringStyle.chip(sc), 2)
+                    : GlassStyle.on(sc) ? GlassStyle.row(sc, pal.primary)
+                    : Ui.bg(sc, 0xFFDDF3E8, 12));
             LinearLayout.LayoutParams lp = new LayoutParams(
                     LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
             lp.topMargin = Ui.dp(getContext(), 14);

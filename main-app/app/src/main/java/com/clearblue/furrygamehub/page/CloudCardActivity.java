@@ -1935,7 +1935,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         lvRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView lvChip = Ui.tv(this, "Lv." + cardLv, 10.5f, p.primary, true);
         lvChip.setPadding(Ui.dp(this, 7), Ui.dp(this, 2), Ui.dp(this, 7), Ui.dp(this, 2));
-        lvChip.setBackground(Ui.bg(this, p.dark ? 0x2227D1A0 : 0x1827B58C, 20));
+        lvChip.setBackground(Ui.bg(this, Ui.tint(this, p.dark ? 0x2227D1A0 : 0x1827B58C), 20));
         lvRow.addView(lvChip);
         lvRow.addView(Ui.hspacer(this, 8));
         TextView msgBtn = Ui.tv(this, tr("留言板", "留言板", "Messages"), 10.5f, p.textSub, true);

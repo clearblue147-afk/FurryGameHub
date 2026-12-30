@@ -330,6 +330,7 @@ public final class Pages {
      */
     /** 列表里的轻量标签：只留图标和文字，不加底板，避免卡片里再套卡片。 */
     public static LinearLayout tagInline(Activity a, Palette p, String key, CharSequence text) {
+        if (SpringStyle.on(a)) return SpringPages.tagInline(a, p, text);
         if (GlassStyle.on(a)) return GlassPages.tagInline(a, p, text);
         LinearLayout c = Ui.row(a);
         c.setGravity(Gravity.CENTER_VERTICAL);
@@ -343,6 +344,7 @@ public final class Pages {
 
     public static LinearLayout tagChip(Activity a, Palette p, String key, CharSequence text,
                                        int count, boolean selected, boolean clickable) {
+        if (SpringStyle.on(a)) return SpringPages.tagChip(a, p, text, count, selected, clickable);
         if (GlassStyle.on(a)) return GlassPages.tagChip(a, p, text, count, selected, clickable);
         LinearLayout c = Ui.row(a);
         c.setGravity(Gravity.CENTER_VERTICAL);

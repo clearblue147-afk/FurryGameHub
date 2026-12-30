@@ -1229,7 +1229,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
         } else if (spring) {
             r.setBackground(null);
         } else {
-            r.setBackground(Ui.pressTint(a, 10f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+            r.setBackground(Ui.pressTint(a, 10f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
         }
         r.setClickable(true);
         r.setFocusable(true);

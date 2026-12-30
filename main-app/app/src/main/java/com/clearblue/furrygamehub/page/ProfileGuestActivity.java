@@ -610,7 +610,7 @@ public class ProfileGuestActivity extends Activity implements com.clearblue.furr
             t.setBackground(GlassStyle.button(this, p.primary, false));
             Ui.glassPress(this, t);
         } else {
-            t.setBackground(Ui.bg(this, p.dark ? 0x22FFFFFF : 0x1416B98C, 18f));
+            t.setBackground(Ui.bg(this, Ui.tint(this, p.dark ? 0x22FFFFFF : 0x1416B98C), 18f));
         }
         t.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

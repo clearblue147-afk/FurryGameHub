@@ -109,7 +109,7 @@ public class MsgBoardActivity extends Activity {
 
     private View build() {
         LinearLayout root0 = Ui.col(this);
-        root0.setBackgroundColor(p.bg);
+        if (!com.clearblue.furrygamehub.ui.SpringStyle.paintPaper(this, root0)) root0.setBackgroundColor(p.bg);
         LinearLayout head = Ui.row(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         int pad = Ui.dp(this, 16);

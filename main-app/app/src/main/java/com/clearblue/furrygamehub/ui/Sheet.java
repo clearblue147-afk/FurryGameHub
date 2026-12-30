@@ -70,6 +70,21 @@ public final class Sheet {
             gripRow.addView(grip, glp);
             col.addView(gripRow, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else if (SpringStyle.on(c)) {
+            /* 新春：方角宣纸片 + 金线，不下圆角；不画玻璃的拖拽条，改用一道朱砂细规则线。 */
+            GradientDrawable paper = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{SpringStyle.paperTop(c), SpringStyle.surface(c)});
+            paper.setCornerRadius(SpringStyle.dp(c, 2));
+            paper.setStroke(Math.max(1, SpringStyle.dp(c, 0.9f)), SpringStyle.gold(c));
+            col.setBackground(paper);
+            col.setPadding(SpringStyle.dp(c, 18), SpringStyle.dp(c, 14),
+                    SpringStyle.dp(c, 18), SpringStyle.dp(c, 12));
+            View rule = new View(c);
+            rule.setBackgroundColor(SpringStyle.accent(c));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    SpringStyle.dp(c, 26), Math.max(1, SpringStyle.dp(c, 2)));
+            rlp.bottomMargin = SpringStyle.dp(c, 12);
+            col.addView(rule, rlp);
         } else {
             col.setBackground(Ui.bg(c, p.surface, 18));
             col.setPadding(Ui.dp(c, 18), Ui.dp(c, 16), Ui.dp(c, 18), Ui.dp(c, 12));

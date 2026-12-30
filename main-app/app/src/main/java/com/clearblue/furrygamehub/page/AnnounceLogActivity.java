@@ -328,7 +328,7 @@ public class AnnounceLogActivity extends Activity {
         TextView tag = Ui.tv(this, read ? tr("已读", "已讀", "Read") : tr("未读", "未讀", "Unread"),
                 10.5f, read ? p.textSub : p.primary, true);
         tag.setPadding(Ui.dp(this, 8), Ui.dp(this, 2), Ui.dp(this, 8), Ui.dp(this, 2));
-        tag.setBackground(Ui.bg(this, read ? p.surfaceAlt : (p.dark ? 0xFF14302A : 0xFFDFF4EC), 8));
+        tag.setBackground(Ui.bg(this, read ? p.surfaceAlt : p.chipBg, 8));
         top.addView(tag);
         box.addView(top);
 

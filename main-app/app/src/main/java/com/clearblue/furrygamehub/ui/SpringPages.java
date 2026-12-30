@@ -244,6 +244,54 @@ public final class SpringPages {
         return b;
     }
 
+    /** 标签片：新春版不带薄荷绿色的自绘图标，改用朱砂小方点，选中时整片压朱砂。 */
+    public static LinearLayout tagChip(Activity a, Palette p, CharSequence text, int count,
+                                       boolean selected, boolean clickable) {
+        LinearLayout c = Ui.row(a);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setPadding(SpringStyle.dp(a, 10), SpringStyle.dp(a, 6),
+                SpringStyle.dp(a, 11), SpringStyle.dp(a, 6));
+        c.setMinimumHeight(SpringStyle.dp(a, 34));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(SpringStyle.dp(a, 2));
+        bg.setColor(selected ? SpringStyle.accent(a) : SpringStyle.chip(a));
+        bg.setStroke(Math.max(1, SpringStyle.dp(a, 0.8f)),
+                selected ? SpringStyle.gold(a) : SpringStyle.divider(a));
+        c.setBackground(bg);
+        View dot = new View(a);
+        dot.setBackgroundColor(selected ? SpringStyle.onAccent(a) : SpringStyle.accent(a));
+        c.addView(dot, new LinearLayout.LayoutParams(
+                SpringStyle.dp(a, 3), SpringStyle.dp(a, 3)));
+        c.addView(Ui.hspacer(a, 7));
+        TextView tv = Ui.tv(a, text, 11.5f,
+                selected ? SpringStyle.onAccent(a) : SpringStyle.chipText(a), selected);
+        tv.setSingleLine(true);
+        tv.setTypeface(SpringStyle.typeface(a, selected));
+        c.addView(tv);
+        if (count >= 0) {
+            TextView n = Ui.tv(a, String.valueOf(count), 10,
+                    selected ? SpringStyle.onAccent(a) : SpringStyle.gold(a));
+            n.setAlpha(0.9f);
+            c.addView(Ui.hspacer(a, 5));
+            c.addView(n);
+        }
+        if (clickable) Pages.tap(a, c, 2f, p);
+        return c;
+    }
+
+    /** 列表里的轻标签：朱砂小方点 + 墨色小字，不铺底板、不出绿色。 */
+    public static LinearLayout tagInline(Activity a, Palette p, CharSequence text) {
+        LinearLayout c = Ui.row(a);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(a);
+        dot.setBackgroundColor(SpringStyle.gold(a));
+        c.addView(dot, new LinearLayout.LayoutParams(
+                SpringStyle.dp(a, 3), SpringStyle.dp(a, 3)));
+        c.addView(Ui.hspacer(a, 6));
+        c.addView(Ui.tv(a, text, 11, SpringStyle.subInk(a)));
+        return c;
+    }
+
     /** 键值行改成上下结构：上面小号朱砂标签，下面墨色正文，更像谱录条目。 */
     public static LinearLayout kv(Activity a, Palette p, CharSequence k, CharSequence v) {
         LinearLayout col = Ui.col(a);

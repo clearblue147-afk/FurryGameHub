@@ -143,7 +143,10 @@ public class AboutActivity extends Activity implements Pages.Host {
         /* 返回：左上角一颗小圆按钮，压在页面上，不挡标题。 */
         back = Ui.tv(this, "‹", 22, p.text, true);
         back.setGravity(Gravity.CENTER);
-        back.setBackground(isDark() ? Ui.bg(this, 0xFF1A1B1C, 20) : Ui.bg(this, 0xFFFFFFFF, 20));
+        /* 返回键：薄荷用半透明圆胶囊，玻璃用玻璃行，新春用宣纸小方片（不再在宣纸上贴一颗白圆） */
+        back.setBackground(SpringStyle.on(this) ? SpringStyle.fill(this, SpringStyle.chip(this), 2)
+                : GlassStyle.on(this) ? GlassStyle.row(this, p.primary)
+                : (isDark() ? Ui.bg(this, 0xFF1A1B1C, 20) : Ui.bg(this, 0xFFFFFFFF, 20)));
         back.setContentDescription(L10n.tr(this, "返回", "返回", "Back"));
         back.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }

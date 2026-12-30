@@ -213,7 +213,7 @@ public class UpdateLockActivity extends Activity {
         final TextView sw = Ui.tv(this, on ? tr("已开启", "已開啟", "On") : tr("已锁定", "已鎖定", "Locked"),
                 12.5f, on ? p.primary : p.textSub, true);
         sw.setPadding(Ui.dp(this, 12), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
-        sw.setBackground(Ui.bg(this, on ? (p.dark ? 0xFF14302A : 0xFFDFF4EC) : p.surfaceAlt, 12));
+        sw.setBackground(Ui.bg(this, on ? p.chipBg : p.surfaceAlt, 12));
         top.addView(sw);
         card1.addView(top);
         TextView sub1 = Ui.tv(this, tr("开着：所有人都能查到新版本；关着：只有下面名单里的账号能更新。",
@@ -543,7 +543,7 @@ public class UpdateLockActivity extends Activity {
                             picked.add(id);
                             row.setAlpha(1f);
                             row.setBackground(Ui.bg(UpdateLockActivity.this,
-                                    p.dark ? 0xFF14302A : 0xFFDFF4EC, 12));
+                                    p.chipBg, 12));
                         }
                         if (btnRef[0] != null) {
                             btnRef[0].setText(tr("加入所选（" + picked.size() + "）",

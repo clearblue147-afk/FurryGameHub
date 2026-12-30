@@ -107,7 +107,11 @@ public final class SearchBox {
         clear.setTextColor(input.getCurrentTextColor());
         clear.setContentDescription(a.getString(R.string.clear_search));
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x14000000);
+        /* 深色主题下 6% 黑等于看不见：跟着明暗走，新春用金色淡块，玻璃/深色用淡白 */
+        Palette sp = Palette.of(a);
+        bg.setColor(SpringStyle.on(a) ? (SpringStyle.dark(a) ? 0x33D8B26A : 0x22A97832)
+                : GlassStyle.on(a) ? (GlassStyle.dark(a) ? 0x33FFFFFF : 0x1F000000)
+                : (sp.dark ? 0x26FFFFFF : 0x14000000));
         bg.setCornerRadius(dp(a, 16));
         clear.setBackground(bg);
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(

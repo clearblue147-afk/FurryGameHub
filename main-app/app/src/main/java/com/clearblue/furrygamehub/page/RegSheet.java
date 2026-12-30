@@ -1069,7 +1069,7 @@ public final class RegSheet {
         if (com.clearblue.furrygamehub.ui.GlassStyle.on(a)) {
             row.setBackground(com.clearblue.furrygamehub.ui.GlassStyle.row(a, p.primary));
         } else if (!com.clearblue.furrygamehub.ui.SpringStyle.on(a)) {
-            row.setBackground(Ui.pressTint(a, 12f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+            row.setBackground(Ui.pressTint(a, 12f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
         }
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1148,7 +1148,7 @@ public final class RegSheet {
         if (com.clearblue.furrygamehub.ui.GlassStyle.on(a)) {
             row.setBackground(com.clearblue.furrygamehub.ui.GlassStyle.row(a, p.primary));
         } else if (!com.clearblue.furrygamehub.ui.SpringStyle.on(a)) {
-            row.setBackground(Ui.pressTint(a, 12f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+            row.setBackground(Ui.pressTint(a, 12f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
         }
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1159,7 +1159,7 @@ public final class RegSheet {
         int size = Ui.dp(a, 40);
         TextView plus = Ui.tv(a, "＋", 20, p.primary, true);
         plus.setGravity(Gravity.CENTER);
-        plus.setBackground(Ui.bg(a, p.dark ? 0x26FFFFFF : 0x1A16B98C, size / 2f));
+        plus.setBackground(Ui.bg(a, Ui.tint(a, p.dark ? 0x26FFFFFF : 0x1A16B98C), size / 2f));
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(size, size);
         alp.rightMargin = Ui.dp(a, 11);
         row.addView(plus, alp);

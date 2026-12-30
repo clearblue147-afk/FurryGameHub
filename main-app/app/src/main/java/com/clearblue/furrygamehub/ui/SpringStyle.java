@@ -155,8 +155,14 @@ public final class SpringStyle {
     }
 
     public static boolean dark(Context c) {
-        return c != null && (c.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        /* 跟「主题」设置走，不再只看系统夜间模式：
+           用户在设置里锁了浅色、系统却是深色时，原来这里给深纸、Palette 给浅纸，
+           一边宣纸发黑、一边文字按深色算，整页就糊在一起。 */
+        if (c == null) return false;
+        String t = LocaleHelper.theme(c);
+        if ("dark".equals(t)) return true;
+        if ("light".equals(t)) return false;
+        return Palette.systemDark(c);
     }
 
     public static int paper(Context c) {

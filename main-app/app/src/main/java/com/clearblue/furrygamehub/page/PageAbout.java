@@ -220,7 +220,7 @@ public class PageAbout extends FrameLayout {
         LinearLayout updRow = Ui.row(a);
         updRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
         updRow.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
-        updRow.setBackground(Ui.pressTint(a, 12f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+        updRow.setBackground(Ui.pressTint(a, 12f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
         TextView updTitle = Ui.tv(a, L10n.tr(a, "检测更新", "檢測更新", "Check for updates"), 14.5f, p.text, true);
         updTitle.setSingleLine(true);
         updTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
