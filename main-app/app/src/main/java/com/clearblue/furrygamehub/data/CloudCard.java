@@ -508,12 +508,35 @@ public final class CloudCard {
         }
         entry.put("o", gtOwner(c));
         entry.put("r", gtRepo(c));
+        /* 本机安装标识：同一个安装里换了 ID（重注册、迁移加密前的老数据）时，
+           靠它能在索引里认出「这几条其实是同一个账号」，只留最新的一条。 */
+        String inst = installId(c);
+        if (inst.length() > 0) entry.put("did", inst);
         out.put(entry);
         JSONObject box = new JSONObject();
         box.put("e", out);
         box.put("at", System.currentTimeMillis());
         gtPut(c, path, box.toString().getBytes("UTF-8"), "index " + id);
     }
+
+    /**
+     * 这台手机上的安装标识（随机 12 位，装一次生成一次，存在本机设置里）。
+     * 只用来在索引里认出「同一个安装留下的多条记录」，不含任何设备信息、可从外面随便看。
+     */
+    public static String installId(Context c) {
+        android.content.SharedPreferences p0 = sp(c);
+        String v = p0.getString(KEY_INST, "");
+        if (v != null && v.length() >= 8) return v;
+        StringBuilder sb = new StringBuilder();
+        Random r = new Random(System.nanoTime() ^ (long) (Math.random() * 1e9));
+        String abc = "abcdefghijkmnpqrstuvwxyz23456789";
+        for (int i = 0; i < 12; i++) sb.append(abc.charAt(r.nextInt(abc.length())));
+        v = sb.toString();
+        p0.edit().putString(KEY_INST, v).apply();
+        return v;
+    }
+
+    private static final String KEY_INST = "inst_id";
 
     /** 只读探一下仓库和令牌：通了返回 null，不通返回一句能看懂的原因。 */
     public static String gtCheck(Context c) {
@@ -2870,17 +2893,25 @@ public final class CloudCard {
                     /* 光「显示去重」不够：旧那一条还留在分片里，换台手机、换个批次又会冒出来。
                        这里把「同一个 ID 保留哪条（at 最大的）」算出来，读完之后后台去分片里删旧的。 */
                     java.util.LinkedHashMap<String, Long> keepAt = new java.util.LinkedHashMap<String, Long>();
+                    /* 同一个安装标识下只保留 at 最大的那一条（换 ID 后老条目自动让路） */
+                    java.util.LinkedHashMap<String, Long> keepDid = new java.util.LinkedHashMap<String, Long>();
                     for (Integer bk : shards.keySet()) {
                         JSONArray ea = shards.get(bk).optJSONArray("e");
                         if (ea == null) continue;
                         for (int k = 0; k < ea.length(); k++) {
                             JSONObject it = ea.optJSONObject(k);
                             if (it == null) continue;
-                            String key = it.optString("id", "");
-                            if (key.length() == 0) continue;
                             long at = it.optLong("at", 0L);
-                            Long prev = keepAt.get(key);
-                            if (prev == null || at > prev.longValue()) keepAt.put(key, Long.valueOf(at));
+                            String key = it.optString("id", "");
+                            if (key.length() > 0) {
+                                Long prev = keepAt.get(key);
+                                if (prev == null || at > prev.longValue()) keepAt.put(key, Long.valueOf(at));
+                            }
+                            String did = it.optString("did", "");
+                            if (did.length() > 0) {
+                                Long prev2 = keepDid.get(did);
+                                if (prev2 == null || at > prev2.longValue()) keepDid.put(did, Long.valueOf(at));
+                            }
                         }
                     }
                     final boolean giteeLeg = gitee;
@@ -2888,10 +2919,12 @@ public final class CloudCard {
                             new java.util.LinkedHashMap<Integer, JSONObject>(shards);
                     final java.util.LinkedHashMap<String, Long> keepCopy =
                             new java.util.LinkedHashMap<String, Long>(keepAt);
+                    final java.util.LinkedHashMap<String, Long> keepDidCopy =
+                            new java.util.LinkedHashMap<String, Long>(keepDid);
                     if (giteeLeg) {
                         Bg.run("dedup", new Runnable() {
                             @Override public void run() {
-                                try { gtDedup(c, shardsCopy, keepCopy); }
+                                try { gtDedup(c, shardsCopy, keepCopy, keepDidCopy); }
                                 catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
                             }
                         });
@@ -2930,6 +2963,22 @@ public final class CloudCard {
         });
     }
 
+    /**
+     * 这条索引记录是不是「旧的那条」：
+     *  ① 同一个 ID 在别处有更新的（同 ID 重复）；
+     *  ② 同一个安装标识（did）在别处有更新的（换 ID 后留下的老账号）。
+     * 两种都只认「时间更小的那条该走」，别的记录不动。
+     */
+    private static boolean staleEntry(JSONObject it, java.util.Map<String, Long> keepAt,
+                                      java.util.Map<String, Long> keepDid) {
+        if (it == null) return false;
+        long at = it.optLong("at", 0L);
+        Long best = keepAt.get(it.optString("id", ""));
+        if (best != null && at < best.longValue()) return true;
+        Long best2 = keepDid.get(it.optString("did", ""));
+        return best2 != null && at < best2.longValue();
+    }
+
     private static final String KEY_DEDUP = "dedup_done";
 
     /**
@@ -2944,7 +2993,8 @@ public final class CloudCard {
      *  - 清过的 ID@时间 记在本机，下次进页面不重复写同一个分片。
      */
     private static void gtDedup(Context c, java.util.LinkedHashMap<Integer, JSONObject> shards,
-                                java.util.LinkedHashMap<String, Long> keepAt) {
+                                java.util.LinkedHashMap<String, Long> keepAt,
+                                java.util.LinkedHashMap<String, Long> keepDid) {
         if (shards.isEmpty() || keepAt.isEmpty()) return;
         if (GtKey.tampered(c)) return;
         if (gtToken(c).length() == 0) return;
@@ -2969,9 +3019,7 @@ public final class CloudCard {
             for (int k = 0; k < ea.length() && !dirty; k++) {
                 JSONObject it = ea.optJSONObject(k);
                 if (it == null) continue;
-                String id = it.optString("id", "");
-                Long best = keepAt.get(id);
-                if (best != null && it.optLong("at", 0L) < best.longValue()) dirty = true;
+                if (staleEntry(it, keepAt, keepDid)) dirty = true;
             }
             if (!dirty) continue;
 
@@ -2988,10 +3036,9 @@ public final class CloudCard {
                 JSONObject it = in.optJSONObject(k);
                 if (it == null) continue;
                 String id = it.optString("id", "");
-                Long best = keepAt.get(id);
-                if (best != null && it.optLong("at", 0L) < best.longValue()) {
+                if (staleEntry(it, keepAt, keepDid)) {
                     changed = true;
-                    String mark = id + "@" + best.longValue();
+                    String mark = "x " + id + "@" + it.optLong("at", 0L);
                     if (done.add(mark)) added.append(mark).append("\n");
                     continue;
                 }

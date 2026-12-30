@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0896（versionCode 900）**
+- 版本：**1.7.0897（versionCode 901）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0897（901）· 同账号换 ID 后索引老条目自动让路
+
+- 索引条目新增 `did`（本机安装标识，随机 12 位，无设备信息）；同一安装换 ID 后新旧条目 `did` 相同，
+  读取时保留 `at` 最大的一条，其余在后台从 `i/` 分片真正删除（`CloudCard.gtDedup` 复用同一套安全写入口）。
+- 判定顺序：同 ID 有更新 → 删旧；同 `did` 有更新 → 删旧；同名不同 `did` 是两个账号，不合并。
+- 本次同时清掉了测试号残留 `FwnO1714156767`（索引条目 + `u/` 下六个文件）。
 
 ## 1.7.0896（900）· 同 ID 重复条目自动归并清理
 
