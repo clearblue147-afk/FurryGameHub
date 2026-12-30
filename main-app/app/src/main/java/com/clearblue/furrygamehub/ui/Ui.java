@@ -35,6 +35,9 @@ public final class Ui {
     private Ui() {
     }
 
+    /* 粗体字型只建一次：一页里有几十个粗体标题，每次都 Typeface.create 会白建一堆同款对象。 */
+    private static android.graphics.Typeface BOLD_SANS, BOLD_SERIF;
+
     public static void setScale(float scale) {
         SCALE = (scale <= 0f) ? 1f : scale;
     }
@@ -56,9 +59,13 @@ public final class Ui {
         t.setTextColor(color);
         if (bold) {
             /* 新春风格标题用系统宋体，正文保持无衬线，避免全篇发闷。 */
-            t.setTypeface(SpringStyle.on(c)
-                    ? Typeface.create("serif", Typeface.BOLD)
-                    : Typeface.create(t.getTypeface(), Typeface.BOLD));
+            if (SpringStyle.on(c)) {
+                if (BOLD_SERIF == null) BOLD_SERIF = Typeface.create("serif", Typeface.BOLD);
+                t.setTypeface(BOLD_SERIF);
+            } else {
+                if (BOLD_SANS == null) BOLD_SANS = Typeface.create(Typeface.DEFAULT, Typeface.BOLD);
+                t.setTypeface(BOLD_SANS);
+            }
         }
         return t;
     }
@@ -276,8 +283,51 @@ public final class Ui {
             new java.util.HashMap<String, Integer>();
 
     /** 打包进 assets/icons 的 20×20 图标用小图缓存，避免每次绑定都解码。 */
+    /** 图标缓存按字节算（16 MB）。按「420 条」算的话，一条 200 KB 的大图就能吃掉八成预算。 */
     private static final android.util.LruCache<String, android.graphics.Bitmap> ICON_CACHE =
-            new android.util.LruCache<String, android.graphics.Bitmap>(420);
+            new android.util.LruCache<String, android.graphics.Bitmap>(16 * 1024 * 1024) {
+                @Override protected int sizeOf(String k, android.graphics.Bitmap b) {
+                    return b == null ? 0 : b.getByteCount();
+                }
+            };
+
+    /** 列表里的图标最大只画到 50dp，3 倍屏也就 150px；按 160px 取样，RGB_565 再省一半内存。 */
+    private static android.graphics.BitmapFactory.Options iconOpts() {
+        android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+        o.inPreferredConfig = android.graphics.Bitmap.Config.RGB_565;
+        o.inDither = false;
+        return o;
+    }
+
+    /** 先从流里量尺寸再按 2 的幂降采样；解不出来返回 null，交给占位图。 */
+    private static android.graphics.Bitmap decodeIcon(byte[] data) {
+        try {
+            android.graphics.BitmapFactory.Options b = new android.graphics.BitmapFactory.Options();
+            b.inJustDecodeBounds = true;
+            android.graphics.BitmapFactory.decodeByteArray(data, 0, data.length, b);
+            int scale = 1;
+            int longSide = Math.max(b.outWidth, b.outHeight);
+            while (longSide / (scale * 2) >= 160) scale *= 2;
+            android.graphics.BitmapFactory.Options o = iconOpts();
+            o.inSampleSize = scale;
+            return android.graphics.BitmapFactory.decodeByteArray(data, 0, data.length, o);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static android.graphics.Bitmap decodeIcon(java.io.InputStream in) {
+        try {
+            /* 资源流不能 seek，先整段读进内存再量尺寸；图标本来就小，多占的这点远小于整张解码 */
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            return decodeIcon(bo.toByteArray());
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 
     /** 统一入口：资源名直接换资源；@d:id 走库内图标 BLOB；@a:file 走旧 assets 图标。 */
     public static void icon(android.widget.ImageView v, String key) {
@@ -289,9 +339,7 @@ public final class Ui {
             if (bmp == null && id > 0) {
                 try {
                     byte[] data = AppDb.get(v.getContext()).iconData(id);
-                    if (data != null && data.length > 0) {
-                        bmp = android.graphics.BitmapFactory.decodeByteArray(data, 0, data.length);
-                    }
+                    if (data != null && data.length > 0) bmp = decodeIcon(data);
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Ui"); }
                 if (bmp != null) ICON_CACHE.put(key, bmp);
             }
@@ -308,7 +356,7 @@ public final class Ui {
             if (bmp == null) {
                 try {
                     java.io.InputStream is = v.getContext().getAssets().open("icons/" + file);
-                    bmp = android.graphics.BitmapFactory.decodeStream(is);
+                    bmp = decodeIcon(is);
                     is.close();
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Ui"); }
                 if (bmp != null) ICON_CACHE.put(file, bmp);

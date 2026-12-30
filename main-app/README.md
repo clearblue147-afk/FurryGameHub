@@ -3,10 +3,18 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0874（versionCode 878）**
+- 版本：**1.7.0875（versionCode 879）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0875（879）· 只修看不见的开销
+
+- **`Img` 缓存口径错了**：`LruCache(12)` 却按字节 `sizeOf`，第一张图进来就把自己挤掉，缓存等于没有、每次进页面重新解码。改成 12 MB。
+- **列表图标降采样**：`Ui.icon` 的 `@d:`（库内 BLOB）与 `@a:`（assets）都不再整张解码——先量尺寸，按 2 的幂降到 160px 内，`RGB_565`，内存少一半以上。图标缓存从「420 条」改成「16 MB」，不被一两张大图挤光。
+- **流光着色器复用**：`GlassSheenView` 每 125ms 画一次、每次都 `new LinearGradient`；改为按宽高/明暗建一份 + `setLocalMatrix` 平移，观感不变。
+- **粗体字型复用**：`Ui.tv` 每个粗体标题都 `Typeface.create` 一遍，改为两种风格各缓存一份。
+- 排版、颜色、动效节奏一律未改。
 
 ## 1.7.0874（878）· 合集分享码带云端补齐、剪贴板链接提示、输入码/链接页
 

@@ -17,7 +17,10 @@ public final class Img {
     private Img() {
     }
 
-    private static final LruCache<String, Bitmap> CACHE = new LruCache<String, Bitmap>(12) {
+    /* 上限按字节算（12 MB）。以前这里写的是 12——寿命按条数算，可 sizeOf 返回的是字节，
+       于是第一张图进来就把自己挤掉了：缓存等于没有，每次进页面都重新解码。
+       现在两边口径一致，一张 1 MB 的精选图能踏实待着。 */
+    private static final LruCache<String, Bitmap> CACHE = new LruCache<String, Bitmap>(12 * 1024 * 1024) {
         @Override protected int sizeOf(String k, Bitmap b) {
             return b == null ? 0 : b.getByteCount();
         }

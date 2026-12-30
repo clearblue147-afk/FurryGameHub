@@ -45,6 +45,12 @@ public final class GlassSheenView extends View {
     private static final long CYCLE_MS = 7000L;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /* 一条流光每 125ms 画一次，以前每次都 new LinearGradient——一圈就是几十个着色器对象。
+       现在按宽度/高度/明暗做一份，再用 localMatrix 平移，帧与帧之间只改矩阵。 */
+    private LinearGradient shader;
+    private int shaderW, shaderH;
+    private boolean shaderDark;
+    private final android.graphics.Matrix shift = new android.graphics.Matrix();
     private final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
     private float phase;
     private long startedAt;
@@ -92,9 +98,17 @@ public final class GlassSheenView extends View {
         /* 0 在右侧屏幕外，1 已经完全越过左侧屏幕外。 */
         float cx = w + span * 1.25f - phase * (w + span * 2.5f);
 
-        paint.setShader(new LinearGradient(cx - span, 0, cx + span, h,
-                new int[]{0x00FFFFFF, soft, core, soft, 0x00FFFFFF},
-                new float[]{0f, 0.20f, 0.50f, 0.80f, 1f}, Shader.TileMode.CLAMP));
+        if (shader == null || shaderW != w || shaderH != h || shaderDark != dark) {
+            shader = new LinearGradient(0, 0, span * 2, h,
+                    new int[]{0x00FFFFFF, soft, core, soft, 0x00FFFFFF},
+                    new float[]{0f, 0.20f, 0.50f, 0.80f, 1f}, Shader.TileMode.CLAMP);
+            shaderW = w;
+            shaderH = h;
+            shaderDark = dark;
+        }
+        shift.setTranslate(cx - span, 0);
+        shader.setLocalMatrix(shift);
+        paint.setShader(shader);
         canvas.save();
         canvas.rotate(-18f, w / 2f, h / 2f);
         canvas.drawRect(cx - span, -h * 1.2f, cx + span, h * 2.2f, paint);
