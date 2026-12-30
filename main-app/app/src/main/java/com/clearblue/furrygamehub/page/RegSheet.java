@@ -617,6 +617,12 @@ public final class RegSheet {
                         } else if ("pw".equals(why)) {
                             Account.noteFail(a, id);
                             toast(a, L10n.tr(a, "密码错误", "密碼錯誤", "Wrong password"));
+                        } else if ("bad".equals(why)) {
+                            Account.noteFail(a, id);
+                            toast(a, L10n.tr(a,
+                                            "云端那份账号凭据校验没过（可能被改过或不完整），请到原来那台手机的云名片页重新发布一次，再回来登录",
+                                            "雲端那份帳號憑據校驗沒過（可能被改過或不完整），請到原來那台手機的雲名片頁重新發布一次，再回來登入",
+                                            "The cloud credential failed its integrity check (modified or incomplete) — republish from the original phone's cloud card page, then log in again"));
                         } else if ("nopw".equals(why)) {
                             ProfileStore.setId(a, id);
                             if (hold[0] != null) hold[0].dismiss();

@@ -360,8 +360,15 @@ public final class Account {
         CloudCard.loadAuth(c, clean, new CloudCard.Load() {
             @Override public void ok(JSONObject card) {
                 JSONObject auth = card.optJSONObject("auth");
-                String h = auth == null ? "" : auth.optString("h");
-                String s = auth == null ? "" : auth.optString("s");
+                /* v3 是五层封装过的，解出来才是盐和哈希；v2 是老的明文格式 */
+                String[] got = AuthBlob.unpack(clean, auth);
+                String h = got == null ? "" : got[1];
+                String s = got == null ? "" : got[0];
+                if (got == null && auth != null && auth.optString("b", "").length() > 0) {
+                    /* v3 凭据在，但五层校验没过：文件被改过或不完整，别再让人以为「没设密码」 */
+                    cb.fail("bad", "");
+                    return;
+                }
                 if (h.length() == 0) {
                     /* 这个 ID 在云端有，但还没设过密码：让他在本机补一个，补完就能登录 */
                     cb.fail("nopw", "");
@@ -410,15 +417,26 @@ public final class Account {
         }
     }
 
-    /** 名片里要带的那一小段：盐 + 双层哈希，别人拿不到密码本身。 */
+    /**
+     * 名片里要带的那一小段：盐 + 哈希，五层封装后才上传（见 {@link AuthBlob}）。
+     *
+     * 上传的仓库是公开的，谁都能读，所以绝不能出现明文 s/h：
+     * ① 密码只会以 PBKDF2 单向结果出现；② 与 ID 焊死；③ AES-256-GCM 加密；
+     * ④ XOR + 洗牌混淆；⑤ 整体 HMAC 校验，被改一个字节就当作无效凭据。
+     * 封装失败（极少数机型）才退回老的明文格式，保证还能登录。
+     */
     public static JSONObject authJson(Context c) {
         if (!registered(c)) return null;
         String id = ProfileStore.id(c);
+        String salt = savedSalt(c, id);
+        String hash = savedHash(c, id);
+        JSONObject packed = AuthBlob.pack(id, salt, hash);
+        if (packed != null) return packed;
         try {
             JSONObject o = new JSONObject();
             o.put("v", 2);
-            o.put("s", savedSalt(c, id));
-            o.put("h", savedHash(c, id));
+            o.put("s", salt);
+            o.put("h", hash);
             return o;
         } catch (Throwable t) {
             return null;

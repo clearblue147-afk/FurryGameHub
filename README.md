@@ -3,10 +3,23 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0892（versionCode 896）**
+- 版本：**1.7.0893（versionCode 897）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0893（897）· 第二批：注册凭据五层加密 + 统计索引
+
+- 新增 `data/AuthBlob.java`：名片里的 `auth` 不再带明文盐和哈希，改成
+  `{"v":3,"a":"pbkdf2+hmac+aesgcm+xor+hmac","b":"<base64(magic|ver|tag16|body)>"}`。
+- 五层：① PBKDF2-HMAC-SHA256 60000 轮（密码单向，从不上传）；② 与 ID 焊死的 HMAC 摘要头；
+  ③ AES-256-GCM（密钥 `SHA-256("FGH|auth3|"+ID)`）；④ XOR 流 + 前后对插洗牌；
+  ⑤ 头部 HMAC 校验，改一个字节即判「凭据无效」。
+- 兼容：老 `{"v":2,"s":…,"h":…}` 照旧能读，发布/登录成功时自动重发成 v3；
+  换机登录遇到解不开的 v3 会明确提示「凭据校验没过，请原机重新发布」，不再误报「没设过密码」。
+- 统计索引：发布统计时维护 `s/_index.json`（≤200 条）；云端一台都拿不到时按索引读 `s/<ID>.json`（最多 30 个）。
+- 自检（JVM，同一套代码）：置换可逆 0～300 长度全通过；封包往返一致；改一字符 / 换 ID 均 `TAG_FAIL`；
+  封好的包里搜不到盐与哈希。
 
 ## 1.7.0892（896）· 第一批：所有上传口统一「Gitee 优先 → 云端 → GitHub」
 

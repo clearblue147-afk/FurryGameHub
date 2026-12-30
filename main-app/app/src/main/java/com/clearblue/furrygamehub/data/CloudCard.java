@@ -3007,6 +3007,7 @@ public final class CloudCard {
                     byte[] payload = o.toString().getBytes("UTF-8");
                     String topic = stTopic(id);
                     String gtErr = gtWriteQuiet(c, "s/" + id + ".json", payload, "stats " + id);
+                    if (gtErr == null) gtStatsIndexPut(c, id);
                     int tries = 0;
                     for (String hp : orderLive(c)) {
                         if (tries++ >= 9) break;
@@ -3091,7 +3092,61 @@ public final class CloudCard {
                 if (m != null) m.close();
             }
         }
+        /* 云端一台都拿不到：按 Gitee 的 s/_index.json 把每个人的统计读回来 */
+        if (out.length() == 0) readStatsFromGitee(c, out);
         return out;
+    }
+
+    /** 统计索引：s/_index.json 里记着哪些 ID 写过统计，最多留 200 条。 */
+    private static void gtStatsIndexPut(Context c, String id) {
+        try {
+            java.util.ArrayList<String> ids = new java.util.ArrayList<String>();
+            byte[] raw = mirrorRead(c, "s/_index.json");
+            if (raw != null && raw.length > 0) {
+                try {
+                    JSONObject old = new JSONObject(new String(raw, "UTF-8"));
+                    JSONArray arr = old.optJSONArray("ids");
+                    if (arr != null) {
+                        for (int i = 0; i < arr.length(); i++) {
+                            String v = arr.optString(i, "");
+                            if (v.length() > 0 && !v.equals(id)) ids.add(v);
+                        }
+                    }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+            }
+            ids.add(id);
+            while (ids.size() > 200) ids.remove(0);
+            JSONObject out = new JSONObject();
+            JSONArray arr = new JSONArray();
+            for (int i = 0; i < ids.size(); i++) arr.put(ids.get(i));
+            out.put("ids", arr);
+            out.put("at", System.currentTimeMillis());
+            gtWriteQuiet(c, "s/_index.json", out.toString().getBytes("UTF-8"), "stats index");
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+    }
+
+    /** 云端不通时按索引读 Gitee 的 s/&lt;id&gt;.json；最多读 30 个，避免一次打太多请求。 */
+    private static void readStatsFromGitee(Context c, JSONArray out) {
+        try {
+            byte[] raw = mirrorRead(c, "s/_index.json");
+            if (raw == null || raw.length == 0) return;
+            JSONObject idx = new JSONObject(new String(raw, "UTF-8"));
+            JSONArray ids = idx.optJSONArray("ids");
+            if (ids == null) return;
+            java.util.Set<String> seen = new java.util.HashSet<String>();
+            int read = 0;
+            for (int i = ids.length() - 1; i >= 0 && read < 30; i--) {
+                String id = ids.optString(i, "");
+                if (id.length() == 0 || !seen.add(id)) continue;
+                read++;
+                byte[] one = mirrorRead(c, "s/" + id + ".json");
+                if (one == null || one.length == 0) continue;
+                try {
+                    JSONObject o = new JSONObject(new String(one, "UTF-8"));
+                    if (o.optString("id", "").length() > 0) out.put(o);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
     }
 
     // ------------------------------------------------------------ 称号分发
