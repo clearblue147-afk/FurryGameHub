@@ -393,6 +393,27 @@ public class UpdateLockActivity extends Activity {
         fbSub.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
         cardFb.addView(fbSub);
 
+        /* 不用重新打包的那条路：改仓库里的 v/backup.json 就行，这里只做状态显示 */
+        final TextView fbFile = Ui.tv(this, tr("仓库文件 v/backup.json：读取中…",
+                "倉庫檔案 v/backup.json：讀取中…", "Repo file v/backup.json: reading…"),
+                11.5f, p.textSub);
+        fbFile.setPadding(0, 0, 0, Ui.dp(this, 6));
+        cardFb.addView(fbFile);
+        final Runnable showFile = new Runnable() {
+            @Override public void run() {
+                String u = Updater.fileBackupUrl(UpdateLockActivity.this);
+                fbFile.setText(u.length() == 0
+                        ? tr("仓库文件 v/backup.json：没设（客户端就不会显示备用链接）",
+                             "倉庫檔案 v/backup.json：沒設（客戶端就不會顯示備用連結）",
+                             "Repo file v/backup.json: not set (clients show no backup link)")
+                        : tr("仓库文件 v/backup.json：" + u + "（改这个文件不用重新打包，填的这条比上面那条优先级低）",
+                             "倉庫檔案 v/backup.json：" + u + "（改這個檔案不用重新打包，填的這條比上面那條優先級低）",
+                             "Repo file v/backup.json: " + u + " (editing it needs no rebuild; it is used only when the field above is empty)"));
+            }
+        };
+        showFile.run();
+        Updater.fetchBackup(this, showFile);
+
         final EditText fbi = new EditText(this);
         fbi.setHint(tr("https://…（云盘分享链接）", "https://…（雲盤分享連結）", "https://… (cloud drive link)"));
         fbi.setText(fbUrl);

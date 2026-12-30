@@ -3,10 +3,19 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0913（versionCode 917）**
+- 版本：**1.8.0914（versionCode 918）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0914（918）· 云盘备用地址可走仓库文件（换链接不用重新打包）
+
+- 新增 `v/backup.json`：`{"url":"https://…","name":"1.8.0913","code":917,"at":ms}`。换云盘地址只改这一个文件，**不用改代码、不用重新出包**。
+- 客户端读取顺序：Gitee raw → GitHub 直连 → jsDelivr，缓存进 `fgh_upd` 的 `bk_url`；文件里 `url` 空或非 http(s) 就当作没设，旧缓存一并清掉。
+- 优先级：管理层「更新锁 → 备用下载地址」里手动下发的那条（带 `sg3` 签名）优先，为空时才用 `v/backup.json`。
+- 「发现新版本」弹窗的备用链接行改成常驻占位：手动点检查更新时后台刷一次文件，拿到地址就显形，拿不到保持隐藏；点击仍走系统浏览器。
+- 管理层「备用下载地址」卡片多一行状态，显示 `v/backup.json` 当前读到的地址或「没设」。
+- 发布脚本侧新增 `work/publish/set_backup.py <url> [版本名] [code]` / `--clear`，一次写 Gitee + GitHub 两份。
 
 ## 1.8.0913（917）· 备用下载地址（云盘兜底）
 

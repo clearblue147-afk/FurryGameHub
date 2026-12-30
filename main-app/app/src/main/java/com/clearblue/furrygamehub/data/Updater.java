@@ -60,6 +60,17 @@ public final class Updater {
             "https://raw.githubusercontent.com/clearblue147-afk/fgh-cards/main/v/hist.json";
     private static final String HIST_JSD =
             "https://cdn.jsdelivr.net/gh/clearblue147-afk/fgh-cards@main/v/hist.json";
+    /**
+     * 备用下载地址文件：Cloud CDN 直连不通时给人一条能自己打开的链接（云盘等）。
+     * 它单独躺一个文件里，换地址只改这份 JSON，不用重新打包、也不用重新发版。
+     * 结构：{"url":"https://…","name":"1.8.0913","code":917,"at":ms}（签名可选，见 bkOf）
+     */
+    private static final String BK_GT =
+            "https://gitee.com/clearbluefgh/furrygamehubyouju/raw/master/v/backup.json";
+    private static final String BK_RAW =
+            "https://raw.githubusercontent.com/clearblue147-afk/fgh-cards/main/v/backup.json";
+    private static final String BK_JSD =
+            "https://cdn.jsdelivr.net/gh/clearblue147-afk/fgh-cards@main/v/backup.json";
     private static final String[] MIRRORS = {
             "gitee", "", "https://gh-proxy.com/", "https://ghproxy.net/", "jsd"
     };
@@ -405,6 +416,78 @@ public final class Updater {
         return o != null && skip > 0 && o.optInt("code", 0) <= skip;
     }
 
+    /** 本机缓存的备用下载地址（不联网）：先看管理层在更新锁里设的那条，再看文件缓存。 */
+    public static String backupCached(Context c) {
+        String fb = "";
+        try { fb = UpdateLock.fallbackUrl(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater"); }
+        if (fb.length() > 0) return fb;
+        return sp(c).getString("bk_url", "");
+    }
+
+    /** 只取 v/backup.json 那一份缓存（不看更新锁里设的），给管理层看状态用。 */
+    public static String fileBackupUrl(Context c) {
+        return sp(c).getString("bk_url", "");
+    }
+
+    /** 备用地址文件里的版本名（没有就空串）。 */
+    public static String backupName(Context c) {
+        String fb = backupCached(c);
+        String u = sp(c).getString("bk_url", "");
+        if (fb.length() == 0 || !fb.equals(u)) return "";
+        return sp(c).getString("bk_name", "");
+    }
+
+    /**
+     * 后台读一次 v/backup.json 并写进缓存，读完回调（不保证有网）。
+     * 顺序：Gitee raw → GitHub 直连 → jsDelivr，和 latest.json 一致。
+     */
+    public static void fetchBackup(final Context c, final Runnable done) {
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String[] urls = {BK_GT, BK_RAW, BK_JSD};
+                for (String base : urls) {
+                    String url = base + (base.indexOf('?') >= 0 ? "&" : "?") + "t=" + System.currentTimeMillis();
+                    HttpURLConnection hc = null;
+                    try {
+                        hc = (HttpURLConnection) new URL(url).openConnection();
+                        hc.setConnectTimeout(3000);
+                        hc.setReadTimeout(3500);
+                        hc.setInstanceFollowRedirects(true);
+                        hc.setUseCaches(false);
+                        if (hc.getResponseCode() != 200) continue;
+                        InputStream in = hc.getInputStream();
+                        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                        byte[] buf = new byte[1024];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                        in.close();
+                        JSONObject o = new JSONObject(new String(bo.toByteArray(), "UTF-8"));
+                        String u = o.optString("url", "").trim();
+                        if (!(u.startsWith("https://") || u.startsWith("http://"))) {
+                            /* 文件里空着或写错：清掉缓存，别把旧地址一直挂在那儿 */
+                            sp(c).edit().remove("bk_url").remove("bk_name").apply();
+                            break;
+                        }
+                        sp(c).edit().putString("bk_url", u)
+                                .putString("bk_name", o.optString("name", "")).apply();
+                        break;
+                    } catch (Throwable ignored) {
+                        com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater");
+                    } finally {
+                        if (hc != null) hc.disconnect();
+                    }
+                }
+                if (done != null) {
+                    if (c instanceof Activity) {
+                        ((Activity) c).runOnUiThread(done);
+                    } else {
+                        done.run();
+                    }
+                }
+            }
+        }).start();
+    }
+
     public static void skip(Context c, int code) {
         sp(c).edit().putInt("upd_skip", code).apply();
     }
@@ -429,31 +512,51 @@ public final class Updater {
         body.addView(status);
 
         /* 备用地址（云盘之类）：CDN 短链下不动的时候，点一下就用浏览器打开，自己去下。
-           它不参与自动下载，所以不做白名单校验，只挡非 http(s)。 */
-        final String fb = UpdateLock.fallbackUrl(a);
+           来源两处：管理层在更新锁里设的那条（带签名），或者仓库里的 v/backup.json
+           ——后者换地址只要改文件，不用重新打包、不用重新发版。
+           它不参与自动下载，所以不做 CDN 白名单校验，只挡非 http(s)。 */
         final TextView alt = Sheet.note(a, p, "");
-        if (fb.length() > 0) {
-            alt.setText(L10n.tr(a, "下载很慢或失败？用备用链接（浏览器打开）",
-                            "下載很慢或失敗？用備用連結（瀏覽器開啟）",
-                            "Download slow or failing? Use the backup link (opens in browser)")
-                    + "\n" + fb);
-            alt.setTextColor(p.primary);
-            alt.setPadding(0, Ui.dp(a, 10), 0, 0);
-            alt.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    try {
-                        Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(fb));
-                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        a.startActivity(it);
-                    } catch (Throwable t) {
-                        Toast.makeText(a, L10n.tr(a, "打不开这条链接，先复制它到浏览器里",
-                                        "打不開這條連結，先複製它到瀏覽器裡",
-                                        "Can't open it; copy the link into a browser"), Toast.LENGTH_LONG).show();
-                    }
+        alt.setTextColor(p.primary);
+        alt.setPadding(0, Ui.dp(a, 10), 0, 0);
+        alt.setVisibility(View.GONE);
+        body.addView(alt);
+        final String[] fb = new String[]{backupCached(a)};
+        final Runnable paintAlt = new Runnable() {
+            @Override public void run() {
+                String u = backupCached(a);
+                fb[0] = u;
+                if (u.length() == 0) {
+                    alt.setText("");
+                    alt.setVisibility(View.GONE);
+                    return;
                 }
-            });
-            body.addView(alt);
-        }
+                String nm = backupName(a);
+                alt.setText(L10n.tr(a, "下载很慢或失败？用备用链接（浏览器打开）",
+                                "下載很慢或失敗？用備用連結（瀏覽器開啟）",
+                                "Download slow or failing? Use the backup link (opens in browser)")
+                        + (nm.length() == 0 ? "" : " · " + nm)
+                        + "\n" + u);
+                alt.setVisibility(View.VISIBLE);
+            }
+        };
+        paintAlt.run();
+        alt.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String u = fb[0] == null ? "" : fb[0].trim();
+                if (u.length() == 0) return;
+                try {
+                    Intent it = new Intent(Intent.ACTION_VIEW, Uri.parse(u));
+                    it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    a.startActivity(it);
+                } catch (Throwable t) {
+                    Toast.makeText(a, L10n.tr(a, "打不开这条链接，先复制它到浏览器里",
+                                    "打不開這條連結，先複製它到瀏覽器裡",
+                                    "Can't open it; copy the link into a browser"), Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        /* 手动点「检查更新」时才去刷这份备用地址，别在自动检查里白跑一次网络 */
+        if (manual) fetchBackup(a, paintAlt);
 
         /* 按钮用会自动换行的行容器：窄屏上三颗按钮放不下就落到第二行，
            不再把最右边那颗压成一条竖条。 */
@@ -487,7 +590,7 @@ public final class Updater {
                                 if (!ok) {
                                     status.setText(L10n.tr(a, "下载或校验失败：", "下載或校驗失敗：",
                                             "Download or check failed: ") + msg
-                                            + (fb.length() > 0
+                                            + (fb[0] != null && fb[0].length() > 0
                                             ? L10n.tr(a, "\n点上面的备用链接，用浏览器自己下载安装包。",
                                                     "\n點上面的備用連結，用瀏覽器自己下載安裝包。",
                                                     "\nTap the backup link above and grab the APK in your browser.")
