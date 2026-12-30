@@ -1,0 +1,24 @@
+Furry Game Hub 1.7.0872（versionCode 876）
+
+一、云端读写统一进任务池
+- 问题：data 层里大量云读写仍是「每调一次就 new Thread」。点赞、留言、统计对账、名片同步一次点击能同时冒出七八条线程去抢 TLS 握手，主线程被这些握手和锁饿住，表现就是「点着点着就无响应」。
+- 处理：CloudCard 18 处、Msg 3 处、Col 3 处、Stats 1 处，全部改走 core/Bg 固定线程池，线程数不再随点击次数增长。
+- 刻意留在池外的两类：
+  · data/Online 的在线人数心跳（一次要走完一串 broker，占住工人会让点一下的点赞排在它后面）；
+  · CloudCard.loadBoth（内部两条通道并行 + join，塞进同一个池会互相等待）。
+  这两处仍是短命线程，代码里写了原因，别再被后人「顺手统一」。
+
+二、任务池本身
+- 工人数 4 → 6：一次写要挨台发到 9 台 broker，两个工人在等连接名额（Mq MAX_OPEN=2）、两个在挨台发布，4 个就全占死；6 个留周转位，又不至于回到「点一下起五六条线程」。
+- ui/later 不再每次 new 一个 Handler（一次点击能建好几个，白扔的对象），全进程共用一个。
+- 超过 600ms 的任务记一条 AppLog：bg:slow:<任务名> <毫秒>；队列堆到 12 个以上记一条 bg:backlog（10 秒内只记一次）。以后哪个功能在暗处吃时间，日志里直接能看到名字。
+- 新增 Bg.cancel(Runnable)，页面关闭时可以撤掉还没跑的主线程回调。
+
+三、顺带修好的仓库问题
+- .gitignore 里写了 `data/`（本意是排除仓库根的应用库数据目录），结果把 main-app 下整包 `com/clearblue/furrygamehub/data/` 的源码也一起忽略了——之前几次「原原本本上传源码」其实一直缺这一层（53 个文件）。
+- 改成 `/data/`（只锚定仓库根）后，data 层补齐推送。
+
+四、验证
+- compileReleaseJavaWithJavac：BUILD SUCCESSFUL
+- :app:lintRelease：No issues found
+- assembleRelease：2,723,365B，签名 SHA-256 30ea81fb…b837f6
