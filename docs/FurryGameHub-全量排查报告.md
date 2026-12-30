@@ -2025,3 +2025,54 @@ APK：`https://aka.doubaocdn.com/s/vycX8mBoa6`
 `aapt` → `versionCode='918' versionName='1.8.0914'`；证书 SHA-256 `30ea81fb…b837f6` 一致；
 `set_backup.py --clear` 写入 Gitee + GitHub 两份（先落空文件占位）；发布三条腿回读 918，`v/hist.json` 12 条。
 APK：`https://aka.doubaocdn.com/s/P1UNKn9QFW`
+
+---
+
+## 74. 1.8.0915（919）· 更新锁「存不了」的真因 + 云盘提取码
+
+### 74.1 真因：Gitee 只有在「云端连上了」之后才会被顺手写
+
+`UpdateLock.save()` 原来是：
+
+```java
+for (String hp : Announce.allHosts(c)) {          // 8 台，串行
+    Mq m = Mq.openAuto(host, port, 6000);          // 每台 6 秒超时
+    m.publishRetained(TOPIC, payload);             // 镜像写在它里面（先 put 再发）
+    ok++;
+}
+if (ok > 0 || Mirrors.has(c, TOPIC)) ok(...)  else fail("Gitee 和云端都没写成功");
+```
+
+`Mq.publishRetained` 的镜像发生在**连接成功之后**。用户网络下 8 台 broker 全连不上 →
+循环里一次都没走到 `Mirrors.put` → Gitee 从头到尾没被尝试过；`ok == 0` 且 `Mirrors.has` 的
+`WROTE` 表里没有这条，于是报「Gitee 和云端都没写成功」。
+这正好对上用户的原话：**「别的地方连 Gitee 都正常，就更新锁这儿不好使」**。
+
+顺带两个体验问题：8 台 × 6 秒串行 ≈ 50 秒的「正在保存」；结果文案把「云端不通」和「Gitee 也没写」混成一句。
+
+### 74.2 改法
+
+1. **先写 Gitee**：`giteeOk = Mirrors.put(c, TOPIC, payload)` 直接在主流程里同步做，
+   成功即视为保存成功（同时写 `WROTE`/`MEMO`，保证保存后立刻回读能读到新值）。
+2. **云端并发、限总时长**：每台一个 daemon 线程，`openAuto(host, port, 3500)`，
+   `join` 到 9 秒截止；剩下的线程自行超时退出，不再拖住界面。
+3. **结果分开报**：`已写入 Gitee + 3 台云端` / `已写入 Gitee；云端这次没连上，客户端会从 Gitee 读，不影响生效`；
+   两边都失败时调 `CloudCard.gtProbe(c)` 把 Gitee 那边的原话附上（例如令牌失效、仓库不可写）。
+4. 已核实令牌权限：用同一令牌对 Gitee 私有路径 `r/_probe.json` 做过 POST/GET/DELETE，201/200 全通，
+   说明写侧本身没问题，问题只在「有没有去写」。
+
+### 74.3 云盘提取码
+
+- `fgh/ulock/v1`：新增 `pw` + `sg4 = HmacSHA256("ulock4|pw|<at>")`；
+  `pwOf()` 验签不过就当没密码（只影响「给人看一眼」这一用途，不参与下载）。
+- `v/backup.json`：新增 `pwd`；`Updater.fetchBackup` 一并缓存 `bk_pwd`，
+  文件里 `url` 空时把 `bk_pwd` 也清掉，避免旧密码挂在弹窗上。
+- `UpdateLockActivity`：`备用下载地址` 卡下新增「云盘提取码 / 密码（留空＝没有密码）」，`清空（不设）` 一并清掉；
+  `save()` 走新的 9 参重载。
+- `Updater.show()`：备用链接行追加「提取码：xxxx（长按这一行可复制）」；长按整行把「链接 + 提取码」复制进剪贴板。
+
+### 74.4 验证
+
+`compileReleaseJavaWithJavac` ✓；`lintRelease` → `No issues found.`；`assembleRelease` ✓（2,793,997 B）；
+`aapt` → `versionCode='919' versionName='1.8.0915'`；证书 SHA-256 `30ea81fb…b837f6` 一致；
+发布三条腿回读 919，`v/hist.json` 13 条。APK：`https://aka.doubaocdn.com/s/pP6ek2XyJs`

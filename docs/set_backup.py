@@ -3,7 +3,7 @@
 """
 把「云盘备用下载地址」写进仓库的 v/backup.json（Gitee + GitHub 各一份）。
 
-    python3 set_backup.py "https://pan.xxx.com/s/abcd" [版本名] [versionCode]
+    python3 set_backup.py "https://pan.xxx.com/s/abcd" [版本名] [versionCode] [提取码]
     python3 set_backup.py --clear          # 取消备用地址（写 {"url":""}）
 
 软件检测更新时读这份文件；文件里填的地址只在「更新锁里手动设的那条」为空时才用。
@@ -18,6 +18,12 @@ PATH = "v/backup.json"
 
 args = [a for a in sys.argv[1:] if a.strip()]
 clear = "--clear" in args
+pwd = ""
+if "--pwd" in args:
+    i = args.index("--pwd")
+    if i + 1 < len(args):
+        pwd = args[i + 1].strip()
+    args = args[:i] + args[i + 2:]
 args = [a for a in args if not a.startswith("--")]
 
 if not clear and not args:
@@ -30,6 +36,7 @@ if url and not (url.startswith("https://") or url.startswith("http://")):
     sys.exit(2)
 
 doc = {"url": url,
+       "pwd": pwd,
        "name": args[1].strip() if len(args) > 1 else "",
        "code": int(args[2]) if len(args) > 2 and args[2].strip().isdigit() else 0,
        "at": int(time.time() * 1000)}
@@ -58,7 +65,7 @@ if gsha:
     payload["sha"] = gsha
 st, _ = gitee("PUT" if gsha else "POST", PATH, payload)
 if st in (200, 201):
-    print("✓ Gitee v/backup.json：" + (url or "（已清空）"))
+    print("✓ Gitee v/backup.json：" + (url or "（已清空）") + (" · 提取码 " + pwd if pwd else ""))
     ok += 1
 else:
     print("✗ Gitee 写入失败 HTTP %s" % st)

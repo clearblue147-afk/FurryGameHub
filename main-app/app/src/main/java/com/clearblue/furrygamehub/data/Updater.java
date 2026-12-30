@@ -424,9 +424,25 @@ public final class Updater {
         return sp(c).getString("bk_url", "");
     }
 
+    /** 云盘提取码/密码（没有就空串）：管理层设的那条优先，其次文件里的。 */
+    public static String backupPwd(Context c) {
+        String fb = "";
+        try { fb = UpdateLock.fallbackUrl(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater"); }
+        if (fb.length() > 0) {
+            String pw = "";
+            try { pw = UpdateLock.fallbackPwd(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater"); }
+            if (pw != null && pw.length() > 0) return pw;
+        }
+        return sp(c).getString("bk_pwd", "");
+    }
+
     /** 只取 v/backup.json 那一份缓存（不看更新锁里设的），给管理层看状态用。 */
     public static String fileBackupUrl(Context c) {
         return sp(c).getString("bk_url", "");
+    }
+
+    public static String fileBackupPwd(Context c) {
+        return sp(c).getString("bk_pwd", "");
     }
 
     /** 备用地址文件里的版本名（没有就空串）。 */
@@ -465,11 +481,12 @@ public final class Updater {
                         String u = o.optString("url", "").trim();
                         if (!(u.startsWith("https://") || u.startsWith("http://"))) {
                             /* 文件里空着或写错：清掉缓存，别把旧地址一直挂在那儿 */
-                            sp(c).edit().remove("bk_url").remove("bk_name").apply();
+                            sp(c).edit().remove("bk_url").remove("bk_name").remove("bk_pwd").apply();
                             break;
                         }
                         sp(c).edit().putString("bk_url", u)
-                                .putString("bk_name", o.optString("name", "")).apply();
+                                .putString("bk_name", o.optString("name", ""))
+                                .putString("bk_pwd", o.optString("pwd", "").trim()).apply();
                         break;
                     } catch (Throwable ignored) {
                         com.clearblue.furrygamehub.core.Err.silent(ignored, "Updater");
@@ -531,11 +548,16 @@ public final class Updater {
                     return;
                 }
                 String nm = backupName(a);
+                final String pw = backupPwd(a);
                 alt.setText(L10n.tr(a, "下载很慢或失败？用备用链接（浏览器打开）",
                                 "下載很慢或失敗？用備用連結（瀏覽器開啟）",
                                 "Download slow or failing? Use the backup link (opens in browser)")
                         + (nm.length() == 0 ? "" : " · " + nm)
-                        + "\n" + u);
+                        + "\n" + u
+                        + (pw.length() == 0 ? ""
+                        : "\n" + L10n.tr(a, "提取码：" + pw + "（长按这一行可复制）",
+                                "提取碼：" + pw + "（長按這一行可複製）",
+                                "Passcode: " + pw + " (long-press to copy)")));
                 alt.setVisibility(View.VISIBLE);
             }
         };
@@ -552,6 +574,24 @@ public final class Updater {
                     Toast.makeText(a, L10n.tr(a, "打不开这条链接，先复制它到浏览器里",
                                     "打不開這條連結，先複製它到瀏覽器裡",
                                     "Can't open it; copy the link into a browser"), Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        alt.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                String u = fb[0] == null ? "" : fb[0].trim();
+                String pw = backupPwd(a);
+                String txt = pw.length() == 0 ? u : u + "\n" + pw;
+                if (txt.length() == 0) return false;
+                try {
+                    android.content.ClipboardManager cm =
+                            (android.content.ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("fgh", txt));
+                    Toast.makeText(a, L10n.tr(a, "链接和提取码已复制", "連結和提取碼已複製",
+                            "Link and passcode copied"), Toast.LENGTH_SHORT).show();
+                    return true;
+                } catch (Throwable t) {
+                    return false;
                 }
             }
         });

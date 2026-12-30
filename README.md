@@ -3,10 +3,21 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0914（versionCode 918）**
+- 版本：**1.8.0915（versionCode 919）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0915（919）· 更新锁保存改「先 Gitee 后云端」+ 云盘提取码
+
+- **修「一直说上传失败、连不上」**：原来 `save()` 是逐台 broker 串行连接，**连上了才顺手把 Gitee 镜像写了**。
+  网络差时 8 台全连不上 → Gitee 一次都没试过，界面却报「Gitee 和云端都没写成功」。
+  改成：**先同步写 Gitee（`Mirrors.put`，成功即算保存成功）**，云端再并发发、单台 3.5 秒、总共最多等 9 秒；
+  结果如实分开报——「已写入 Gitee + 3 台云端」或「已写入 Gitee；云端这次没连上，客户端会从 Gitee 读，不影响生效」。
+  真失败时附上 Gitee 连通性探测的原话，不再是一句「都没写成功」。
+- **云盘提取码**：`fgh/ulock/v1` 新增 `pw` + `sg4`（`HmacSHA256("ulock4|pw|at")`），`v/backup.json` 新增 `pwd`。
+  管理层「备用下载地址」下多一个「云盘提取码 / 密码（留空＝没有密码）」输入框，清空按钮一并清。
+  「发现新版本」弹窗的备用链接行多一行「提取码：xxxx（长按这一行可复制）」，长按复制「链接 + 提取码」。
 
 ## 1.8.0914（918）· 云盘备用地址可走仓库文件（换链接不用重新打包）
 

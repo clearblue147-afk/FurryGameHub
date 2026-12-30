@@ -54,6 +54,7 @@ public class UpdateLockActivity extends Activity {
     private String capUrl = "";
     /* 备用下载地址（云盘链接）：CDN 直连不通时，更新弹窗里给出这条让人用浏览器自己下 */
     private String fbUrl = "";
+    private String fbPwd = "";
     private ArrayList<String> ids = new ArrayList<String>();
     private boolean loaded;
 
@@ -199,6 +200,7 @@ public class UpdateLockActivity extends Activity {
                         capUrl = got != null ? got.optString("curl", "") : UpdateLock.capUrl(UpdateLockActivity.this);
                         if (capCode <= 0 || capUrl.length() == 0) { capCode = 0; capName = ""; capUrl = ""; }
                         fbUrl = UpdateLock.fallbackUrl(UpdateLockActivity.this);
+                        fbPwd = UpdateLock.fallbackPwd(UpdateLockActivity.this);
                         loaded = true;
                         if (spin != null) spin.setVisibility(View.GONE);
                         state.setText(got == null
@@ -402,13 +404,15 @@ public class UpdateLockActivity extends Activity {
         final Runnable showFile = new Runnable() {
             @Override public void run() {
                 String u = Updater.fileBackupUrl(UpdateLockActivity.this);
+                String fpw = Updater.fileBackupPwd(UpdateLockActivity.this);
+                String uShown = u + (fpw.length() == 0 ? "" : " · 提取码 " + fpw);
                 fbFile.setText(u.length() == 0
                         ? tr("仓库文件 v/backup.json：没设（客户端就不会显示备用链接）",
                              "倉庫檔案 v/backup.json：沒設（客戶端就不會顯示備用連結）",
                              "Repo file v/backup.json: not set (clients show no backup link)")
-                        : tr("仓库文件 v/backup.json：" + u + "（改这个文件不用重新打包，填的这条比上面那条优先级低）",
-                             "倉庫檔案 v/backup.json：" + u + "（改這個檔案不用重新打包，填的這條比上面那條優先級低）",
-                             "Repo file v/backup.json: " + u + " (editing it needs no rebuild; it is used only when the field above is empty)"));
+                        : tr("仓库文件 v/backup.json：" + uShown + "（改这个文件不用重新打包，填的这条比上面那条优先级低）",
+                             "倉庫檔案 v/backup.json：" + uShown + "（改這個檔案不用重新打包，填的這條比上面那條優先級低）",
+                             "Repo file v/backup.json: " + uShown + " (editing it needs no rebuild; it is used only when the field above is empty)"));
             }
         };
         showFile.run();
@@ -433,13 +437,39 @@ public class UpdateLockActivity extends Activity {
             }
         });
 
+        TextView pwdLabel = Ui.tv(this, tr("云盘提取码 / 密码（留空＝没有密码）",
+                "雲盤提取碼 / 密碼（留空＝沒有密碼）", "Cloud passcode (empty = none)"),
+                11.5f, p.textSub);
+        pwdLabel.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 4));
+        cardFb.addView(pwdLabel);
+        final EditText pwi = new EditText(this);
+        pwi.setHint(tr("留空就是不用密码", "留空就是不用密碼", "Leave empty if none"));
+        pwi.setText(fbPwd);
+        pwi.setTextSize(12.5f);
+        pwi.setSingleLine(true);
+        pwi.setInputType(android.text.InputType.TYPE_CLASS_TEXT);
+        pwi.setTextColor(p.text);
+        pwi.setHintTextColor(p.textSub);
+        pwi.setBackground(Ui.bg(this, p.surfaceAlt, 10));
+        pwi.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8));
+        cardFb.addView(pwi);
+        pwi.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(android.text.Editable e) {
+                fbPwd = e == null ? "" : e.toString().trim();
+            }
+        });
+
         LinearLayout fbRow = Ui.row(this);
         fbRow.setPadding(0, Ui.dp(this, 8), 0, 0);
         TextView fbClear = pill(tr("清空（不设）", "清空（不設）", "Clear"), false);
         fbClear.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 fbUrl = "";
+                fbPwd = "";
                 fbi.setText("");
+                pwi.setText("");
             }
         });
         fbRow.addView(fbClear);
@@ -778,7 +808,7 @@ public class UpdateLockActivity extends Activity {
         if (!loaded) return;
         if (spin != null) spin.setVisibility(View.VISIBLE);
         state.setText(tr("正在保存…", "正在儲存…", "Saving…"));
-        UpdateLock.save(this, on, ids, capCode, capName, capUrl, fbUrl, new CloudCard.Done() {
+        UpdateLock.save(this, on, ids, capCode, capName, capUrl, fbUrl, fbPwd, new CloudCard.Done() {
             @Override public void ok(final String m) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
