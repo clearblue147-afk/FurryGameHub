@@ -11,48 +11,26 @@
     <string name="tab_users">使用者</string>
     <string name="tab_about">關於</string>
 
-    <string name="home_greeting">歡迎來到</string>
-    <string name="home_tagline">獸遊聚集 · 獸遊與 AI 官網一站式導覽</string>
-    <string name="card_no_1">01</string>
-    <string name="card_no_2">02</string>
-    <string name="card_no_3">03</string>
-    <string name="card_no_4">04</string>
     <string name="card_apps_desc">85 款獸遊與工具，分類瀏覽與搜尋直達</string>
     <string name="card_ai_desc">34 個 AI 站點，官網與線上聊直達</string>
     <string name="card_furry_desc">國內 85 條 + 外國 146 條</string>
     <string name="card_plug_desc">隨包小工具，裝機即用</string>
-    <string name="home_about_title">軟體簡介</string>
-    <string name="home_about_body">獸遊聚集把「獸遊、AI 官網與 furry 網站」整理到一起：應用頁可依分類瀏覽 85 款獸遊與工具，AI 官網頁收錄 34 個常用 AI 站點，furry 網站頁分國內與外國兩部分，關於頁彙整其他作品與官方帳號。條目點開即為詳情頁，可在應用內開啟或複製連結。</string>
     <string name="home_features_title">功能一覽</string>
-    <string name="home_features_body">• 應用清單：85 款獸遊與工具，支援分類篩選與名稱搜尋\n• AI 官網：34 個站點，含官網、網頁線上聊與官方下載頁\n• furry 網站：國內 85 條 + 外國 146 條，國內與外國分區瀏覽\n• 作品與帳號：其他作品依類別分組並預設收起，官方帳號與群聊頻道單獨成欄\n• 介面：简体中文 / 繁體中文 / English 三語；薄荷主題；深淺色、字型大小、字體顏色、動畫速度皆可調\n• 適配：一般手機、大螢幕手機、平板與摺疊機分別排版</string>
-    <string name="home_source_title">來源說明</string>
-    <string name="home_source_body">以上內容皆來自作者整理的素材清單（應用清單、AI 網站清單、furry 網站清單、作品與帳號清單），圖示與擬人立繪取自同一素材包；清單中留空的簡介按原文保留。本應用僅作導覽與整理，不託管任何第三方內容。</string>
     <string name="home_stats_title">內容總覽</string>
     <string name="stat_apps">收錄應用</string>
-    <string name="stat_ai">AI 站點</string>
-    <string name="stat_furry">furry 網站</string>
-    <string name="stat_works">我的作品</string>
     <string name="home_shortcuts">快捷入口</string>
     <string name="home_shortcut_desc">點擊進入對應欄目</string>
 
     <string name="apps_title">應用</string>
-    <string name="apps_subtitle">共 %1$d 款 · 遊戲與工具</string>
-    <string name="apps_search_hint">搜尋名稱或分類</string>
-    <string name="apps_filter_all">全部</string>
     <string name="apps_empty">沒有符合的條目</string>
     <string name="label_version">版本</string>
     <string name="label_size">大小</string>
     <string name="label_package">套件名稱</string>
     <string name="label_category">分類</string>
-    <string name="label_links">相關連結</string>
-    <string name="label_source">網盤</string>
-
     <string name="ai_title">AI 官網</string>
     <string name="ai_subtitle">共 %1$d 個站點</string>
     <string name="ai_official">官網</string>
     <string name="ai_chat">網頁線上聊</string>
-    <string name="ai_download">官方下載頁</string>
-
     <string name="furry_title">furry 網站</string>
     <string name="furry_subtitle">國內與外國站點導覽</string>
     <string name="tab_domestic">國內部分</string>
@@ -64,8 +42,6 @@
 
     <string name="plugins_title">插件</string>
     <string name="plugins_subtitle">功能預留</string>
-    <string name="plugins_placeholder">插件功能正在規劃中，將在後續版本加入。</string>
-
     <string name="settings_title">設定</string>
     <string name="settings_language">語言</string>
     <string name="settings_glass_wallpaper">壁紙（各帳號獨立）</string>
@@ -91,24 +67,13 @@
     <string name="wallpaper_cat_texture">紋理</string>
     <string name="wallpaper_cat_4k">4K</string>
     <string name="wallpaper_cat_featured">精選</string>
-    <string name="wallpaper_cat_mammal">動物</string>
-    <string name="wallpaper_cat_bird">鳥類</string>
-    <string name="wallpaper_cat_plant">植物</string>
-    <string name="wallpaper_cat_insect">昆蟲</string>
-    <string name="wallpaper_cat_space">太空</string>
-    <string name="wallpaper_cat_art">藝術</string>
     <string name="wallpaper_cat_anime">動漫</string>
-    <string name="wallpaper_cat_photo">攝影</string>
     <string name="wallpaper_online_note">公開圖源：360 壁紙與 Lorem Picsum；全部為真實攝影/壁紙圖片，沒有虛擬資料。依分類分頁，作者與來源見圖片，只在你點擊時下載到本機。</string>
     <string name="wallpaper_online_loading">正在連線公開圖源…</string>
-    <string name="wallpaper_online_failed">連線失敗，請檢查網路後重試</string>
-    <string name="wallpaper_online_more">載入更多</string>
     <string name="wallpaper_online_retry">重試</string>
-    <string name="wallpaper_online_download">下載</string>
     <string name="wallpaper_online_downloading">下載中…</string>
     <string name="wallpaper_online_downloaded">已下載，可在背景選擇器裡直接使用</string>
     <string name="wallpaper_online_download_failed">下載失敗</string>
-    <string name="wallpaper_online_empty">暫無可下載壁紙</string>
     <string name="wallpaper_online_by">作者：%1$s</string>
     <string name="wallpaper_online_view">檢視</string>
     <string name="wallpaper_preview_loading">正在載入大圖…</string>
@@ -118,7 +83,6 @@
     <string name="wallpaper_online_source_note">公開圖源，作者與來源見列表；只在點擊下載時寫入本機。</string>
     <string name="wallpaper_preview_local_note">已下載到本機；可以先預覽實際背景效果，再決定套用。</string>
     <string name="wallpaper_preview_effect">預覽效果</string>
-    <string name="wallpaper_preview_apply">套用此背景</string>
     <string name="wallpaper_preview_builtin_note">內建壁紙；可檢視大圖、預覽實際背景效果或直接套用。</string>
     <string name="wallpaper_current_loading">%1$s · 第 %2$d / %3$d 頁 · 正在載入…</string>
     <string name="wallpaper_current_slow">%1$s · 第 %2$d / %3$d 頁 · 載入較慢，點重試</string>
@@ -127,12 +91,7 @@
     <string name="wallpaper_page_label">第</string>
     <string name="wallpaper_page_total">頁 / 共 %1$d 頁</string>
     <string name="wallpaper_page_jump">跳轉</string>
-    <string name="wallpaper_page_prev">上一頁</string>
-    <string name="wallpaper_page_next">下一頁</string>
     <string name="wallpaper_page_invalid">請輸入 1–%1$d 的頁碼</string>
-    <string name="wallpaper_page_slow">載入較慢，可點重試或換個分類</string>
-    <string name="wallpaper_page_empty">這一頁沒有更多壁紙了</string>
-    <string name="wallpaper_page_loading">正在載入第 %1$d 頁…</string>
     <string name="settings_clear_images">清除圖片資料</string>
     <string name="clear_images_title">清除壁紙圖片</string>
     <string name="clear_images_note">勾選要刪除的線上壁紙或自訂圖片；內建 12 張不會刪除。</string>
@@ -148,7 +107,6 @@
     <string name="wallpaper_custom_failed">無法讀取這張圖片</string>
     <string name="settings_style">介面風格</string>
     <string name="style_mint">薄荷</string>
-    <string name="style_glass">液態玻璃</string>
     <string name="style_glass_experimental">液態玻璃</string>
     <string name="glass_exp_title">開啟實驗級液態玻璃？</string>
     <string name="glass_exp_body">液態玻璃仍是實驗級功能：部分機型上玻璃折射、背景位移和彈窗模糊可能不穩定，也可能出現輕微卡頓。是否仍要開啟？</string>
@@ -167,7 +125,6 @@
     <string name="layout_fold2">二摺疊</string>
     <string name="layout_fold3">三摺疊</string>
     <string name="settings_current">目前生效</string>
-    <string name="settings_about">關於本應用</string>
     <string name="settings_font_size">字型大小</string>
     <string name="settings_text_color">字體顏色</string>
     <string name="settings_anim_speed">動畫速度</string>
@@ -185,11 +142,8 @@
     <string name="anim_fast">快</string>
 
     <string name="about_title">關於</string>
-    <string name="about_accounts">官方帳號</string>
     <string name="about_group">宣群</string>
     <string name="about_group_title">官方宣群</string>
-    <string name="about_group_hint">只放宣群連結，不放二維碼或圖片</string>
-    <string name="about_group_badge">連結位已預留</string>
     <string name="about_works">其他作品</string>
     <string name="about_works_hint">依類別分組，預設收起，點標題展開</string>
     <string name="group_ranks">排行榜與名錄</string>
@@ -202,9 +156,6 @@
     <string name="group_misc">其他</string>
     <string name="about_app_name">應用名稱</string>
     <string name="about_version">版本</string>
-    <string name="about_pages">內容來源</string>
-    <string name="about_pages_desc">應用、AI官網、furry網站、關於等欄目的內容均來自作者整理的素材清單</string>
-
     <string name="action_open_in_app">應用內開啟</string>
     <string name="action_copy_link">複製連結</string>
     <string name="action_cancel">取消</string>
@@ -225,8 +176,6 @@
     <string name="lang_en">English</string>
 
     <string name="loading">載入中…</string>
-    <string name="web_loading">正在載入</string>
-
     <string name="cat_game">遊戲</string>
     <string name="cat_tool">工具</string>
     <string name="cat_social">社交</string>
@@ -236,15 +185,11 @@
     <string name="cat_none">未分類</string>
 
     <string name="detail_title">詳情</string>
-    <string name="detail_hint">從左側選擇一筆查看詳情</string>
-    <string name="notice_foreign_once">該提醒在每次啟動軟體後首次進入外國部分時彈出</string>
-
     <string name="exit_title">確定要退出軟體嗎？</string>
     <string name="exit_message">再按一次返回鍵即可退出獸遊聚集。</string>
     <string name="exit_yes">退出</string>
     <string name="exit_no">取消</string>
 
-    <string name="settings_log_dir">日誌目錄</string>
     <string name="settings_log_dir_copied">日誌目錄路徑已複製</string>
     <string name="settings_storage">儲存權限</string>
     <string name="settings_storage_public">已寫入公用目錄 FurryGameHub</string>
@@ -258,11 +203,8 @@
 
     <string name="plugin_name">視頻音頻提取器</string>
     <string name="plugin_desc">從影片或音訊裡提取音軌，去首尾靜音、調音量、緩入緩出與關鍵幀曲線，匯出多種音訊格式。</string>
-    <string name="plugin_bundled">隨主軟體提供</string>
-    <string name="plugin_not_bundled">未隨包，需從外掛發布渠道取得</string>
     <string name="plugin_installed">已安裝</string>
     <string name="plugin_not_installed">未安裝</string>
-    <string name="plugins_actions">外掛操作</string>
     <string name="plugins_perms">權限管理</string>
     <string name="plugins_note">外掛不會在桌面顯示，只能從主軟體內進入；兩個軟體的日常日誌都保留 7 天，崩潰日誌一直保留。</string>
     <string name="action_open_plugin">點擊開啟應用</string>
@@ -274,11 +216,9 @@
     <string name="plugin_download_failed">外掛下載失敗，請稍後重試</string>
     <string name="action_plugin_apk_dir">外掛安裝包目錄</string>
     <string name="plugin_open_failed">開啟外掛失敗，請先安裝</string>
-    <string name="plugin_installing">正在安裝外掛，請在系統提示中確認</string>
     <string name="plugin_install_failed">安裝失敗，可在「外掛安裝包目錄」中手動安裝</string>
     <string name="plugin_apk_dir_copied">外掛安裝包目錄已複製</string>
     <string name="perm_app">本軟體權限</string>
-    <string name="perm_plugin">外掛權限</string>
     <string name="perm_none">（無）</string>
     <string name="perm_plugin_unknown">外掛未安裝且未隨包，暫時讀不到權限</string>
     <!-- 主頁（依參考圖排版）：頁首副標題、四張欄目卡、軟體詳情、功能一覽 -->
@@ -303,21 +243,9 @@
     <string name="feat_5_desc">深淺色與字級自選</string>
     <string name="plugin_downloading">正在下載外掛…</string>
     <string name="plugin_downloaded">已下載安裝包</string>
-    <string name="apps_audit_reviewed">已審</string>
-    <string name="apps_audit_pending">未審</string>
-    <string name="apps_pending_empty">暫無待審條目</string>
     <string name="pick_link">選擇連結</string>
-    <string name="pick_link_hint">請選擇要使用的連結</string>
     <string name="home_quote">科技是服務於人民的，不是掌控於人民的。
 當有科技造出來就是專門用於掌控人民的，那它就不應該出現。</string>
-    <string name="platform_filter_all">全部平台</string>
-    <string name="platform_windows">Windows</string>
-    <string name="platform_ios">iOS</string>
-    <string name="platform_android">Android</string>
-    <string name="platform_other">其他</string>
-    <string name="platform_macos">macOS</string>
-    <string name="platform_linux">Linux</string>
-    <string name="platform_harmony">HarmonyOS</string>
     <string name="refresh_pull">下拉重新整理</string>
     <string name="refresh_release">放開重新整理</string>
     <string name="refresh_running">正在重新整理…</string>
@@ -339,7 +267,6 @@
     <string name="plugin_state_label">狀態</string>
     <string name="label_unknown">未知</string>
     <string name="action_uninstall_plugin">解除安裝外掛</string>
-    <string name="plugin_uninstall_yes">解除安裝</string>
     <string name="plugin_uninstall_failed">無法開啟系統解除安裝介面</string>
     <string name="plugins_tools">外掛工具</string>
     <string name="plugins_perms_one">項權限</string>
@@ -430,7 +357,6 @@ TXT 匯入匯出：讀全文，翻譯後寫到原目錄，檔名加 _翻譯結�
 匯出：影片逐幀重編碼並複製原音訊；圖片輸出 PNG，儲存到相簿
 介面：主軟體同款青綠主題，淺色 / 深色 / 跟隨系統</string>
     <string name="plugin_check_update">檢查更新</string>
-    <string name="plugin_check_all">檢查全部外掛</string>
     <string name="plugin_update_latest_title">已是最新版本</string>
     <string name="plugin_update_latest_body">已安裝 %1$s，主軟體記錄的該外掛最新版也是 %2$s。</string>
     <string name="plugin_update_new_title">有新版本</string>

@@ -34,9 +34,6 @@ public class BounceScrollView extends ScrollView {
     /** 最大拉伸比例（相对容器高度）。 */
     private static final float MAX_OVER = 0.42f;
 
-    private Paint edgeMask;
-    private int edgeMaskH;
-
     private float lastY;
     private float overRaw;
     private boolean dragging;
@@ -234,8 +231,6 @@ public class BounceScrollView extends ScrollView {
         }
         return null;
     }
-
-    private static final float PULL_FIRE_RATIO = 0.6f;
 
     /** 触发刷新：页面接了 listeners 就走它的；没接就把这一页整个重建，别让下拉变成摆设。 */
     private void firePull() {

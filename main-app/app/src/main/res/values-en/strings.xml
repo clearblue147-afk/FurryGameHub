@@ -11,48 +11,26 @@
     <string name="tab_users">Users</string>
     <string name="tab_about">About</string>
 
-    <string name="home_greeting">Welcome to</string>
-    <string name="home_tagline">Furry Game Hub · One place for furry games and AI sites</string>
-    <string name="card_no_1">01</string>
-    <string name="card_no_2">02</string>
-    <string name="card_no_3">03</string>
-    <string name="card_no_4">04</string>
     <string name="card_apps_desc">85 furry games and tools, browse or search</string>
     <string name="card_ai_desc">34 AI sites with official links</string>
     <string name="card_furry_desc">85 domestic + 146 overseas</string>
     <string name="card_plug_desc">Bundled tools, ready after install</string>
-    <string name="home_about_title">About the app</string>
-    <string name="home_about_body">Furry Game Hub gathers furry games, AI sites and furry communities in one place: browse 85 games and tools by category in Apps, 34 AI sites in AI Sites, domestic and overseas furry sites in Furry Sites, and the author works and official accounts in About. Tap an entry to open its detail page, then open the link in-app or copy it.</string>
     <string name="home_features_title">Features</string>
-    <string name="home_features_body">• Apps: 85 games and tools with category filters and name search • AI Sites: 34 sites, including official site, web chat and download page • Furry Sites: 85 domestic plus 146 overseas, split into two sections • Works and accounts: other works grouped by type and collapsed by default; official accounts and group chats listed separately • Interface: Simplified Chinese, Traditional Chinese and English; mint theme; light or dark colors, font size, text color and animation speed are all adjustable • Layout: separate layouts for regular phones, large phones, tablets and foldables</string>
-    <string name="home_source_title">Content sources</string>
-    <string name="home_source_body">All content comes from the material lists compiled by the author (apps, AI sites, furry sites, works and accounts), and the icons and character illustrations are taken from the same material pack. Blank descriptions in the lists are kept verbatim. This app only organizes and links; it hosts no third-party content.</string>
     <string name="home_stats_title">Overview</string>
     <string name="stat_apps">Apps</string>
-    <string name="stat_ai">AI sites</string>
-    <string name="stat_furry">Furry sites</string>
-    <string name="stat_works">My works</string>
     <string name="home_shortcuts">Shortcuts</string>
     <string name="home_shortcut_desc">Tap to open a section</string>
 
     <string name="apps_title">Apps</string>
-    <string name="apps_subtitle">%1$d entries · games and tools</string>
-    <string name="apps_search_hint">Search name or category</string>
-    <string name="apps_filter_all">All</string>
     <string name="apps_empty">No matching entries</string>
     <string name="label_version">Version</string>
     <string name="label_size">Size</string>
     <string name="label_package">Package</string>
     <string name="label_category">Category</string>
-    <string name="label_links">Links</string>
-    <string name="label_source">Cloud drive</string>
-
     <string name="ai_title">AI Sites</string>
     <string name="ai_subtitle">%1$d sites in total</string>
     <string name="ai_official">Website</string>
     <string name="ai_chat">Web chat</string>
-    <string name="ai_download">Download page</string>
-
     <string name="furry_title">Furry Sites</string>
     <string name="furry_subtitle">Domestic and overseas site directory</string>
     <string name="tab_domestic">Domestic</string>
@@ -64,8 +42,6 @@
 
     <string name="plugins_title">Plugins</string>
     <string name="plugins_subtitle">Reserved</string>
-    <string name="plugins_placeholder">Plugins are still being planned and will arrive in a later version.</string>
-
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_glass_wallpaper">Wallpaper (per account)</string>
@@ -91,24 +67,13 @@
     <string name="wallpaper_cat_texture">Textures</string>
     <string name="wallpaper_cat_4k">4K</string>
     <string name="wallpaper_cat_featured">Featured</string>
-    <string name="wallpaper_cat_mammal">Animals</string>
-    <string name="wallpaper_cat_bird">Birds</string>
-    <string name="wallpaper_cat_plant">Plants</string>
-    <string name="wallpaper_cat_insect">Insects</string>
-    <string name="wallpaper_cat_space">Space</string>
-    <string name="wallpaper_cat_art">Art</string>
     <string name="wallpaper_cat_anime">Anime</string>
-    <string name="wallpaper_cat_photo">Photography</string>
     <string name="wallpaper_online_note">Public sources: 360 Wallpapers and Lorem Picsum. All are real photos/wallpapers, with no virtual data. Categories are paged and authors are shown; images download only when you tap them.</string>
     <string name="wallpaper_online_loading">Connecting to public source…</string>
-    <string name="wallpaper_online_failed">Connection failed. Check your network and retry.</string>
-    <string name="wallpaper_online_more">Load more</string>
     <string name="wallpaper_online_retry">Retry</string>
-    <string name="wallpaper_online_download">Download</string>
     <string name="wallpaper_online_downloading">Downloading…</string>
     <string name="wallpaper_online_downloaded">Downloaded. It is now selectable in the wallpaper picker.</string>
     <string name="wallpaper_online_download_failed">Download failed</string>
-    <string name="wallpaper_online_empty">No wallpapers available</string>
     <string name="wallpaper_online_by">By %1$s</string>
     <string name="wallpaper_online_view">View</string>
     <string name="wallpaper_preview_loading">Loading full image…</string>
@@ -118,7 +83,6 @@
     <string name="wallpaper_online_source_note">Public source; author and source page are shown in the list. Images are saved only when you tap download.</string>
     <string name="wallpaper_preview_local_note">Saved on this device. Preview the real background before applying.</string>
     <string name="wallpaper_preview_effect">Preview effect</string>
-    <string name="wallpaper_preview_apply">Apply this background</string>
     <string name="wallpaper_preview_builtin_note">Built-in wallpaper; view it large, preview the real background, or apply it.</string>
     <string name="wallpaper_current_loading">%1$s · page %2$d of %3$d · loading…</string>
     <string name="wallpaper_current_slow">%1$s · page %2$d of %3$d · slow, tap retry</string>
@@ -127,12 +91,7 @@
     <string name="wallpaper_page_label">Page</string>
     <string name="wallpaper_page_total">of %1$d</string>
     <string name="wallpaper_page_jump">Go</string>
-    <string name="wallpaper_page_prev">Previous</string>
-    <string name="wallpaper_page_next">Next</string>
     <string name="wallpaper_page_invalid">Enter a page from 1 to %1$d</string>
-    <string name="wallpaper_page_slow">Loading is slow. Retry or try another category.</string>
-    <string name="wallpaper_page_empty">No more wallpapers on this page</string>
-    <string name="wallpaper_page_loading">Loading page %1$d…</string>
     <string name="settings_clear_images">Clear image data</string>
     <string name="clear_images_title">Clear wallpaper images</string>
     <string name="clear_images_note">Select online wallpapers or the custom image to delete. The 12 built-in images are never deleted.</string>
@@ -148,7 +107,6 @@
     <string name="wallpaper_custom_failed">Could not read this image</string>
     <string name="settings_style">Interface style</string>
     <string name="style_mint">Mint</string>
-    <string name="style_glass">Liquid Glass</string>
     <string name="style_glass_experimental">Liquid Glass</string>
     <string name="glass_exp_title">Enable experimental Liquid Glass?</string>
     <string name="glass_exp_body">Liquid Glass is still experimental: on some devices refraction, background motion and dialog blur may be unstable or slightly laggy. Enable it anyway?</string>
@@ -167,7 +125,6 @@
     <string name="layout_fold2">Dual fold</string>
     <string name="layout_fold3">Triple fold</string>
     <string name="settings_current">Currently active</string>
-    <string name="settings_about">About this app</string>
     <string name="settings_font_size">Font size</string>
     <string name="settings_text_color">Text color</string>
     <string name="settings_anim_speed">Animation speed</string>
@@ -185,11 +142,8 @@
     <string name="anim_fast">Fast</string>
 
     <string name="about_title">About</string>
-    <string name="about_accounts">Official accounts</string>
     <string name="about_group">Group</string>
     <string name="about_group_title">Official group</string>
-    <string name="about_group_hint">Link only; no QR code or image</string>
-    <string name="about_group_badge">Link slot reserved</string>
     <string name="about_works">Other works</string>
     <string name="about_works_hint">Grouped by type and collapsed by default; tap a title to expand</string>
     <string name="group_ranks">Rankings and directories</string>
@@ -202,9 +156,6 @@
     <string name="group_misc">Others</string>
     <string name="about_app_name">App name</string>
     <string name="about_version">Version</string>
-    <string name="about_pages">Content source</string>
-    <string name="about_pages_desc">The Apps, AI Sites, Furry Sites and About sections all come from the material lists compiled by the author</string>
-
     <string name="action_open_in_app">Open in app</string>
     <string name="action_copy_link">Copy link</string>
     <string name="action_cancel">Cancel</string>
@@ -225,8 +176,6 @@
     <string name="lang_en">English</string>
 
     <string name="loading">Loading…</string>
-    <string name="web_loading">Loading</string>
-
     <string name="cat_game">Game</string>
     <string name="cat_tool">Tool</string>
     <string name="cat_social">Social</string>
@@ -236,15 +185,11 @@
     <string name="cat_none">Uncategorized</string>
 
     <string name="detail_title">Details</string>
-    <string name="detail_hint">Pick an item on the left to see details</string>
-    <string name="notice_foreign_once">This notice appears once per app launch when you first enter the overseas section</string>
-
     <string name="exit_title">Exit the app?</string>
     <string name="exit_message">Press Back again to exit Furry Game Hub.</string>
     <string name="exit_yes">Exit</string>
     <string name="exit_no">Cancel</string>
 
-    <string name="settings_log_dir">Log folder</string>
     <string name="settings_log_dir_copied">Log folder path copied</string>
     <string name="settings_storage">Storage access</string>
     <string name="settings_storage_public">Using the public FurryGameHub folder</string>
@@ -258,11 +203,8 @@
 
     <string name="plugin_name">Video &amp; Audio Extractor</string>
     <string name="plugin_desc">Extract audio from video or audio files, trim silence, adjust volume, fades and keyframe curves, export several formats.</string>
-    <string name="plugin_bundled">Included with the main app</string>
-    <string name="plugin_not_bundled">Not bundled; get it from the plugin channel</string>
     <string name="plugin_installed">Installed</string>
     <string name="plugin_not_installed">Not installed</string>
-    <string name="plugins_actions">Plugin actions</string>
     <string name="plugins_perms">Permission manager</string>
     <string name="plugins_note">This plugin has no launcher icon and can only be opened from the main app. Daily logs of both apps are kept for 7 days; crash logs are kept.</string>
     <string name="action_open_plugin">Tap to open app</string>
@@ -274,11 +216,9 @@
     <string name="plugin_download_failed">Plugin download failed; please try again later</string>
     <string name="action_plugin_apk_dir">Plugin package folder</string>
     <string name="plugin_open_failed">Could not open the plugin; please install it first</string>
-    <string name="plugin_installing">Installing; please confirm in the system prompt</string>
     <string name="plugin_install_failed">Install failed; you can install manually from the plugin folder</string>
     <string name="plugin_apk_dir_copied">Plugin package folder copied</string>
     <string name="perm_app">App permissions</string>
-    <string name="perm_plugin">Plugin permissions</string>
     <string name="perm_none">(none)</string>
     <string name="perm_plugin_unknown">Plugin is neither installed nor bundled, so permissions are unavailable</string>
     <!-- Home (reference layout): hero subtitle, four section cards, app details, features -->
@@ -303,21 +243,9 @@
     <string name="feat_5_desc">Light or dark, any font size</string>
     <string name="plugin_downloading">Downloading the plugin…</string>
     <string name="plugin_downloaded">Installer downloaded</string>
-    <string name="apps_audit_reviewed">Reviewed</string>
-    <string name="apps_audit_pending">Pending</string>
-    <string name="apps_pending_empty">No pending items yet</string>
     <string name="pick_link">Choose a link</string>
-    <string name="pick_link_hint">Pick the link to use</string>
     <string name="home_quote">Technology is meant to serve people, not to control them.
 If something is built only to control people, it should not exist.</string>
-    <string name="platform_filter_all">All platforms</string>
-    <string name="platform_windows">Windows</string>
-    <string name="platform_ios">iOS</string>
-    <string name="platform_android">Android</string>
-    <string name="platform_other">Other</string>
-    <string name="platform_macos">macOS</string>
-    <string name="platform_linux">Linux</string>
-    <string name="platform_harmony">HarmonyOS</string>
     <string name="refresh_pull">Pull to refresh</string>
     <string name="refresh_release">Release to refresh</string>
     <string name="refresh_running">Refreshing…</string>
@@ -339,7 +267,6 @@ Daily logs kept. Seven days, crash logs kept.</string>
     <string name="plugin_state_label">Status</string>
     <string name="label_unknown">Unknown</string>
     <string name="action_uninstall_plugin">Uninstall plugin</string>
-    <string name="plugin_uninstall_yes">Uninstall</string>
     <string name="plugin_uninstall_failed">Could not open the system uninstaller</string>
     <string name="plugins_tools">Plugin tools</string>
     <string name="plugins_perms_one">permission</string>
@@ -430,7 +357,6 @@ Molse cover: full screen / top half / bottom right / middle; Normal / formal sta
 Export: Video-by-frame coding and copying original audio; Picture Output PNG, save to album
 Interface: Master Software Same Green Theme, Light/ Dark/ Following System</string>
     <string name="plugin_check_update">Check for updates</string>
-    <string name="plugin_check_all">Check all plugins</string>
     <string name="plugin_update_latest_title">Already up to date</string>
     <string name="plugin_update_latest_body">Installed %1$s; the bundled latest version is %2$s.</string>
     <string name="plugin_update_new_title">Update available</string>

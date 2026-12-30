@@ -11,42 +11,17 @@
     <string name="tab_users">用户</string>
     <string name="tab_about">关于</string>
 
-    <string name="home_greeting">欢迎来到</string>
-    <string name="home_tagline">兽游聚集 · 兽游与 AI 官网一站式导航</string>
-    <string name="card_no_1">01</string>
-    <string name="card_no_2">02</string>
-    <string name="card_no_3">03</string>
-    <string name="card_no_4">04</string>
     <string name="card_apps_desc">85 款兽游与工具，分类浏览与搜索直达</string>
     <string name="card_ai_desc">34 个 AI 站点，官网与在线聊直达</string>
     <string name="card_furry_desc">国内 85 条 + 外国 146 条</string>
     <string name="card_plug_desc">随包小工具，装机即用</string>
-    <string name="home_about_title">软件简介</string>
-    <string name="home_about_body">兽游聚集把「兽游、AI 官网与 furry 网站」整理到一起：应用页按分类浏览 85 款兽游与工具，AI 官网页收录 34 个常用 AI 站点，furry 网站页分国内与外国两部分，关于页汇总其他作品与官方账号。条目点开即为详情页，可应用内打开或复制链接。</string>
     <string name="home_features_title">功能一览</string>
-    <string name="home_features_body">• 应用清单：85 款兽游与工具，支持分类筛选与名称搜索\n• AI 官网：34 个站点，含官网、网页在线聊与官方下载页\n• furry 网站：国内 85 条 + 外国 146 条，国内与外国分区浏览\n• 作品与账号：其他作品按类别分组并默认收起，官方账号与群聊频道单独成栏\n• 界面：简体中文 / 繁體中文 / English 三语；薄荷主题；深浅色、字号、字体颜色、动画速度均可调\n• 适配：普通手机、大屏手机、平板与折叠屏分别排版</string>
-    <string name="home_source_title">来源说明</string>
-    <string name="home_source_body">以上内容均来自作者整理的素材清单（应用清单、AI 网站清单、furry 网站清单、作品与账号清单），图标与拟人立绘取自同一素材包；清单中留空的简介按原文保留。本应用只做导航与整理，不托管任何第三方内容。</string>
     <string name="home_stats_title">内容总览</string>
     <string name="stat_apps">收录应用</string>
-    <string name="stat_ai">AI 站点</string>
-    <string name="stat_furry">furry 网站</string>
-    <string name="stat_works">我的作品</string>
     <string name="home_shortcuts">快捷入口</string>
     <string name="home_shortcut_desc">点击进入对应栏目</string>
 
     <string name="apps_title">应用</string>
-    <string name="apps_subtitle">共 %1$d 款 · 游戏与工具</string>
-    <string name="apps_search_hint">搜索名称或分类</string>
-    <string name="apps_filter_all">全部</string>
-    <string name="platform_filter_all">全部平台</string>
-    <string name="platform_windows">Windows</string>
-    <string name="platform_ios">iOS</string>
-    <string name="platform_android">安卓</string>
-    <string name="platform_other">其他</string>
-    <string name="platform_macos">macOS</string>
-    <string name="platform_linux">Linux</string>
-    <string name="platform_harmony">鸿蒙</string>
     <string name="refresh_pull">下拉刷新</string>
     <string name="refresh_release">松手刷新</string>
     <string name="refresh_running">正在刷新</string>
@@ -56,15 +31,10 @@
     <string name="label_size">大小</string>
     <string name="label_package">包名</string>
     <string name="label_category">分类</string>
-    <string name="label_links">相关链接</string>
-    <string name="label_source">网盘</string>
-
     <string name="ai_title">AI 官网</string>
     <string name="ai_subtitle">共 %1$d 个站点</string>
     <string name="ai_official">官网</string>
     <string name="ai_chat">网页在线聊</string>
-    <string name="ai_download">官方下载页</string>
-
     <string name="furry_title">furry 网站</string>
     <string name="furry_subtitle">国内与外国站点导航</string>
     <string name="tab_domestic">国内部分</string>
@@ -77,8 +47,6 @@
     <string name="plugins_title">插件</string>
     <string name="plugins_subtitle">独立安装的附属插件，装好后从这里进入</string>
     <string name="plugins_search_hint">搜索插件名称</string>
-    <string name="plugins_placeholder">插件功能正在规划中，将在后续版本加入。</string>
-
     <string name="settings_title">设置</string>
     <string name="settings_language">语言</string>
     <string name="settings_glass_wallpaper">壁纸（各账号独立）</string>
@@ -104,24 +72,13 @@
     <string name="wallpaper_cat_texture">纹理</string>
     <string name="wallpaper_cat_4k">4K</string>
     <string name="wallpaper_cat_featured">精选</string>
-    <string name="wallpaper_cat_mammal">动物</string>
-    <string name="wallpaper_cat_bird">鸟类</string>
-    <string name="wallpaper_cat_plant">植物</string>
-    <string name="wallpaper_cat_insect">昆虫</string>
-    <string name="wallpaper_cat_space">太空</string>
-    <string name="wallpaper_cat_art">艺术</string>
     <string name="wallpaper_cat_anime">动漫</string>
-    <string name="wallpaper_cat_photo">摄影</string>
     <string name="wallpaper_online_note">公开图源：360 壁纸与 Lorem Picsum；全部为真实摄影/壁纸图片，没有虚拟数据。按分类分页，作者与来源见图片，只在你点击时下载到本机。</string>
     <string name="wallpaper_online_loading">正在连接公开图源…</string>
-    <string name="wallpaper_online_failed">连接失败，请检查网络后重试</string>
-    <string name="wallpaper_online_more">加载更多</string>
     <string name="wallpaper_online_retry">重试</string>
-    <string name="wallpaper_online_download">下载</string>
     <string name="wallpaper_online_downloading">下载中…</string>
     <string name="wallpaper_online_downloaded">已下载，可在背景选择器里直接使用</string>
     <string name="wallpaper_online_download_failed">下载失败</string>
-    <string name="wallpaper_online_empty">暂无可下载壁纸</string>
     <string name="wallpaper_online_by">作者：%1$s</string>
     <string name="wallpaper_online_view">查看</string>
     <string name="wallpaper_preview_loading">正在加载大图…</string>
@@ -131,7 +88,6 @@
     <string name="wallpaper_online_source_note">公开图源，作者与来源见列表；只在点击下载时写入本机。</string>
     <string name="wallpaper_preview_local_note">已下载到本机；可以先预览实际背景效果，再决定应用。</string>
     <string name="wallpaper_preview_effect">预览效果</string>
-    <string name="wallpaper_preview_apply">应用此背景</string>
     <string name="wallpaper_preview_builtin_note">内置壁纸；可查看大图、预览实际背景效果或直接应用。</string>
     <string name="wallpaper_current_loading">%1$s · 第 %2$d / %3$d 页 · 正在加载…</string>
     <string name="wallpaper_current_slow">%1$s · 第 %2$d / %3$d 页 · 加载较慢，点重试</string>
@@ -140,12 +96,7 @@
     <string name="wallpaper_page_label">第</string>
     <string name="wallpaper_page_total">页 / 共 %1$d 页</string>
     <string name="wallpaper_page_jump">跳转</string>
-    <string name="wallpaper_page_prev">上一页</string>
-    <string name="wallpaper_page_next">下一页</string>
     <string name="wallpaper_page_invalid">请输入 1–%1$d 的页码</string>
-    <string name="wallpaper_page_slow">加载较慢，可点重试或换个分类</string>
-    <string name="wallpaper_page_empty">这一页没有更多壁纸了</string>
-    <string name="wallpaper_page_loading">正在加载第 %1$d 页…</string>
     <string name="settings_clear_images">清除图片数据</string>
     <string name="clear_images_title">清除壁纸图片</string>
     <string name="clear_images_note">勾选要删除的在线壁纸或自定义图片；内置 12 张不会删除。</string>
@@ -161,7 +112,6 @@
     <string name="wallpaper_custom_failed">无法读取这张图片</string>
     <string name="settings_style">界面风格</string>
     <string name="style_mint">薄荷</string>
-    <string name="style_glass">液态玻璃</string>
     <string name="style_glass_experimental">液态玻璃</string>
     <string name="glass_exp_title">开启实验级液态玻璃？</string>
     <string name="glass_exp_body">液态玻璃仍是实验级功能：部分机型上玻璃折射、背景位移和弹窗模糊可能不稳定，也可能出现轻微卡顿。是否仍要开启？</string>
@@ -180,7 +130,6 @@
     <string name="layout_fold2">二折叠</string>
     <string name="layout_fold3">三折叠</string>
     <string name="settings_current">当前生效</string>
-    <string name="settings_about">关于本应用</string>
     <string name="settings_font_size">字号</string>
     <string name="settings_text_color">字体颜色</string>
     <string name="settings_anim_speed">动画速度</string>
@@ -198,12 +147,8 @@
     <string name="anim_fast">快</string>
 
     <string name="about_title">关于</string>
-    <string name="about_accounts">官方账号</string>
     <string name="about_group">宣群</string>
     <string name="about_group_title">官方宣群</string>
-    <string name="about_group_hint">只放宣群链接，不放二维码或图片</string>
-    <string name="about_group_url" translatable="false"></string>
-    <string name="about_group_badge">链接位已预留</string>
     <string name="about_works">其他作品</string>
     <string name="about_works_hint">按类别分组，默认收起，点击标题展开</string>
     <string name="group_ranks">排行榜与名录</string>
@@ -216,9 +161,6 @@
     <string name="group_misc">其他</string>
     <string name="about_app_name">应用名称</string>
     <string name="about_version">版本</string>
-    <string name="about_pages">内容来源</string>
-    <string name="about_pages_desc">应用、AI官网、furry网站、关于等栏目的内容均来自作者整理的素材清单</string>
-
     <string name="action_open_in_app">应用内打开</string>
     <string name="action_copy_link">复制链接</string>
     <string name="action_cancel">取消</string>
@@ -239,8 +181,6 @@
     <string name="lang_en">English</string>
 
     <string name="loading">加载中…</string>
-    <string name="web_loading">正在加载</string>
-
     <string name="cat_game">游戏</string>
     <string name="cat_tool">工具</string>
     <string name="cat_special">特殊工具</string>
@@ -251,15 +191,11 @@
     <string name="cat_none">未分类</string>
 
     <string name="detail_title">详情</string>
-    <string name="detail_hint">从左侧选择一条查看详情</string>
-    <string name="notice_foreign_once">该提醒在每次启动软件后首次进入外国部分时弹出</string>
-
     <string name="exit_title">确定要退出软件吗？</string>
     <string name="exit_message">再按一次返回键即可退出兽游聚集。</string>
     <string name="exit_yes">退出</string>
     <string name="exit_no">取消</string>
 
-    <string name="settings_log_dir">日志目录</string>
     <string name="settings_log_dir_copied">日志目录路径已复制</string>
     <string name="settings_storage">存储权限</string>
     <string name="settings_storage_public">已写入公共目录 FurryGameHub</string>
@@ -287,11 +223,8 @@
 日常日志保留 7 天，崩溃日志一直保留</string>
     <string name="plugin_state_label">状态</string>
     <string name="label_unknown">未知</string>
-    <string name="plugin_bundled">随主软件提供</string>
-    <string name="plugin_not_bundled">未随包，需从插件发布渠道获取</string>
     <string name="plugin_installed">已安装</string>
     <string name="plugin_not_installed">未安装</string>
-    <string name="plugins_actions">插件操作</string>
     <string name="plugins_perms">权限管理</string>
     <string name="plugins_note">附属插件是单独的安装包，可独立安装；装好后也能从主软件内一键进入；两个软件的日常日志都保留 7 天，崩溃日志一直保留。</string>
     <string name="action_open_plugin">点击打开应用</string>
@@ -302,11 +235,9 @@
     <string name="plugin_download_yes">立即下载并安装</string>
     <string name="plugin_download_done">插件下载完成，正在打开系统安装界面</string>
     <string name="plugin_download_failed">插件下载失败，请稍后重试</string>
-    <string name="plugin_uninstall_yes">前往卸载</string>
     <string name="plugin_uninstall_failed">未能打开系统卸载界面，请在系统设置里手动卸载</string>
     <string name="action_plugin_apk_dir">插件安装包目录</string>
     <string name="plugin_open_failed">打开插件失败，请重试或重新安装插件</string>
-    <string name="plugin_installing">正在安装插件，请在系统提示里确认</string>
     <string name="plugin_install_failed">安装失败，可在「插件安装包目录」里手动安装</string>
     <string name="plugin_apk_dir_copied">插件安装包目录已复制</string>
     <string name="plugins_tools">通用操作</string>
@@ -338,7 +269,6 @@
 没内容时先收成一颗小球，再向上滑出屏幕；来消息从上方滑下来并放大到内容大小
 来电专属效果：边缘呼吸光晕 + 三层扩散圆环 + 回到通话按钮
 顶部悬浮胶囊：不占桌面图标，由主软件按组件名打开\n点一下弹簧式长开、再点一下收起，展开时内容随尺寸淡入\n实时活动：充电与电量、计时器、正在播放的音乐、新通知、来电\n左右轻滑在这些活动之间循环切换\n展开后可操作：暂停／继续计时、加一分钟、播放／暂停、下一首、打开或清掉通知\n上下位置 0–240 dp 自由调节，专为躲开刘海与状态栏\n宽度、高度、圆角、六种配色、动画速度都能改\n按需申请权限：悬浮窗、通知使用权、电话状态、通知\n设置与数据独立存在插件里，与主软件互不相通</string>
-    <string name="perm_plugin">附属插件权限</string>
     <string name="perm_none">（无）</string>
     <string name="perm_plugin_unknown">插件未安装且未随包，暂时读不到权限</string>
     <!-- 主页（按参考图排版）：页头副标题、四张栏目卡、软件详情、功能一览 -->
@@ -363,11 +293,7 @@
     <string name="feat_5_desc">深浅色与字号自选</string>
     <string name="plugin_downloading">正在下载插件…</string>
     <string name="plugin_downloaded">已下载安装包</string>
-    <string name="apps_audit_reviewed">已审</string>
-    <string name="apps_audit_pending">未审</string>
-    <string name="apps_pending_empty">暂无待审软件</string>
     <string name="pick_link">选择链接</string>
-    <string name="pick_link_hint">请选择要使用的链接</string>
     <string name="settings_legal">协议与条款</string>
     <string name="home_quote">科技是服务于人民的，不是掌控于人民的。
 当有科技造出来就是专门用于掌控人民的，那他就不应该出现。</string>
@@ -446,7 +372,6 @@ TXT 导入导出：读全文，翻译后写到原目录，文件名加 _翻译�
 界面：主软件同款青绿主题，浅色 / 深色 / 跟随系统</string>
 
     <string name="plugin_check_update">检测更新</string>
-    <string name="plugin_check_all">检测全部插件更新</string>
     <string name="plugin_update_latest_title">当前已是最新版</string>
     <string name="plugin_update_latest_body">已安装 %1$s，主软件记录的该插件最新版也是 %2$s。
 

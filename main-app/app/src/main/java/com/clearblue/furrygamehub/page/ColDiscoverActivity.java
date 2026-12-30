@@ -42,7 +42,6 @@ public class ColDiscoverActivity extends Activity {
     private boolean lastFromCache = false;
     /** 标签 → 合集 uid 集合（后台算一次，改了关键字才重算）。 */
     private java.util.HashMap<String, java.util.HashSet<String>> tagIdx;
-    private java.util.List<String> tagNames;
     private String tagIdxWord = null;
 
     @Override protected void attachBaseContext(android.content.Context base) {

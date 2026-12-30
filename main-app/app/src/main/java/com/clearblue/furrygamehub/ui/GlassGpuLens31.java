@@ -97,7 +97,6 @@ public final class GlassGpuLens31 {
 
     private static boolean failed;
     private static RuntimeShader shader;
-    private static int shaderVersion = -1;
     private static Bitmap shaderBitmap;
     private static final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
     private static final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);

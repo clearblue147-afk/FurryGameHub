@@ -50,7 +50,6 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     String killWaiting = null;
 
     /** 在线判定：用户目录里最近这么久上传过，就当作在线（保留消息不是心跳，只能是近似）。 */
-    private static final long ONLINE_MS = 20L * 60L * 1000L;
 
     Palette p;
     boolean glass;

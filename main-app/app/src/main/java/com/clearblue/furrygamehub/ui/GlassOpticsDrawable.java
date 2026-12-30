@@ -53,7 +53,6 @@ public final class GlassOpticsDrawable extends GradientDrawable {
     private int renderW, renderH, renderVersion = -1;
     private int renderParallax = Integer.MIN_VALUE;
     private float renderOriginX = Float.NaN, renderOriginY = Float.NaN;
-    private final RectF tmpRect = new RectF();
     private final Path clipPath = new Path();
     private final Paint drawPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG
             | Paint.DITHER_FLAG);

@@ -1,0 +1,36 @@
+FurryGameHub 1.7.0860（864）更新说明
+
+一、零引用字段：10 个全清
+- ColDiscoverActivity.tagNames（List<String>，既没被 add 也没被读）
+- MgmtActivity.ONLINE_MS（20 分钟在线阈值常量，在线判定走别处）
+- PageApps.liveCatCache（旧分类计数缓存）
+- BounceScrollView.edgeMask / edgeMaskH / PULL_FIRE_RATIO
+- CardBoard.ITEM_H / RADIUS_FILL
+- GlassGpuLens31.shaderVersion
+- GlassOpticsDrawable.tmpRect
+
+二、无用资源：73 条
+- 65 条三语字符串（首页问候/标语、card_no_*、home_about_*、stat_*、apps_subtitle 等
+  已被现版首页与列表取代的旧文案），三个语言文件同步删，不会出现某语言缺项。
+- 3 条字符串与 2 个导航图标（ic_nav_about / ic_nav_about_on）：导航只有 8 个 Tab，
+  关于页走设置入口，这两张图从没进过 Tab 列表。
+- 2 个矢量图 ic_logo.xml / ic_vpn_zone.xml。
+
+三、保留的「假死」资源（重要，别以后又删）
+- 33 个 ic_ai_*（发散 AI 站点图标）：assets JSON 里按 key 名字取，
+  lint 看不到 getIdentifier 动态取，属于正常误报。
+- ic_ai_360zhineng、ai_chat、loading：assets 里有同名 key，按名取，保留。
+- settings_*（7 个）、ic_plugin_*（全部）：源码里按名拼取或按名查表，
+  白名单已写进核对脚本思路：凡名字出现在 assets JSON / 源码 / res XML 的一律保留。
+
+四、核对方法（这次为什么不会误删）
+1. 从 lint 报的 UnusedResources 拿清单（74 条 → 处理完剩 41 条）；
+2. 逐条查三处：`R.string/R.drawable` 精确引用、`getIdentifier("名字")`、assets JSON 同名 key；
+3. 三处都没有才删；
+4. 删完立刻 assembleRelease —— AAPT 会因 XML/manifest 引用缺失直接报错，
+   这次构建通过，说明没有任何布局或清单还在引用被删的资源。
+
+五、验证
+- lint：0 error / 300 warnings（862 是 373、863 是 374，这一版降 74 条）。
+- APK 2,701,833 字节（862 是 2,723,701，-21.9KB），签名 SHA-256
+  30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6（与其他版本一致）。

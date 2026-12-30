@@ -73,9 +73,7 @@ public class CardBoard extends FrameLayout {
     /** 焦点到左右两条中心的横向距离（占面板宽），三条挨得近才像一个圈上的相邻格。 */
     private static final float SIDE_GAP = 0.310f;
     /** 一条文字的高度（相对面板高），另有绝对上限。 */
-    private static final float ITEM_H = 0.480f;
     /** 圈的半径几乎铺满面板，只留一条文字的余量，视觉上圈更大。 */
-    private static final float RADIUS_FILL = 0.99f;
 
     /** 竖屏面板高度比例：接近正方形，圈才圆得起来。 */
     public static final float PORTRAIT_H = 0.460f;

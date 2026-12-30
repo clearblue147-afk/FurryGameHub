@@ -193,7 +193,6 @@ public class PageApps extends FrameLayout {
     /** 标签数量在本次页面生命周期内不变，缓存后避免每开一次筛选面板就全表重扫 18k 条。 */
     private Runnable pendingFilter;
     /** 题材型分类的实时计数缓存，按分类名存，避免每次打开面板都全表扫一遍。 */
-    private static final java.util.HashMap<String, Integer> liveCatCache = new java.util.HashMap<String, Integer>();
 
     public PageApps(Activity a, Palette p, LayoutCfg cfg, Pages.Host host) {
         super(a);
