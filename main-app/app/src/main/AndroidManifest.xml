@@ -69,7 +69,6 @@
         <activity
             android:name="com.clearblue.furrygamehub.core.MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:resizeableActivity="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection"
             android:windowSoftInputMode="adjustResize">
@@ -113,7 +112,6 @@
         <activity
             android:name="com.clearblue.furrygamehub.DownloadActivity"
             android:exported="false"
-            android:label="@string/app_name"
             android:resizeableActivity="true"
             android:parentActivityName=".core.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
@@ -121,7 +119,6 @@
         <activity
             android:name="com.clearblue.furrygamehub.page.DetailActivity"
             android:exported="false"
-            android:label="@string/app_name"
             android:resizeableActivity="true"
             android:parentActivityName=".core.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
@@ -177,70 +174,60 @@
     <activity
         android:name="com.clearblue.furrygamehub.page.LibraryImportActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.SignActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.MsgBoardActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.ColActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.BackupActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.ColDiscoverActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.LibraryDataActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.ProfileGuestActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.ProfileRecActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.CloudCardActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
@@ -249,63 +236,54 @@
     <activity
         android:name="com.clearblue.furrygamehub.page.MgmtActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.WipeActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.TombActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.CrashLogsActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.UpdateLockActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.AnnounceReadActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.AnnounceLogActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.page.AboutActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />
     <activity
         android:name="com.clearblue.furrygamehub.link.LinkHealthActivity"
         android:exported="false"
-        android:label="@string/app_name"
         android:resizeableActivity="true"
         android:parentActivityName=".core.MainActivity"
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" />

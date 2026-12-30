@@ -76,9 +76,7 @@ public final class GlassTouch {
         if (v.getBackground() instanceof GlassOpticsDrawable) {
             highlight.setCorner(((GlassOpticsDrawable) v.getBackground()).radiusPx());
         }
-        if (Build.VERSION.SDK_INT >= 18) {
-            v.getOverlay().add(highlight);
-        }
+        v.getOverlay().add(highlight);
         v.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override public void onLayoutChange(View view, int l, int t, int r, int b,
                                                  int ol, int ot, int or, int ob) {
@@ -247,9 +245,7 @@ public final class GlassTouch {
         int w = Math.max(1, v.getWidth()), h = Math.max(1, v.getHeight());
         v.setPivotX(w * 0.5f);
         v.setPivotY(h * 0.5f);
-        if (Build.VERSION.SDK_INT >= 12) {
-            v.setCameraDistance(v.getResources().getDisplayMetrics().density * 2400f);
-        }
+        v.setCameraDistance(v.getResources().getDisplayMetrics().density * 2400f);
     }
 
     /** 按下是“缩小 + 压暗 + 朝手指倾斜 + 轻移”；抬起用同一个属性动画收回，不打架。 */

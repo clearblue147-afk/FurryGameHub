@@ -111,14 +111,11 @@ public final class Ui {
     }
 
     public static Drawable ripple(Context c, Drawable content, int rippleColor) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            /* 必须给 mask：没有 mask 的 ripple 是无边界的，会从触点一直扩到整块最远角，冒出一个大圆 */
-            GradientDrawable mask = new GradientDrawable();
-            mask.setColor(0xFFFFFFFF);
-            mask.setCornerRadius(dp(c, 10));
-            return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
-        }
-        return content;
+        /* 必须给 mask：没有 mask 的 ripple 是无边界的，会从触点一直扩到整块最远角，冒出一个大圆 */
+        GradientDrawable mask = new GradientDrawable();
+        mask.setColor(0xFFFFFFFF);
+        mask.setCornerRadius(dp(c, 10));
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, mask);
     }
 
     /**

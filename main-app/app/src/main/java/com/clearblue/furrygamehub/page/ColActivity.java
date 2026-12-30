@@ -801,7 +801,7 @@ public class ColActivity extends Activity {
                     DataStore.Software sw = null;
                     try { sw = db.byId(Long.parseLong(id)); } catch (Throwable ignored) {}
                     final String title = sw == null ? ("#" + id) : sw.name;
-                    if (q[0].length() > 0 && !title.toLowerCase().contains(q[0].toLowerCase())) continue;
+                    if (q[0].length() > 0 && !title.toLowerCase(java.util.Locale.ROOT).contains(q[0].toLowerCase(java.util.Locale.ROOT))) continue;
                     LinearLayout r = Ui.row(ColActivity.this);
                     r.setGravity(Gravity.CENTER_VERTICAL);
                     if (batch[0]) {

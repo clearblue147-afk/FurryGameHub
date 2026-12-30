@@ -502,7 +502,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
         int shown = 0;
 
         /* 先筛一遍再排序：关键词命中名字或称号；排序在筛选之后做，换了排序也不会漏人 */
-        final String lc = userQuery.toLowerCase();
+        final String lc = userQuery.toLowerCase(java.util.Locale.ROOT);
         final java.util.List<Integer> picked = new java.util.ArrayList<Integer>();
         for (int i = 0; i < users.length(); i++) {
             JSONObject o = users.optJSONObject(i);
@@ -528,7 +528,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
             }
             if (lc.length() > 0) {
                 String nm = o.optString("n", "");
-                if (nm.toLowerCase().indexOf(lc) < 0 && t0.toLowerCase().indexOf(lc) < 0) continue;
+                if (nm.toLowerCase(java.util.Locale.ROOT).indexOf(lc) < 0 && t0.toLowerCase(java.util.Locale.ROOT).indexOf(lc) < 0) continue;
             }
             picked.add(i);
         }

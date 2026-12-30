@@ -389,13 +389,13 @@ public class AnnounceReadActivity extends Activity {
         listBox.addView(srow);
 
         int shown = 0;
-        String q = whoQuery.toLowerCase();
+        String q = whoQuery.toLowerCase(java.util.Locale.ROOT);
         for (final JSONObject o : reads) {
             int v = o == null ? 0 : o.optInt("ver", 0);
             String key = v > 0 ? String.valueOf(v) : tr("版本未知", "版本未知", "unknown");
             if (verFilter.length() > 0 && !key.equals(verFilter)) continue;
             if (q.length() > 0) {
-                String hay = (o.optString("u", "") + " " + o.optString("n", "")).toLowerCase();
+                String hay = (o.optString("u", "") + " " + o.optString("n", "")).toLowerCase(java.util.Locale.ROOT);
                 if (hay.indexOf(q) < 0) continue;
             }
             listBox.addView(rowOf(o));

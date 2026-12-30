@@ -223,7 +223,7 @@ public final class Sheet {
         if (!(c instanceof android.app.Activity)) return true;
         android.app.Activity a = (android.app.Activity) c;
         if (a.isFinishing()) return false;
-        return android.os.Build.VERSION.SDK_INT < 17 || !a.isDestroyed();
+        return !a.isDestroyed();
     }
 
     /** 当前 Activity 是否还有正在显示的弹窗；用于决定 onResume 兜底清模糊能不能执行。 */

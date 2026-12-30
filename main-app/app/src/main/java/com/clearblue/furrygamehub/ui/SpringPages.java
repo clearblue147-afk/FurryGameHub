@@ -107,7 +107,7 @@ public final class SpringPages {
         spine.setBackgroundColor(SpringStyle.accent(a));
         FrameLayout.LayoutParams spineLp = new FrameLayout.LayoutParams(
                 SpringStyle.dp(a, 5), SpringStyle.dp(a, 64));
-        spineLp.gravity = Gravity.LEFT | Gravity.TOP;
+        spineLp.gravity = Gravity.START | Gravity.TOP;
         spineLp.topMargin = SpringStyle.dp(a, 8);
         head.addView(spine, spineLp);
 
@@ -122,7 +122,7 @@ public final class SpringPages {
         seal.setAlpha(0.86f);
         FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(
                 SpringStyle.dp(a, 22), SpringStyle.dp(a, 22));
-        slp.gravity = Gravity.RIGHT | Gravity.TOP;
+        slp.gravity = Gravity.END | Gravity.TOP;
         slp.topMargin = SpringStyle.dp(a, 8);
         slp.rightMargin = SpringStyle.dp(a, 4);
         head.addView(seal, slp);

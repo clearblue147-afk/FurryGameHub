@@ -300,8 +300,8 @@ public class AnnounceLogActivity extends Activity {
             if (o == null) continue;
             if (unreadOnly && o.optInt("rd", 0) == 1) continue;
             if (query.length() > 0) {
-                String hay = (o.optString("t", "") + " " + o.optString("b", "")).toLowerCase();
-                if (hay.indexOf(query.toLowerCase()) < 0) continue;
+                String hay = (o.optString("t", "") + " " + o.optString("b", "")).toLowerCase(java.util.Locale.ROOT);
+                if (hay.indexOf(query.toLowerCase(java.util.Locale.ROOT)) < 0) continue;
             }
             if (rangeFrom > 0L && o.optLong("at", 0L) < rangeFrom) continue;
             listBox.addView(cardOf(o));

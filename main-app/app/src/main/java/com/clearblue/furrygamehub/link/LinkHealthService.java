@@ -140,7 +140,7 @@ public class LinkHealthService extends Service {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setProgress(Math.max(1, total), Math.min(done, Math.max(1, total)), total <= 0);
-        if (Build.VERSION.SDK_INT >= 21) b.setCategory(Notification.CATEGORY_PROGRESS);
+        b.setCategory(Notification.CATEGORY_PROGRESS);
 
         Intent act = new Intent(this, LinkHealthService.class);
         act.setAction(paused ? ACTION_RESUME : ACTION_PAUSE);

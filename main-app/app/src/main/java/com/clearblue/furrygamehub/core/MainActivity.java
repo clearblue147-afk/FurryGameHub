@@ -163,7 +163,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
     private final Runnable killTick = new Runnable() {
         @Override public void run() {
             try {
-                if (isFinishing() || (android.os.Build.VERSION.SDK_INT >= 17 && isDestroyed())) return;
+                if (isFinishing() || isDestroyed()) return;
                 checkKilled();
             } catch (Throwable ignored) {
             }
@@ -945,13 +945,13 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         leftSideLayer = sideLayer(panelW, scrim, true);
         leftSidePanel = sideBody(true, glass, panelW);
         leftSideLayer.addView(leftSidePanel, new FrameLayout.LayoutParams(
-                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.LEFT));
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START));
         leftSidePanel.setTranslationX(-panelW);
 
         rightSideLayer = sideLayer(panelW, scrim, false);
         rightSidePanel = sideBody(false, glass, panelW);
         rightSideLayer.addView(rightSidePanel, new FrameLayout.LayoutParams(
-                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT));
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.END));
         rightSidePanel.setTranslationX(panelW);
 
         leftSideLayer.setVisibility(View.GONE);
@@ -966,7 +966,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             @Override public void onClick(View v) { openSide(1); }
         });
         FrameLayout.LayoutParams llp = new FrameLayout.LayoutParams(
-                Ui.dp(this, 24), Ui.dp(this, 62), Gravity.LEFT | Gravity.CENTER_VERTICAL);
+                Ui.dp(this, 24), Ui.dp(this, 62), Gravity.START | Gravity.CENTER_VERTICAL);
         root.addView(left, llp);
 
         TextView right = Ui.tv(this, "⋯", 15, p.textSub, true);
@@ -977,7 +977,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             @Override public void onClick(View v) { openSide(2); }
         });
         FrameLayout.LayoutParams rlp = new FrameLayout.LayoutParams(
-                Ui.dp(this, 24), Ui.dp(this, 62), Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+                Ui.dp(this, 24), Ui.dp(this, 62), Gravity.END | Gravity.CENTER_VERTICAL);
         root.addView(right, rlp);
 
         edgeSwipe(root, true);
@@ -1068,7 +1068,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
 
     private void renderSideSearch(LinearLayout out, String raw) {
         out.removeAllViews();
-        String q = raw == null ? "" : raw.trim().toLowerCase();
+        String q = raw == null ? "" : raw.trim().toLowerCase(java.util.Locale.ROOT);
         if (q.length() == 0) {
             TextView tip = Ui.tv(this, L10n.tr(this, "输入关键词：应用名、插件名或设置项",
                             "輸入關鍵字：應用名稱、外掛名稱或設定項目",
@@ -1097,7 +1097,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         for (final PluginWare.Item it : PluginWare.all()) {
             if (shown >= MAX) break;
             String name = it.name(this);
-            if (name == null || !name.toLowerCase().contains(q)) continue;
+            if (name == null || !name.toLowerCase(java.util.Locale.ROOT).contains(q)) continue;
             out.addView(sideResultRow(name, L10n.tr(this, "插件", "外掛", "Plugin"), new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     PagePlugins.setSearch(it.name(MainActivity.this));
@@ -1118,7 +1118,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             int id = getResources().getIdentifier(row[0], "string", getPackageName());
             if (id == 0) continue;
             final String label = getString(id);
-            if (!label.toLowerCase().contains(q)) continue;
+            if (!label.toLowerCase(java.util.Locale.ROOT).contains(q)) continue;
             out.addView(sideResultRow(label, L10n.tr(this, "设置", "設定", "Settings"), new View.OnClickListener() {
                 @Override public void onClick(View v) { closeSide(); setTab(Pages.TAB_SETTINGS); }
             }));
@@ -1127,7 +1127,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
 
         for (final Recent.Entry e : Recent.list(this)) {
             if (shown >= MAX) break;
-            if (e.label == null || !e.label.toLowerCase().contains(q)) continue;
+            if (e.label == null || !e.label.toLowerCase(java.util.Locale.ROOT).contains(q)) continue;
             out.addView(sideResultRow(e.label, L10n.tr(this, "最近", "最近", "Recent"), new View.OnClickListener() {
                 @Override public void onClick(View v) { closeSide(); Recent.open(MainActivity.this, e); }
             }));
@@ -1615,7 +1615,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         });
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 Ui.dp(this, 10), ViewGroup.LayoutParams.MATCH_PARENT,
-                left ? Gravity.LEFT : Gravity.RIGHT);
+                left ? Gravity.START : Gravity.END);
         root.addView(edge, lp);
     }
 
@@ -1625,7 +1625,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         if (leftSidePanel != null) leftSideLayer.removeView(leftSidePanel);
         leftSidePanel = sideBody(true, GlassStyle.on(this), panelW);
         leftSideLayer.addView(leftSidePanel, new FrameLayout.LayoutParams(
-                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.LEFT));
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START));
         leftSidePanel.setTranslationX(-panelW);
     }
 
@@ -1635,7 +1635,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         if (rightSidePanel != null) rightSideLayer.removeView(rightSidePanel);
         rightSidePanel = sideBody(false, GlassStyle.on(this), panelW);
         rightSideLayer.addView(rightSidePanel, new FrameLayout.LayoutParams(
-                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.RIGHT));
+                panelW, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.END));
         rightSidePanel.setTranslationX(panelW);
     }
 

@@ -496,7 +496,7 @@ public final class OnlineWallpapers {
         c.setInstanceFollowRedirects(true);
         c.setRequestProperty("User-Agent", "FurryGameHub/1.2 (Android; public-wallpaper)");
         c.setRequestProperty("Accept", "*/*");
-        if (Build.VERSION.SDK_INT >= 19) c.setRequestProperty("Accept-Encoding", "identity");
+        c.setRequestProperty("Accept-Encoding", "identity");
         c.connect();
         int code = c.getResponseCode();
         if (code < 200 || code >= 300) {

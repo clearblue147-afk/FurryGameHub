@@ -268,7 +268,7 @@ public class ColDiscoverActivity extends Activity {
             tagHit = new java.util.HashSet<String>();
             for (java.util.Map.Entry<String, java.util.HashSet<String>> en : tagIdx.entrySet()) {
                 if (en.getKey() == null) continue;
-                if (en.getKey().toLowerCase().contains(tagWord.toLowerCase())) {
+                if (en.getKey().toLowerCase(java.util.Locale.ROOT).contains(tagWord.toLowerCase(java.util.Locale.ROOT))) {
                     tagHit.addAll(en.getValue());
                 }
             }
@@ -280,8 +280,8 @@ public class ColDiscoverActivity extends Activity {
             if (mode == 2 && me != null && me.equals(o.own)) continue;
             if (tagHit != null && !tagHit.contains(o.uid)) continue;
             if (query.length() > 0) {
-                String q = query.toLowerCase();
-                String hay = (o.name + " " + o.own + " " + o.uid + " " + o.note).toLowerCase();
+                String q = query.toLowerCase(java.util.Locale.ROOT);
+                String hay = (o.name + " " + o.own + " " + o.uid + " " + o.note).toLowerCase(java.util.Locale.ROOT);
                 if (!hay.contains(q)) continue;
             }
             shown++;

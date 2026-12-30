@@ -365,7 +365,7 @@ public final class SpringStyle {
         seal.setElevation(dp(a, 4));
         seal.setAlpha(0.9f);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(a, 34), dp(a, 34));
-        lp.gravity = Gravity.TOP | Gravity.RIGHT;
+        lp.gravity = Gravity.TOP | Gravity.END;
         lp.topMargin = statusTop(a) + dp(a, 6);
         lp.rightMargin = dp(a, 7);
         seal.setOnClickListener(new View.OnClickListener() {

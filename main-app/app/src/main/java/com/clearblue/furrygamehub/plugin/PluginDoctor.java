@@ -414,7 +414,7 @@ public final class PluginDoctor {
 
     private static void openOverlay(Context c, String pkg) {
         try {
-            Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Intent i = new Intent("android.settings.action.MANAGE_OVERLAY_PERMISSION",
                     Uri.parse("package:" + pkg));
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
@@ -433,8 +433,8 @@ public final class PluginDoctor {
 
     private static void openNotifications(Context c, String pkg) {
         try {
-            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
-            i.putExtra(Settings.EXTRA_APP_PACKAGE, pkg);
+            Intent i = new Intent("android.settings.APP_NOTIFICATION_SETTINGS");
+            i.putExtra("android.intent.extra.APP_PACKAGE", pkg);
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
         } catch (Throwable t) {
@@ -444,7 +444,7 @@ public final class PluginDoctor {
 
     private static void openBattery(Context c) {
         try {
-            c.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+            c.startActivity(new Intent("android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Throwable ignored) {
         }

@@ -611,4 +611,5 @@ TXT 导入导出：读全文，翻译后写到原目录，文件名加 _翻译�
 · 安全底层：格式化只跳系统设置，坏道只做文件级读取，分区修复只读扫描
 · 全部操作本机完成，不上传文件、路径或检测结果</string>
     <string name="settings_profile">个人资料</string>
+    <string name="widget_open">打开</string>
 </resources>

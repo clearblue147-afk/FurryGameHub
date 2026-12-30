@@ -595,4 +595,5 @@ TXT 匯入匯出：讀全文，翻譯後寫到原目錄，檔名加 _翻譯結�
 · 安全底層：格式化只跳系統設定，壞道只做檔案級讀取，分區修復唯讀掃描
 · 全部操作本機完成，不上傳檔案、路徑或檢測結果</string>
     <string name="settings_profile">個人資料</string>
+    <string name="widget_open">打開</string>
 </resources>

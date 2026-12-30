@@ -776,7 +776,7 @@ public class PageHome extends FrameLayout {
         spine.setBackgroundColor(SpringStyle.accent(a));
         FrameLayout.LayoutParams spineLp = new FrameLayout.LayoutParams(
                 SpringStyle.dp(a, 5), ViewGroup.LayoutParams.MATCH_PARENT);
-        spineLp.gravity = Gravity.LEFT;
+        spineLp.gravity = Gravity.START;
         frame.addView(spine, spineLp);
         frame.addView(paper, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

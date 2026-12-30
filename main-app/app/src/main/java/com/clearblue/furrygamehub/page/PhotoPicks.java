@@ -574,8 +574,9 @@ public final class PhotoPicks {
         }
         pendingSlot = slot;
         pendingRefresh = refresh;
-        Intent i = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        i.setType("image/*");
+        Intent i = new Intent(Intent.ACTION_PICK);
+        /* setType 放在 URI 之后会把 data 清掉，必须一次定死 */
+        i.setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
             a.startActivityForResult(i, REQ);

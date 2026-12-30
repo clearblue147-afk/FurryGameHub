@@ -87,7 +87,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) {}
             @Override public void onTextChanged(CharSequence s, int st, int b, int c) {}
             @Override public void afterTextChanged(android.text.Editable e) {
-                String q = e == null ? "" : e.toString().trim().toLowerCase();
+                String q = e == null ? "" : e.toString().trim().toLowerCase(java.util.Locale.ROOT);
                 int hits = 0;
                 int from = col.indexOfChild(searchBox) + 1;
                 for (int i = from; i < col.getChildCount(); i++) {
@@ -98,7 +98,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                         continue;
                     }
                     String text = collectText(c);
-                    boolean ok = text.toLowerCase().contains(q);
+                    boolean ok = text.toLowerCase(java.util.Locale.ROOT).contains(q);
                     c.setVisibility(ok ? View.VISIBLE : View.GONE);
                     if (ok) hits++;
                 }
@@ -204,7 +204,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         /* 崩溃日志：管理层或有「官方」称号才看得到，跟管理层页里的入口同一个权限口径 */
         if (com.clearblue.furrygamehub.data.Mgmt.on(a)
                 || com.clearblue.furrygamehub.data.TitleStore.self(a).contains("官方")
-                || com.clearblue.furrygamehub.data.TitleStore.self(a).toLowerCase().contains("official")) {
+                || com.clearblue.furrygamehub.data.TitleStore.self(a).toLowerCase(java.util.Locale.ROOT).contains("official")) {
             rowText(a, col, L10n.tr(a, "崩溃日志", "崩潰日誌", "Crash records"),
                     L10n.tr(a, "谁、什么设备、什么时候、崩在哪；可筛选、导出、清空",
                             "誰、什麼裝置、什麼時候、崩在哪；可篩選、匯出、清空",
@@ -1338,13 +1338,13 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
 
     private boolean openAllFiles(Activity a) {
         try {
-            Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+            Intent i = new Intent("android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION");
             i.setData(Uri.parse("package:" + a.getPackageName()));
             a.startActivity(i);
             return true;
         } catch (Throwable t) {
             try {
-                a.startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+                a.startActivity(new Intent("android.settings.MANAGE_ALL_FILES_ACCESS_PERMISSION"));
                 return true;
             } catch (Throwable t2) {
                 return false;

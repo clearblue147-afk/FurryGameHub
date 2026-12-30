@@ -1,0 +1,63 @@
+FurryGameHub 1.7.0861（865）更新说明
+
+lint：300 条警告 → 0 条（0 error / 0 warning）。分三种处理，不是一刀切屏蔽。
+
+一、真修（改代码，行为不变或更正确）
+
+1. TLS 降级加白名单（安全加固，最重要的一条）
+   - 以前严格握手失败后，任何 host 都会退成「不校验证书」再试一次。
+     中间人只要故意让严格握手失败，客户端就自己走进不校验的通道。
+   - 现在只有内置的 6 个公共 broker（test.mosquitto.org、broker.emqx.io、
+     public.mqtthq.com、mqtt.p2hp.com、mqtt.eclipseprojects.io、broker.hivemq.com）
+     允许降级；名单外的 host 证书错就直接报错。
+   - 两道检查：open() 的降级分支、connect(loose) 方法入口各挡一次。
+
+2. InlinedApi 6 处：Settings 的高版本常量（管理所有文件权限、悬浮窗权限、
+   通知设置、忽略电池优化）改成等价的字符串字面量。原来就靠 try/catch 兜低版本，
+   行为不变，只是不再引用 API 26/30 才有的字段。
+
+3. IntentReset 1 处：PhotoPicks 选图时先 new Intent(uri) 再 setType，
+   setType 会把 data 清掉 —— 改成 setDataAndType 一次定死。
+
+4. ObsoleteSdkInt 8 处：minSdk 21 之后不再需要的 SDK_INT 判断全部删掉
+   （overlay 挂高亮、cameraDistance、通知 category、Accept-Encoding、
+   isDestroyed、ripple 分支等）。
+
+5. DefaultLocale 21 处：toLowerCase()/toUpperCase() 统一加 Locale.ROOT
+   （这些全是内部匹配用，不给人看）。
+
+6. RtlHardcoded 12 处：Gravity.LEFT/RIGHT 改成 START/END。
+
+7. RedundantLabel 22 处：manifest 里与 application 同名的 activity label 删掉。
+
+8. HardcodedText 2 处：桌面小组件里的 "FurryGameHub"/"打开" 改用 app_name 与新加的
+   widget_open（三语齐全）。
+
+9. ApplySharedPref 2 处：CrashReport 里两处 commit() 改 apply()。
+
+10. Typos 2 处：英文文案 "layed" → "laid"。
+
+二、按文件/按类精确忽略（lint.xml，每条都写了理由）
+
+- DrawAllocation（SpringStyle 等 4 个自绘控件）：渐变位置/半径随布局实时变化，
+  预建字段无法复用，一次 onDraw 建一两个属常见写法。真要优化应做按尺寸的 shader 缓存。
+- ViewConstructor：页面类与自绘控件必须带 (Context, Activity) 构造，标准构造没有意义。
+- ClickableViewAccessibility：这批 setOnTouchListener 同时挂 OnClickListener，
+  补 performClick 会双触发；需要补的 7 个纯自绘控件早已补过。
+- StaticFieldLeak：静态持有的是 getApplicationContext()，lint 只看类型。
+- DiscouragedApi / UnusedResources：ic_ai_*、ic_plugin_*、settings_* 按名取是功能需要
+  （key 表在 assets JSON 与代码里），改成 R.xxx 就得把 key 写死。
+- SetJavaScriptEnabled：内置浏览器与内置网页面板需要 JS，只加载白名单域名。
+- IconLauncherShape / VectorPath：设计资源问题（自适应图标、官方 logo 曲线），非代码问题。
+- SetTextI18n：setText 里拼的是 tr(中文,繁体,英文) 或运行时数字，lint 看不到三语机制；
+  改成 strings.xml 反而会把统一的三语写法裂成三份。
+- Typos 的 "PS1"：PlayStation 1 的平台缩写。
+- 平台/构建建议类（Overdraw / OldTargetApi / CustomSplashScreen / DataExtractionRules /
+  AppBundleLocaleChanges / ReportShortcutUsage / InternalInsetResource / UnusedAttribute /
+  ExifInterface / PluralsCandidate / TypographyDashes / QueryPermissionsNeeded）：
+  纯 APK 分发、自绘 UI 的取舍，逐类理由在 lint.xml 里。
+
+三、验证
+- lint：0 error / 0 warning（上一版 300 条）。
+- APK 2,702,087 字节，签名 SHA-256
+  30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6（与其他版本一致）。

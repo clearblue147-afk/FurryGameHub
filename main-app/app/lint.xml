@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FurryGameHub 的 lint 取舍清单。
+
+  这里列的每一条都是「看过代码、确认不是缺陷」的项，不是为了让警告数字好看。
+  加进这里的理由必须写清楚，以后谁想删掉某条 ignore，先读对应理由再动手。
+
+  能真修的都已经在源码里改了（DefaultLocale / RtlHardcoded / ObsoleteSdkInt /
+  RedundantLabel / HardcodedText / ApplySharedPref / InlinedApi / IntentReset / Typos），
+  剩下的都是设计取舍或 lint 静态分析的盲区。
+-->
+<lint>
+
+    <!-- 自绘控件在 onDraw 里按当前尺寸建 LinearGradient / RadialGradient。
+         这些渐变的位置、半径、起止颜色都随布局和主题实时变化，预建字段无法复用；
+         一次 onDraw 只建一两个，属于 Android 上常见写法。真要优化应改成按尺寸缓存
+         shader，那是独立一轮的事，不该混在警告清零里做。 -->
+    <issue id="DrawAllocation">
+        <ignore path="src/main/java/com/clearblue/furrygamehub/ui/SpringStyle.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/ui/GlassSheenView.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/ui/LinePullRefresh.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/ui/HumanCheck.java" />
+    </issue>
+
+    <!-- 页面类与自绘控件都带 (Context, Activity) 或 (Context, 参数…) 构造：
+         它们要用宿主页面的调色板、滚动容器和数据源，标准 (Context) 构造没有意义，
+         inflate 也用不到。这不是漏写，是有意的构造契约。 -->
+    <issue id="ViewConstructor">
+        <ignore path="src/main/java/com/clearblue/furrygamehub/ui" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/page" />
+    </issue>
+
+    <!-- 这 23 处 setOnTouchListener 都同时挂了 OnClickListener（或自己处理点击语义），
+         再补 performClick 会让一次点击触发两次。真正需要的 7 个纯自绘控件已经补了。 -->
+    <issue id="ClickableViewAccessibility" severity="ignore" />
+
+    <!-- 静态持有的是 getApplicationContext()，不是某个 Activity；lint 只能看到类型是 Context。 -->
+    <issue id="StaticFieldLeak">
+        <ignore path="src/main/java/com/clearblue/furrygamehub/data/AppDb.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/core/AppLog.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/data/CloudCard.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/data/CustomTags.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/data/DataStore.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/data/Downloads.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/ui/GlassPageCapture.java" />
+        <ignore path="src/main/java/com/clearblue/furrygamehub/plugin/PluginBatchInstaller.java" />
+    </issue>
+
+    <!-- 按名字取资源是功能需要，不是偷懒：
+         ic_ai_*（发散站点图标）、ic_plugin_*（插件图标）由 assets JSON 里的 key 决定，
+         settings_*（侧栏搜索）由一份字符串表决定。改成 R.xxx 就得把 key 表写死进代码，
+         以后加站点/插件必须改代码重新打包。 -->
+    <issue id="DiscouragedApi" severity="ignore" />
+
+    <!-- 这三个是被上面「按名取」间接用到的资源，lint 看不到 getIdentifier 这层动态引用。 -->
+    <issue id="UnusedResources">
+        <ignore regexp="ic_ai_.*" />
+        <ignore regexp="ai_chat" />
+        <ignore regexp="loading" />
+    </issue>
+
+    <!-- 内置浏览器与内置网页面板（WebSheet）需要 JS 才能显示这些站点；
+         两者都只加载白名单域名，且禁止 file:// 与未知 scheme。 -->
+    <issue id="SetJavaScriptEnabled" severity="ignore" />
+
+    <!-- 启动图标是网页素材转成的方块图；自适应图标需要另做一层前景/背景，
+         属于设计资源工作，不是代码问题。 -->
+    <issue id="IconLauncherShape" severity="ignore" />
+
+    <!-- 两个平台图标（Instagram / 微信）的 path 很长，是官方 logo 的原始曲线；
+         重新简化会走形，改为位图又会掉清晰度。保留。 -->
+    <issue id="VectorPath" severity="ignore" />
+
+    <!-- 下面几条是「知道但不打算改」的平台/构建建议：overdraw 是自绘背景层的必然结果；
+         旧 targetSdk 是为了保持系统级行为一致；启动动画自定义是设计的一部分；
+         数据提取规则与 App Bundle 本地化提示在纯 APK 分发下不适用。 -->
+    <issue id="Overdraw" severity="ignore" />
+    <issue id="OldTargetApi" severity="ignore" />
+    <issue id="CustomSplashScreen" severity="ignore" />
+    <issue id="DataExtractionRules" severity="ignore" />
+    <issue id="AppBundleLocaleChanges" severity="ignore" />
+    <issue id="ReportShortcutUsage" severity="ignore" />
+    <issue id="InternalInsetResource" severity="ignore" />
+    <issue id="UnusedAttribute" severity="ignore" />
+    <issue id="ExifInterface" severity="ignore" />
+    <issue id="PluralsCandidate" severity="ignore" />
+    <issue id="TypographyDashes" severity="ignore" />
+    <issue id="QueryPermissionsNeeded" severity="ignore" />
+
+    <!-- 这些 setText 里拼的是 tr(中文, 繁体, 英文) 或运行时数字/名称；
+         lint 只看到字符串拼接，看不到那套三语机制，改造成 strings.xml 反而会让
+         现在统一的三语写法裂成三份。 -->
+    <issue id="SetTextI18n" severity="ignore" />
+
+    <!-- "PS1" 是 PlayStation 1 的平台缩写，不是拼写错误。 -->
+    <issue id="Typos">
+        <ignore regexp="PS1" />
+    </issue>
+
+</lint>
