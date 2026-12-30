@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0877（versionCode 881）**
+- 版本：**1.7.0878（versionCode 882）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0878（882）· 云端用户目录读得更快，读到一台就先出人
+
+- **两台并发 + 单台短预算**：原来四台 broker 串行、每台握手 2.5s + 收包 2.5s，最坏二十秒才回一次名单。现在两台并发，单台压到握手 1.8s / 收包 1.6s。
+- **增量回填**：任何一台先回来就并进本机快照立刻回一版（`cb.ok`），列表马上有人，状态行提示「已读到 N 位 · 还在核对剩下的云端目录…」，其余继续后台补齐。
+- **兜底不变**：读不到云端仍回落本机快照，不空白；与统计类全表读共用 `HEAVY_LOCK`，仍是一轮一口，避免并发把主线程饿住。
+- 新增 `CloudCard.fetchIndexOn`：单台目录读取（1.8s / 1.6s），供并发波次复用。
 
 ## 1.7.0877（881）· 应用库窄抽屉可滑、furry 网站页固定分页
 

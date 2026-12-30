@@ -2792,6 +2792,27 @@ public final class CloudCard {
     private static volatile long usersReadAt = 0L;
 
     /** 云端逛人：收所有人的目录消息，按 ID 去重。 */
+    /** 读一台服务器上的用户目录：握手 1.8s、收包 1.6s，连不上就返回 null。 */
+    private static java.util.List<byte[]> fetchIndexOn(Context c, String hp) {
+        String host = hp;
+        int port = 8883;
+        int cut = hp == null ? -1 : hp.lastIndexOf(':');
+        if (cut > 0) {
+            host = hp.substring(0, cut).trim();
+            try { port = Integer.parseInt(hp.substring(cut + 1).trim()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+        }
+        Mq m = null;
+        try {
+            m = Mq.openAuto(host, port, 1800);
+            return m.fetchAll("fgh/idx/v1/+", 400, 1600);
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (m != null) try { m.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+            if (m != null) noteMqGood(c, hp);
+        }
+    }
+
     public static void mqListUsers(final Context c, final int want, final ListDone cb) {
         final JSONArray cache = loadUserCache(c);
         long nowAt = System.currentTimeMillis();
@@ -2810,51 +2831,76 @@ public final class CloudCard {
         usersReadAt = nowAt;
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
-                JSONArray fresh = new JSONArray();
-                int tries = 0;
-                /* 目录也分散在各台 broker 上，读到一台就收工会让「别人的称号」忽有忽无 */
-                java.util.LinkedHashMap<String, JSONObject> newest =
+                final Object mergeLock = new Object();
+                /* 目录分散在各台 broker 上，读到一台就收工会让「别人的称号」忽有忽无。
+                   但四台串着连、每台握手 2.5s + 收包 2.5s，最坏二十秒才回一次 —— 这就是
+                   「用户列表转半天」。现在两台并发（再多会把弱机主线程饿住），每台拿到手就先
+                   并进本机快照立刻回一版给界面，剩下的继续在后台核对。 */
+                final java.util.LinkedHashMap<String, JSONObject> newest =
                         new java.util.LinkedHashMap<String, JSONObject>();
-                /* 全表读排队：跟统计那条共用一把闸，同一时刻只跑一轮，别几轮一起抢 CPU */
                 synchronized (HEAVY_LOCK) {
-                for (String hp : orderLive(c)) {
-                    /* 读只走 4 台：每台一次 TLS 握手，8 台全试在弱机上就是几十秒的连接风暴，
-                       主线程被挤到拿不到时间片，滑一下就无响应。写仍然要全发，读有 4 台足够合并出最新。 */
-                    if (tries++ >= 4) break;
-                    String host = hp;
-                    int port = 8883;
-                    int cut = hp.lastIndexOf(':');
-                    if (cut > 0) {
-                        host = hp.substring(0, cut).trim();
-                        try { port = Integer.parseInt(hp.substring(cut + 1).trim()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    java.util.List<String> hosts = new java.util.ArrayList<String>();
+                    int tries = 0;
+                    for (String hp : orderLive(c)) {
+                        if (tries++ >= 4) break;
+                        hosts.add(hp);
                     }
-                    Mq m = null;
-                    try {
-                        m = Mq.openAuto(host, port, 2500);
-                        List<byte[]> list = m.fetchAll("fgh/idx/v1/+", 600, 2500);
-                        for (byte[] raw : list) {
-                            /* 老版本发的目录里可能塞着整张原图：单条超过 200KB 直接不看，
-                               不为了一个头像把手机内存顶爆 */
-                            if (raw.length > 200000) continue;
-                            try {
-                                JSONObject o = new JSONObject(new String(raw, "UTF-8"));
-                                if (o.optString("a", "").length() > CACHE_AV_MAX) o.remove("a");
-                                String uid = o.optString("id", "");
-                                if (uid.length() == 0) continue;
-                                JSONObject had = newest.get(uid);
-                                if (had == null || o.optLong("at", 0) > had.optLong("at", 0)) newest.put(uid, o);
-                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                    for (int base = 0; base < hosts.size(); base += 2) {
+                        java.util.List<Thread> wave = new java.util.ArrayList<Thread>();
+                        for (int k = base; k < Math.min(hosts.size(), base + 2); k++) {
+                            final String hp = hosts.get(k);
+                            Thread t = new Thread(new Runnable() {
+                                @Override public void run() {
+                                    java.util.List<byte[]> list = fetchIndexOn(c, hp);
+                                    if (list == null || list.isEmpty()) return;
+                                    int added = 0;
+                                    synchronized (mergeLock) {
+                                        for (byte[] raw : list) {
+                                            /* 老版本发的目录里可能塞着整张原图：单条超过 200KB 直接不看，
+                                               不为了一个头像把手机内存顶爆 */
+                                            if (raw == null || raw.length > 200000) continue;
+                                            try {
+                                                JSONObject o = new JSONObject(new String(raw, "UTF-8"));
+                                                if (o.optString("a", "").length() > CACHE_AV_MAX) o.remove("a");
+                                                String uid = o.optString("id", "");
+                                                if (uid.length() == 0) continue;
+                                                JSONObject had = newest.get(uid);
+                                                if (had == null || o.optLong("at", 0) > had.optLong("at", 0)) {
+                                                    newest.put(uid, o);
+                                                    added++;
+                                                }
+                                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                                        }
+                                    }
+                                    if (added == 0) return;
+                                    /* 先回一版：本机快照 + 这台刚读到的，界面立刻有人，不再干等四台 */
+                                    try {
+                                        JSONArray part = new JSONArray();
+                                        synchronized (mergeLock) {
+                                            for (JSONObject o : newest.values()) if (o != null) part.put(o);
+                                        }
+                                        JSONArray merged = mergeUserIndex(cache, part);
+                                        if (merged.length() > 0) {
+                                            cb.ok(merged);
+                                            cb.status("已读到 " + merged.length() + " 位 · 还在核对剩下的云端目录…", 2);
+                                        }
+                                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                                }
+                            });
+                            wave.add(t);
+                            t.start();
                         }
-                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); } finally {
-                        if (m != null) m.close();
+                        for (Thread t : wave) {
+                            try { t.join(7000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                        }
                     }
-                    noteMqGood(c, hp);
-                }
                 }
 
-                /* 同一 ID 在多台 broker 上各有一份：按 at 留最新的那条（撤销后 ti 被删也走这条路） */
-                fresh = new JSONArray();
-                for (JSONObject o : newest.values()) if (o != null) fresh.put(o);
+                JSONArray fresh = new JSONArray();
+                synchronized (mergeLock) {
+                    for (JSONObject o : newest.values()) if (o != null) fresh.put(o);
+                }
+
 
                 /* 云端被清空（保留消息过期、被手动清）时，目录会一夜之间全空。
                    所以每次拉到的都跟本机存下的那份合并：同一 ID 只留上传日期（at）最新的那条，
