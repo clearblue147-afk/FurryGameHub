@@ -365,7 +365,7 @@ public class Legal {
                 row.addView(Ui.tv(a, d.title, 14.5f, p.text),
                         new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 row.addView(Ui.tv(a, "›", 15, p.textSub));
-                row.setBackground(Ui.pressTint(a, 10f, p.dark ? 0x22FFFFFF : 0x1F16B98C));
+                row.setBackground(Ui.pressTint(a, 10f, Ui.tint(a, p.dark ? 0x22FFFFFF : 0x1F16B98C)));
                 row.setClickable(true);
                 row.setOnClickListener(new View.OnClickListener() {
                     @Override

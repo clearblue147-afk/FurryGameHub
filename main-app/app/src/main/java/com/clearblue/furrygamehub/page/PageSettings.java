@@ -2230,6 +2230,56 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
 
 
     /* ── 四风格并排预览：同一套内容用四种配色各画一小块 ── */
+    /**
+     * 预览小卡的卡面必须按「被预览的那套风格」画，不能把 sp.bg 平涂一块：
+     * 新春的底色和弹窗底色几乎同色，平涂等于卡面隐形；液态玻璃平涂只是一块黑。
+     */
+    private static android.graphics.drawable.Drawable previewCardBg(Activity a, int kind, Palette sp) {
+        int r = Ui.dp(a, 14);
+        if (kind == 2) {
+            /* 深色壁纸 + 一层半透明白玻璃 + 冷色亮边，示意「整屏透镜」 */
+            android.graphics.drawable.GradientDrawable wall = new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0xFF22384A, 0xFF0A1116});
+            wall.setCornerRadius(r);
+            android.graphics.drawable.GradientDrawable pane = new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0x38FFFFFF, 0x12FFFFFF});
+            pane.setCornerRadius(r);
+            pane.setStroke(Math.max(1, Ui.dp(a, 1)), 0x66CFE9FF);
+            return new android.graphics.drawable.LayerDrawable(
+                    new android.graphics.drawable.Drawable[]{wall, pane});
+        }
+        if (kind == 3) {
+            /* 宣纸底 + 鎏金细边，方正小角：跟真·新春的卡片同一种做法 */
+            android.graphics.drawable.GradientDrawable paper = new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{0xFFFDF7EA, 0xFFF3E5CC});
+            paper.setCornerRadius(Ui.dp(a, 2));
+            paper.setStroke(Math.max(1, Ui.dp(a, 1)), 0x80A97832);
+            return paper;
+        }
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(sp.bg);
+        d.setCornerRadius(r);
+        d.setStroke(Math.max(1, Ui.dp(a, 1)), sp.dark ? 0x1AFFFFFF : 0x14000000);
+        return d;
+    }
+
+    /** 把一棵视图树里的文字统一换成宋体（保留原有粗细）。 */
+    private static void serifTree(android.view.View v, android.graphics.Typeface tf) {
+        if (v instanceof TextView) {
+            TextView t = (TextView) v;
+            int style = t.getTypeface() == null ? android.graphics.Typeface.NORMAL
+                    : t.getTypeface().getStyle();
+            t.setTypeface(tf, style);
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) serifTree(g.getChildAt(i), tf);
+        }
+    }
+
     private void showStylePreview(Activity a) {
         final Palette base = Palette.of(a);
         final LinearLayout body = Sheet.body(a, base);
@@ -2248,7 +2298,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             final Palette sp = Palette.preview(k);
             LinearLayout card = Ui.col(a);
             card.setPadding(Ui.dp(a, 14), Ui.dp(a, 12), Ui.dp(a, 14), Ui.dp(a, 12));
-            card.setBackground(Ui.bg(a, sp.bg, 14));
+            card.setBackground(previewCardBg(a, kind, sp));
             LinearLayout head = Ui.row(a);
             head.setGravity(Gravity.CENTER_VERTICAL);
             head.addView(Ui.tv(a, names[k], 14, sp.text, true),
@@ -2279,6 +2329,8 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             chip.setPadding(Ui.dp(a, 12), Ui.dp(a, 6), Ui.dp(a, 12), Ui.dp(a, 6));
             chip.setBackground(Ui.bg(a, sp.chipBg, 10));
             btnRow.addView(chip);
+            /* 预览里的新春块用宋体，才和真·新春页面一致 */
+            if (kind == 3) serifTree(card, com.clearblue.furrygamehub.ui.SpringStyle.typeface(a, false));
             card.addView(btnRow);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

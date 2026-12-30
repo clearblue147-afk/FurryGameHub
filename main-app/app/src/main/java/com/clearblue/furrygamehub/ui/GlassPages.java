@@ -56,7 +56,7 @@ public final class GlassPages {
         LinearLayout col = Ui.col(a);
         col.setPadding(Ui.dp(a, 18) + SystemBars.left(),
                 Ui.dp(a, 10) + SystemBars.top(),
-                Ui.dp(a, 18) + SystemBars.right(), Ui.dp(a, 104));
+                Ui.dp(a, 18) + SystemBars.right(), Ui.dp(a, cfg.rail ? 22 : 104));
         sv.addView(col, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinePullRefresh refresh = new LinePullRefresh(a, p, sv);

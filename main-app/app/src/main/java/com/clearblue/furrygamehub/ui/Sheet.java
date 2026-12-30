@@ -54,23 +54,7 @@ public final class Sheet {
     public static LinearLayout body(Context c, Palette p) {
         if (GlassStyle.on(c)) return GlassSheet.body(c, p);
         LinearLayout col = Ui.col(c);
-        if (GlassStyle.on(c)) {
-            col.setBackground(GlassStyle.panel(c, 28));
-            col.setPadding(Ui.dp(c, 18), Ui.dp(c, 10), Ui.dp(c, 18), Ui.dp(c, 14));
-            /* iOS 底部弹层顶部的拖拽指示条 */
-            LinearLayout gripRow = Ui.row(c);
-            gripRow.setGravity(Gravity.CENTER);
-            View grip = new View(c);
-            GradientDrawable gripBg = new GradientDrawable();
-            gripBg.setColor(GlassStyle.dark(c) ? 0x66FFFFFF : 0x33000000);
-            gripBg.setCornerRadius(Ui.dp(c, 3));
-            grip.setBackground(gripBg);
-            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(Ui.dp(c, 38), Ui.dp(c, 5));
-            glp.bottomMargin = Ui.dp(c, 12);
-            gripRow.addView(grip, glp);
-            col.addView(gripRow, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        } else if (SpringStyle.on(c)) {
+        if (SpringStyle.on(c)) {
             /* 新春：方角宣纸片 + 金线，不下圆角；不画玻璃的拖拽条，改用一道朱砂细规则线。 */
             GradientDrawable paper = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                     new int[]{SpringStyle.paperTop(c), SpringStyle.surface(c)});

@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0903（versionCode 907）**
+- 版本：**1.8.0904（versionCode 908）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0904
+
+- 签到页整页适配玻璃（壁纸透镜 + 文字阴影）与新春（宣纸底、方正小角按钮与日历格）。
+- 设置里「四种风格并排看」的预览卡改为按各自风格真画：新春宣纸 + 鎏金边 + 宋体，玻璃壁纸 + 玻璃片 + 冷边。
+- 新春下底部导航文字用宋体；玻璃横屏侧栏模式去掉多余底部留白；卡片总览与条款列表按压色跟随风格。
+
 
 ## 1.8.0903（907）· 液态玻璃 / 新春风格适配补漏
 

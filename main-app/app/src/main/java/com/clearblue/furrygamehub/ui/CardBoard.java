@@ -242,8 +242,9 @@ public class CardBoard extends FrameLayout {
     }
 
     private android.graphics.drawable.Drawable pressed() {
-        return Ui.bg(activity, (palette.primary & 0x00FFFFFF)
-                | (palette.dark ? 0x24FFFFFF : 0x1A16B98C), 14);
+        /* 按压底色跟着风格走：新春换成淡金，别在宣纸上冒薄荷绿。 */
+        return Ui.bg(activity, Ui.tint(activity, (palette.primary & 0x00FFFFFF)
+                | (palette.dark ? 0x24FFFFFF : 0x1A16B98C)), 14);
     }
 
     private void bind() {

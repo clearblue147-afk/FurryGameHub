@@ -63,7 +63,11 @@ public class SignActivity extends Activity {
         p = Palette.of(this);
         Bars.edgeToEdge(getWindow());
         try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SignActivity"); }
-        setContentView(build());
+        View built = build();
+        setContentView(built);
+        if (com.clearblue.furrygamehub.ui.GlassStyle.on(this)) {
+            com.clearblue.furrygamehub.ui.GlassPages.legibleTree(this, p, built);
+        }
         repaint();
     }
 
@@ -74,8 +78,26 @@ public class SignActivity extends Activity {
     }
 
     private View build() {
+        /* 独立页也要跟主界面同一套底：玻璃下铺壁纸透镜，新春下铺宣纸，
+           不然签到页在玻璃里是一块死黑、在新春里是一块平涂米色。 */
+        android.widget.FrameLayout shell = new android.widget.FrameLayout(this);
         LinearLayout root = Ui.col(this);
-        root.setBackgroundColor(p.bg);
+        if (com.clearblue.furrygamehub.ui.GlassStyle.on(this)) {
+            shell.setBackgroundColor(p.bg);
+            android.widget.FrameLayout backdrop = new android.widget.FrameLayout(this);
+            backdrop.setClipChildren(false);
+            backdrop.addView(new com.clearblue.furrygamehub.ui.GlassWallpaperView(this,
+                            com.clearblue.furrygamehub.wallpaper.WallpaperStore.resolve(this)),
+                    new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT));
+            backdrop.addView(new com.clearblue.furrygamehub.ui.GlassSheenView(this),
+                    new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT));
+            shell.addView(backdrop, new android.widget.FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        } else if (!com.clearblue.furrygamehub.ui.SpringStyle.paintPaper(this, root)) {
+            root.setBackgroundColor(p.bg);
+        }
         int pad = Ui.dp(this, 16);
 
         LinearLayout head = Ui.row(this);
@@ -107,7 +129,14 @@ public class SignActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        return root;
+        shell.addView(root, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        return shell;
+    }
+
+    /** 圆角按风格走：新春用方正小角，其余保持原样。 */
+    private float corner(float mint) {
+        return com.clearblue.furrygamehub.ui.SpringStyle.on(this) ? 3f : mint;
     }
 
     private GradientDrawable round(int color, float r) {
@@ -274,9 +303,9 @@ public class SignActivity extends Activity {
         btn.setPadding(0, Ui.dp(this, 15), 0, Ui.dp(this, 15));
         if (done) {
             btn.setTextColor(p.textSub);
-            btn.setBackground(round(p.dark ? 0x14FFFFFF : 0x0F000000, 16));
+            btn.setBackground(round(p.dark ? 0x14FFFFFF : 0x0F000000, corner(16)));
         } else {
-            GradientDrawable g = round(lvColor, 16);
+            GradientDrawable g = round(lvColor, corner(16));
             btn.setBackground(g);
             final int before = lv;
             btn.setOnClickListener(new View.OnClickListener() {
@@ -430,11 +459,11 @@ public class SignActivity extends Activity {
         if (signed) {
             t.setTextColor(0xFFFFFFFF);
             t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
-            t.setBackground(round(lvColor, 9));
+            t.setBackground(round(lvColor, corner(9)));
         } else if (today) {
             t.setTextColor(p.primary);
             t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
-            t.setBackground(ring(p.primary, Math.max(1, Ui.dp(this, 1)), 9));
+            t.setBackground(ring(p.primary, Math.max(1, Ui.dp(this, 1)), corner(9)));
         } else {
             t.setTextColor(future ? (p.dark ? 0x40FFFFFF : 0x33000000) : p.textSub);
             t.setBackground(null);

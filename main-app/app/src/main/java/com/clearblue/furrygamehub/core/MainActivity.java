@@ -2346,6 +2346,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             com.clearblue.furrygamehub.ui.GlassPageCapture.requestNav();
             return;
         }
+        final boolean springNav = SpringStyle.on(this);
         for (int i = 0; i < navPosTab.length; i++) {
             int tab = navTabAt(i);
             if (tab < 0 || navIcons[i] == null || navLabels[i] == null) continue;
@@ -2357,7 +2358,9 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             navIcons[i].setScaleY(iconScale);
             if (GlassStyle.on(this)) navIcons[i].setColorFilter(on ? p.primary : p.textSub);
             navLabels[i].setTextColor(on ? p.primary : p.textSub);
-            navLabels[i].setTypeface(android.graphics.Typeface.DEFAULT,
+            /* 新春下底部导航的文字也要宋体，别在这里被 DEFAULT 拉回无衬线。 */
+            navLabels[i].setTypeface(springNav ? com.clearblue.furrygamehub.ui.SpringStyle.typeface(this, on)
+                            : android.graphics.Typeface.DEFAULT,
                     on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
             if (GlassStyle.on(this)) navLabels[i].setVisibility(View.GONE);
             else if (SpringStyle.on(this) && cfg.rail) navLabels[i].setVisibility(View.GONE);
