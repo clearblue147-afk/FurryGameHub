@@ -1,6 +1,6 @@
 # 本仓库只放主软件源码；插件独立工程、应用库分卷不进仓库
 _not_in_repo/
-data/
+/data/
 plugins/
 lite/
 

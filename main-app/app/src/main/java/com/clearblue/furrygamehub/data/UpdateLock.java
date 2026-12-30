@@ -1,0 +1,205 @@
+package com.clearblue.furrygamehub.data;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * 更新锁：默认锁着，只有管理层在「更新锁」里打开「全员更新」，或者把某个账号加进邀请名单，
+ * 那台手机才查得到新版本；没解锁的人怎么点检测更新都只会看到「已经是最新版本」。
+ *
+ * 通道还是 MQTT 保留消息（每台 broker 各发一份，读的时候全量合并取 at 最新）：
+ *   fgh/ulock/v1  {"on":0/1,"ids":["<ID>",…],"at":ms,"sg":签名}
+ *
+ * 本机缓存一份到 fgh_ulock，更新检测时先刷一次云端再判断，网络不通就按缓存算。
+ */
+public final class UpdateLock {
+
+    public static final String TOPIC = "fgh/ulock/v1";
+    private static final String PREF = "fgh_ulock";
+    private static final String K_ON = "on";
+    private static final String K_IDS = "ids";
+    private static final String K_AT = "at";
+
+    private UpdateLock() {
+    }
+
+    private static SharedPreferences sp(Context c) {
+        return c.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+    }
+
+    static String sigText(boolean on, String ids, long at) {
+        return "ulock|" + (on ? 1 : 0) + "|" + ids + "|" + at;
+    }
+
+    /** 本机缓存里的开关（不联网）。 */
+    public static boolean cachedOpen(Context c) {
+        return sp(c).getBoolean(K_ON, false);
+    }
+
+    public static java.util.List<String> cachedInvited(Context c) {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        try {
+            JSONArray arr = new JSONArray(sp(c).getString(K_IDS, "[]"));
+            for (int i = 0; i < arr.length(); i++) {
+                String s = arr.optString(i, "");
+                if (s.length() > 0) out.add(s);
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+        return out;
+    }
+
+    public static long cachedAt(Context c) {
+        return sp(c).getLong(K_AT, 0L);
+    }
+
+    /** 管理层自己永远能更新。 */
+    public static boolean isMgmt(Context c) {
+        try { return Mgmt.on(c); } catch (Throwable t) { return false; }
+    }
+
+    /** 按缓存判断「这台手机现在能不能更新」。 */
+    public static boolean allowed(Context c) {
+        if (isMgmt(c)) return true;
+        if (cachedOpen(c)) return true;
+        String me = "";
+        try { me = ProfileStore.id(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+        return me.length() > 0 && cachedInvited(c).contains(me);
+    }
+
+    /** 是不是「被单独邀请」的那批人（更新邀请名单里，或全员已开）。 */
+    public static boolean invited(Context c) {
+        if (isMgmt(c) || cachedOpen(c)) return true;
+        String me = "";
+        try { me = ProfileStore.id(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+        return me.length() > 0 && cachedInvited(c).contains(me);
+    }
+
+    /** 顺手把状态写进缓存。 */
+    private static void cache(Context c, boolean on, java.util.List<String> ids, long at) {
+        JSONArray arr = new JSONArray();
+        for (String s : ids) arr.put(s);
+        sp(c).edit().putBoolean(K_ON, on).putString(K_IDS, arr.toString()).putLong(K_AT, at).apply();
+    }
+
+    /** 联网读一次云端状态；读到就更新缓存，读不到就保持缓存。 */
+    public static JSONObject refresh(Context c) {
+        java.util.List<String> hosts = Announce.allHosts(c);
+        if (hosts.isEmpty()) return null;
+        final JSONObject[] best = new JSONObject[1];
+        final Object lock = new Object();
+        java.util.ArrayList<Thread> ts = new java.util.ArrayList<Thread>();
+        for (int i = 0; i < hosts.size() && i < 8; i++) {
+            final String host = CloudCard.hostOf(hosts.get(i));
+            final int port = CloudCard.portOf(hosts.get(i));
+            Thread t = new Thread(new Runnable() {
+                @Override public void run() {
+                    Mq m = null;
+                    try {
+                        m = Mq.openAuto(host, port, 4000);
+                        byte[] raw = m.fetchRetained(TOPIC, 4000);
+                        if (raw == null || raw.length == 0) return;
+                        JSONObject o = new JSONObject(new String(raw, "UTF-8"));
+                        String sg = o.optString("sg", "");
+                        String idsText = joinIds(o.optJSONArray("ids"));
+                        if (sg.length() > 0
+                                && !Sig.ok(sigText(o.optInt("on", 0) == 1, idsText, o.optLong("at", 0)), sg)) return;
+                        synchronized (lock) {
+                            if (best[0] == null || o.optLong("at", 0) > best[0].optLong("at", 0)) best[0] = o;
+                        }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); } finally {
+                        if (m != null) try { m.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+                    }
+                }
+            });
+            t.start();
+            ts.add(t);
+        }
+        for (Thread t : ts) {
+            try { t.join(7000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+        }
+        JSONObject got = best[0];
+        if (got != null) {
+            cache(c, got.optInt("on", 0) == 1, listOf(got.optJSONArray("ids")), got.optLong("at", 0));
+        }
+        return got;
+    }
+
+    /** 超过 maxAge 才去刷新（前台定期调用，别每次都连 8 台）。 */
+    public static void refreshIfStale(final Context c, long maxAge) {
+        if (System.currentTimeMillis() - cachedAt(c) < maxAge) return;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try { refresh(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+            }
+        }).start();
+    }
+
+    /** 管理层保存：每台 broker 都发一份，再回读确认。 */
+    public static void save(final Context c, final boolean on, final java.util.List<String> ids,
+                            final CloudCard.Done cb) {
+        new Thread(new Runnable() {
+            @Override public void run() {
+                int ok = 0;
+                try {
+                    JSONArray arr = new JSONArray();
+                    for (String s : ids) if (s != null && s.length() > 0) arr.put(s);
+                    String idsText = joinIds(arr);
+                    long at = System.currentTimeMillis();
+                    JSONObject o = new JSONObject();
+                    o.put("on", on ? 1 : 0);
+                    o.put("ids", arr);
+                    o.put("at", at);
+                    o.put("sg", Sig.sign(sigText(on, idsText, at)));
+                    byte[] payload = o.toString().getBytes("UTF-8");
+                    for (String hp : Announce.allHosts(c)) {
+                        String host = CloudCard.hostOf(hp);
+                        int port = CloudCard.portOf(hp);
+                        if (host.length() == 0) continue;
+                        Mq m = null;
+                        try {
+                            m = Mq.openAuto(host, port, 6000);
+                            m.publishRetained(TOPIC, payload);
+                            ok++;
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); } finally {
+                            if (m != null) try { m.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+                        }
+                    }
+                    if (ok > 0) cache(c, on, listOf(arr), at);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+                try {
+                    com.clearblue.furrygamehub.core.AppLog.add("ULOCK", "更新锁 -> "
+                            + (on ? "全员可更新" : "仅邀请可更新") + " · 邀请 " + ids.size() + " 人");
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+                if (cb != null) {
+                    if (ok > 0) cb.ok(on ? "已开启全员更新（" + ok + " 台云端）" : "已关闭全员更新（" + ok + " 台云端）");
+                    else cb.fail("一台云端都没连上，没保存成功");
+                }
+            }
+        }).start();
+    }
+
+    private static String joinIds(JSONArray arr) {
+        if (arr == null) return "";
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < arr.length(); i++) {
+            String s = arr.optString(i, "");
+            if (s.length() == 0) continue;
+            if (b.length() > 0) b.append(',');
+            b.append(s);
+        }
+        return b.toString();
+    }
+
+    private static java.util.List<String> listOf(JSONArray arr) {
+        java.util.ArrayList<String> out = new java.util.ArrayList<String>();
+        if (arr == null) return out;
+        for (int i = 0; i < arr.length(); i++) {
+            String s = arr.optString(i, "");
+            if (s.length() > 0) out.add(s);
+        }
+        return out;
+    }
+}
