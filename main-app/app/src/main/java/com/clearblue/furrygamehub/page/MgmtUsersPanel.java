@@ -372,52 +372,52 @@ final class MgmtUsersPanel {
                 }
                 revokeSel.setEnabled(false);
                 out.setText(a.tr("正在撤销…", "正在撤銷…", "Revoking…"));
-                /* 逐个发要等云端回调，放在后台线程串着走；主线程只负责改字，不然勾十个人界面就冻住 */
+                /* 一条一条串着发，靠回调推进。以前每条都 lock.wait(10000) 干等，
+                   勾十个人就能把一个后台线程占住一百秒，别的上传全得排队。 */
                 final java.util.List<String> seq = new java.util.ArrayList<String>(targets);
-                Bg.run("mgmt", new Runnable() {
+                final int[] idx = new int[]{0};
+                final int[] bad = new int[]{0};
+                final Runnable[] step = new Runnable[1];
+                step[0] = new Runnable() {
                     @Override public void run() {
-                        int bad = 0;
-                        for (int n = 0; n < seq.size(); n++) {
-                            final String one = seq.get(n);
-                            try { TitleStore.forget(a, one); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
-                            final Object lock = new Object();
-                            final boolean[] ok = new boolean[]{false};
-                            final String[] msg = new String[]{""};
-                            CloudCard.publishTitle(a, one, "", new CloudCard.Done() {
-                                @Override public void ok(String m) { synchronized (lock) { ok[0] = true; lock.notifyAll(); } }
-                                @Override public void fail(String m) { synchronized (lock) { msg[0] = m; lock.notifyAll(); } }
-                            });
-                            synchronized (lock) {
-                                try { lock.wait(10000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
-                            }
-                            final boolean good = ok[0];
-                            if (!good) bad++;
-                            final int num = n + 1;
-                            final int badNow = bad;
-                            final boolean last = (num == seq.size());
-                            a.runOnUiThread(new Runnable() {
+                        final int i = idx[0];
+                        if (i >= seq.size()) {
+                            Bg.ui(new Runnable() {
                                 @Override public void run() {
-                                    String txt = a.tr("已撤 ", "已撤 ", "Revoked ") + num + "/" + seq.size()
-                                            + (badNow > 0 ? a.tr("，失败 ", "，失敗 ", ", failed ") + badNow : "");
-                                    if (!good) txt = txt + a.tr(" · ", " · ", " · ") + one;
-                                    out.setText(txt);
-                                    if (good) {
-                                        Audit.note(a, Audit.REVOKE, one,
-                                                a.tr("批量撤销 · 空载荷", "批量撤銷 · 空載荷", "Batch revoke · empty payload"));
-                                    } else {
-                                        Audit.note(a, Audit.REVOKE, one,
-                                                a.tr("批量撤销失败 · 云端没回应", "批量撤銷失敗 · 雲端沒回應",
-                                                        "Batch revoke failed · cloud silent"));
-                                    }
-                                    if (last) {
-                                        revokeSel.setEnabled(true);
-                                        refreshUsers();
-                                    }
+                                    revokeSel.setEnabled(true);
+                                    refreshUsers();
                                 }
                             });
+                            return;
                         }
+                        final String one = seq.get(i);
+                        idx[0] = i + 1;
+                        try { TitleStore.forget(a, one); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
+                        CloudCard.publishTitle(a, one, "", new CloudCard.Done() {
+                            @Override public void ok(String m) { tally(true); }
+                            @Override public void fail(String m) { tally(false); }
+                            private void tally(final boolean good) {
+                                if (!good) bad[0]++;
+                                final int num = idx[0];
+                                final int badNow = bad[0];
+                                Bg.ui(new Runnable() {
+                                    @Override public void run() {
+                                        String txt = a.tr("已撤 ", "已撤 ", "Revoked ") + num + "/" + seq.size()
+                                                + (badNow > 0 ? a.tr("，失败 ", "，失敗 ", ", failed ") + badNow : "");
+                                        if (!good) txt = txt + a.tr(" · ", " · ", " · ") + one;
+                                        out.setText(txt);
+                                        Audit.note(a, Audit.REVOKE, one, good
+                                                ? a.tr("批量撤销 · 空载荷", "批量撤銷 · 空載荷", "Batch revoke · empty payload")
+                                                : a.tr("批量撤销失败 · 云端没回应", "批量撤銷失敗 · 雲端沒回應",
+                                                "Batch revoke failed · cloud silent"));
+                                    }
+                                });
+                                Bg.run("mgmt", step[0]);
+                            }
+                        });
                     }
-                });
+                };
+                Bg.run("mgmt", step[0]);
             }
         });
         btns.addView(revokeSel);

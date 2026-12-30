@@ -932,43 +932,51 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 tr("撤销对方全部称号 · 已发出空载荷", "撤銷對方全部稱號 · 已發出空載荷",
                         "Revoked all titles · empty payload sent"));
         if (usersPanel != null) usersPanel.refresh();
-        Bg.run("mgmt", new Runnable() {
+        /* 重试改成「回调驱动」，不再在工作线程里 lock.wait(12000) 空等：
+           以前最多 3 次、每次等 12 秒，一直占着后台线程池里的一个位置，
+           同时点别的上传（公告、留言、合集）就会排在它后面，用户感觉「点什么都没反应」。 */
+        final int[] tries = new int[]{0};
+        final Runnable[] fire = new Runnable[1];
+        fire[0] = new Runnable() {
             @Override public void run() {
-                String err = "";
-                for (int attempt = 0; attempt < 3; attempt++) {
-                    final Object lock = new Object();
-                    final boolean[] done = new boolean[]{false};
-                    final String[] msg = new String[]{""};
-                    CloudCard.publishTitle(MgmtActivity.this, id, "", new CloudCard.Done() {
-                        @Override public void ok(String m) {
-                            synchronized (lock) { done[0] = true; msg[0] = m; lock.notifyAll(); }
-                        }
-                        @Override public void fail(String m) {
-                            synchronized (lock) { done[0] = false; msg[0] = m; lock.notifyAll(); }
-                        }
-                    });
-                    synchronized (lock) {
-                        try { lock.wait(12000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
+                tries[0]++;
+                CloudCard.publishTitle(MgmtActivity.this, id, "", new CloudCard.Done() {
+                    @Override public void ok(String m) {
+                        Bg.ui(new Runnable() {
+                            @Override public void run() {
+                                if (usersPanel != null) usersPanel.refresh();
+                                Toast.makeText(MgmtActivity.this,
+                                        tr("已撤销称号，云端也清掉了", "已撤銷稱號，雲端也清掉了",
+                                                "Title revoked, cloud cleared"),
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        });
                     }
-                    if (done[0]) { err = ""; break; }
-                    err = msg[0];
-                    try { Thread.sleep(1500L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
-                }
-                final String e = err;
-                runOnUiThread(new Runnable() {
-                    @Override public void run() {
-                        if (usersPanel != null) usersPanel.refresh();
-                        Toast.makeText(MgmtActivity.this, e.length() == 0
-                                        ? tr("已撤销称号，云端也清掉了", "已撤銷稱號，雲端也清掉了",
-                                        "Title revoked, cloud cleared")
-                                        : tr("本机已撤掉，但云端发不出去：" + e + "；换网络再点一次撤销",
-                                        "本機已撤掉，但雲端發不出去：" + e + "；換網路再點一次撤銷",
-                                        "Cleared locally, cloud not reached: " + e + ". Retry when online."),
-                                Toast.LENGTH_LONG).show();
+                    @Override public void fail(final String m) {
+                        if (tries[0] < 3) {
+                            /* 隔 1.5 秒再试一次；这次等待是排在本线程之外，不占线程 */
+                            Bg.later(new Runnable() {
+                                @Override public void run() {
+                                    if (!isFinishing() && !isDestroyed()) Bg.run("mgmt", fire[0]);
+                                }
+                            }, 1500L);
+                            return;
+                        }
+                        Bg.ui(new Runnable() {
+                            @Override public void run() {
+                                if (usersPanel != null) usersPanel.refresh();
+                                Toast.makeText(MgmtActivity.this,
+                                        tr("本机已撤掉，但云端发不出去：" + m + "；换网络再点一次撤销",
+                                                "本機已撤掉，但雲端發不出去：" + m + "；換網路再點一次撤銷",
+                                                "Cleared locally, cloud not reached: " + m + ". Retry when online."),
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        });
                     }
                 });
             }
-        });
+        };
+        Bg.run("mgmt", fire[0]);
     }
 
     LinearLayout.LayoutParams tileLp() {

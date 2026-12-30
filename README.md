@@ -3,10 +3,15 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0904（versionCode 908）**
+- 版本：**1.8.0905（versionCode 909）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+## 1.8.0905
+
+- 新春风格子页补入场动效（卷轴/竹简/折扇等，按设置里的动效走；动效关闭时不动）。
+- 管理层批量撤销称号、清理过期称号改为回调串行，不再在后台线程里 `lock.wait(10s)` 逐条干等。
+
 
 ## 1.8.0904
 

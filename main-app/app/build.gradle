@@ -22,8 +22,8 @@ android {
         applicationId "com.clearblue.furrygamehub"
         minSdk 21
         targetSdk 35
-        versionCode 908
-        versionName "1.8.0904"
+        versionCode 909
+        versionName "1.8.0905"
         /* 管理层激活文件的签名盐：只存在于本机 local.properties 与发行包里，
            仓库源码里是空串 —— 别人照源码编译出的包无法伪造激活文件。 */
         buildConfigField "String", "MGMT_SALT", "\"${fghMgmtSalt}\""

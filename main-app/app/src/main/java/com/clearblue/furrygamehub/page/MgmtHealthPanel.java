@@ -253,33 +253,35 @@ final class MgmtHealthPanel {
                                 @Override public void onClick(View v) {
                                     fix.setEnabled(false);
                                     fix.setText(a.tr("正在清理…", "正在清理…", "Clearing…"));
-                                    Bg.run("mgmt", new Runnable() {
+                                    /* 一串称号串着发，靠回调推进：不再每条 lock.wait(10s) 干等 */
+                                    final int[] idx = new int[]{0};
+                                    final int[] okc = new int[]{0}, badc = new int[]{0};
+                                    final Runnable[] step = new Runnable[1];
+                                    step[0] = new Runnable() {
                                         @Override public void run() {
-                                            int ok = 0, bad = 0;
-                                            for (String id : dead) {
-                                                final Object lock = new Object();
-                                                final boolean[] good = new boolean[]{false};
-                                                CloudCard.publishTitle(a, id, "", new CloudCard.Done() {
-                                                    @Override public void ok(String m) { synchronized (lock) { good[0] = true; lock.notifyAll(); } }
-                                                    @Override public void fail(String m) { synchronized (lock) { lock.notifyAll(); } }
+                                            final int i = idx[0];
+                                            if (i >= dead.size()) {
+                                                final int okF = okc[0], badF = badc[0];
+                                                Bg.ui(new Runnable() {
+                                                    @Override public void run() {
+                                                        Toast.makeText(a,
+                                                                a.tr("已清 " + okF + " 个", "已清 " + okF + " 個", "Cleared " + okF)
+                                                                        + (badF > 0 ? a.tr("，失败 " + badF, "，失敗 " + badF, ", failed " + badF) : ""),
+                                                                Toast.LENGTH_LONG).show();
+                                                        try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
+                                                    }
                                                 });
-                                                synchronized (lock) {
-                                                    try { lock.wait(10000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
-                                                }
-                                                if (good[0]) ok++; else bad++;
+                                                return;
                                             }
-                                            final int okF = ok, badF = bad;
-                                            a.runOnUiThread(new Runnable() {
-                                                @Override public void run() {
-                                                    Toast.makeText(a,
-                                                            a.tr("已清 " + okF + " 个", "已清 " + okF + " 個", "Cleared " + okF)
-                                                                    + (badF > 0 ? a.tr("，失败 " + badF, "，失敗 " + badF, ", failed " + badF) : ""),
-                                                            Toast.LENGTH_LONG).show();
-                                                    try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
-                                                }
+                                            idx[0] = i + 1;
+                                            final String id = dead.get(i);
+                                            CloudCard.publishTitle(a, id, "", new CloudCard.Done() {
+                                                @Override public void ok(String m) { okc[0]++; Bg.run("mgmt", step[0]); }
+                                                @Override public void fail(String m) { badc[0]++; Bg.run("mgmt", step[0]); }
                                             });
                                         }
-                                    });
+                                    };
+                                    Bg.run("mgmt", step[0]);
                                 }
                             });
                             out.addView(fix);

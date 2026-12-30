@@ -51,6 +51,9 @@ public final class SpringPages {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         host.addView(sv, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        /* 入场动效：子页以前完全没有，只有主界面有；这里挂在滚动容器上，
+           只做一次位移 + 淡入，不额外加绘制层，也不改排版。 */
+        enterLater(sv, a);
         return col;
     }
 
@@ -78,7 +81,22 @@ public final class SpringPages {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         s.root.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        enterLater(s.root, a);
         return s;
+    }
+
+    /** 页面根第一次量出尺寸后再跑入场动效，避免以左上角为轴心乱缩。 */
+    private static void enterLater(final View root, final Activity a) {
+        if (root == null || a == null) return;
+        root.post(new Runnable() {
+            @Override public void run() {
+                try {
+                    float f = com.clearblue.furrygamehub.LocaleHelper.animFactor(a);
+                    if (f <= 0f) return;   /* 关掉动效就真的不动，别留个半速动画 */
+                    SpringStyle.enterPage(root, a, f);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SpringPages"); }
+            }
+        });
     }
 
     /** 卷首：左侧一条朱砂书脊，右侧大标题与说明；版式留白不对称，不再堆徽章和英文小字。 */
