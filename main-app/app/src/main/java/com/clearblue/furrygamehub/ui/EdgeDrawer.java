@@ -92,10 +92,20 @@ public final class EdgeDrawer {
         /* 左下角那颗箭头：位置固定、不吃内容宽度，点一下开合。 */
         final TextView arrow = Ui.tv(a, "›", 15, p.primary, true);
         arrow.setGravity(Gravity.CENTER);
-        GradientDrawable ab = new GradientDrawable();
-        ab.setColor(p.dark ? 0x66FFFFFF : 0xCCFFFFFF);
-        ab.setCornerRadius(Ui.dp(a, 14));
-        arrow.setBackground(ab);
+        /* 三种风格都适配：新春用宣纸卡 + 墨色箭头，玻璃用玻璃行，薄荷用半透明白胶囊 */
+        if (SpringStyle.on(a)) {
+            arrow.setBackground(SpringStyle.fill(a, SpringStyle.surfaceAlt(a), 14));
+            arrow.setTextColor(SpringStyle.ink(a));
+            arrow.setTypeface(SpringStyle.typeface(a, true));
+            arrow.setTextSize(15);
+        } else if (GlassStyle.on(a)) {
+            arrow.setBackground(GlassStyle.row(a, p.primary));
+        } else {
+            GradientDrawable ab = new GradientDrawable();
+            ab.setColor(p.dark ? 0x66FFFFFF : 0xCCFFFFFF);
+            ab.setCornerRadius(Ui.dp(a, 14));
+            arrow.setBackground(ab);
+        }
         FrameLayout.LayoutParams alp = new FrameLayout.LayoutParams(Ui.dp(a, 26), Ui.dp(a, 76));
         alp.gravity = Gravity.START | Gravity.BOTTOM;
         alp.bottomMargin = Ui.dp(a, 96);

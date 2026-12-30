@@ -26,11 +26,21 @@ public class TinyBob extends LinearLayout {
         setOrientation(HORIZONTAL);
         setGravity(Gravity.CENTER);
         setPadding(Ui.dp(c, 12), Ui.dp(c, 7), Ui.dp(c, 12), Ui.dp(c, 7));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(p.dark ? 0x33FFFFFF : 0x22000000);
-        bg.setCornerRadius(Ui.dp(c, 14));
-        setBackground(bg);
-        label = Ui.tv(c, "载入中…", 12, p.textSub, true);
+        /* 三种风格各自一套底：薄荷用半透明深底、新春用宣纸卡、液态玻璃直接用玻璃行 */
+        if (SpringStyle.on(c)) {
+            setBackground(SpringStyle.fill(c, SpringStyle.surfaceAlt(c), 14));
+            label = Ui.tv(c, "载入中…", 12, SpringStyle.subInk(c), true);
+            label.setTypeface(SpringStyle.typeface(c, false));
+        } else if (GlassStyle.on(c)) {
+            setBackground(GlassStyle.row(c, p.primary));
+            label = Ui.tv(c, "载入中…", 12, p.textSub, true);
+        } else {
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(p.dark ? 0x33FFFFFF : 0x22000000);
+            bg.setCornerRadius(Ui.dp(c, 14));
+            setBackground(bg);
+            label = Ui.tv(c, "载入中…", 12, p.textSub, true);
+        }
         addView(label);
         setVisibility(View.GONE);
     }

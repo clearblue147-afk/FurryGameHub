@@ -11,10 +11,10 @@
     <string name="tab_users">Users</string>
     <string name="tab_about">About</string>
 
-    <string name="card_apps_desc">85 furry games and tools, browse or search</string>
-    <string name="card_ai_desc">34 AI sites with official links</string>
-    <string name="card_furry_desc">85 domestic + 146 overseas</string>
-    <string name="card_plug_desc">Bundled tools, ready after install</string>
+    <string name="card_apps_desc">Browse, search, save</string>
+    <string name="card_ai_desc">One tap to the sites</string>
+    <string name="card_furry_desc">Domestic and overseas sites</string>
+    <string name="card_plug_desc">Bundled tools, ready to use</string>
     <string name="home_features_title">Features</string>
     <string name="home_stats_title">Overview</string>
     <string name="stat_apps">Apps</string>
@@ -232,15 +232,15 @@
     <string name="home_detail_b2">Navigation: browse by category or search</string>
     <string name="home_detail_b3">How to use: tap an entry to open the link or copy the address</string>
     <string name="feat_1_title">Game list</string>
-    <string name="feat_1_desc">85 furry games and tools</string>
+    <string name="feat_1_desc">Browse, search, save</string>
     <string name="feat_2_title">AI navigation</string>
-    <string name="feat_2_desc">34 AI sites</string>
+    <string name="feat_2_desc">One tap to the sites</string>
     <string name="feat_3_title">Furry</string>
-    <string name="feat_3_desc">85 domestic + 146 overseas</string>
-    <string name="feat_4_title">Any screen</string>
-    <string name="feat_4_desc">Phone, tablet, foldable</string>
-    <string name="feat_5_title">Theme and text</string>
-    <string name="feat_5_desc">Light or dark, any font size</string>
+    <string name="feat_3_desc">Domestic and overseas sites</string>
+    <string name="feat_4_title">Landscape drawer</string>
+    <string name="feat_4_desc">Swipe up at bottom left</string>
+    <string name="feat_5_title">Level and check-in</string>
+    <string name="feat_5_desc">Daily check-in, unlocks messages</string>
     <string name="plugin_downloading">Downloading the plugin…</string>
     <string name="plugin_downloaded">Installer downloaded</string>
     <string name="pick_link">Choose a link</string>

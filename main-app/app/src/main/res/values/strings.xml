@@ -11,10 +11,10 @@
     <string name="tab_users">用户</string>
     <string name="tab_about">关于</string>
 
-    <string name="card_apps_desc">85 款兽游与工具，分类浏览与搜索直达</string>
-    <string name="card_ai_desc">34 个 AI 站点，官网与在线聊直达</string>
-    <string name="card_furry_desc">国内 85 条 + 外国 146 条</string>
-    <string name="card_plug_desc">随包小工具，装机即用</string>
+    <string name="card_apps_desc">分类浏览 · 搜索 · 收藏</string>
+    <string name="card_ai_desc">常用站点 · 一键直达</string>
+    <string name="card_furry_desc">国内外站点导航</string>
+    <string name="card_plug_desc">随包小工具 · 装机即用</string>
     <string name="home_features_title">功能一览</string>
     <string name="home_stats_title">内容总览</string>
     <string name="stat_apps">收录应用</string>
@@ -282,15 +282,15 @@
     <string name="home_detail_b2">导航聚合：分类浏览与搜索直达</string>
     <string name="home_detail_b3">使用方式：点击条目打开链接或复制地址</string>
     <string name="feat_1_title">游戏清单</string>
-    <string name="feat_1_desc">85 款兽游与工具</string>
+    <string name="feat_1_desc">分类浏览 · 搜索 · 收藏</string>
     <string name="feat_2_title">AI 导航</string>
-    <string name="feat_2_desc">34 个 AI 站点</string>
+    <string name="feat_2_desc">常用站点 · 一键直达</string>
     <string name="feat_3_title">Furry站</string>
-    <string name="feat_3_desc">国内 85 + 外国 146</string>
-    <string name="feat_4_title">多端适配</string>
-    <string name="feat_4_desc">手机 · 平板 · 折叠屏</string>
-    <string name="feat_5_title">主题字号</string>
-    <string name="feat_5_desc">深浅色与字号自选</string>
+    <string name="feat_3_desc">国内外站点导航</string>
+    <string name="feat_4_title">横屏抽屉</string>
+    <string name="feat_4_desc">左下上划 · 功能收起</string>
+    <string name="feat_5_title">等级签到</string>
+    <string name="feat_5_desc">每日签到 · 留言解锁</string>
     <string name="plugin_downloading">正在下载插件…</string>
     <string name="plugin_downloaded">已下载安装包</string>
     <string name="pick_link">选择链接</string>

@@ -11,10 +11,10 @@
     <string name="tab_users">使用者</string>
     <string name="tab_about">關於</string>
 
-    <string name="card_apps_desc">85 款獸遊與工具，分類瀏覽與搜尋直達</string>
-    <string name="card_ai_desc">34 個 AI 站點，官網與線上聊直達</string>
-    <string name="card_furry_desc">國內 85 條 + 外國 146 條</string>
-    <string name="card_plug_desc">隨包小工具，裝機即用</string>
+    <string name="card_apps_desc">分類瀏覽 · 搜尋 · 收藏</string>
+    <string name="card_ai_desc">常用站點 · 一鍵直達</string>
+    <string name="card_furry_desc">國內外站點導覽</string>
+    <string name="card_plug_desc">隨包小工具 · 裝機即用</string>
     <string name="home_features_title">功能一覽</string>
     <string name="home_stats_title">內容總覽</string>
     <string name="stat_apps">收錄應用</string>
@@ -232,15 +232,15 @@
     <string name="home_detail_b2">導覽聚合：分類瀏覽與搜尋直達</string>
     <string name="home_detail_b3">使用方式：點擊條目開啟連結或複製網址</string>
     <string name="feat_1_title">遊戲清單</string>
-    <string name="feat_1_desc">85 款獸遊與工具</string>
+    <string name="feat_1_desc">分類瀏覽 · 搜尋 · 收藏</string>
     <string name="feat_2_title">AI 導覽</string>
-    <string name="feat_2_desc">34 個 AI 站點</string>
+    <string name="feat_2_desc">常用站點 · 一鍵直達</string>
     <string name="feat_3_title">Furry站</string>
-    <string name="feat_3_desc">國內 85 + 外國 146</string>
-    <string name="feat_4_title">多端適配</string>
-    <string name="feat_4_desc">手機 · 平板 · 摺疊機</string>
-    <string name="feat_5_title">主題字級</string>
-    <string name="feat_5_desc">深淺色與字級自選</string>
+    <string name="feat_3_desc">國內外站點導覽</string>
+    <string name="feat_4_title">橫屏抽屜</string>
+    <string name="feat_4_desc">左下上划 · 功能收起</string>
+    <string name="feat_5_title">等級簽到</string>
+    <string name="feat_5_desc">每日簽到 · 留言解鎖</string>
     <string name="plugin_downloading">正在下載外掛…</string>
     <string name="plugin_downloaded">已下載安裝包</string>
     <string name="pick_link">選擇連結</string>
