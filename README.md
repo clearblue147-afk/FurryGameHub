@@ -3,10 +3,18 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0895（versionCode 899）**
+- 版本：**1.7.0896（versionCode 900）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0896（900）· 同 ID 重复条目自动归并清理
+
+- 读 Gitee 索引时顺便算一遍「同一 ID 在几个分片各留了哪条」，发现重复就保留上传时间最新的，
+  其余在后台从 `i/` 分片删掉（`CloudCard.gtDedup`），不只藏在界面上。
+- 安全底线：写前重读分片、只删同 ID 且时间更小的条目、读不到就不写、一次最多 8 个分片、
+  清过的 ID+时间记本机、令牌被改直接跳过；只动 `i/`，`u/ s/ v/ r/` 不碰。
+- 说明：界面同名不同 ID 是两个账号，不合并；只有同一个 ID 才会归并。
 
 ## 1.7.0895（899）· 用户列表按 ID 去重
 

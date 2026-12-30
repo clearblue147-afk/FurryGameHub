@@ -2826,6 +2826,9 @@ public final class CloudCard {
                     for (int i = 0; i < BUCKETS; i++) order.add(i);
                     Collections.shuffle(order, new Random(System.nanoTime()));
                     List<JSONObject> found = new ArrayList<JSONObject>();
+                    /* 每个分片读到的最原始样子：后面要据此把「同一个人多出来的旧条目」真正删掉 */
+                    java.util.LinkedHashMap<Integer, JSONObject> shards =
+                            new java.util.LinkedHashMap<Integer, JSONObject>();
                     java.util.Set<String> gone = null;
                     try { gone = Wipe.goneIds(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
                     boolean any = false;
@@ -2838,6 +2841,7 @@ public final class CloudCard {
                         JSONObject o = fetch(base, urls + "i/" + name + ".json", deadline);
                         if (o == null) continue;
                         any = true;
+                        shards.put(b, o);
                         JSONArray e = o.optJSONArray("e");
                         if (e == null) continue;
                         for (int k = 0; k < e.length(); k++) {
@@ -2862,6 +2866,36 @@ public final class CloudCard {
                         if (prev == null || it.optLong("at", 0L) > prev.optLong("at", 0L)) uniq.put(key, it);
                     }
                     found = new ArrayList<JSONObject>(uniq.values());
+
+                    /* 光「显示去重」不够：旧那一条还留在分片里，换台手机、换个批次又会冒出来。
+                       这里把「同一个 ID 保留哪条（at 最大的）」算出来，读完之后后台去分片里删旧的。 */
+                    java.util.LinkedHashMap<String, Long> keepAt = new java.util.LinkedHashMap<String, Long>();
+                    for (Integer bk : shards.keySet()) {
+                        JSONArray ea = shards.get(bk).optJSONArray("e");
+                        if (ea == null) continue;
+                        for (int k = 0; k < ea.length(); k++) {
+                            JSONObject it = ea.optJSONObject(k);
+                            if (it == null) continue;
+                            String key = it.optString("id", "");
+                            if (key.length() == 0) continue;
+                            long at = it.optLong("at", 0L);
+                            Long prev = keepAt.get(key);
+                            if (prev == null || at > prev.longValue()) keepAt.put(key, Long.valueOf(at));
+                        }
+                    }
+                    final boolean giteeLeg = gitee;
+                    final java.util.LinkedHashMap<Integer, JSONObject> shardsCopy =
+                            new java.util.LinkedHashMap<Integer, JSONObject>(shards);
+                    final java.util.LinkedHashMap<String, Long> keepCopy =
+                            new java.util.LinkedHashMap<String, Long>(keepAt);
+                    if (giteeLeg) {
+                        Bg.run("dedup", new Runnable() {
+                            @Override public void run() {
+                                try { gtDedup(c, shardsCopy, keepCopy); }
+                                catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
+                            }
+                        });
+                    }
                     Collections.shuffle(found, new Random(System.nanoTime()));
                     JSONArray out = new JSONArray();
                     for (int i = 0; i < found.size() && i < want; i++) out.put(found.get(i));
@@ -2894,6 +2928,99 @@ public final class CloudCard {
                 }
             }
         });
+    }
+
+    private static final String KEY_DEDUP = "dedup_done";
+
+    /**
+     * 分片里同一个 ID 留了多条时，把旧的真正删掉（保留 at 最大的那条）。
+     *
+     * 规则：
+     *  - 只动 Gitee 的 i/ 分片，别的目录（u/ s/ v/ r/）一律不碰；
+     *  - 写之前重新读一遍分片，读到什么改什么，绝不用内存里的旧内容覆盖别人刚发的新条目；
+     *  - 只删「同 ID 且 at 小于最新」的条目，别的条目一个字节都不动；
+     *  - 读不到就不写（宁可留着重复，也不能把整片写成空）；
+     *  - 一次最多清 8 个分片，避免一堆写请求同时打上去；
+     *  - 清过的 ID@时间 记在本机，下次进页面不重复写同一个分片。
+     */
+    private static void gtDedup(Context c, java.util.LinkedHashMap<Integer, JSONObject> shards,
+                                java.util.LinkedHashMap<String, Long> keepAt) {
+        if (shards.isEmpty() || keepAt.isEmpty()) return;
+        if (GtKey.tampered(c)) return;
+        if (gtToken(c).length() == 0) return;
+
+        android.content.SharedPreferences sp0 = sp(c);
+        java.util.HashSet<String> done = new java.util.HashSet<String>();
+        String doneRaw = sp0.getString(KEY_DEDUP, "");
+        if (doneRaw != null && doneRaw.length() > 0) {
+            for (String one : doneRaw.split("\n")) if (one.length() > 0) done.add(one);
+        }
+
+        String base = "@gitee:" + gtOwner(c) + "/" + gtRepo(c);
+        String urls = raw(c);
+        int written = 0;
+        StringBuilder added = new StringBuilder();
+        for (Integer bk : shards.keySet()) {
+            if (written >= 8) break;
+            JSONArray ea = shards.get(bk).optJSONArray("e");
+            if (ea == null || ea.length() == 0) continue;
+            /* 这个分片里有没有「该走的旧条目」 */
+            boolean dirty = false;
+            for (int k = 0; k < ea.length() && !dirty; k++) {
+                JSONObject it = ea.optJSONObject(k);
+                if (it == null) continue;
+                String id = it.optString("id", "");
+                Long best = keepAt.get(id);
+                if (best != null && it.optLong("at", 0L) < best.longValue()) dirty = true;
+            }
+            if (!dirty) continue;
+
+            String name = (bk.intValue() < 10 ? "0" : "") + bk;
+            String path = "i/" + name + ".json";
+            /* 写前重读：万一别人刚发过名片，按最新的那份来删 */
+            JSONObject fresh = fetch(base, urls + path, System.currentTimeMillis() + 8000);
+            if (fresh == null) continue;
+            JSONArray in = fresh.optJSONArray("e");
+            if (in == null) continue;
+            JSONArray keep = new JSONArray();
+            boolean changed = false;
+            for (int k = 0; k < in.length(); k++) {
+                JSONObject it = in.optJSONObject(k);
+                if (it == null) continue;
+                String id = it.optString("id", "");
+                Long best = keepAt.get(id);
+                if (best != null && it.optLong("at", 0L) < best.longValue()) {
+                    changed = true;
+                    String mark = id + "@" + best.longValue();
+                    if (done.add(mark)) added.append(mark).append("\n");
+                    continue;
+                }
+                keep.put(it);
+            }
+            if (!changed) continue;
+            JSONObject box = new JSONObject();
+            try {
+                box.put("e", keep);
+                box.put("at", fresh.optLong("at", System.currentTimeMillis()));
+                gtPut(c, path, box.toString().getBytes("UTF-8"), "dedupe " + path);
+                written++;
+            } catch (Throwable t) {
+                com.clearblue.furrygamehub.core.Err.silent(t, "CloudCard");
+            }
+        }
+
+        if (added.length() > 0) {
+            String all = (doneRaw == null ? "" : doneRaw) + added.toString();
+            /* 只留最近 400 条，别让它无限长大 */
+            String[] lines = all.split("\n");
+            StringBuilder cut = new StringBuilder();
+            int from = Math.max(0, lines.length - 400);
+            for (int i = from; i < lines.length; i++) if (lines[i].length() > 0) cut.append(lines[i]).append("\n");
+            sp0.edit().putString(KEY_DEDUP, cut.toString()).apply();
+        }
+        if (written > 0) {
+            com.clearblue.furrygamehub.core.AppLog.add("索引去重", "清了 " + written + " 个分片里的重复条目");
+        }
     }
 
     // ------------------------------------------------ 云端用户目录
