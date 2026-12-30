@@ -1,0 +1,37 @@
+FurryGameHub 1.7.0858（862）更新说明
+
+一、管理层拆包收尾
+- MgmtActivity：4,927 行 → 1,161 行（-76%）。剩下的部分只保留页面外壳：
+  三闸门校验、col 容器与滚动、卡片与文字通用控件（card/sectionTitle/pill/tip/input/
+  stat/tile/divider/dateOf/q/fmt1）、页脚 buildFooter、已注销入口 buildTombBox、
+  公告模板存取 annTpls，以及各面板的委托入口。
+- 本轮新拆出的三个面板：
+  * MgmtOverviewPanel（概况：总下载/总安装/在线/总用户、统计拉取与合并、导出）
+  * MgmtTitlePanel（已发出的称号列表与就地撤销、称号体检逐条核对云端）
+  * MgmtLookPanel（称号编辑器：名字、五处配色、有效期、配色对比度告警、
+    自定义颜色三条滑杆、关掉管理层的确认条）
+- 至此管理层共 11 个面板类 + 1 个通用控件类 + 1 个后台线程池：
+  MgmtUpdatePanel / MgmtCollectionsPanel / MgmtHealthPanel / MgmtAuditPanel /
+  MgmtUsersPanel / MgmtAnnouncePanel / MgmtUserDetail / MgmtXpPanel /
+  MgmtAccountPanel / MgmtOverviewPanel / MgmtTitlePanel / MgmtLookPanel /
+  ui/MgmtKit / core/Bg。
+
+二、搬块过程中修掉的真问题
+- 局部变量遮蔽字段 a：配色面板里 `final int a = alpha…` 直接挡住了 MgmtActivity 引用，
+  编译期表现为「int 不能当 Context 用」的一串错误；已改名为 alphaNow。
+- 面板内 `p`（Palette）漏加 `a.` 前缀导致 22 处「找不到变量 p」，已统一修。
+- CSV 转义 q() 与数字格式 fmt1() 在面板里各留一份 / 放宽可见性，
+  不跨类复制逻辑但也不让导出字段口径漂移。
+- MgmtLookPanel 内右侧角标、头像框预览用到 FlowLayout/ImageView/Bitmap，
+  import 补齐后不再依赖 Activity 的静态导入。
+
+三、行为不变的部分（明确写下来，避免以后误改）
+- 称号分发后仍会回读云端并提示「一致 / 不一致」，不是发完就报成功。
+- 云端写路径仍为「MQTT + GitHub(raw)」双写，兼容旧版本客户端，不要收敛。
+- 关掉管理层仍需激活文件才能再打开，称号不受影响。
+- 23 处 setOnTouchListener 不加 performClick（同时挂 OnClickListener，会双触发）。
+
+四、验证
+- compileReleaseJavaWithJavac 通过；lint 0 error / 373 warnings（与 861 持平，未新增）。
+- APK 2,723,701 字节，签名 SHA-256
+  30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6（与其他版本一致）。
