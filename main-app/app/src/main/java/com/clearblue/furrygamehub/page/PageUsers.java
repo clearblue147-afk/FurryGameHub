@@ -173,8 +173,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
             sh.scroll.setOnPull(new com.clearblue.furrygamehub.ui.BounceScrollView.OnPull() {
                 @Override public void onPull() { refresh(); }
             });
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageUsers"); }
 
         /* 之前已经拉过、来源也没换：直接把缓存画出来，不再连一次云端 */
         if (!CACHE.isEmpty() && cacheSrc.equals(src)) {
@@ -226,7 +225,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
                 || scopes.contains(com.clearblue.furrygamehub.data.Rev.ACCOUNT)
                 || scopes.contains(com.clearblue.furrygamehub.data.Rev.MGMT)
                 || scopes.contains(com.clearblue.furrygamehub.data.Rev.ALL)) {
-            try { refresh(); } catch (Throwable ignored) {}
+            try { refresh(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageUsers"); }
         }
         com.clearblue.furrygamehub.data.Rev.markRendered(a);
     }
@@ -371,8 +370,7 @@ public class PageUsers extends android.widget.FrameLayout implements com.clearbl
                         else CloudCard.noteTitle(a, id, o.optString("t", ""),
                                 com.clearblue.furrygamehub.ui.TitleLook.unpack(o.optString("s", "")));
                         got[0] = true;
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageUsers"); }
                 }
                 titleFetching = false;
                 if (got[0]) {

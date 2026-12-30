@@ -65,7 +65,7 @@ public final class BackupAll {
             File photos = new File(root, "profile");
             addTree(zo, photos, PROFILE_DIR);
         } finally {
-            try { zo.close(); } catch (Throwable ignored) {}
+            try { zo.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
         }
         if (out.exists()) out.delete();
         if (!tmp.renameTo(out)) {
@@ -108,8 +108,8 @@ public final class BackupAll {
             int n;
             while ((n = in.read(buf)) > 0) fos.write(buf, 0, n);
         } finally {
-            try { in.close(); } catch (Throwable ignored) {}
-            try { fos.close(); } catch (Throwable ignored) {}
+            try { in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
+            try { fos.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
         }
     }
 
@@ -151,14 +151,14 @@ public final class BackupAll {
                             int r;
                             while ((r = zi.read(buf)) > 0) fo.write(buf, 0, r);
                         } finally {
-                            try { fo.close(); } catch (Throwable ignored) {}
+                            try { fo.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
                         }
                     }
                 }
                 zi.closeEntry();
             }
         } finally {
-            try { zi.close(); } catch (Throwable ignored) {}
+            try { zi.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
         }
         if (!prefsDone) throw new Exception("备份里没有配置数据");
         return n;
@@ -178,7 +178,7 @@ public final class BackupAll {
             zo.write(dumpPrefs(c).getBytes("UTF-8"));
             zo.closeEntry();
         } finally {
-            try { zo.close(); } catch (Throwable ignored) {}
+            try { zo.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
         }
         if (out.exists()) out.delete();
         if (!tmp.renameTo(out)) {
@@ -208,7 +208,7 @@ public final class BackupAll {
                         zo.write(dumpPrefs(c).getBytes("UTF-8"));
                         zo.closeEntry();
                     } finally {
-                        try { zo.close(); } catch (Throwable ignored) {}
+                        try { zo.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
                     }
                     sp.edit().putLong("auto_prefs_at", System.currentTimeMillis()).apply();
                     /* 只留最近 4 份，别越攒越多 */
@@ -221,15 +221,14 @@ public final class BackupAll {
                             }
                         });
                         for (int i = 4; i < all.length; i++) {
-                            try { all[i].delete(); } catch (Throwable ignored) {}
+                            try { all[i].delete(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
                         }
                     }
                     try {
                         com.clearblue.furrygamehub.core.AppLog.add("BAK",
                                 "自动偏好备份：FGH-偏好-" + stamp + ".zip");
-                    } catch (Throwable ignored) {}
-                } catch (Throwable ignored) {
-                }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
             }
         }, "fgh-auto-backup").start();
     }
@@ -247,7 +246,7 @@ public final class BackupAll {
                 }
             }
         } finally {
-            try { zi.close(); } catch (Throwable ignored) {}
+            try { zi.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
         }
         if (n == 0) throw new Exception("备份里没有配置数据");
         return n;
@@ -327,7 +326,7 @@ public final class BackupAll {
         try {
             return readStream(in);
         } finally {
-            try { in.close(); } catch (Throwable ignored) {}
+            try { in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupAll"); }
         }
     }
 

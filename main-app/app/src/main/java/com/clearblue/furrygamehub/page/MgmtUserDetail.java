@@ -171,7 +171,7 @@ final class MgmtUserDetail {
         } catch (Throwable ignored) {
             bytes = null;
         } finally {
-            if (in != null) try { in.close(); } catch (Throwable ignored) {}
+            if (in != null) try { in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
         }
         if (bytes == null || bytes.length == 0) {
             tip(a.tr("文件读不出来，换一个再试", "檔案讀不出來，換一個再試", "Could not read the file; try another"));
@@ -182,7 +182,7 @@ final class MgmtUserDetail {
         if (key == null) {
             /* v1/v2 已整代作废：认出是旧文件就直说是哪一种，别让人反复来回试 */
             String head = "";
-            try { head = new String(bytes, "UTF-8").trim(); } catch (Throwable ignored) {}
+            try { head = new String(bytes, "UTF-8").trim(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
             boolean oldV2 = head.startsWith(Mgmt.V2_HEAD);
             boolean oldV1 = head.contains(Mgmt.V1_MARK);
             if (oldV2 || oldV1) {
@@ -239,7 +239,7 @@ final class MgmtUserDetail {
 
     /** 换完密钥把页头那行掩码刷新一下（整页重建，管理层页重建代价可接受）。 */
     void refreshKeyLine() {
-        try { a.recreate(); } catch (Throwable ignored) {}
+        try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
     }
 
     void confirmKill(final String id) {
@@ -279,15 +279,31 @@ final class MgmtUserDetail {
                 wb.addView(wr);
                 try {
                     wait[0] = Sheet.showUntracked(a, wb);
+                    /* 云端正在清东西时按返回：这一步不能被退掉，否则线程还在跑、页面已经没了。
+                       登记成一层，返回先吃掉；框关掉后这一层自己失效。 */
+                    final com.clearblue.furrygamehub.ui.BackStack.Layer layer =
+                            new com.clearblue.furrygamehub.ui.BackStack.Layer() {
+                                @Override public boolean back() {
+                                    return wait[0] != null && wait[0].isShowing();
+                                }
+                            };
+                    com.clearblue.furrygamehub.ui.BackStack.push(layer);
+                    try {
+                        wait[0].setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                            @Override public void onDismiss(android.content.DialogInterface d) {
+                                com.clearblue.furrygamehub.ui.BackStack.pop(layer);
+                            }
+                        });
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
                     wait[0].setCanceledOnTouchOutside(false);
                     wait[0].setCancelable(false);
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
                 Bg.run("mgmt", new Runnable() {
                     @Override public void run() {
                         final String err = Kill.publish(a, id);
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                if (wait[0] != null) { try { wait[0].dismiss(); } catch (Throwable ignored) {} }
+                                if (wait[0] != null) { try { wait[0].dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); } }
                                 if (err == null) {
                                     Kill.flag(a, id, true);
                                     Audit.note(a, Audit.KILL, id,
@@ -297,11 +313,11 @@ final class MgmtUserDetail {
                                     Bg.run("mgmt", new Runnable() {
                                         @Override public void run() {
                                             try { com.clearblue.furrygamehub.data.Wipe.record(a, id); }
-                                            catch (Throwable ignored) {}
+                                            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
                                             try { CloudCard.markKilledIndex(a, id); }
-                                            catch (Throwable ignored) {}
+                                            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
                                             try { TitleStore.forget(a, id); }
-                                            catch (Throwable ignored) {}
+                                            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUserDetail"); }
                                         }
                                     });
                                     tip(a.tr("已发出，正在云端回读核对：" + id, "已發出，正在雲端回讀核對：" + id,

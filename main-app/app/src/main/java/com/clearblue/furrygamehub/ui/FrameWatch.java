@@ -48,8 +48,7 @@ public final class FrameWatch {
             lastNs = ns;
             try {
                 Choreographer.getInstance().postFrameCallback(this);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FrameWatch"); }
         }
     };
 
@@ -94,8 +93,7 @@ public final class FrameWatch {
             out.put(one);
             for (int i = 0; i < arr.length() && out.length() < KEEP; i++) out.put(arr.opt(i));
             sp.edit().putString(KEY, out.toString()).apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FrameWatch"); }
     }
 
     /** 一屏的慢帧率概览，给设置里的诊断卡用；没有数据时返回空串。 */
@@ -146,7 +144,6 @@ public final class FrameWatch {
     public static void clear(Context c) {
         try {
             c.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().remove(KEY).apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FrameWatch"); }
     }
 }

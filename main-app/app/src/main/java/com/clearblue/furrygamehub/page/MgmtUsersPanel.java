@@ -114,8 +114,7 @@ final class MgmtUsersPanel {
                     paintUserCount();
                 }
             });
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
         findRow.addView(a.userSearch, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView onlyOn = a.pill(a.tr("只看在线", "只看線上", "Online only"), false);
         onlyOn.setOnClickListener(new View.OnClickListener() {
@@ -205,7 +204,7 @@ final class MgmtUsersPanel {
         /* 云端那一轮晚半秒再起：刚进来的头一屏留给滑动，别让握手和解析跟手指抢主线程 */
         new android.os.Handler(a.getMainLooper()).postDelayed(new Runnable() {
             @Override public void run() {
-                try { if (load[0] != null && !a.isFinishing()) load[0].run(); } catch (Throwable ignored) {}
+                try { if (load[0] != null && !a.isFinishing()) load[0].run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
             }
         }, 600L);
     }
@@ -242,7 +241,7 @@ final class MgmtUsersPanel {
             cb.setText(n + "  ·  " + id);
             cb.setTextSize(12);
             cb.setTextColor(a.p.text);
-            try { cb.setButtonTintList(android.content.res.ColorStateList.valueOf(a.p.primary)); } catch (Throwable ignored) {}
+            try { cb.setButtonTintList(android.content.res.ColorStateList.valueOf(a.p.primary)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
             scrollWrap.addView(cb);
             ids.add(id);
             boxes.add(cb);
@@ -316,7 +315,7 @@ final class MgmtUsersPanel {
                     final String one = id;
                     try {
                         com.clearblue.furrygamehub.data.TitleStore.put(a, id, t, def, bExp[0]);
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
                     CloudCard.publishTitle(a, id, t, def, bExp[0], new CloudCard.Done() {
                         @Override public void ok(String m) {
                             Audit.note(a, Audit.GRANT, one,
@@ -377,7 +376,7 @@ final class MgmtUsersPanel {
                         int bad = 0;
                         for (int n = 0; n < seq.size(); n++) {
                             final String one = seq.get(n);
-                            try { TitleStore.forget(a, one); } catch (Throwable ignored) {}
+                            try { TitleStore.forget(a, one); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
                             final Object lock = new Object();
                             final boolean[] ok = new boolean[]{false};
                             final String[] msg = new String[]{""};
@@ -386,7 +385,7 @@ final class MgmtUsersPanel {
                                 @Override public void fail(String m) { synchronized (lock) { msg[0] = m; lock.notifyAll(); } }
                             });
                             synchronized (lock) {
-                                try { lock.wait(10000L); } catch (Throwable ignored) {}
+                                try { lock.wait(10000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
                             }
                             final boolean good = ok[0];
                             if (!good) bad++;
@@ -655,7 +654,7 @@ final class MgmtUsersPanel {
             }, 12);
         } else {
             if (pendingView != null && pendingList != null) {
-                try { pendingList.removeView(pendingView); } catch (Throwable ignored) {}
+                try { pendingList.removeView(pendingView); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUsersPanel"); }
             }
             pendingView = null;
             pendingList = null;

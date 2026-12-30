@@ -39,14 +39,8 @@ public final class BackStack {
         LAYERS.remove(l);
     }
 
-    /** 页面销毁时清干净，避免换页面之后旧层的引用把新页面的返回吃掉。 */
-    public static void clear() {
-        LAYERS.clear();
-    }
 
-    public static boolean empty() {
-        return LAYERS.isEmpty();
-    }
+
 
     /**
      * 从最上层往下问：先问登记过的层，都没吃掉再问弹窗。
@@ -67,28 +61,13 @@ public final class BackStack {
         return Sheet.dismissTop(a);
     }
 
-    /** 只问登记层，不碰弹窗；给已经自己处理弹窗的页面用。 */
-    public static boolean handleLayersOnly() {
-        for (int i = LAYERS.size() - 1; i >= 0; i--) {
-            Layer l = LAYERS.get(i);
-            boolean ate;
-            try {
-                ate = l.back();
-            } catch (Throwable t) {
-                ate = false;
-            }
-            if (ate) return true;
-            LAYERS.remove(i);
-        }
-        return false;
-    }
 
     /** 把一个弹窗包成层：用于 showUntracked 的弹窗（退出确认这类自己管返回的）。 */
     public static Layer ofDialog(final Dialog d) {
         return new Layer() {
             @Override public boolean back() {
                 if (d == null || !d.isShowing()) return false;
-                try { d.dismiss(); } catch (Throwable ignored) {}
+                try { d.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackStack"); }
                 return true;
             }
         };

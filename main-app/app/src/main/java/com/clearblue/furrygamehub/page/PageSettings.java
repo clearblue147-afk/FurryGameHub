@@ -129,7 +129,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                                 Toast.makeText(a, L10n.tr(a, "已退出精简模式，界面重新载入",
                                                 "已退出精簡模式，介面重新載入", "Safe mode off; reloading"),
                                         Toast.LENGTH_SHORT).show();
-                                try { a.recreate(); } catch (Throwable ignored) {}
+                                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                             }
                         });
             }
@@ -198,7 +198,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                         Toast.makeText(a, now ? L10n.tr(a, "已开启称号到期提醒", "已開啟稱號到期提醒", "Reminder on")
                                         : L10n.tr(a, "已关闭称号到期提醒", "已關閉稱號到期提醒", "Reminder off"),
                                 Toast.LENGTH_SHORT).show();
-                        try { a.recreate(); } catch (Throwable ignored) {}
+                        try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                     }
                 });
         /* 崩溃日志：管理层或有「官方」称号才看得到，跟管理层页里的入口同一个权限口径 */
@@ -286,7 +286,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         LocaleHelper.setContrast(a, !LocaleHelper.contrast(a));
-                        try { a.recreate(); } catch (Throwable ignored) {}
+                        try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                     }
                 });
         if (!SpringStyle.on(a) && !GlassStyle.on(a)) {
@@ -301,7 +301,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                     new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             LocaleHelper.setMintSlide(a, !LocaleHelper.mintSlide(a));
-                            try { a.recreate(); } catch (Throwable ignored) {}
+                            try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                         }
                     });
         }
@@ -317,7 +317,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 public void onClick(View v) {
                     WallpaperPicker.show(a, p, new Runnable() {
                         @Override public void run() {
-                            try { a.recreate(); } catch (Throwable ignored) {}
+                            try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                         }
                     });
                 }
@@ -327,7 +327,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 public void onClick(View v) {
                     WallpaperPicker.clearData(a, p, new Runnable() {
                         @Override public void run() {
-                            try { a.recreate(); } catch (Throwable ignored) {}
+                            try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                         }
                     });
                 }
@@ -566,7 +566,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                             Toast.makeText(a, L10n.tr(a, "已恢复 ", "已還原 ", "Restored ") + n
                                     + L10n.tr(a, " 项偏好，界面会重建一次", " 項偏好，介面會重建一次",
                                     " preferences; the screen will rebuild once"), Toast.LENGTH_LONG).show();
-                            try { a.recreate(); } catch (Throwable ignored) {}
+                            try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                         } catch (Throwable t) {
                             Toast.makeText(a, L10n.tr(a, "恢复失败：备份目录里还没有偏好备份",
                                     "還原失敗：備份目錄裡還沒有偏好備份",
@@ -631,12 +631,11 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                             if (com.clearblue.furrygamehub.ui.Sheet.hasVisible(a)) return;
                             if (a.isFinishing()) return;
                             a.recreate();
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                     }
                 }, 1200L);
-            } catch (Throwable ignored) {}
-        } catch (Throwable ignored) {
-        }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
     }
 
     /** 上次检查更新的结果：时间、云端版本，查不到也留一条，免得「点了没反应」看不出所以然。 */
@@ -766,7 +765,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 @Override public void onClick(View view) {
                     GlassQuality.set(a, v);
                     if (holder[0] != null) holder[0].dismiss();
-                    try { a.recreate(); } catch (Throwable ignored) {}
+                    try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                 }
             });
             body.addView(r);
@@ -958,14 +957,13 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                     privateCount = Storage.privatePackageCount(a);
                     logBytes = dirSize(Storage.logDir(a));
                     cacheBytes = dirSize(a.getCacheDir());
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                 final long fb = apkBytes, fpb = privateBytes, flb = logBytes, fcb = cacheBytes;
                 final int fac = apkCount, fpc = privateCount;
                 a.runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (loading[0] != null && loading[0].isShowing()) {
-                            try { loading[0].dismiss(); } catch (Throwable ignored) {}
+                            try { loading[0].dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                         }
                         if (a.isFinishing()) return;
                         showStorageValues(a, fb, fac, fpb, fpc, flb, fcb);
@@ -1018,14 +1016,12 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         try {
             File[] ph = new File(a.getFilesDir(), "profile/photos").listFiles();
             if (ph != null) for (File k : ph) if (k.isFile()) photoCount++;
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
         long wallBytes = 0;
         try {
             File wf = com.clearblue.furrygamehub.wallpaper.WallpaperStore.customFile(a);
             if (wf != null && wf.isFile()) wallBytes = wf.length();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
         /* 名片离线副本：断网还能看名片的代价，占用很小，但要让人看得见、能清 */
         long cardBytes = dirSize(new File(a.getFilesDir(), "cardcache"));
         int cardCount = com.clearblue.furrygamehub.data.CardCache.count(a);
@@ -1229,11 +1225,11 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         hold[0] = Sheet.show(a, p, body);
         new Thread(new Runnable() {
             @Override public void run() {
-                try { work.run(); } catch (Throwable ignored) {}
+                try { work.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                 a.runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (hold[0] != null && hold[0].isShowing()) {
-                            try { hold[0].dismiss(); } catch (Throwable ignored) {}
+                            try { hold[0].dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                         }
                         if (!a.isFinishing() && after != null) after.run();
                     }
@@ -1303,8 +1299,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         try {
             File ext = a.getExternalCacheDir();
             if (ext != null) deleteTree(ext, total);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
         return total[0];
     }
 
@@ -1501,7 +1496,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             @Override public void onClick(View v) {
                 if (holder[0] != null) holder[0].dismiss();
                 LocaleHelper.setStyle(a, GlassStyle.MINT);
-                try { a.recreate(); } catch (Throwable ignored) {}
+                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             }
         });
         body.addView(mint);
@@ -1512,7 +1507,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             @Override public void onClick(View v) {
                 if (holder[0] != null) holder[0].dismiss();
                 LocaleHelper.setStyle(a, SpringStyle.SPRING);
-                try { a.recreate(); } catch (Throwable ignored) {}
+                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             }
         });
         body.addView(spring);
@@ -1545,7 +1540,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 @Override public void onClick(View v) {
                     if (holder[0] != null) holder[0].dismiss();
                     SpringStyle.setMotion(a, value);
-                    try { a.recreate(); } catch (Throwable ignored) {}
+                    try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                 }
             });
             body.addView(row);
@@ -1565,7 +1560,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             @Override public void onClick(View v) {
                 if (holder[0] != null) holder[0].dismiss();
                 LocaleHelper.setStyle(a, GlassStyle.GLASS);
-                try { a.recreate(); } catch (Throwable ignored) {}
+                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             }
         });
         body.addView(yes);
@@ -1638,8 +1633,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         sample.setPadding(Ui.dp(a, 12), Ui.dp(a, 10), Ui.dp(a, 12), Ui.dp(a, 10));
         try {
             sample.setBackground(com.clearblue.furrygamehub.ui.Pages.cardBg(a, p, Ui.dp(a, 14)));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
         body.addView(sample);
 
         final int[] picked = new int[]{com.clearblue.furrygamehub.ui.LayoutCfg.density(a)};
@@ -1691,7 +1685,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 LocaleHelper.setFont(a, "normal");
                 LocaleHelper.setTextColor(a, "auto");
                 if (holder[0] != null) holder[0].dismiss();
-                try { a.recreate(); } catch (Throwable ignored) {}
+                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             }
         });
         body.addView(fix);
@@ -1701,7 +1695,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             @Override public void onClick(View v) {
                 com.clearblue.furrygamehub.ui.LayoutCfg.setDensity(a, picked[0]);
                 if (holder[0] != null) holder[0].dismiss();
-                try { a.recreate(); } catch (Throwable ignored) {}
+                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             }
         });
         body.addView(apply);
@@ -1788,14 +1782,13 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             o.put("app", "FurryGameHub");
             try {
                 o.put("version", a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             o.put("exported_at", new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss",
                     java.util.Locale.CHINA).format(new java.util.Date()));
             o.put("id", ProfileStore.id(a));
             o.put("name", ProfileStore.name(a));
             o.put("bio", ProfileStore.bio(a));
-            try { o.put("tags", new org.json.JSONArray(ProfileStore.tags(a))); } catch (Throwable ignored) {}
+            try { o.put("tags", new org.json.JSONArray(ProfileStore.tags(a))); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             o.put("title", TitleStore.self(a));
             o.put("card_order", new org.json.JSONArray(ProfileStore.sectionOrder(a)));
             org.json.JSONArray photos = new org.json.JSONArray();
@@ -1808,10 +1801,9 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                     one.put("bytes", f == null ? 0 : f.length());
                     photos.put(one);
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
             o.put("photos", photos);
-            try { o.put("activity", Stats.localAll(a)); } catch (Throwable ignored) {}
+            try { o.put("activity", Stats.localAll(a)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
 
             String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US)
                     .format(new java.util.Date());
@@ -1899,7 +1891,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         LinearLayout clear = Sheet.row(a, pl, L10n.tr(a, "清空记录", "清空記錄", "Clear records"), null, pl.textSub);
         clear.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { com.clearblue.furrygamehub.ui.FrameWatch.clear(a); } catch (Throwable ignored) {}
+                try { com.clearblue.furrygamehub.ui.FrameWatch.clear(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                 Sheet.dismissTop(a);
             }
         });
@@ -1930,7 +1922,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             if (raw != null && !raw.isEmpty()) {
                 for (String line : raw.split("\n")) if (!line.trim().isEmpty()) out.add(line.trim());
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
         return out;
     }
 
@@ -1957,7 +1949,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         LinearLayout clear = Sheet.row(a, pl, L10n.tr(a, "清空记录", "清空記錄", "Clear records"), null, pl.textSub);
         clear.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { a.getSharedPreferences("fgh_state", 0).edit().remove("boot_log").apply(); } catch (Throwable ignored) {}
+                try { a.getSharedPreferences("fgh_state", 0).edit().remove("boot_log").apply(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
                 Sheet.dismissTop(a);
             }
         });
@@ -2136,7 +2128,7 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         SpringStyle.setOn(a, kind == 3);
         LocaleHelper.setStyle(a, kind == 2 ? GlassStyle.GLASS : GlassStyle.MINT);
         LocaleHelper.setTheme(a, (kind == 1 || kind == 2) ? "dark" : "light");
-        try { a.recreate(); } catch (Throwable ignored) {}
+        try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings"); }
     }
 
 }

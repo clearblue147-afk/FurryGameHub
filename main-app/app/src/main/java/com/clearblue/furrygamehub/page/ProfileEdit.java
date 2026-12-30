@@ -772,7 +772,7 @@ public final class ProfileEdit {
     }
 
     private static void remove(ViewGroup host, View layer) {
-        try { host.removeView(layer); } catch (Throwable ignored) {}
+        try { host.removeView(layer); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ProfileEdit"); }
     }
 
     private static TextView pill(Activity a, String text, int bgColor, int textColor) {
@@ -800,7 +800,7 @@ public final class ProfileEdit {
         } catch (Throwable t) {
             return false;
         } finally {
-            if (out != null) try { out.close(); } catch (Throwable ignored) {}
+            if (out != null) try { out.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ProfileEdit"); }
         }
     }
 

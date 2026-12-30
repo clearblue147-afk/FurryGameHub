@@ -77,7 +77,7 @@ public final class WallpaperStore {
         if (key == null) return -1;
         if (key.startsWith("w")) {
             try { int n = Integer.parseInt(key.substring(1)); return n >= 1 && n <= WALLS.length ? n - 1 : -1; }
-            catch (Throwable ignored) {}
+            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         }
         return -1;
     }
@@ -102,7 +102,7 @@ public final class WallpaperStore {
      */
     public static File customFile(Context c) {
         String id = "";
-        try { id = com.clearblue.furrygamehub.data.ProfileStore.id(c); } catch (Throwable ignored) {}
+        try { id = com.clearblue.furrygamehub.data.ProfileStore.id(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         if (id == null || id.length() == 0) return new File(c.getFilesDir(), "glass-wallpaper-custom.jpg");
         File mine = new File(c.getFilesDir(), "wallpaper-" + id + ".jpg");
         if (mine.isFile() && mine.length() > 0) return mine;
@@ -168,9 +168,7 @@ public final class WallpaperStore {
         return new File(onlineDir(c), "index.tsv");
     }
 
-    public static String onlineKey(String id) {
-        return ONLINE_PREFIX + safeId(id);
-    }
+
 
     public static List<Online> online(Context c) {
         Map<String, Online> out = loadOnlineIndex(c);
@@ -221,10 +219,10 @@ public final class WallpaperStore {
             writeOnlineIndex(c, index);
             return true;
         } catch (Throwable t) {
-            try { bmp.recycle(); } catch (Throwable ignored) {}
+            try { bmp.recycle(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
             return false;
         } finally {
-            try { if (out != null) out.close(); } catch (Throwable ignored) {}
+            try { if (out != null) out.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         }
     }
 
@@ -236,7 +234,7 @@ public final class WallpaperStore {
             for (String key : new ArrayList<>(keys)) {
                 Online o = index.remove(key);
                 if (o != null) {
-                    try { if (o.file.isFile() && o.file.delete()) n++; } catch (Throwable ignored) {}
+                    try { if (o.file.isFile() && o.file.delete()) n++; } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
                 }
             }
         }
@@ -271,9 +269,8 @@ public final class WallpaperStore {
                 out.put(f[0], new Online(f[0], f[0].substring(ONLINE_PREFIX.length()),
                         file, author, source));
             }
-        } catch (Throwable ignored) {
-        } finally {
-            try { if (r != null) r.close(); } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); } finally {
+            try { if (r != null) r.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         }
         return out;
     }
@@ -291,9 +288,8 @@ public final class WallpaperStore {
                 w.write(clean(o.source)); w.write('\n');
             }
             w.flush();
-        } catch (Throwable ignored) {
-        } finally {
-            try { if (w != null) w.close(); } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); } finally {
+            try { if (w != null) w.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         }
     }
 
@@ -368,8 +364,8 @@ public final class WallpaperStore {
         } catch (Throwable t) {
             return false;
         } finally {
-            try { if (in != null) in.close(); } catch (Throwable ignored) {}
-            try { if (out != null) out.close(); } catch (Throwable ignored) {}
+            try { if (in != null) in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
+            try { if (out != null) out.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         }
     }
 
@@ -395,7 +391,7 @@ public final class WallpaperStore {
         } catch (Throwable t) {
             return src;
         } finally {
-            try { if (in != null) in.close(); } catch (Throwable ignored) {}
+            try { if (in != null) in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperStore"); }
         }
     }
 

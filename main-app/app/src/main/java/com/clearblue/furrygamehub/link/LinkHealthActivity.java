@@ -101,7 +101,7 @@ public class LinkHealthActivity extends Activity implements com.clearblue.furryg
 
     /** 下拉刷新：这一页把自己重建一遍，数据重新读。 */
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthActivity"); }
     }
 
     @Override protected void attachBaseContext(android.content.Context base) {
@@ -1018,12 +1018,12 @@ public class LinkHealthActivity extends Activity implements com.clearblue.furryg
         try {
             return LinkHealth.uniqueTargets(this, lp);
         } catch (Throwable t) {
-            try { AppLog.add("LH", "targets failed " + t.getClass().getSimpleName()); } catch (Throwable ignored) {}
+            try { AppLog.add("LH", "targets failed " + t.getClass().getSimpleName()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthActivity"); }
         }
         try {
             return LinkHealth.uniqueTargets(this);
         } catch (Throwable t) {
-            try { AppLog.add("LH", "targets failed again " + t.getClass().getSimpleName()); } catch (Throwable ignored) {}
+            try { AppLog.add("LH", "targets failed again " + t.getClass().getSimpleName()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthActivity"); }
             return new java.util.ArrayList<LinkHealth.Target>();
         }
     }

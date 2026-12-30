@@ -30,7 +30,6 @@ public final class Plugins {
             ClipboardManager cm = (ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("fgh", text));
             Toast.makeText(c, toast, Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Plugins"); }
     }
 }

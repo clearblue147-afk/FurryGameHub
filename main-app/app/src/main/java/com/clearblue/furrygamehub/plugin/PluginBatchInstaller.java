@@ -323,7 +323,7 @@ public final class PluginBatchInstaller {
         void afterDownload() {
             if (cancelled || running != this) return;
             if (progressDialog != null) {
-                try { progressDialog.dismiss(); } catch (Throwable ignored) {}
+                try { progressDialog.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginBatchInstaller"); }
             }
             if (ready.isEmpty()) {
                 finishSummary();
@@ -378,7 +378,7 @@ public final class PluginBatchInstaller {
             ui.removeCallbacks(checkRunnable);
             ui.removeCallbacks(nextRunnable);
             if (progressDialog != null) {
-                try { progressDialog.dismiss(); } catch (Throwable ignored) {}
+                try { progressDialog.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginBatchInstaller"); }
             }
             Toast.makeText(a, L10n.tr(a, "已结束批量更新", "已結束批次更新", "Batch update cancelled"), Toast.LENGTH_SHORT).show();
         }

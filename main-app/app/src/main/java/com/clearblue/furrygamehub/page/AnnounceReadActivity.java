@@ -59,7 +59,7 @@ public class AnnounceReadActivity extends Activity {
 
     @Override protected void onCreate(Bundle state0) {
         super.onCreate(state0);
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AnnounceReadActivity"); }
         applyTheme();
         p = Palette.of(this);
         LayoutCfg cfg = LayoutCfg.compute(this);
@@ -71,7 +71,7 @@ public class AnnounceReadActivity extends Activity {
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AnnounceReadActivity"); }
     }
 
     @Override protected void onResume() {

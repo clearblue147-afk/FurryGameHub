@@ -44,8 +44,7 @@ public final class CopyAsk {
                     ClipboardManager cm = (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
                     cm.setPrimaryClip(ClipData.newPlainText("fgh", text));
                     Toast.makeText(a, L10n.tr(a, "已复制", "已複製", "Copied"), Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CopyAsk"); }
                 if (holder[0] != null) holder[0].dismiss();
             }
         });

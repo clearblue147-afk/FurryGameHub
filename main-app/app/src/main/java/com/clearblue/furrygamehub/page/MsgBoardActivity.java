@@ -66,7 +66,7 @@ public class MsgBoardActivity extends Activity {
             i.putExtra(EXTRA_LV, ownerLv);
             i.putExtra(EXTRA_ALLOW, allow);
             c.startActivity(i);
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MsgBoardActivity"); }
     }
 
     public static void open(Context c, String root, String key, int ownerLv) {
@@ -95,7 +95,7 @@ public class MsgBoardActivity extends Activity {
         super.onCreate(state);
         p = Palette.of(this);
         Bars.edgeToEdge(getWindow());
-        try { Bars.sync(this); } catch (Throwable ignored) {}
+        try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MsgBoardActivity"); }
         root = getIntent().getStringExtra(EXTRA_ROOT);
         key = getIntent().getStringExtra(EXTRA_KEY);
         ownerLv = getIntent().getIntExtra(EXTRA_LV, 0);
@@ -171,9 +171,9 @@ public class MsgBoardActivity extends Activity {
                         if (b.items.get(i).at > top) top = b.items.get(i).at;
                     }
                     com.clearblue.furrygamehub.data.MsgWatch.markSeen(MsgBoardActivity.this, root + key, top);
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MsgBoardActivity"); }
                 status.setText("");
-                try { listBox.removeView(spinLocal); } catch (Throwable ignored) {}
+                try { listBox.removeView(spinLocal); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MsgBoardActivity"); }
                 listBox.removeAllViews();
                 renderBody();
             }

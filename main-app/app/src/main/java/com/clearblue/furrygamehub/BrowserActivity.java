@@ -121,7 +121,7 @@ public class BrowserActivity extends Activity {
                     try {
                         startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
                                 android.net.Uri.parse(u)));
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BrowserActivity"); }
                 }
                 return true;
             }
@@ -188,8 +188,7 @@ public class BrowserActivity extends Activity {
                 if (host.startsWith("www.")) host = host.substring(4);
                 Recent.add(this, host, "web", 0, url);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BrowserActivity"); }
     }
 
     private void rebuildTabs() {

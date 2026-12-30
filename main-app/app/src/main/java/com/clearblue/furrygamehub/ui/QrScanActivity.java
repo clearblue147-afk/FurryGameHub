@@ -32,7 +32,7 @@ public class QrScanActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        try { setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar); } catch (Throwable ignored) {}
+        try { setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "QrScanActivity"); }
         p = Palette.of(this);
         FrameLayout page = new FrameLayout(this);
         if (!SpringStyle.paintPaper(this, page)) page.setBackgroundColor(p.bg);
@@ -112,7 +112,7 @@ public class QrScanActivity extends Activity {
                     if (in != null) in.close();
                 }
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "QrScanActivity"); }
         String text = QrDecode.from(bmp);
         if (text == null || text.length() == 0) {
             Toast.makeText(this, "没有识别到二维码，换一张更清晰的照片试试", Toast.LENGTH_LONG).show();

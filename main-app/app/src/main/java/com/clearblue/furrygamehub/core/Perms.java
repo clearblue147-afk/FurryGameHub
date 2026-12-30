@@ -33,7 +33,6 @@ public final class Perms {
             sp.edit().putBoolean("notifications_asked", true).apply();
             a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
                     REQ_NOTIFICATIONS);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perms"); }
     }
 }

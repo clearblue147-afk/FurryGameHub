@@ -69,14 +69,14 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
 
     /** 下拉刷新：这一页把自己重建一遍，数据重新读。 */
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
     }
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) {}
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
         applyTheme();
         p = Palette.of(this);
         cfg = LayoutCfg.compute(this);
@@ -258,7 +258,7 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
             /* 首帧抓早了会得到半张帧，卡片里就是拉丝；画完一帧后补拍两次。 */
             sv.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
                 @Override public boolean onPreDraw() {
-                    try { sv.getViewTreeObserver().removeOnPreDrawListener(this); } catch (Throwable ignored) {}
+                    try { sv.getViewTreeObserver().removeOnPreDrawListener(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
                     sv.postDelayed(new Runnable() {
                         @Override public void run() {
                             if (!isFinishing()) GlassPageCapture.resumePage(LibraryDataActivity.this, sv);
@@ -371,12 +371,12 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
                     out.flush();
                     try {
                         if (out instanceof FileOutputStream) ((FileOutputStream) out).getFD().sync();
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
                 } catch (Throwable t) {
                     err = t.getClass().getSimpleName();
                 } finally {
-                    if (in != null) try { in.close(); } catch (Throwable ignored) {}
-                    if (out != null) try { out.close(); } catch (Throwable ignored) {}
+                    if (in != null) try { in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
+                    if (out != null) try { out.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
                 }
                 final String ferr = err;
                 final long fdone = done;
@@ -411,9 +411,8 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
         try {
             d = SQLiteDatabase.openDatabase(dbFile.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
             d.execSQL("PRAGMA wal_checkpoint(TRUNCATE)");
-        } catch (Throwable ignored) {
-        } finally {
-            if (d != null) try { d.close(); } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); } finally {
+            if (d != null) try { d.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
         }
     }
 
@@ -455,7 +454,7 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
                             for (File f : junk) {
                                 String n = f.getName();
                                 if (n.startsWith("apps.db-") || n.startsWith("apps.db.")) {
-                                    try { f.delete(); } catch (Throwable ignored) {}
+                                    try { f.delete(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
                                 }
                             }
                         }
@@ -550,10 +549,10 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
                             status.setText(tr("替换完成，共 " + LibraryPack.total(LibraryDataActivity.this) + " 条",
                                     "替換完成，共 " + LibraryPack.total(LibraryDataActivity.this) + " 條",
                                     "Replaced; " + LibraryPack.total(LibraryDataActivity.this) + " entries"));
-                            try { AppDb.reset(); } catch (Throwable ignored) {}
+                            try { AppDb.reset(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
                             try {
                                 android.provider.DocumentsContract.deleteDocument(getContentResolver(), uri);
-                            } catch (Throwable ignored) {}
+                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); }
                             setResult(RESULT_OK);
                         } else {
                             status.setTextColor(0xFFE05252);
@@ -663,8 +662,7 @@ public class LibraryDataActivity extends Activity implements com.clearblue.furry
                     int idx = cur.getColumnIndex(OpenableColumns.SIZE);
                     if (idx >= 0 && !cur.isNull(idx)) size = cur.getLong(idx);
                 }
-            } catch (Throwable ignored) {
-            } finally { if (cur != null) try { cur.close(); } catch (Throwable ignored) {} }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); } finally { if (cur != null) try { cur.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryDataActivity"); } }
             askReplace(uri, size);
         }
     }

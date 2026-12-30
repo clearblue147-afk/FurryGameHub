@@ -134,8 +134,7 @@ final class MgmtOverviewPanel {
         try {
             ver = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName;
             ver += "（" + a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionCode + "）";
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtOverviewPanel"); }
         TextView self = Ui.tv(a, a.tr("这台设备上装着 ", "這台裝置上裝著 ", "This device runs ")
                 + ver, 11, a.p.textSub);
         self.setPadding(0, Ui.dp(a, 10), 0, 0);
@@ -217,7 +216,7 @@ final class MgmtOverviewPanel {
         /* 统计那一轮再晚一点：进来先把页面交出去，别一开始就三件事一起抢 */
         new android.os.Handler(a.getMainLooper()).postDelayed(new Runnable() {
             @Override public void run() {
-                try { if (!a.isFinishing()) loadStats(); } catch (Throwable ignored) {}
+                try { if (!a.isFinishing()) loadStats(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtOverviewPanel"); }
             }
         }, 1500L);
     }

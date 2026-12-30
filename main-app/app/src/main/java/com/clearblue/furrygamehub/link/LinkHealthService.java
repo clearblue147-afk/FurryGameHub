@@ -47,7 +47,7 @@ public class LinkHealthService extends Service {
     public static void stop(Context c) {
         if (c == null) return;
         try { c.stopService(new Intent(c.getApplicationContext(), LinkHealthService.class)); }
-        catch (Throwable ignored) {}
+        catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthService"); }
     }
 
     @Override public void onCreate() {
@@ -60,8 +60,7 @@ public class LinkHealthService extends Service {
             } else {
                 startForeground(NOTIFICATION_ID, n);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthService"); }
         tick();
     }
 
@@ -76,7 +75,7 @@ public class LinkHealthService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
-        try { update(); } catch (Throwable ignored) {}
+        try { update(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthService"); }
         return START_NOT_STICKY;
     }
 
@@ -90,7 +89,7 @@ public class LinkHealthService extends Service {
                     stopSelf();
                     return;
                 }
-                try { update(); } catch (Throwable ignored) {}
+                try { update(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthService"); }
                 tick();
             }
         }, 1000L);

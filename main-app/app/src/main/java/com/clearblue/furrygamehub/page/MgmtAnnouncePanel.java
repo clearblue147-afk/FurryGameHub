@@ -149,7 +149,7 @@ final class MgmtAnnouncePanel {
                 String vn = "";
                 try {
                     vn = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName;
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtAnnouncePanel"); }
                 body.append(a.tr("（当前版本 ", "（目前版本 ", "(current build ") + vn
                         + a.tr("）", "）", ")"));
                 body.setSelection(body.length());
@@ -306,7 +306,7 @@ final class MgmtAnnouncePanel {
                             java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US);
                             f.setLenient(false);
                             at = f.parse(s).getTime();
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtAnnouncePanel"); }
                         if (at <= System.currentTimeMillis()) {
                             a.tip(a.tr("时间要写未来的，格式 2026-12-30 21:00", "時間要寫未來的，格式 2026-12-30 21:00",
                                     "Use a future time in 2026-12-30 21:00 form"));
@@ -444,8 +444,7 @@ final class MgmtAnnouncePanel {
         int known = 0;
         try {
             known = a.getSharedPreferences("fgh_cloud", android.content.Context.MODE_PRIVATE).getInt("upd_code", 0);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtAnnouncePanel"); }
         return Math.max(cur, known);
     }
 

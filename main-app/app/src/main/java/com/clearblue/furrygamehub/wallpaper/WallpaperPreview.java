@@ -176,8 +176,7 @@ public final class WallpaperPreview {
             BitmapFactory.Options o = new BitmapFactory.Options();
             o.inSampleSize = 2;
             iv.setImageBitmap(BitmapFactory.decodeResource(a.getResources(), resId, o));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperPreview"); }
         frame.addView(iv, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         body.addView(frame, new LinearLayout.LayoutParams(

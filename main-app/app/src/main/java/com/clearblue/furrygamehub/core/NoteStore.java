@@ -62,8 +62,7 @@ public final class NoteStore {
                 it.note = o.optString("note");
                 if (it.type.length() > 0 && it.index >= 0) out.add(it);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "NoteStore"); }
         return out;
     }
 
@@ -80,7 +79,6 @@ public final class NoteStore {
             }
             c.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit()
                     .putString("items", arr.toString()).apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "NoteStore"); }
     }
 }

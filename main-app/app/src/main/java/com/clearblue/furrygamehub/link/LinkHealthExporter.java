@@ -77,13 +77,13 @@ public final class LinkHealthExporter {
                         cw.write(String.valueOf(r.retries));
                         cw.write("\r\n");
                         n[0]++;
-                    } catch (Exception ignored) {}
+                    } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthExporter"); }
                 }
             };
             if (round > 0) LinkStore.get(c).forEachArchive(round, csvSink);
             else LinkStore.get(c).forEach(csvSink);
         } finally {
-            try { cw.close(); } catch (Exception ignored) {}
+            try { cw.close(); } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthExporter"); }
         }
 
         BufferedWriter jw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(json), "UTF-8"));
@@ -119,14 +119,14 @@ public final class LinkHealthExporter {
                         jw.write("\",\"retries\":");
                         jw.write(String.valueOf(r.retries));
                         jw.write('}');
-                    } catch (Exception ignored) {}
+                    } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthExporter"); }
                 }
             };
             if (round > 0) LinkStore.get(c).forEachArchive(round, jsonSink);
             else LinkStore.get(c).forEach(jsonSink);
             jw.write("\n]\n");
         } finally {
-            try { jw.close(); } catch (Exception ignored) {}
+            try { jw.close(); } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinkHealthExporter"); }
         }
 
         if (n[0] == 0) {

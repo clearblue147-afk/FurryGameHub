@@ -37,7 +37,7 @@ public final class GlassSheenView extends View {
     private static volatile boolean globalOn = true;
 
     public static void setGlobalOn(boolean on) { globalOn = on; }
-    public static boolean globalOn() { return globalOn; }
+
 
     /** 一帧走多少毫秒：8fps，够顺，也不占主线程。 */
     private static final long STEP_MS = 125L;

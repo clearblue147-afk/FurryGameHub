@@ -92,8 +92,7 @@ public final class PermissionAdmin {
                     out.add(new Item(p, labelOf(p), "own"));
                 }
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PermissionAdmin"); }
         return out;
     }
 }

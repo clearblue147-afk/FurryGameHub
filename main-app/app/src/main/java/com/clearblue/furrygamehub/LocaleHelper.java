@@ -100,15 +100,8 @@ public final class LocaleHelper {
         prefs(c).edit().putBoolean("mint_slide", on).apply();
     }
 
-    /** 新春动效：scroll 卷轴 / lantern 宫灯 / cloud 云纹。 */
-    public static String springMotion(Context c) {
-        return SpringStyle.motion(c);
-    }
 
-    public static void setSpringMotion(Context c, String v) {
-        com.clearblue.furrygamehub.data.Rev.bump(Rev.THEME);
-        SpringStyle.setMotion(c, v);
-    }
+
 
     /** 液态玻璃背景：random / custom / w1..w12。 */
     public static String wallpaper(Context c) {
@@ -198,7 +191,7 @@ public final class LocaleHelper {
         try {
             if (c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE)
                     .getBoolean("safe_mode", false)) return 0f;
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LocaleHelper"); }
         String v = animSpeed(c);
         if ("off".equals(v)) return 0f;
         if ("slow".equals(v)) return 1.8f;

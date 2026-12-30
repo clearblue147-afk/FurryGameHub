@@ -68,13 +68,11 @@ public final class CrashLog {
             /* 记录本身绝不能再次抛异常，否则会把真正的崩溃原因盖住 */
             try {
                 write(appContext, thread, error);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); }
             /* 崩了就往云端报一份：管理层和带官方称号的人能在「崩溃日志」里看到是谁、什么设备、什么时候 */
             try {
                 CrashReport.share(appContext, error, thread == null ? "" : thread.getName());
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); }
             forward(previous, thread, error);
         }
     }
@@ -111,12 +109,10 @@ public final class CrashLog {
         } finally {
             try {
                 if (w != null) w.close();
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); }
             try {
                 if (out != null) out.close();
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); }
         }
     }
 
@@ -152,9 +148,8 @@ public final class CrashLog {
                 sb.append(line).append('\n');
                 if (sb.length() > 40000) break;
             }
-        } catch (Throwable ignored) {
-        } finally {
-            try { if (r != null) r.close(); } catch (Exception ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); } finally {
+            try { if (r != null) r.close(); } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); }
         }
         return sb.toString();
     }
@@ -172,8 +167,7 @@ public final class CrashLog {
         try {
             error.printStackTrace(pw);
             pw.flush();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLog"); }
         return sw.toString();
     }
 }

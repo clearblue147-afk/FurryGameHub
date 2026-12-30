@@ -54,7 +54,7 @@ public class AnnounceLogActivity extends Activity {
     @Override
     protected void onCreate(Bundle state0) {
         super.onCreate(state0);
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AnnounceLogActivity"); }
         applyTheme();
         p = Palette.of(this);
         LayoutCfg cfg = LayoutCfg.compute(this);
@@ -65,7 +65,7 @@ public class AnnounceLogActivity extends Activity {
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AnnounceLogActivity"); }
     }
 
     @Override protected void onResume() {
@@ -360,13 +360,13 @@ public class AnnounceLogActivity extends Activity {
                     for (int i = 0; i < arr.length(); i++) {
                         JSONObject x = arr.optJSONObject(i);
                         if (x != null && id.equals(x.optString("id", ""))) {
-                            try { x.put("rd", 0); } catch (Throwable ignored) {}
+                            try { x.put("rd", 0); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AnnounceLogActivity"); }
                         }
                     }
                     try {
                         AnnounceLogActivity.this.getSharedPreferences("fgh_ann", MODE_PRIVATE)
                                 .edit().putString("inbox", arr.toString()).apply();
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AnnounceLogActivity"); }
                     render();
                 } else {
                     Announce.markLocalRead(AnnounceLogActivity.this, id);

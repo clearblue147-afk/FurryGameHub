@@ -199,8 +199,7 @@ public final class TermsGate {
                 try {
                     a.startActivity(new Intent(Intent.ACTION_DELETE,
                             Uri.parse("package:" + a.getPackageName())));
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TermsGate"); }
                 dlg.dismiss();
                 a.finish();
             }
@@ -228,7 +227,7 @@ public final class TermsGate {
         try {
             dlg.show();
         } catch (Throwable t) {
-            try { dlg.dismiss(); } catch (Throwable ignored) {}
+            try { dlg.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TermsGate"); }
             return;
         }
         Window shown = dlg.getWindow();

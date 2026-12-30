@@ -30,8 +30,7 @@ public final class GlassQuality {
             android.app.ActivityManager am = (android.app.ActivityManager)
                     c.getSystemService(Context.ACTIVITY_SERVICE);
             if (am != null && am.isLowRamDevice()) def = SMOOTH;
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassQuality"); }
         int v = c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE).getInt(PREF, def);
         return Math.max(SMOOTH, Math.min(EXPERIMENTAL, v));
     }
@@ -50,7 +49,7 @@ public final class GlassQuality {
 
     public static void set(Context c, int v) {
         /* 用户手动改档＝重新给了性能预算，自动退让全部清零 */
-        try { Perf.reset(); } catch (Throwable ignored) {}
+        try { Perf.reset(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassQuality"); }
         SharedPreferences.Editor e = c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE).edit();
         e.putInt(PREF, Math.max(SMOOTH, Math.min(EXPERIMENTAL, v))).apply();
     }

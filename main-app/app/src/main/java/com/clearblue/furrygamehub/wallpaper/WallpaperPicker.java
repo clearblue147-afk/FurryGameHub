@@ -405,8 +405,7 @@ public final class WallpaperPicker {
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = 4;
             iv.setImageBitmap(BitmapFactory.decodeFile(file.getAbsolutePath(), opts));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WallpaperPicker"); }
         box.addView(iv, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         TextView label = Ui.tv(a, author == null || author.length() == 0 ? "ONLINE" : author,

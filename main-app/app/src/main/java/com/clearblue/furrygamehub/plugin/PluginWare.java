@@ -205,8 +205,7 @@ public final class PluginWare {
             try {
                 PackageInfo pi = pm.getPackageArchiveInfo(f.getAbsolutePath(), 0);
                 if (pi != null && pkg.equals(pi.packageName)) f.delete();
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
         }
     }
 
@@ -269,7 +268,7 @@ public final class PluginWare {
                 for (String abi : android.os.Build.SUPPORTED_ABIS) {
                     if ("x86_64".equals(abi) || "x86".equals(abi)) { x86 = true; break; }
                 }
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             if (x86 && urlX86 != null && urlX86.length() > 0) return urlX86;
             return apkUrl;
         }
@@ -280,7 +279,7 @@ public final class PluginWare {
                 for (String abi : android.os.Build.SUPPORTED_ABIS) {
                     if ("x86_64".equals(abi) || "x86".equals(abi)) { x86 = true; break; }
                 }
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             if (x86 && apkNameX86 != null && apkNameX86.length() > 0) return apkNameX86;
             return apkName;
         }
@@ -314,7 +313,7 @@ public final class PluginWare {
                 for (String abi : android.os.Build.SUPPORTED_ABIS) {
                     if ("x86_64".equals(abi) || "x86".equals(abi)) return true;
                 }
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             return false;
         }
 
@@ -409,8 +408,7 @@ public final class PluginWare {
             try {
                 android.os.StatFs st = new android.os.StatFs(dir.getAbsolutePath());
                 if (st.getAvailableBytes() < 20L * 1024 * 1024) return null;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             File target = apkFile(c);
             File part = new File(dir, apkNameForDevice() + "-" + latestCode + ".part");
             HttpURLConnection conn = null;
@@ -437,15 +435,14 @@ public final class PluginWare {
                 long size = conn.getContentLength();
                 if (size <= 0) {
                     String cl = conn.getHeaderField("Content-Length");
-                    if (cl != null) try { size = Long.parseLong(cl.trim()); } catch (Throwable ignored) {}
+                    if (cl != null) try { size = Long.parseLong(cl.trim()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
                 }
                 final long totalSize = existing + Math.max(0, size);
                 if (size > 0) {
                     try {
                         android.os.StatFs st = new android.os.StatFs(dir.getAbsolutePath());
                         if (st.getAvailableBytes() < size + 8L * 1024 * 1024) return null;
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
                 }
                 in = conn.getInputStream();
                 out = new FileOutputStream(part, existing > 0);
@@ -562,8 +559,7 @@ public final class PluginWare {
             PackageManager pm = c.getPackageManager();
             try {
                 return pm.getPackageInfo(pkgForDevice(), PackageManager.GET_PERMISSIONS);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             File apk = apkFile(c);
             if (!apk.isFile()) return null;
             try {
@@ -578,8 +574,7 @@ public final class PluginWare {
             try {
                 pm.getPackageInfo(pkgForDevice(), 0);
                 return true;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             try {
                 List<PackageInfo> list = pm.getInstalledPackages(
                         android.os.Build.VERSION.SDK_INT >= 24
@@ -587,8 +582,7 @@ public final class PluginWare {
                 for (int i = 0; i < list.size(); i++) {
                     if (pkgForDevice().equals(list.get(i).packageName)) return true;
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             return false;
         }
 
@@ -605,8 +599,7 @@ public final class PluginWare {
                 c.startActivity(i);
                 Recent.add(c, name(c), "plugin", 0);
                 return true;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             try {
                 Intent launch = c.getPackageManager().getLaunchIntentForPackage(pkg);
                 if (launch != null) {
@@ -616,8 +609,7 @@ public final class PluginWare {
                     Recent.add(c, name(c), "plugin", 0);
                     return true;
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             // 没有 LAUNCHER 的插件：用包名 + MAIN + DEFAULT 再解析一次。
             try {
                 Intent i = new Intent(Intent.ACTION_MAIN);
@@ -628,8 +620,7 @@ public final class PluginWare {
                 c.startActivity(i);
                 Recent.add(c, name(c), "plugin", 0);
                 return true;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             try {
                 Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
                 if (i == null) {
@@ -641,8 +632,7 @@ public final class PluginWare {
                 i.putExtra("fgh_lang", LocaleHelper.language(c));
                 c.startActivity(i);
                 return true;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             return false;
         }
 
@@ -699,8 +689,7 @@ public final class PluginWare {
                                 Toast.LENGTH_SHORT).show();
                         return;
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
             }
             final Palette p = Palette.of(a);
             LinearLayout body = Sheet.body(a, p);
@@ -745,7 +734,7 @@ public final class PluginWare {
                     ui.post(new Runnable() {
                         @Override public void run() {
                             if (a.isFinishing()) return;
-                            try { dialog.dismiss(); } catch (Throwable ignored) {}
+                            try { dialog.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
                             if (apk == null || !apk.isFile()) {
                                 Toast.makeText(a, R.string.plugin_download_failed, Toast.LENGTH_LONG).show();
                                 return;
@@ -785,8 +774,7 @@ public final class PluginWare {
             if (closeable instanceof java.io.Closeable) {
                 ((java.io.Closeable) closeable).close();
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginWare"); }
     }
 
     /** Furry 动态壁纸：独立薄荷插件，公开图源，无作者服务器。 */

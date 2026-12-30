@@ -47,7 +47,7 @@ public class SignActivity extends Activity {
     public static void open(Context c) {
         try {
             c.startActivity(new Intent(c, SignActivity.class));
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SignActivity"); }
     }
 
     private String tr(String zh, String tw, String en) {
@@ -62,7 +62,7 @@ public class SignActivity extends Activity {
         super.onCreate(state);
         p = Palette.of(this);
         Bars.edgeToEdge(getWindow());
-        try { Bars.sync(this); } catch (Throwable ignored) {}
+        try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SignActivity"); }
         setContentView(build());
         repaint();
     }
@@ -70,7 +70,7 @@ public class SignActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         /* 从别处回来（比如管理层刚改了等级）顺手重画一次 */
-        try { repaint(); } catch (Throwable ignored) {}
+        try { repaint(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SignActivity"); }
     }
 
     private View build() {

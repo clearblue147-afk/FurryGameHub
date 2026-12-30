@@ -79,8 +79,7 @@ final class MgmtHealthPanel {
                         else if (com.clearblue.furrygamehub.data.LinkHealth.DEAD.equals(r.status)) linkStat[1]++;
                         else if (com.clearblue.furrygamehub.data.LinkHealth.SUSPECT.equals(r.status)) linkStat[2]++;
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
                 a.runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (healthSpin != null) healthSpin.setVisibility(View.GONE);
@@ -128,8 +127,7 @@ final class MgmtHealthPanel {
                                 try {
                                     a.startActivity(new android.content.Intent(a,
                                             com.clearblue.furrygamehub.link.LinkHealthActivity.class));
-                                } catch (Throwable ignored) {
-                                }
+                                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
                             }
                         });
                         LinearLayout auditRow = Ui.row(a);
@@ -211,7 +209,7 @@ final class MgmtHealthPanel {
                                                     @Override public void fail(String m) { synchronized (lock) { lock.notifyAll(); } }
                                                 });
                                                 synchronized (lock) {
-                                                    try { lock.wait(10000L); } catch (Throwable ignored) {}
+                                                    try { lock.wait(10000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
                                                 }
                                                 if (good[0]) ok++; else bad++;
                                             }
@@ -222,7 +220,7 @@ final class MgmtHealthPanel {
                                                             a.tr("已清 " + okF + " 个", "已清 " + okF + " 個", "Cleared " + okF)
                                                                     + (badF > 0 ? a.tr("，失败 " + badF, "，失敗 " + badF, ", failed " + badF) : ""),
                                                             Toast.LENGTH_LONG).show();
-                                                    try { a.recreate(); } catch (Throwable ignored) {}
+                                                    try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtHealthPanel"); }
                                                 }
                                             });
                                         }

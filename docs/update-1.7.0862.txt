@@ -1,0 +1,51 @@
+FurryGameHub 1.7.0862（866）更新说明
+
+这一版是按「排查 → 修 → 再排查」跑的整轮复查，重点三件事：调用的东西是不是真的会显示、
+打开页面会不会无响应、以及那些被静默吞掉的异常。
+
+一、显示类：写了却从来不会出现的
+
+- 应用库翻页/筛选失败会永久卡在「正在加载第 N 页」：
+  switchWindow 的后台线程取数据没有 try/catch，一旦抛异常（库被锁、文件损坏），
+  loadingWindow 永远是 true，浮层永远不撤，之后每一次翻页都被这句挡掉——用户看到的就是
+  「列表不显示、点了没反应」。现在失败会复位、收浮层、提示「这一页没取出来，请再试一次」。
+- applyFilter 的查询失败同样会把「正在筛选应用库」永久挂在屏幕上。现在失败也收浮层并提示。
+- CrashLogs 的清理确认框、Tomb/Wipe/MgmtUserDetail 的进行中框以前没登记进返回链：
+  按返回是直接把整页退掉、框跟着消失（看着像弹窗自己没了）；进行中的清理还会变成
+  「线程还在跑、页面已经没了」。现在前三个登记成返回层，返回先吃；
+  CrashLogs 的确认框返回时先关框。
+
+二、无响应：云端连接闸门
+
+- Mq.gate() 原来是「最多等 3 秒，等不到也放行」。网络差或一堆页面同时读云端时，3 秒一到
+  所有等待者一起放行，十几条 TLS 手同时挤进来，CPU 被握手占满，主线程连测量布局的时间都
+  抢不到——这就是「点进去过一会儿无响应、却不弹崩溃日志」的来源。
+  现在：主线程一次都不许连云端（直接抛异常，让调用方回落本机副本）；
+  后台最多等 15 秒，等不到就放弃这一次，不再放行。
+
+三、静默异常：865 处空 catch 全部留痕
+
+- 新增 core/Err.silent(Throwable, where)，把全工程 865 处 `catch (...) {}` 改成吞掉的同时
+  往运行日志写一条。不改任何控制流。
+- 两层限流：同一处 + 同一异常类型整个进程只记第一次；全局最短间隔 300ms（日志是同步写文件，
+  不限流会一次写几百 KB）。AppLog 与 Err 自身排除在外，避免递归。
+
+四、死代码
+
+- 零引用方法从 75 个清到 0：删掉 openLinks（详情页自己排链接行）、addGrid、Deco.Hatch、
+  PageApps 的 hscroll/section/commitSection/pendingSection、HumanCheck.setOnPass 与 Pass 接口、
+  GlassAnim.pressDown/pressUp、Sheet.lastShown、Ui.scale、BackStack.empty/clear、
+  Storage.wipeAllPackages、LibraryPack.importFile、CloudCard.dropSnapshot 等，
+  以及一批零引用 getter（CardBoard 8 个、Palette.veil/backdropScrim、SpringStyle 四个色值等）。
+- 保留了 LinePullRefresh 的默认刷新动作（内部改成只按宿主类型决定重画哪一块）。
+
+五、复查结果（三轮）
+- ① 零引用方法 0 个　② 完全空 catch 0 处　③ manifest 组件缺类 0 个
+  ④ 侧栏按名取的 7 个设置字符串全在　⑤ ic_plugin_* 前缀图标齐全
+  ⑥ lint 0 error / 0 warning
+- APK 2,708,522 字节，签名 SHA-256
+  30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6（与其他版本一致）。
+
+六、需要留意的一条
+- 主线程现在连不上云端了。如果还有某处是主线程直接读云端，它会立刻失败并回落本机副本，
+  而不是慢慢把页面拖到 ANR。日志里会留 `silent:` 或 `mq: 主线程连云端` 的痕迹，方便定位。

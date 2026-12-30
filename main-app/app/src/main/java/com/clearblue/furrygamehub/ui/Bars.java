@@ -35,16 +35,14 @@ public final class Bars {
             try {
                 w.setDecorFitsSystemWindows(false);
                 return;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
         }
         try {
             View d = w.getDecorView();
             if (d == null) return;
             d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                     | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
     }
 
     /** 按当前主题同步图标明暗；Activity 建好后调一次，切主题重建时会自动再调。 */
@@ -71,16 +69,14 @@ public final class Bars {
                             | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                     c.setSystemBarsAppearance(lightBg ? mask : 0, mask);
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
             /* API 29 起系统栏可设成全透明，让页面自己画的内容透过去 */
             try {
                 if (Build.VERSION.SDK_INT >= 29) {
                     w.setStatusBarColor(Color.TRANSPARENT);
                     w.setNavigationBarColor(Color.TRANSPARENT);
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
             return;
         }
 
@@ -94,15 +90,15 @@ public final class Bars {
             if (lightBg) vis |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
             else vis &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         }
-        try { d.setSystemUiVisibility(vis); } catch (Throwable ignored) {}
+        try { d.setSystemUiVisibility(vis); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
 
         /* Android 5.x 没有"深色图标"这个开关：浅底时给两条栏压一层半透明黑，
            让白色的系统字能看清；深底保持全透明，页面自己画的东西透出来。 */
         if (Build.VERSION.SDK_INT < 23) {
-            try { w.setStatusBarColor(lightBg ? 0x66000000 : Color.TRANSPARENT); } catch (Throwable ignored) {}
+            try { w.setStatusBarColor(lightBg ? 0x66000000 : Color.TRANSPARENT); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
         }
         if (Build.VERSION.SDK_INT < 26) {
-            try { w.setNavigationBarColor(lightBg ? 0x66000000 : Color.TRANSPARENT); } catch (Throwable ignored) {}
+            try { w.setNavigationBarColor(lightBg ? 0x66000000 : Color.TRANSPARENT); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Bars"); }
         }
     }
 

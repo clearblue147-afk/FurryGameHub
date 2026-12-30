@@ -58,8 +58,7 @@ public class ShortcutLaunchActivity extends Activity {
                     startActivity(i);
                 }
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ShortcutLaunchActivity"); }
         finish();
     }
 

@@ -48,22 +48,8 @@ public final class GlassAnim {
         return new PathInterpolator(0.22f, 0.08f, 0.20f, 1f);
     }
 
-    /** 按压：缩小 + 轻微压暗，像真实玻璃被按下去。 */
-    public static void pressDown(View v, float factor) {
-        if (v == null) return;
-        long d = (long) (110 * Math.max(0.15f, factor));
-        v.animate().cancel();
-        v.animate().scaleX(0.955f).scaleY(0.955f).alpha(0.90f)
-                .setDuration(d).setInterpolator(ease()).start();
-    }
 
-    public static void pressUp(View v, float factor) {
-        if (v == null) return;
-        long d = (long) (420 * Math.max(0.15f, factor));
-        v.animate().cancel();
-        v.animate().scaleX(1f).scaleY(1f).alpha(1f)
-                .setDuration(d).setInterpolator(spring()).start();
-    }
+
 
     /** 页面/列表首次出现：轻微放大 + 上浮，不用薄荷的 32dp 直滑。 */
     public static void reveal(View v, int step, float factor) {

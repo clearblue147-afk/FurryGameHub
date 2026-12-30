@@ -101,14 +101,12 @@ public final class TitleLook {
         for (int i = 0; i < 4; i++) {
             try {
                 out[i] = (int) Long.parseLong(parts[i].trim(), 16);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TitleLook"); }
         }
         if (parts.length > 4) {
             try {
                 out[4] = (int) Long.parseLong(parts[4].trim(), 16);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TitleLook"); }
         }
         return out;
     }
@@ -223,14 +221,4 @@ public final class TitleLook {
         return v;
     }
 
-    /** 方形描边预览框，给「头像框」这类看不清的项用。 */
-    public static GradientDrawable ringPreview(Context c, int color) {
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.RECTANGLE);
-        g.setCornerRadius(Ui.dp(c, 4));
-        g.setColor(0x00000000);
-        g.setStroke(Ui.dp(c, 2.4f), color == 0 ? (0x33FFFFFF) : color);
-        RectF ignored = new RectF();
-        return g;
-    }
 }

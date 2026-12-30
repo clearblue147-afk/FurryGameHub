@@ -71,8 +71,7 @@ public class NavCarousel extends ViewGroup {
                 names.append(t);
             }
             setContentDescription(names.toString());
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "NavCarousel"); }
         this.tabs = tabs;
         this.titles = titles;
         this.icons = icons;

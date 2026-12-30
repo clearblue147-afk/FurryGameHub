@@ -30,14 +30,11 @@ public final class GlassStyle {
         try {
             if (c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE)
                     .getBoolean("safe_mode", false)) return false;
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassStyle"); }
         return GLASS.equals(LocaleHelper.style(c));
     }
 
-    public static boolean isGlass(Context c) {
-        return on(c);
-    }
+
 
     public static boolean dark(Context c) {
         String t = LocaleHelper.theme(c);

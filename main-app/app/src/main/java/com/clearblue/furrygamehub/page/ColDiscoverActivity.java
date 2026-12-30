@@ -65,15 +65,14 @@ public class ColDiscoverActivity extends Activity {
     public static void open(Activity a) {
         try {
             a.startActivity(new android.content.Intent(a, ColDiscoverActivity.class));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColDiscoverActivity"); }
     }
 
     @Override protected void onCreate(Bundle st) {
         super.onCreate(st);
         p = Palette.of(this);
         Bars.edgeToEdge(getWindow());
-        try { Bars.sync(this); } catch (Throwable ignored) {}
+        try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColDiscoverActivity"); }
         setContentView(build());
         load(false);
     }
@@ -238,7 +237,7 @@ public class ColDiscoverActivity extends Activity {
                             }
                         }
                     }
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColDiscoverActivity"); }
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (isFinishing()) return;

@@ -24,7 +24,6 @@ public final class IslandProgress {
             i.putExtra("label", label);
             i.putExtra("percent", percent);
             c.sendBroadcast(i);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "IslandProgress"); }
     }
 }

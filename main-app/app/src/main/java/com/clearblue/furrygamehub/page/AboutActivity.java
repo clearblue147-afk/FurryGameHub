@@ -159,7 +159,7 @@ public class AboutActivity extends Activity implements Pages.Host {
         if (GlassStyle.on(this)) {
             host.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
                 @Override public boolean onPreDraw() {
-                    try { host.getViewTreeObserver().removeOnPreDrawListener(this); } catch (Throwable ignored) {}
+                    try { host.getViewTreeObserver().removeOnPreDrawListener(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "AboutActivity"); }
                     recapture(page);
                     return true;
                 }

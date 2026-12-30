@@ -35,7 +35,6 @@ public class LinePullRefresh extends FrameLayout {
     private final int barH;
     private final int slop;
 
-    private Runnable onRefresh;
     private float downY;
     private float downX;
     private float pull;
@@ -81,7 +80,7 @@ public class LinePullRefresh extends FrameLayout {
                 /* 页面重建会拆掉正在派发触摸的整棵视图树：放到下一帧更稳 */
                 post(new Runnable() {
                     @Override public void run() {
-                        try { r.run(); } catch (Throwable ignored) {}
+                        try { r.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinePullRefresh"); }
                     }
                 });
                 postDelayed(new Runnable() {
@@ -96,13 +95,8 @@ public class LinePullRefresh extends FrameLayout {
         content.setTranslationY(0f);
     }
 
-    /** 真正要做的事：不传就用「当前页重载」，传了就用调用方的。 */
-    public void setOnRefresh(Runnable r) {
-        onRefresh = r;
-    }
-
+    /** 真正要做的事：按宿主是不是 Refreshable 决定重画哪一块。 */
     private Runnable action() {
-        if (onRefresh != null) return onRefresh;
         Context c = getContext();
         if (c instanceof Refreshable) {
             final Refreshable r = (Refreshable) c;
@@ -189,7 +183,7 @@ public class LinePullRefresh extends FrameLayout {
             /* 回调可能同步就把整页重建掉，这里放到下一帧，先让彩线动画跑起来 */
             post(new Runnable() {
                 @Override public void run() {
-                    try { act.run(); } catch (Throwable ignored) {}
+                    try { act.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LinePullRefresh"); }
                 }
             });
         }

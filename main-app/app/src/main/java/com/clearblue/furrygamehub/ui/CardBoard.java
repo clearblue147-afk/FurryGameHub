@@ -248,44 +248,12 @@ public class CardBoard extends FrameLayout {
         lastActive = 0;
     }
 
-    public int activeIndex() {
-        return active;
-    }
-
-    /** 圈上一共 16 条。 */
-    public int cardCount() {
-        return TOTAL;
-    }
-
-    /** 当前焦点那条的标题资源（就是那 4 条里的第几条）。 */
-    public int groupTitleRes() {
-        return TITLE_RES[active % GROUP_SIZE];
-    }
 
     /** 第 i 条属于哪一栏：内容 4 条循环，按 i % 4 取。 */
     public int tabAt(int i) {
         return TAB[((i % GROUP_SIZE) + GROUP_SIZE) % GROUP_SIZE];
     }
 
-    /** 第 i 条的标题文字。 */
-    public String titleAt(int i) {
-        return activity.getString(TITLE_RES[((i % GROUP_SIZE) + GROUP_SIZE) % GROUP_SIZE]);
-    }
-
-    /** 第 i 条的说明文字。 */
-    public String descAt(int i) {
-        return activity.getString(DESC_RES[((i % GROUP_SIZE) + GROUP_SIZE) % GROUP_SIZE]);
-    }
-
-    /** 第 i 条属于第几组（0–3）。 */
-    public int groupOf(int i) {
-        return ((i % TOTAL) + TOTAL) % TOTAL / GROUP_SIZE;
-    }
-
-    /** 第 i 条离焦点几格：0 焦点、1 左右一条、2 以外都看不见。 */
-    public int slotOf(int i) {
-        return Math.round(Math.abs(relative(i)) * 1f) * (relative(i) < 0 ? -1 : 1);
-    }
 
     /** 第 i 条相对焦点差几格（连续量，转的时候是小数，范围 -8 … 8）。 */
     public float relative(int i) {
@@ -295,11 +263,6 @@ public class CardBoard extends FrameLayout {
         return u;
     }
 
-    /** 第 i 条与焦点的夹角（0–180）。 */
-    public float angular(int i) {
-        float norm = ((angle[i] - focusDeg()) % 360f + 360f) % 360f;
-        return norm > 180f ? 360f - norm : norm;
-    }
 
     /** 第 i 条当前缩放：焦点最大，左右各一条略小。 */
     public float scaleOf(int i) {

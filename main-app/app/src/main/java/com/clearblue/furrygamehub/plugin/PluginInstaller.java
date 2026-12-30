@@ -74,9 +74,7 @@ public final class PluginInstaller {
         return PluginWare.VIDEO_AUDIO.installViaSystem(c);
     }
 
-    public static Intent systemInstallIntent(Context c) {
-        return PluginWare.VIDEO_AUDIO.installIntent(c);
-    }
+
 
     public static void downloadThenInstall(Activity a) {
         PluginWare.VIDEO_AUDIO.downloadThenInstall(a);

@@ -74,7 +74,6 @@ public final class Notifier {
                         install ? "安装" : "打开", ai).build());
             }
             nm.notify(title.hashCode(), b.build());
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Notifier"); }
     }
 }

@@ -150,8 +150,7 @@ public final class BioUnlock {
             KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
             ks.load(null);
             if (ks.containsAlias(ALIAS)) ks.deleteEntry(ALIAS);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BioUnlock"); }
     }
 
     // ------------------------------------------------------------ 系统弹层

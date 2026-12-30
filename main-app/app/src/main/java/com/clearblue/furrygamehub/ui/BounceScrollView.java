@@ -90,7 +90,7 @@ public class BounceScrollView extends ScrollView {
         View page = GlassPageCapture.findRoot(this);
         if (page != null) GlassPageCapture.requestScroll(page);
         if (scrollCb != null) {
-            try { scrollCb.onScroll(t); } catch (Throwable ignored) {}
+            try { scrollCb.onScroll(t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BounceScrollView"); }
         }
     }
 
@@ -211,7 +211,7 @@ public class BounceScrollView extends ScrollView {
                         cancel.setAction(MotionEvent.ACTION_CANCEL);
                         super.onTouchEvent(cancel);
                         cancel.recycle();
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BounceScrollView"); }
                     return true;
                 }
                 break;
@@ -252,8 +252,7 @@ public class BounceScrollView extends ScrollView {
             }
 
             a.recreate();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BounceScrollView"); }
     }
 
     /** 越界位移曲线：越拉越沉，手感接近纸被拉住，也不会把内容扯出半个屏幕。 */

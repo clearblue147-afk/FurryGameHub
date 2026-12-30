@@ -258,7 +258,7 @@ public final class GlassSheet {
         } catch (Throwable t) {
             /* Activity 正在退出时窗口 token 已失效；别再抛 BadToken 把进程带崩。 */
             if (behind != null) GlassBlur.pop(behind);
-            try { d.dismiss(); } catch (Throwable ignored) {}
+            try { d.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassSheet"); }
             return d;
         }
         Window shown = d.getWindow();

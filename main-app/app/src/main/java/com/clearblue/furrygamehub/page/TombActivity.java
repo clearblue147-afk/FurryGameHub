@@ -58,7 +58,7 @@ public class TombActivity extends Activity {
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TombActivity"); }
     }
 
     private void applyTheme() {
@@ -166,8 +166,7 @@ public class TombActivity extends Activity {
                     java.util.HashSet<String> had = new java.util.HashSet<String>();
                     for (String[] r : rows) had.add(r[0]);
                     for (String[] r : killed) if (!had.contains(r[0])) rows.add(r);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TombActivity"); }
                 runOnUiThread(new Runnable() {
                     @Override public void run() { render(rows); }
                 });
@@ -211,7 +210,7 @@ public class TombActivity extends Activity {
                             : tr("云端标签：已注销", "雲端標籤：已註銷", "Cloud tag: revoked"),
                     11, 0xFFFF5A5A));
             long at = 0L;
-            try { at = Long.parseLong(r[1]); } catch (Throwable ignored) {}
+            try { at = Long.parseLong(r[1]); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TombActivity"); }
             box.addView(Ui.tv(this, tr("注销时间 ", "註銷時間 ", "Deleted ")
                             + When.stamp(at), 11, p.textSub));
             TextView del = Ui.tv(this, tr("确认删除这些数据", "確認刪除這些資料", "Delete this data"),
@@ -291,11 +290,26 @@ public class TombActivity extends Activity {
                 "會把這個帳號在雲端的目錄、名片、稱號、統計、線上、公告已讀、崩潰記錄全部清空，並登記進「已徹底刪除」清單：之後使用者列表和別人的本機快照裡都不會再出現這個 ID。",
                 "Clears this account's directory, card, titles, stats, online flag, read receipts and crash records, then records it as fully deleted so the ID never shows up again.")));
         wait[0] = Sheet.showUntracked(this, body);
+        /* 云端正在清东西时按返回：这一步不能被退掉，否则线程还在跑、页面已经没了。
+           登记成一层，返回先吃掉；框关掉后这一层自己失效。 */
+        final com.clearblue.furrygamehub.ui.BackStack.Layer layer =
+                new com.clearblue.furrygamehub.ui.BackStack.Layer() {
+                    @Override public boolean back() {
+                        return wait[0] != null && wait[0].isShowing();
+                    }
+                };
+        com.clearblue.furrygamehub.ui.BackStack.push(layer);
+        try {
+            wait[0].setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                @Override public void onDismiss(android.content.DialogInterface d) {
+                    com.clearblue.furrygamehub.ui.BackStack.pop(layer);
+                }
+            });
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TombActivity"); }
         try {
             wait[0].setCanceledOnTouchOutside(false);
             wait[0].setCancelable(false);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TombActivity"); }
         new Thread(new Runnable() {
             @Override public void run() {
                 final String err = Wipe.purge(TombActivity.this, id, new Wipe.Step() {
@@ -323,7 +337,7 @@ public class TombActivity extends Activity {
                         if (wait[0] != null) wait[0].dismiss();
                         running = false;
                         try { com.clearblue.furrygamehub.data.TitleStore.forget(TombActivity.this, id); }
-                        catch (Throwable ignored) {}
+                        catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "TombActivity"); }
                         Toast.makeText(TombActivity.this, err == null
                                         ? tr("已彻底删除 " + id, "已徹底刪除 " + id, "Fully deleted " + id)
                                         : tr("没删干净：" + err, "沒刪乾淨：" + err, "Not fully cleared: " + err),

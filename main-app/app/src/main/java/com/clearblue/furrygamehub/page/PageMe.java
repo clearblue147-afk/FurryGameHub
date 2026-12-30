@@ -166,11 +166,11 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                     public void run() {
                         boolean changed = false;
                         try { changed = com.clearblue.furrygamehub.data.PhotoStore.ensureMarks(a); }
-                        catch (Throwable ignored) {}
+                        catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
                         if (!changed) return;
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                try { rebuildPhotos(); } catch (Throwable ignored) {}
+                                try { rebuildPhotos(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
                             }
                         });
                     }
@@ -181,7 +181,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
         // ---- 等级（放在个人资料上面）----
         xpBox = Ui.col(a);
         body.addView(xpBox);
-        try { fillXp(); } catch (Throwable ignored) {}
+        try { fillXp(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
         body.addView(Ui.spacer(a, 8));
         row(a, body, L10n.tr(a, "签到日历", "簽到日曆", "Check-in calendar"),
                 signSub(),
@@ -203,7 +203,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                 });
         msgRowBox = Ui.col(a);
         body.addView(msgRowBox);
-        try { fillMsgRow(); } catch (Throwable ignored) {}
+        try { fillMsgRow(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
         row(a, body, L10n.tr(a, "收到的留言", "收到的留言", "Replies to me"),
                 L10n.tr(a, "别人在你留言下回复你的，只看得见本机已有副本的那些",
                         "別人在你留言下回覆你的，只看見本機已有副本的那些",
@@ -241,7 +241,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                 });
         titleRowBox = Ui.col(a);
         body.addView(titleRowBox);
-        try { fillTitleRow(); } catch (Throwable ignored) {}
+        try { fillTitleRow(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
         titleShowRow = row(a, body, L10n.tr(a, "名字后面是否显示称号", "名字後面是否顯示稱號", "Show title after name"),
                 L10n.tr(a, "关掉以后只在资料里能看到，别人看到的名字不带称号",
                         "關掉以後只在資料裡能看到，別人看到的名字不帶稱號",
@@ -250,7 +250,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                     @Override public void onClick(View v) {
                         com.clearblue.furrygamehub.data.TitleStore.setShow(a,
                                 !com.clearblue.furrygamehub.data.TitleStore.show(a));
-                        try { com.clearblue.furrygamehub.data.CloudCard.autoSync(a); } catch (Throwable ignored) {}
+                        try { com.clearblue.furrygamehub.data.CloudCard.autoSync(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
                         reload();
                     }
                 });
@@ -772,8 +772,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                 try {
                     LinearLayout bx = (LinearLayout) ((LinearLayout) tiRow).getChildAt(0);
                     if (bx.getChildCount() > 1) titleRowSub = (TextView) bx.getChildAt(1);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
             }
     }
 
@@ -804,17 +803,17 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
         try {
             if (scopes.contains(com.clearblue.furrygamehub.data.Rev.PHOTO)
                     || scopes.contains(com.clearblue.furrygamehub.data.Rev.FAV)) rebuildPhotos();
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
         if (scopes.contains(com.clearblue.furrygamehub.data.Rev.XP) && xpBox != null) {
-            try { fillXp(); } catch (Throwable ignored) {}
+            try { fillXp(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
         }
         if (scopes.contains(com.clearblue.furrygamehub.data.Rev.TITLE)) {
-            try { fillTitleRow(); } catch (Throwable ignored) {}
+            try { fillTitleRow(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
             refreshTitleShowRow();
             updateName();
         }
         if (scopes.contains(com.clearblue.furrygamehub.data.Rev.MSG) && msgRowBox != null) {
-            try { fillMsgRow(); } catch (Throwable ignored) {}
+            try { fillMsgRow(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
         }
         com.clearblue.furrygamehub.data.Rev.markRendered(a);
     }
@@ -857,9 +856,8 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                             });
                         }
                     });
-                } catch (Throwable ignored) {
-                }
-                try { CloudCard.ensureCloud(a); } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
+                try { CloudCard.ensureCloud(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
             }
         }, 1200);
     }
@@ -1132,8 +1130,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
             LinearLayout box = (LinearLayout) ((LinearLayout) row).getChildAt(0);
             TextView t = (TextView) box.getChildAt(0);
             t.setTextColor(color);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
     }
 
     /** 同步历史：读 push_history 那三十条，按最新在前列出来。 */
@@ -1529,7 +1526,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
                         ? L10n.tr(a, "开 · 名字后面带着称号", "開 · 名字後面帶著稱號", "On: shown after your name")
                         : L10n.tr(a, "关 · 只有自己看得到", "關 · 只有自己看得到", "Off: only you can see it"));
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
     }
 
     /** 我的名片链接：二维码 + 复制深链。 */
@@ -1549,7 +1546,7 @@ public class PageMe extends FrameLayout implements com.clearblue.furrygamehub.ui
             cm.setPrimaryClip(android.content.ClipData.newPlainText("card", link));
             android.widget.Toast.makeText(a, L10n.tr(a, "名片链接已复制", "名片連結已複製", "Card link copied"),
                     android.widget.Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageMe"); }
     }
 
     /** 别人回复我的留言：本机已有副本的范围内列出来，点一条进那处留言板。 */

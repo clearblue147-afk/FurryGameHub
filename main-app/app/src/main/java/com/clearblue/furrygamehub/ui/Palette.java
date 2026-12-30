@@ -199,14 +199,4 @@ public class Palette {
         return dark ? 0xFF1F2B27 : 0xFFFFFFFF;
     }
 
-    /** 半透明卡片底色：压在图片背景上时保证文字仍然清楚。 */
-    public int veil() {
-        return (surface & 0x00FFFFFF) | 0xE6000000;
-    }
-
-    /** 压在图片背景上的薄纱色：浅色主题用浅纱，深色主题用深纱。 */
-    public int backdropScrim() {
-        if (spring) return dark ? 0xB30D1415 : 0xB3F4E8D4;
-        return dark ? 0xB305100D : 0xB3F2FBF8;
-    }
 }

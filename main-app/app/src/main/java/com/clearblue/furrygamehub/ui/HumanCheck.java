@@ -16,9 +16,6 @@ import android.view.View;
  */
 public class HumanCheck extends View {
 
-    public interface Pass {
-        void pass();
-    }
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF track = new RectF();
@@ -31,7 +28,6 @@ public class HumanCheck extends View {
     private boolean done;
     private boolean dragging;
     private float knobX = -1f;
-    private Pass cb;
 
     public HumanCheck(Context c, int trackColor, int accent, int textColor,
                       String hint, String okHint) {
@@ -44,9 +40,7 @@ public class HumanCheck extends View {
         setClickable(true);
     }
 
-    public void setOnPass(Pass l) {
-        cb = l;
-    }
+
 
     public boolean passed() {
         return done;
@@ -151,7 +145,6 @@ public class HumanCheck extends View {
                     done = true;
                     dragging = false;
                     invalidate();
-                    if (cb != null) cb.pass();
                 } else {
                     invalidate();
                 }

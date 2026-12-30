@@ -117,15 +117,15 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
 
     /** 下拉刷新：这一页把自己重建一遍，数据重新读。 */
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
     }
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) {}
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
-        try { CardCache.trim(getApplicationContext()); } catch (Throwable ignored) {}
+        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
+        try { CardCache.trim(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
         applyTheme();
         viewId = getIntent() == null ? null : getIntent().getStringExtra(EXTRA_ID);
         p = Palette.of(this);
@@ -137,7 +137,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     /** 折叠展开、转屏、换字号档：整页按新宽度重算，不然卡片和格子会卡在旧尺寸上。 */
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -1048,8 +1048,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                         ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 body.addView(qrRow);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
 
         body.addView(divider());
 
@@ -1168,8 +1167,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
         int n = 0;
         try {
             n = CloudCard.buildSection(this, key).optInt("n", 0);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
         if (!pubOn(key)) return tr("不公开（本机 ", "不公開（本機 ", "Off · local ") + n + tr(" 条，不会上传）", " 條，不會上傳）", " items, not uploaded)");
         String s = tr("公开 ", "公開 ", "Publishing ") + n + tr(" 条", " 條", "");
         try {
@@ -1179,8 +1177,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 String first = o == null ? "" : o.optString("t", "");
                 if (first.length() > 0) s += tr(" · 例：", " · 例：", " · e.g. ") + first;
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
         if ("history".equals(key)) s += " · " + CloudCard.hisModeName(CloudCard.hisMode(this));
         if (n >= 500) s += tr(" · 只公开最近 500 条", " · 只公開最近 500 條", " · newest 500 only");
         return s;
@@ -1481,7 +1478,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                     row.addView(down);
                     rows.addView(row);
                 }
-                try { renderCard(); } catch (Throwable ignored) {}
+                try { renderCard(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
             }
         };
         redraw.run();
@@ -1588,7 +1585,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 state.setText(next ? tr("已显示", "已顯示", "Shown")
                         : tr("已隐藏", "已隱藏", "Hidden"));
                 state.setTextColor(next ? p.primary : p.textSub);
-                try { renderCard(); } catch (Throwable ignored) {}
+                try { renderCard(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
             }
         });
         Ui.glassPress(this, r);
@@ -1620,7 +1617,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                 pinState.setText(next ? tr("已置顶", "已置頂", "On top")
                         : tr("在简介下面", "在簡介下面", "Below bio"));
                 pinState.setTextColor(next ? p.primary : p.textSub);
-                try { renderCard(); } catch (Throwable ignored) {}
+                try { renderCard(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
             }
         });
         Ui.glassPress(this, r2);
@@ -1700,11 +1697,10 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                         }
                         runOnUiThread(new Runnable() {
                             @Override public void run() {
-                                try { reload(); } catch (Throwable ignored) {}
+                                try { reload(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
                             }
                         });
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
                 }
             }).start();
         }
@@ -2147,8 +2143,7 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             cm.setPrimaryClip(ClipData.newPlainText("fgh-card", text));
             Toast.makeText(this, tr("已复制地址", "已複製位址", "URL copied"), Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCardActivity"); }
     }
 
     /** 背景层高度：按屏幕高度算，小屏不会被图吃掉半页。 */

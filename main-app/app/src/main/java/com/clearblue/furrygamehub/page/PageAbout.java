@@ -937,8 +937,7 @@ public class PageAbout extends FrameLayout {
         try {
             ClipboardManager cm = (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Clear_Blue-FGH", text));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageAbout"); }
     }
 
     /** 微信二维码：原图裁掉了头像和说明，只留二维码本体。 */

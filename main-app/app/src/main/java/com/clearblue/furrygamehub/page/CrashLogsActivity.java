@@ -49,14 +49,14 @@ public class CrashLogsActivity extends Activity implements com.clearblue.furryga
     private LinearLayout localBox;
 
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLogsActivity"); }
     }
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) {}
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLogsActivity"); }
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLogsActivity"); }
         applyTheme();
         p = Palette.of(this);
         LayoutCfg cfg = LayoutCfg.compute(this);
@@ -68,7 +68,7 @@ public class CrashLogsActivity extends Activity implements com.clearblue.furryga
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLogsActivity"); }
     }
 
     @Override protected void onResume() {
@@ -231,6 +231,16 @@ public class CrashLogsActivity extends Activity implements com.clearblue.furryga
         box.addView(both);
         box.addView(onlyLocal);
         hold[0] = Sheet.showUntracked(this, box);
+        /* 以前这个框没登记进返回链：按返回是直接把整页退掉、弹窗跟着消失，
+           看着像「弹窗自己没了」。登记成一层后，返回先关框，框关不掉才轮到页面。 */
+        final com.clearblue.furrygamehub.ui.BackStack.Layer layer =
+                com.clearblue.furrygamehub.ui.BackStack.ofDialog(hold[0]);
+        com.clearblue.furrygamehub.ui.BackStack.push(layer);
+        hold[0].setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+            @Override public void onDismiss(android.content.DialogInterface d) {
+                com.clearblue.furrygamehub.ui.BackStack.pop(layer);
+            }
+        });
         onlyCloud.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { doWipe(true, false, hold); }
         });
@@ -730,7 +740,7 @@ public class CrashLogsActivity extends Activity implements com.clearblue.furryga
                     cm.setPrimaryClip(android.content.ClipData.newPlainText("fgh", o.toString()));
                     Toast.makeText(CrashLogsActivity.this, tr("已复制", "已複製", "Copied"),
                             Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashLogsActivity"); }
             }
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(

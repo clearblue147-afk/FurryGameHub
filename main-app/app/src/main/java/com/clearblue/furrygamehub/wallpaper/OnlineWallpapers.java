@@ -561,7 +561,7 @@ public final class OnlineWallpapers {
     }
 
     private static void close(InputStream in, HttpURLConnection c) {
-        try { if (in != null) in.close(); } catch (Throwable ignored) {}
-        try { if (c != null) c.disconnect(); } catch (Throwable ignored) {}
+        try { if (in != null) in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "OnlineWallpapers"); }
+        try { if (c != null) c.disconnect(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "OnlineWallpapers"); }
     }
 }

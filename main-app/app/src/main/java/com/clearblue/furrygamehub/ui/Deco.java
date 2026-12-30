@@ -27,42 +27,6 @@ public final class Deco {
     private Deco() {
     }
 
-    /** 45° 斜纹：铺在页头薄荷面板与深色卡上，圆角内裁切，线条不会画到圆角外面。 */
-    public static class Hatch extends View {
-
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path clip = new Path();
-        private final RectF box = new RectF();
-        private final float gap;
-        private final float radius;
-
-        public Hatch(Context c, int color, float radiusDp, float gapDp, float strokeDp) {
-            super(c);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setColor(color);
-            paint.setStrokeWidth(Math.max(1f, Ui.dp(c, strokeDp)));
-            paint.setStrokeCap(Paint.Cap.BUTT);
-            gap = Math.max(Ui.dp(c, 4), Ui.dp(c, gapDp));
-            radius = Ui.dp(c, radiusDp);
-            setWillNotDraw(false);
-        }
-
-        @Override
-        protected void onDraw(Canvas cv) {
-            int w = getWidth();
-            int h = getHeight();
-            if (w <= 0 || h <= 0 || gap <= 0) return;
-            box.set(0, 0, w, h);
-            clip.reset();
-            clip.addRoundRect(box, radius, radius, Path.Direction.CW);
-            cv.save();
-            cv.clipPath(clip);
-            for (float x = -h; x <= w + h; x += gap) {
-                cv.drawLine(x, h, x + h, 0, paint);
-            }
-            cv.restore();
-        }
-    }
 
     /**
      * 薄荷面板：圆角底色 + 斜纹都画在 onDraw 里，不再放一个 MATCH_PARENT 的装饰子 view——

@@ -103,8 +103,7 @@ public class DownloadActivity extends Activity {
             getSharedPreferences("download_center", MODE_PRIVATE).edit()
                     .putString("last_clipboard_url", s).apply();
             Toast.makeText(this, L10n.tr(DownloadActivity.this, "已从剪贴板填入链接", "已從剪貼簿填入連結", "Link pasted from clipboard"), Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DownloadActivity"); }
     }
 
     @Override
@@ -434,7 +433,7 @@ public class DownloadActivity extends Activity {
             bar.setMax(100);
             bar.setProgress(t.percent());
             bar.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 2));
-            try { bar.getProgressDrawable().setTint(p.primary); } catch (Throwable ignored) { }
+            try { bar.getProgressDrawable().setTint(p.primary); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DownloadActivity"); }
             card.addView(bar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 7)));
 

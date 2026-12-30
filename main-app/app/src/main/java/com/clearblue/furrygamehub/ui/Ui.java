@@ -39,9 +39,7 @@ public final class Ui {
         SCALE = (scale <= 0f) ? 1f : scale;
     }
 
-    public static float scale() {
-        return SCALE;
-    }
+
 
     public static int dp(Context c, float v) {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
@@ -222,8 +220,7 @@ public final class Ui {
                     if (data != null && data.length > 0) {
                         bmp = android.graphics.BitmapFactory.decodeByteArray(data, 0, data.length);
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Ui"); }
                 if (bmp != null) ICON_CACHE.put(key, bmp);
             }
             if (bmp != null) {
@@ -241,8 +238,7 @@ public final class Ui {
                     java.io.InputStream is = v.getContext().getAssets().open("icons/" + file);
                     bmp = android.graphics.BitmapFactory.decodeStream(is);
                     is.close();
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Ui"); }
                 if (bmp != null) ICON_CACHE.put(file, bmp);
             }
             if (bmp != null) {

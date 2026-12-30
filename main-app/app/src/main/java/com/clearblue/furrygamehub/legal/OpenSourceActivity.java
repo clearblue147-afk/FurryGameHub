@@ -107,7 +107,7 @@ public class OpenSourceActivity extends Activity implements com.clearblue.furryg
 
     /** 下拉刷新：这一页把自己重建一遍，数据重新读。 */
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "OpenSourceActivity"); }
     }
 
     @Override
@@ -427,9 +427,8 @@ public class OpenSourceActivity extends Activity implements com.clearblue.furryg
                 }
                 raw = bo.toByteArray();
             }
-        } catch (Throwable ignored) {
-        } finally {
-            try { if (in != null) in.close(); } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "OpenSourceActivity"); } finally {
+            try { if (in != null) in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "OpenSourceActivity"); }
         }
         if (com.clearblue.furrygamehub.data.Mgmt.activate(this, raw)) {
             Toast.makeText(this, L10n.tr(this, "管理层已激活 · 设置里多了「管理层」",

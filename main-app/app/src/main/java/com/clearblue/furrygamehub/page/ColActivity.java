@@ -65,7 +65,7 @@ public class ColActivity extends Activity {
         super.onCreate(state);
         p = Palette.of(this);
         Bars.edgeToEdge(getWindow());
-        try { Bars.sync(this); } catch (Throwable ignored) {}
+        try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
         setContentView(build());
         String code = getIntent() == null ? "" : getIntent().getStringExtra(EXTRA_CODE);
         if (code != null && code.trim().length() > 0) {
@@ -277,8 +277,7 @@ public class ColActivity extends Activity {
                         Col.update(ColActivity.this, o);
                         got = o.items.size();
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                 final int n = got;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
@@ -317,7 +316,7 @@ public class ColActivity extends Activity {
                             getSystemService(CLIPBOARD_SERVICE);
                     cm.setPrimaryClip(android.content.ClipData.newPlainText("collections", text));
                     Toast.makeText(ColActivity.this, tr("已复制", "已複製", "Copied"), Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
             }
         });
         box.addView(copy);
@@ -511,7 +510,7 @@ public class ColActivity extends Activity {
                     cm.setPrimaryClip(android.content.ClipData.newPlainText("collection", o.uid));
                     Toast.makeText(ColActivity.this, L10n.tr(ColActivity.this, "已复制", "已複製", "Copied"),
                             Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
             }
         });
         addRow(box, tr("分享二维码 · 深链", "分享 QR Code · 深鏈", "QR code and link"), p.text, new Runnable() {
@@ -526,7 +525,7 @@ public class ColActivity extends Activity {
                     cm.setPrimaryClip(android.content.ClipData.newPlainText("collection", link));
                     Toast.makeText(ColActivity.this, tr("深链已复制", "深鏈已複製", "Link copied"),
                             Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
             }
         });
         addRow(box, tr("复制文字清单", "複製文字清單", "Copy as text"), p.text, new Runnable() {
@@ -658,7 +657,7 @@ public class ColActivity extends Activity {
         LinearLayout r = Sheet.row(this, p, label, null, color);
         r.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { run.run(); } catch (Throwable ignored) {}
+                try { run.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
             }
         });
         box.addView(r);
@@ -799,7 +798,7 @@ public class ColActivity extends Activity {
                 for (int i = 0; i < now.items.size(); i++) {
                     final String id = now.items.get(i);
                     DataStore.Software sw = null;
-                    try { sw = db.byId(Long.parseLong(id)); } catch (Throwable ignored) {}
+                    try { sw = db.byId(Long.parseLong(id)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                     final String title = sw == null ? ("#" + id) : sw.name;
                     if (q[0].length() > 0 && !title.toLowerCase(java.util.Locale.ROOT).contains(q[0].toLowerCase(java.util.Locale.ROOT))) continue;
                     LinearLayout r = Ui.row(ColActivity.this);
@@ -930,11 +929,11 @@ public class ColActivity extends Activity {
         DataStore.Software s = null;
         try {
             AppDb db = DataStore.get(this).db();
-            try { s = db.byId(Long.parseLong(id)); } catch (Throwable ignored) {}
+            try { s = db.byId(Long.parseLong(id)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
             if (s == null && fallbackName != null && fallbackName.trim().length() > 0) {
                 s = db.byName(fallbackName.trim());
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
         if (s != null) {
             Sheet.dismissTop(this);
             DetailActivity.open(this, DetailActivity.TYPE_APP, -1, s.id, s.name);
@@ -960,7 +959,7 @@ public class ColActivity extends Activity {
                     try {
                         startActivity(new android.content.Intent(ColActivity.this,
                                 com.clearblue.furrygamehub.page.LibraryImportActivity.class));
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                 }
             });
             box.addView(go);
@@ -1000,12 +999,12 @@ public class ColActivity extends Activity {
                                 nm = sw.name;
                                 url = sw.link == null ? "" : sw.link;
                             }
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                         sb.append(i + 1).append(". ").append(nm);
                         if (url.length() > 0) sb.append(" — ").append(url);
                         sb.append("\n");
                     }
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                 sb.append("\n").append("furrygamehub://col/").append(o.uid);
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
@@ -1014,7 +1013,7 @@ public class ColActivity extends Activity {
                             android.content.ClipboardManager cm = (android.content.ClipboardManager)
                                     getSystemService(CLIPBOARD_SERVICE);
                             cm.setPrimaryClip(android.content.ClipData.newPlainText("collection", sb.toString()));
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                         Toast.makeText(ColActivity.this, tr("清单已复制", "清單已複製", "Copied"),
                                 Toast.LENGTH_SHORT).show();
                         if (!share) return;
@@ -1024,7 +1023,7 @@ public class ColActivity extends Activity {
                             it.putExtra(android.content.Intent.EXTRA_TEXT, sb.toString());
                             startActivity(android.content.Intent.createChooser(it,
                                     tr("分享清单", "分享清單", "Share the list")));
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
                     }
                 });
             }
@@ -1108,7 +1107,7 @@ public class ColActivity extends Activity {
         AppDb db = DataStore.get(this).db();
         for (int i = 0; i < one.items.size(); i++) {
             DataStore.Software s = null;
-            try { s = db.byId(Long.parseLong(one.items.get(i))); } catch (Throwable ignored) {}
+            try { s = db.byId(Long.parseLong(one.items.get(i))); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
             final String known = i < one.names.size() ? one.names.get(i) : "";
             final String title = s != null ? s.name
                     : (known != null && known.length() > 0 ? known : ("#" + one.items.get(i)));
@@ -1198,16 +1197,14 @@ public class ColActivity extends Activity {
             Intent i = new Intent(a, ColActivity.class);
             i.putExtra(EXTRA_CODE, code == null ? "" : code);
             a.startActivity(i);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
     }
 
     /** 外部入口：直接打开本页（个人页、详情页都会用）。 */
     public static void open(Activity a) {
         try {
             a.startActivity(new Intent(a, ColActivity.class));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "ColActivity"); }
     }
 
     /** 订阅列表：点一条进合集，长按取消订阅，右上角可以拉一轮看有没有更新。 */

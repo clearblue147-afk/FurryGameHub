@@ -51,7 +51,7 @@ public class WipeActivity extends Activity {
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
     }
 
     private void applyTheme() {
@@ -164,7 +164,7 @@ public class WipeActivity extends Activity {
         ackRow.setGravity(Gravity.CENTER_VERTICAL);
         ackRow.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
         final CheckBox box = new CheckBox(this);
-        try { box.setButtonTintList(android.content.res.ColorStateList.valueOf(0xFFFF5A5A)); } catch (Throwable ignored) {}
+        try { box.setButtonTintList(android.content.res.ColorStateList.valueOf(0xFFFF5A5A)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
         ackRow.addView(box);
         TextView ackText = Ui.tv(this, tr("我已知晓：注销后无法恢复，云端的这些内容会一起清掉",
                         "我已知曉：註銷後無法復原，雲端的這些內容會一起清掉",
@@ -251,14 +251,30 @@ public class WipeActivity extends Activity {
                 "正在清雲端名片、四欄、稱號和統計；清完就把本機這個帳號忘掉。",
                 "Clearing the card, sections, title and counts in the cloud, then forgetting the account here.")));
         wait[0] = Sheet.showUntracked(this, body);
+        /* 云端正在清东西时按返回：这一步不能被退掉，否则线程还在跑、页面已经没了。
+           登记成一层，返回先吃掉；框关掉后这一层自己失效。 */
+        final com.clearblue.furrygamehub.ui.BackStack.Layer layer =
+                new com.clearblue.furrygamehub.ui.BackStack.Layer() {
+                    @Override public boolean back() {
+                        return wait[0] != null && wait[0].isShowing();
+                    }
+                };
+        com.clearblue.furrygamehub.ui.BackStack.push(layer);
+        try {
+            wait[0].setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                @Override public void onDismiss(android.content.DialogInterface d) {
+                    com.clearblue.furrygamehub.ui.BackStack.pop(layer);
+                }
+            });
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
         new Thread(new Runnable() {
             @Override public void run() {
                 final String err = Wipe.selfWipe(WipeActivity.this, id);
                 /* 云端清成什么样都继续清本机：用户按的是「注销」，账号必须在本机消失 */
-                try { CloudCard.wipeMine(WipeActivity.this, null); } catch (Throwable ignored) {}
-                try { Account.remove(WipeActivity.this, id); } catch (Throwable ignored) {}
-                try { ProfileStore.dropAccount(WipeActivity.this, id); } catch (Throwable ignored) {}
-                try { AgeCheck.clear(WipeActivity.this, id); } catch (Throwable ignored) {}
+                try { CloudCard.wipeMine(WipeActivity.this, null); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
+                try { Account.remove(WipeActivity.this, id); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
+                try { ProfileStore.dropAccount(WipeActivity.this, id); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
+                try { AgeCheck.clear(WipeActivity.this, id); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
                 /* 还有别的账号就随机切过去；没有才发一个新的 */
                 final String fresh = others.isEmpty() ? freshId() : others.get(
                         new java.util.Random().nextInt(others.size()));
@@ -275,8 +291,7 @@ public class WipeActivity extends Activity {
                         Account.activate(WipeActivity.this, fresh);
                         ProfileStore.setId(WipeActivity.this, fresh);
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (wait[0] != null) wait[0].dismiss();
@@ -303,7 +318,7 @@ public class WipeActivity extends Activity {
                                新 ID 只写进了配置，界面还是旧账号的样子，看着像「没注销」 */
                             it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(it);
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WipeActivity"); }
                         finish();
                     }
                 });

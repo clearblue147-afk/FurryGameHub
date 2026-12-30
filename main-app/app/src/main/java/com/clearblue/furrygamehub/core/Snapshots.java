@@ -53,8 +53,7 @@ public final class Snapshots {
             it.time = System.currentTimeMillis();
             list.add(0, it);
             write(c, list);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Snapshots"); }
     }
 
     public static String load(Context c, String url) {
@@ -88,8 +87,7 @@ public final class Snapshots {
                 it.time = o.optLong("time");
                 if (it.url.length() > 0) out.add(it);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Snapshots"); }
         return out;
     }
 
@@ -115,8 +113,7 @@ public final class Snapshots {
             }
             c.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit()
                     .putString(KEY, arr.toString()).apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Snapshots"); }
     }
 
     private static String hash(String s) {

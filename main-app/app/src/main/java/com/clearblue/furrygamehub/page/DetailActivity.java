@@ -85,7 +85,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
 
     /** 下拉刷新：这一页把自己重建一遍，数据重新读。 */
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
     }
 
     @Override
@@ -117,7 +117,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
 
     @Override
     protected void onDestroy() {
-        try { typeHandler.removeCallbacksAndMessages(null); } catch (Throwable ignored) {}
+        try { typeHandler.removeCallbacksAndMessages(null); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
         super.onDestroy();
     }
 
@@ -180,8 +180,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
                     || TYPE_PLUGIN.equals(type)) {
                 Recent.add(from, title == null ? "" : title, type, index);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
         try {
             if (GlassStyle.on(from)) from.overridePendingTransition(0, 0);
             else from.overridePendingTransition(enterAnimFor(from), R.anim.detail_under_out);
@@ -229,7 +228,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
                     .withEndAction(new Runnable() {
                         @Override public void run() {
                             finish();
-                            try { overridePendingTransition(0, 0); } catch (Throwable ignored) {}
+                            try { overridePendingTransition(0, 0); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
                         }
                     }).start();
             return;
@@ -237,8 +236,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
         finish();
         try {
             overridePendingTransition(R.anim.detail_under_in, exitAnimFor(this));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
     }
 
     @Override
@@ -273,7 +271,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
     private void applyTheme() {
         if (Build.VERSION.SDK_INT >= 26) {
             try { getWindow().setColorMode(ActivityInfo.COLOR_MODE_WIDE_COLOR_GAMUT); }
-            catch (Throwable ignored) {}
+            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
         }
         String t = LocaleHelper.theme(this);
         boolean dark;
@@ -448,7 +446,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
                 for (int ci = 0; ci < cl.size(); ci++) {
                     if (cl.get(ci).items.contains(String.valueOf(cid))) inAnyList = true;
                 }
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
             TextView colBtn = Ui.tv(this, L10n.tr(DetailActivity.this, "合集", "合集", "Lists"),
                     12, inAnyList ? p.primary : p.textSub, true);
             colBtn.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 2), Ui.dp(this, 6));
@@ -471,7 +469,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
                             "被 " + n + " 个合集收录", "被 " + n + " 個合集收錄", "In " + n + " lists"));
                 }
             });
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
         col.addView(head);
         if (glass) col.addView(Ui.spacer(this, 10));
 
@@ -859,7 +857,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
                     try {
                         startActivity(new android.content.Intent(DetailActivity.this,
                                 com.clearblue.furrygamehub.page.LibraryImportActivity.class));
-                    } catch (Throwable ignored) {}
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
                 }
             });
             miss.addView(go);
@@ -1676,8 +1674,7 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
             try {
                 long pv = Long.parseLong(p), qv = Long.parseLong(q);
                 return pv < qv ? -1 : 1;
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DetailActivity"); }
             return p.compareTo(q) < 0 ? -1 : 1;
         }
         return 0;

@@ -58,8 +58,7 @@ public final class RegSheet {
         try {
             c.getSharedPreferences("fgh_state", Context.MODE_PRIVATE).edit()
                     .remove("reg_asked").apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
     }
 
     private RegSheet() {
@@ -194,7 +193,7 @@ public final class RegSheet {
                     "Anything to carry over from the previous account? (optional)")));
             for (final CheckBox cb : new CheckBox[]{inTags, inBanner}) {
                 cb.setTextSize(12.5f);
-                try { cb.setButtonTintList(android.content.res.ColorStateList.valueOf(p.primary)); } catch (Throwable ignored) {}
+                try { cb.setButtonTintList(android.content.res.ColorStateList.valueOf(p.primary)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
                 cb.setTextColor(p.textSub);
                 cb.setPadding(0, Ui.dp(a, 6), 0, 0);
                 body.addView(cb);
@@ -213,8 +212,7 @@ public final class RegSheet {
             bio.setTextSize(12.5f);
             try {
                 bio.setButtonTintList(android.content.res.ColorStateList.valueOf(p.primary));
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
             bio.setTextColor(p.textSub);
             bio.setPadding(0, Ui.dp(a, 10), 0, 0);
             body.addView(bio);
@@ -267,8 +265,7 @@ public final class RegSheet {
                     /* 换到新 ID 之后再搬：只按勾选搬标签和背景图 */
                     try {
                         ProfileStore.inheritFrom(a, fromId, inTags.isChecked(), inBanner.isChecked());
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
                 } else {
                     Account.setPassword(a, id, p1);
                 }
@@ -462,8 +459,7 @@ public final class RegSheet {
             np.setWrapSelectorWheel(false);
             try {
                 np.setDescendantFocusability(android.widget.NumberPicker.FOCUS_BLOCK_DESCENDANTS);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
             android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
                     0, Ui.dp(a, 130), 1f);
             wheels.addView(np, lp);
@@ -1214,8 +1210,7 @@ public final class RegSheet {
                         BitmapFactory.Options o = new BitmapFactory.Options();
                         o.inSampleSize = 2;
                         bm = BitmapFactory.decodeFile(local.getAbsolutePath(), o);
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
                 }
                 if (bm == null) {
                     final Object[] box = new Object[1];
@@ -1232,8 +1227,7 @@ public final class RegSheet {
                     });
                     try {
                         latch.await(6, java.util.concurrent.TimeUnit.SECONDS);
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
                     org.json.JSONObject card = (org.json.JSONObject) box[0];
                     if (card != null) {
                         String b64 = card.optString("av", "");
@@ -1241,8 +1235,7 @@ public final class RegSheet {
                             try {
                                 byte[] raw = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
                                 bm = BitmapFactory.decodeByteArray(raw, 0, raw.length);
-                            } catch (Throwable ignored) {
-                            }
+                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
                         }
                     }
                 }
@@ -1301,8 +1294,7 @@ public final class RegSheet {
                 ((com.clearblue.furrygamehub.core.MainActivity) a).rememberTab();
             }
             a.recreate();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "RegSheet"); }
     }
 
     private static void toast(Activity a, String s) {

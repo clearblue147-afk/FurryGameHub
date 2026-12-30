@@ -516,7 +516,7 @@ public class Legal {
             dlg.show();
         } catch (Throwable t) {
             if (glass) GlassBlur.pop(a);
-            try { dlg.dismiss(); } catch (Throwable ignored) {}
+            try { dlg.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Legal"); }
             return dlg;
         }
         android.view.Window w = dlg.getWindow();

@@ -123,7 +123,7 @@ public final class LoadingGate {
     /** 用户在浮层上点了取消（部分长任务才给取消）。 */
     public void cancel() { cancelled = true; }
 
-    public boolean cancelled() { return cancelled; }
+
 
     private static String fmt(int n) {
         String s = String.valueOf(n);
@@ -153,6 +153,4 @@ public final class LoadingGate {
         return prefix + "  " + done + " / " + total + "（" + pct + "%）";
     }
 
-    /** 静态卡片底色，三套风格都不会白底黑字看不清。 */
-    static int solid(Palette p) { return p.surface == 0 ? Color.TRANSPARENT : p.surface; }
 }

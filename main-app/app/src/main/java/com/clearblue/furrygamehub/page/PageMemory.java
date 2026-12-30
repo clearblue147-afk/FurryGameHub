@@ -128,14 +128,8 @@ public class PageMemory {
         if (sv != null) SCROLL_Y[tab] = sv.getScrollY();
     }
 
-    /** 某个页面记住的滚动位置（调试与测试用）。 */
-    static int scrollOf(int tab) {
-        return tab >= 0 && tab < TABS ? SCROLL_Y[tab] : 0;
-    }
 
-    static int listPosOf(int tab) {
-        return tab >= 0 && tab < TABS ? LIST_POS[tab] : 0;
-    }
+
 
     private static View find(View v, Class<?> cls) {
         if (cls.isInstance(v)) return v;

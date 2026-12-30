@@ -205,7 +205,7 @@ public final class Sheet {
         try {
             d.show();
         } catch (Throwable t) {
-            try { d.dismiss(); } catch (Throwable ignored) {}
+            try { d.dismiss(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Sheet"); }
             return d;
         }
         Window win = d.getWindow();
@@ -237,9 +237,7 @@ public final class Sheet {
         return false;
     }
 
-    static Dialog lastShown() {
-        return LAST.get();
-    }
+
 
     /** 关闭当前页面上最上层的弹窗；该页面没有弹窗时返回 false。 */
     public static boolean dismissTop(Context c) {

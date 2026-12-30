@@ -56,7 +56,7 @@ public final class Pages {
         } catch (Throwable t) {
             try {
                 com.clearblue.furrygamehub.core.CrashLog.write(a, Thread.currentThread(), t);
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Pages"); }
             try {
                 return brokenPage(a, p, tab, t);
             } catch (Throwable ignored) {
@@ -84,7 +84,7 @@ public final class Pages {
         try {
             String[] arr = names.split(",");
             if (tab >= 0 && tab < arr.length) which = arr[tab];
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Pages"); }
 
         LinearLayout card = card(a, p);
         card.addView(Ui.tv(a, com.clearblue.furrygamehub.L10n.tr(a, "「" + which + "」这一页没打开",
@@ -106,7 +106,7 @@ public final class Pages {
         TextView again = button(a, p, com.clearblue.furrygamehub.L10n.tr(a, "重来一次", "重來一次", "Try again"), true);
         again.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { ((Activity) v.getContext()).recreate(); } catch (Throwable ignored) {}
+                try { ((Activity) v.getContext()).recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Pages"); }
             }
         });
         LinearLayout wrap = Ui.col(a);
@@ -274,15 +274,6 @@ public final class Pages {
         v.setBackground(Ui.ripple(a, base, p == null || p.dark ? 0x33FFFFFF : 0x3316B98C));
     }
 
-    /** 新春风格的大标题：换宋体、朱砂色；其它风格原样返回。 */
-    public static TextView titleText(Activity a, TextView t) {
-        if (t == null) return null;
-        if (SpringStyle.on(a)) {
-            t.setTypeface(SpringStyle.typeface(a, true));
-            t.setTextColor(SpringStyle.accent(a));
-        }
-        return t;
-    }
 
     public static LinearLayout card(Activity a, Palette p) {
         if (SpringStyle.on(a)) return SpringPages.card(a, p);
@@ -391,28 +382,6 @@ public final class Pages {
         return b;
     }
 
-    /** 把卡片按列数排布成网格，平板 / 折叠屏靠改变列数排版，而不是等比放大。 */
-    public static void addGrid(Activity a, LinearLayout container, List<View> cells, int columns, int gapDp) {
-        int cols = columns < 1 ? 1 : columns;
-        int i = 0;
-        while (i < cells.size()) {
-            LinearLayout row = Ui.row(a);
-            row.setGravity(Gravity.TOP);
-            for (int c = 0; c < cols; c++) {
-                if (c > 0) row.addView(Ui.hspacer(a, gapDp));
-                View v;
-                if (i < cells.size()) {
-                    v = cells.get(i);
-                    i++;
-                } else {
-                    v = new View(a);
-                }
-                row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            }
-            container.addView(row);
-            container.addView(Ui.spacer(a, gapDp));
-        }
-    }
 
     public static LinearLayout kv(Activity a, Palette p, CharSequence k, CharSequence v) {
         if (SpringStyle.on(a)) return SpringPages.kv(a, p, k, v);
@@ -937,13 +906,6 @@ public final class Pages {
         return v == null ? key : v;
     }
 
-    /** 同时兼容旧标签名和当前标签名。 */
-    public static boolean hasTag(DataStore.Software s, String key) {
-        if (s == null || s.tags == null) return false;
-        String canon = canonicalTag(key);
-        for (String t : s.tags) if (t.equals(key) || canonicalTag(t).equals(canon)) return true;
-        return false;
-    }
 
     public static boolean isUrl(String v) {
         return v != null && (v.startsWith("http://") || v.startsWith("https://"));

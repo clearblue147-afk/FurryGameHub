@@ -94,7 +94,7 @@ public final class Storage {
         File ext = externalAppRoot(c);
         if (ext != null) addPackageDir(out, new File(ext, PluginInstaller.APK_DIR));
         addPackageDir(out, new File(internalRoot(c), PluginInstaller.APK_DIR));
-        try { addPackageDir(out, new File(c.getCacheDir(), PluginInstaller.APK_DIR)); } catch (Throwable ignored) {}
+        try { addPackageDir(out, new File(c.getCacheDir(), PluginInstaller.APK_DIR)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Storage"); }
         return out;
     }
 
@@ -104,7 +104,7 @@ public final class Storage {
         File ext = externalAppRoot(c);
         if (ext != null) addPackageDir(out, new File(ext, PluginInstaller.APK_DIR));
         addPackageDir(out, new File(internalRoot(c), PluginInstaller.APK_DIR));
-        try { addPackageDir(out, new File(c.getCacheDir(), PluginInstaller.APK_DIR)); } catch (Throwable ignored) {}
+        try { addPackageDir(out, new File(c.getCacheDir(), PluginInstaller.APK_DIR)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Storage"); }
         return out;
     }
 
@@ -136,10 +136,6 @@ public final class Storage {
         return wipeDirs(privatePackageDirs(c));
     }
 
-    /** 清掉所有候选目录里的全部下载文件，返回释放的字节数。 */
-    public static long wipeAllPackages(Context c) {
-        return wipeDirs(packageDirs(c));
-    }
 
     /** 只清 .part / .prev，保留已经下完的文件。 */
     public static long wipePackageLeftovers(Context c) {
@@ -317,31 +313,12 @@ public final class Storage {
         }
     }
 
-    /** 向文件追加一行（日志用），失败不抛异常。 */
-    public static boolean appendLine(File file, String line) {
-        FileOutputStream out = null;
-        OutputStreamWriter w = null;
-        try {
-            out = new FileOutputStream(file, true);
-            w = new OutputStreamWriter(out, "UTF-8");
-            w.write(line);
-            w.write("\n");
-            w.flush();
-            return true;
-        } catch (Throwable t) {
-            return false;
-        } finally {
-            close(w);
-            close(out);
-        }
-    }
 
     private static void close(java.io.Closeable c) {
         if (c == null) return;
         try {
             c.close();
-        } catch (IOException ignored) {
-        }
+        } catch (IOException ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Storage"); }
     }
 
     @SuppressWarnings("deprecation")

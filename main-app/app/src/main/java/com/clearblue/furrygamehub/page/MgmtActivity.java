@@ -75,7 +75,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     }
 
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
     }
 
     /** 状态文字 + 同一行里的转圈一起更新：不是等待态就把圈收起来。 */
@@ -97,8 +97,8 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) {}
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
         if (!Mgmt.on(this)) {
             Toast.makeText(this, tr("管理层没激活", "管理層沒啟用", "Management layer is not unlocked"),
                     Toast.LENGTH_SHORT).show();
@@ -114,11 +114,11 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         try {
             root = build();
         } catch (Throwable t) {
-            try { AppLog.add("mgmt", "build failed: " + t); } catch (Throwable ignored) {}
-            try { root = brokenPage(t); } catch (Throwable ignored) {}
+            try { AppLog.add("mgmt", "build failed: " + t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
+            try { root = brokenPage(t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
         }
         if (root == null) {
-            try { root = new TextView(this); ((TextView) root).setText("管理层加载失败"); } catch (Throwable ignored) {}
+            try { root = new TextView(this); ((TextView) root).setText("管理层加载失败"); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
         }
         setContentView(root);
     }
@@ -149,7 +149,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     cm.setPrimaryClip(android.content.ClipData.newPlainText("fgh", msg));
                     Toast.makeText(MgmtActivity.this, tr("已复制", "已複製", "Copied"),
                             Toast.LENGTH_SHORT).show();
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
             }
         });
         box.addView(copy);
@@ -295,7 +295,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                     partsBuilding = false;
                     return;
                 }
-                try { next.run(); } catch (Throwable ignored) {}
+                try { next.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
                 h.postDelayed(this, 16);
             }
         });
@@ -311,7 +311,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         try {
             run.run();
         } catch (Throwable t) {
-            try { AppLog.add("mgmt", "section " + name + ": " + t); } catch (Throwable ignored) {}
+            try { AppLog.add("mgmt", "section " + name + ": " + t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
             try {
                 LinearLayout box = card();
                 box.addView(Ui.tv(this, tr("这一块没画出来：", "這一塊沒畫出來：", "Section failed: ")
@@ -319,7 +319,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 box.addView(Ui.tv(this, String.valueOf(t), 10.5f, p.textSub));
                 col.addView(box);
                 col.addView(Ui.spacer(this, 12));
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
         }
     }
 
@@ -343,8 +343,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                             try {
                                 refreshCounts(users);
                                 if (usersPanel != null) usersPanel.refresh();
-                            } catch (Throwable ignored) {
-                            }
+                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
                         }
                     });
                 }
@@ -356,7 +355,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
     /** 折叠展开、转屏、换字号档：整页重算。 */
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -388,7 +387,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     @Override protected void onDestroy() {
         /* 页面关了就把所有还挂着的延时任务摘掉，免得关掉之后还弹提示 */
-        try { tick.removeCallbacksAndMessages(null); } catch (Throwable ignored) {}
+        try { tick.removeCallbacksAndMessages(null); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
         super.onDestroy();
     }
 
@@ -525,8 +524,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                 e.getValue().setBackground(chipBg(on));
                 e.getValue().setTextColor(on ? (p.dark ? 0xFF07130F : 0xFFFFFFFF) : p.textSub);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
     }
 
     private View build() {
@@ -563,7 +561,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                         Toast.LENGTH_SHORT).show();
                 new android.os.Handler(getMainLooper()).postDelayed(new Runnable() {
                     @Override public void run() {
-                        try { recreate(); } catch (Throwable ignored) {}
+                        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
                     }
                 }, 220);
             }
@@ -659,7 +657,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         backTop.setVisibility(View.GONE);
         backTop.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { scroll.smoothScrollTo(0, 0); } catch (Throwable ignored) {}
+                try { scroll.smoothScrollTo(0, 0); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
             }
         });
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
@@ -778,7 +776,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
 
     /** 只重画「更新」这一块，不整页重建。 */
     void refreshUpdateBox() {
-        try { rebuildSection("update"); } catch (Throwable ignored) {}
+        try { rebuildSection("update"); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
     }
 
     /** 合集这一块：本机的每条合集都能在这里改名、设置显示、置顶换序、撤下云端、删除。 */
@@ -906,8 +904,7 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
         try {
             c.getSharedPreferences("fgh_mgmt", android.content.Context.MODE_PRIVATE).edit()
                     .putString(MGMT_LOOK, TitleLook.pack(look)).apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
     }
 
     /** 撤销一个账号的称号：本地立刻清干净，云端发不出去就一直重试，最后如实告诉结果。 */
@@ -935,11 +932,11 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
                         }
                     });
                     synchronized (lock) {
-                        try { lock.wait(12000L); } catch (Throwable ignored) {}
+                        try { lock.wait(12000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
                     }
                     if (done[0]) { err = ""; break; }
                     err = msg[0];
-                    try { Thread.sleep(1500L); } catch (Throwable ignored) {}
+                    try { Thread.sleep(1500L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
                 }
                 final String e = err;
                 runOnUiThread(new Runnable() {
@@ -1052,6 +1049,6 @@ public class MgmtActivity extends Activity implements com.clearblue.furrygamehub
             if (idx < 0 || idx >= a.length()) return;
             a.remove(idx);
             annTplPref().edit().putString("list", a.toString()).apply();
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtActivity"); }
     }
 }

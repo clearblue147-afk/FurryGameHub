@@ -225,14 +225,14 @@ final class MgmtTitlePanel {
                                 }
                             });
                             JSONObject cloud = null;
-                            try { cloud = CloudCard.fetchTitle(a, id); } catch (Throwable ignored) {}
+                            try { cloud = CloudCard.fetchTitle(a, id); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtTitlePanel"); }
                             String ct = "", cs = "", reason = ""; String tlJson = "";
                             if (cloud != null) {
                                 JSONArray tl = cloud.optJSONArray("tl");
                                 if (tl != null && tl.length() == 0) {
                                     ct = "";
                                 } else if (tl != null) {
-                                    try { tlJson = tl.toString(); } catch (Throwable ignored) {}
+                                    try { tlJson = tl.toString(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtTitlePanel"); }
                                     int sel = cloud.optInt("sel", 0);
                                     if (sel < 0 || sel >= tl.length()) sel = 0;
                                     JSONObject e = tl.optJSONObject(sel);

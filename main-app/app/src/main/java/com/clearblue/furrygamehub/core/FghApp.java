@@ -38,12 +38,10 @@ public class FghApp extends Application {
         /* 性能自保：帧时间跟不上就自动关流光、降玻璃档位，别把主线程吃满导致无响应 */
         try {
             Perf.install();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
         try {
             UiWatch.install();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
         try {
             DataStore.preload(this);
         } catch (Throwable ignored) {
@@ -63,7 +61,7 @@ public class FghApp extends Application {
 
                 @Override public void onActivityResumed(android.app.Activity a) {
                     /* 从系统设置里改完深浅色再回来，也重新算一次 */
-                    try { Bars.sync(a); } catch (Throwable ignored) {}
+                    try { Bars.sync(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghApp"); }
                 }
 
                 @Override public void onActivityPaused(android.app.Activity a) { }

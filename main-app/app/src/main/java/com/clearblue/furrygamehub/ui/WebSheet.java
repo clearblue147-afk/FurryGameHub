@@ -50,36 +50,7 @@ public final class WebSheet {
     private WebSheet() {
     }
 
-    public static void openLinks(final Context c, final Palette p, final String title,
-                                 final LinkedHashMap<String, String> links) {
-        if (links == null || links.isEmpty()) {
-            toast(c, c.getString(R.string.no_link));
-            return;
-        }
-        if (links.size() == 1) {
-            Map.Entry<String, String> e = links.entrySet().iterator().next();
-            actionSheet(c, p, title, e.getValue());
-            return;
-        }
 
-        LinearLayout body = Sheet.body(c, p);
-        body.addView(Sheet.title(c, p, title == null ? c.getString(R.string.dialog_choose_action) : title));
-
-        final Dialog[] holder = new Dialog[1];
-        for (final Map.Entry<String, String> e : links.entrySet()) {
-            LinearLayout row = Sheet.row(c, p, shorten(e.getKey()), null, p.primary);
-            row.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if (holder[0] != null) holder[0].dismiss();
-                    actionSheet(c, p, e.getKey(), e.getValue());
-                }
-            });
-            body.addView(row);
-        }
-        body.addView(dismissRow(c, p, holder));
-        holder[0] = Sheet.show(c, p, body);
-    }
 
     public static void openSingle(final Context c, final Palette p, final String title, final String url) {
         if (url == null || url.length() == 0) {
@@ -343,8 +314,7 @@ public final class WebSheet {
                     Intent i = new Intent(c, DownloadActivity.class);
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     c.startActivity(i);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WebSheet"); }
             }
         });
         wv.setWebChromeClient(new WebChromeClient() {
@@ -454,8 +424,7 @@ public final class WebSheet {
                     wv.stopLoading();
                     wv.loadUrl("about:blank");
                     wv.destroy();
-                } catch (Exception ignored) {
-                }
+                } catch (Exception ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "WebSheet"); }
             }
         });
     }

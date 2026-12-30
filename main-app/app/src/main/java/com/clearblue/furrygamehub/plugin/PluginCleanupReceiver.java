@@ -35,7 +35,7 @@ public class PluginCleanupReceiver extends BroadcastReceiver {
                     android.widget.Toast.makeText(c.getApplicationContext(),
                             item.name(c.getApplicationContext()) + " 已安装，可回主软件打开",
                             android.widget.Toast.LENGTH_LONG).show();
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginCleanupReceiver"); }
                 break;
             }
         }

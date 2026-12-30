@@ -32,7 +32,6 @@ public class FghTileService extends TileService {
             } else if (Build.VERSION.SDK_INT >= 24) {
                 startActivityAndCollapse(i);
             } else startActivity(i);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FghTileService"); }
     }
 }

@@ -75,8 +75,7 @@ public final class GlassPages {
                 android.view.ViewGroup g = (android.view.ViewGroup) root;
                 for (int i = 0; i < g.getChildCount(); i++) legibleTree(a, p, g.getChildAt(i));
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPages"); }
     }
 
     public static void legible(Activity a, Palette p, TextView t) {

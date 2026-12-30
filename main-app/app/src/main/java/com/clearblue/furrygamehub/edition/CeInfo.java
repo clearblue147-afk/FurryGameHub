@@ -35,11 +35,7 @@ public final class CeInfo {
                 "FurryGameHub CE (Community Edition)");
     }
 
-    public static String maker(Context c) {
-        return L10n.tr(c, "由 Furrime（QQ：3369205186）制作 · 数据库连接服务器 · 插件互通",
-                "由 Furrime（QQ：3369205186）製作 · 資料庫連線伺服器 · 外掛互通",
-                "Made by Furrime (QQ: 3369205186) · server-backed database · shared plugins");
-    }
+
 
     public static String intro(Context c) {
         return L10n.tr(c,

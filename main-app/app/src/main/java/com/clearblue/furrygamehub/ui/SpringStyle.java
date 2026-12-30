@@ -136,8 +136,7 @@ public final class SpringStyle {
             if ("spring".equals(main.getString("ui_style", "")) || on) {
                 main.edit().putString("ui_style", on ? SPRING : "mint").apply();
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SpringStyle"); }
     }
 
     public static String motion(Context c) {
@@ -196,17 +195,13 @@ public final class SpringStyle {
         return dark(c) ? 0x66D8B26A : 0x55A97832;
     }
 
-    public static int jade(Context c) {
-        return dark(c) ? 0xFF5D8C80 : 0xFF3E7064;
-    }
+
 
     public static int accent(Context c) {
         return dark(c) ? 0xFFD6604F : 0xFFB23A2E;
     }
 
-    public static int accentDeep(Context c) {
-        return dark(c) ? 0xFF9E3E35 : 0xFF85291F;
-    }
+
 
     public static int onAccent(Context c) {
         return 0xFFFFF8EC;
@@ -238,15 +233,6 @@ public final class SpringStyle {
         }
     }
 
-    /** 主软件页头用的浓色面板：朱砂压暗，不用薄荷绿。 */
-    public static int heroPanel(Context c) {
-        return dark(c) ? 0xFF232E2F : 0xFFE7D6BC;
-    }
-
-    /** 主软件导航底板：宣纸半透 + 金色细线。 */
-    public static int navPanel(Context c) {
-        return dark(c) ? 0xF21B2527 : 0xF7FBF4E7;
-    }
 
     public static Typeface typeface(Context c, boolean bold) {
         Typeface serif = Typeface.create("serif", bold ? Typeface.BOLD : Typeface.NORMAL);
@@ -313,8 +299,7 @@ public final class SpringStyle {
                         installMotion(a, content);
                         hasteRecolor(content, a);
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SpringStyle"); }
             }
         });
     }
@@ -373,7 +358,7 @@ public final class SpringStyle {
                 boolean now = !on(a);
                 setOn(a, now);
                 Toast.makeText(a, now ? "新春风格已开启" : "已切回原风格", Toast.LENGTH_SHORT).show();
-                try { a.recreate(); } catch (Throwable ignored) {}
+                try { a.recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SpringStyle"); }
             }
         });
         content.addView(seal, lp);
@@ -421,8 +406,7 @@ public final class SpringStyle {
                 ViewGroup g = (ViewGroup) v;
                 for (int i = 0; i < g.getChildCount(); i++) recolorTree(g.getChildAt(i), c, deep);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "SpringStyle"); }
     }
 
     /** 弹窗入场：十二套各自独立的起手，不共用一套位移模板。 */

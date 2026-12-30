@@ -23,11 +23,7 @@ public class FlowLayout extends ViewGroup {
         this.vGap = vGapPx;
     }
 
-    public void setGaps(int hGapPx, int vGapPx) {
-        this.hGap = hGapPx;
-        this.vGap = vGapPx;
-        requestLayout();
-    }
+
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         int width = MeasureSpec.getSize(widthSpec);

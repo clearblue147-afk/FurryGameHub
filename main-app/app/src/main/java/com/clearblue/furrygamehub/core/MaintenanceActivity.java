@@ -37,7 +37,7 @@ public class MaintenanceActivity extends Activity implements com.clearblue.furry
 
     /** 下拉刷新：这一页把自己重建一遍，数据重新读。 */
     @Override public void reload() {
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MaintenanceActivity"); }
     }
 
     @Override

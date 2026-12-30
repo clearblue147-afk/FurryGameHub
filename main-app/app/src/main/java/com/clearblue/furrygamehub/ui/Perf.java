@@ -50,12 +50,11 @@ public final class Perf {
         try {
             Choreographer.getInstance().postFrameCallback(new Choreographer.FrameCallback() {
                 @Override public void doFrame(long ns) {
-                    try { tick(ns); } catch (Throwable ignored) {}
+                    try { tick(ns); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
                     Choreographer.getInstance().postFrameCallback(this);
                 }
             });
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
     }
 
     private static void tick(long ns) {
@@ -98,6 +97,6 @@ public final class Perf {
                 GlassPageCapture.setLowPower(true);
             }
             com.clearblue.furrygamehub.core.AppLog.add("perf", "帧时间偏慢，自动退到第 " + level + " 档");
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Perf"); }
     }
 }

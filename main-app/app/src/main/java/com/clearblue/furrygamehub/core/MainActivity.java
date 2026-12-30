@@ -165,9 +165,8 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             try {
                 if (isFinishing() || isDestroyed()) return;
                 checkKilled();
-            } catch (Throwable ignored) {
-            }
-            try { prepHandler.postDelayed(this, 45L * 1000L); } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            try { prepHandler.postDelayed(this, 45L * 1000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         }
     };
 
@@ -215,8 +214,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 String oid = o.optString("id", "");
                 if (oid.length() > 0 && !oid.equals(id)) others.add(oid);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         String switched = "";
         String fresh = "";
         try {
@@ -239,8 +237,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 getSharedPreferences("fgh_profile", MODE_PRIVATE)
                         .edit().putBoolean("need_register", true).apply();
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
 
         final Palette pj = Palette.of(this);
         LinearLayout body = com.clearblue.furrygamehub.ui.Sheet.body(this, pj);
@@ -269,7 +266,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 @Override public void onClick(View v) {
                     if (hold[0] != null) hold[0].dismiss();
                     killedShown = false;
-                    try { recreate(); } catch (Throwable ignored) {}
+                    try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 }
             });
             body.addView(go);
@@ -281,7 +278,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     if (hold[0] != null) hold[0].dismiss();
                     killedShown = false;
                     com.clearblue.furrygamehub.page.RegSheet.open(MainActivity.this, Palette.of(MainActivity.this));
-                    try { recreate(); } catch (Throwable ignored) {}
+                    try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 }
             });
             body.addView(go);
@@ -291,7 +288,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 @Override public void onClick(View v) {
                     if (hold[0] != null) hold[0].dismiss();
                     killedShown = false;
-                    try { recreate(); } catch (Throwable ignored) {}
+                    try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 }
             });
             body.addView(look);
@@ -306,8 +303,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     return code == android.view.KeyEvent.KEYCODE_BACK;
                 }
             });
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
     /** 每 160ms 读一次解压进度；就绪或超时（30s）都重走 onCreate。 */
@@ -382,10 +378,9 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         /* 先把「旧版那份全局资料归哪个账号」封下来，再让任何页面去读，不然会被当前账号抢走 */
         try {
             com.clearblue.furrygamehub.data.ProfileStore.sealLegacy(this);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 偏好设置满七天没备就悄悄备一份，只留最近四份 */
-        try { com.clearblue.furrygamehub.core.BackupAll.autoBackupPrefs(this); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.core.BackupAll.autoBackupPrefs(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 过期称号静默清一次：只动本机缓存，不发云端，不打扰任何人 */
         try {
             new Thread(new Runnable() {
@@ -393,8 +388,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     com.clearblue.furrygamehub.data.TitleStore.pruneAll(MainActivity.this);
                 }
             }, "fgh-title-prune").start();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 自己那份称号跟云端对一次（管理层可能在别的机器上给我发了称号）。
            两分钟内只对一次：以前是十分钟，管理层那边发完半天看不到。 */
         try {
@@ -404,8 +398,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                         .putLong("ti_sync_at", System.currentTimeMillis()).apply();
                 com.clearblue.furrygamehub.data.CloudCard.syncMyTitle(this, null);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 冷启动时先换一张随机背景，再建界面；转屏走 configChanges，不会重抽 */
         if (state == null) WallpaperStore.reroll();
         /* 崩溃捕获与专属目录树要在界面构建之前就位：建页过程中的异常也要能落盘。
@@ -413,8 +406,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
            目录创建失败不能阻止进入主界面。 */
         try {
             CrashLog.install(getApplicationContext());
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         try {
             AppLog.init(getApplicationContext());
             /* 主题/语言切换会 recreate 一次，onCreate 再来一遍；启动日志只留一条，不然一次开机记两三条。 */
@@ -422,12 +414,10 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 launchLogged = true;
                 AppLog.add("APP", "主软件启动 " + versionName(this));
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         try {
             Storage.ensureTree(this);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 转屏或界面重建后仍停在原来那个栏目 */
         if (state != null) current = state.getInt(STATE_TAB, Pages.TAB_HOME);
         else {
@@ -465,7 +455,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             setContentView(buildRoot());
         } catch (Throwable t) {
             /* 页面构建失败时给一个能操作的兜底页，而不是让启动直接闪退。 */
-            try { CrashLog.write(this, Thread.currentThread(), t); } catch (Throwable ignored) {}
+            try { CrashLog.write(this, Thread.currentThread(), t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             showEmergencyPage(t);
             return;
         }
@@ -481,7 +471,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         new android.os.Handler(getMainLooper()).postDelayed(new Runnable() {
             @Override public void run() {
                 try { com.clearblue.furrygamehub.data.CloudCard.ensureCloud(MainActivity.this); }
-                catch (Throwable ignored) {}
+                catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             }
         }, 8000);
         /* 刚注销完、还没有别账号：新 ID 得先走一遍注册才算能用云端，直接把注册表带出来 */
@@ -492,8 +482,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     if (!sp.getBoolean("need_register", false)) return;
                     sp.edit().putBoolean("need_register", false).apply();
                     com.clearblue.furrygamehub.page.RegSheet.open(MainActivity.this, Palette.of(MainActivity.this));
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             }
         }, 2200);
         if (getIntent() != null && getIntent().getBooleanExtra("open_doctor", false)) {
@@ -592,8 +581,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                         .build());
             }
             sm.setDynamicShortcuts(list);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
     /** 首次打开：必须读过条款并勾选同意；不同意就去系统卸载页。 */
@@ -630,8 +618,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 try {
                     com.clearblue.furrygamehub.data.CloudCard.setSyncReady(MainActivity.this);
                     com.clearblue.furrygamehub.data.CloudCard.autoSync(MainActivity.this);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             }
         }, 5000);
     }
@@ -645,8 +632,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             @Override public void run() {
                 try {
                     com.clearblue.furrygamehub.data.Updater.autoCheck(MainActivity.this);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             }
         }, 3000);
     }
@@ -679,7 +665,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         if (Build.VERSION.SDK_INT >= 26) {
             try {
                 getWindow().setColorMode(ActivityInfo.COLOR_MODE_WIDE_COLOR_GAMUT);
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         }
         String t = LocaleHelper.theme(this);
         boolean dark;
@@ -1777,7 +1763,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     int h = getResources().getDisplayMetrics().heightPixels;
                     int inset = h - loc[1];
                     if (inset > 0) bottomBarInsetPx = inset;
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             }
         });
     }
@@ -2439,8 +2425,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
     public void rememberTab() {
         try {
             getSharedPreferences("fgh_state", MODE_PRIVATE).edit().putInt("last_tab", current).apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
     private void setTab(int index) {
@@ -2471,8 +2456,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 @Override public void run() {
                     try {
                         com.clearblue.furrygamehub.page.RegSheet.open(MainActivity.this, p);
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 }
             }, 260);
         }
@@ -3061,7 +3045,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         try {
             return buildHolderInner(holder, tab);
         } catch (Throwable t) {
-            try { com.clearblue.furrygamehub.core.CrashLog.write(this, Thread.currentThread(), t); } catch (Throwable ignored) {}
+            try { com.clearblue.furrygamehub.core.CrashLog.write(this, Thread.currentThread(), t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             View page = Pages.build(this, p, cfg, -1, this);
             holder.setTag(page);
             holder.addView(page, new FrameLayout.LayoutParams(
@@ -3194,14 +3178,14 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
            否则后台仍在按帧分配整屏 ARGB 位图，低端机会被 GC 拖到无响应甚至 OOM。 */
         GlassPageCapture.setActive(false);
         if (backdropParallax != null) backdropParallax.stop();
-        try { com.clearblue.furrygamehub.data.Online.setBackground(true); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.Online.setBackground(true); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 这一屏停留期间的掉帧统计收尾，写进最近二十屏 */
-        try { com.clearblue.furrygamehub.ui.FrameWatch.end(this); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.ui.FrameWatch.end(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 退到后台就不再轮询公告，回到前台 onResume 会重新开始 */
         annForeground = false;
         stopAnnPoll();
         /* 浏览记录是五分钟合并的，退到后台前把攒着的那一批补发掉 */
-        try { com.clearblue.furrygamehub.data.CloudCard.flushHistory(this); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.CloudCard.flushHistory(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         super.onPause();
     }
 
@@ -3218,8 +3202,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 if (cm != null) cm.unregisterNetworkCallback(netCallback);
                 netCallback = null;
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         super.onDestroy();
     }
 
@@ -3291,7 +3274,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             @Override public void run() {
                 try {
                     com.clearblue.furrygamehub.data.MsgWatch.scan(MainActivity.this, null);
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             }
         }, 20 * 1000L);
     }
@@ -3304,14 +3287,14 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 if (!annForeground) return;
                 if (!annShowing) checkAnnounce();
                 /* 更新锁也顺手刷新（超过 5 分钟才真的联网），不然管理层改了要等重启才生效 */
-                try { com.clearblue.furrygamehub.data.UpdateLock.refreshIfStale(MainActivity.this, 5 * 60 * 1000L); } catch (Throwable ignored) {}
+                try { com.clearblue.furrygamehub.data.UpdateLock.refreshIfStale(MainActivity.this, 5 * 60 * 1000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 /* 定时公告：管理层的手机到点自己推一条 */
                 try {
                     if (com.clearblue.furrygamehub.data.Mgmt.on(MainActivity.this)
                             && com.clearblue.furrygamehub.data.AnnSched.due(MainActivity.this) != null) {
                         com.clearblue.furrygamehub.data.AnnSched.fireIfDue(MainActivity.this);
                     }
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 annHandler.postDelayed(this, 60 * 1000L);
             }
         };
@@ -3332,11 +3315,10 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 org.json.JSONObject ann = null;
                 try {
                     ann = com.clearblue.furrygamehub.data.Announce.fetch(MainActivity.this);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 if (ann != null) {
                     /* 读到就先落一份本机记录：这次没弹成，也能在「设置 → 公告记录」里看到 */
-                    try { com.clearblue.furrygamehub.data.Announce.recv(MainActivity.this, ann); } catch (Throwable ignored) {}
+                    try { com.clearblue.furrygamehub.data.Announce.recv(MainActivity.this, ann); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 }
                 final org.json.JSONObject got = ann;
                 runOnUiThread(new Runnable() {
@@ -3354,7 +3336,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                             return;
                         }
                         if (!annForeground || isFinishing() || annShowing) return;
-                        try { showAnnounce(got); } catch (Throwable ignored) {}
+                        try { showAnnounce(got); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                     }
                 });
             }
@@ -3392,7 +3374,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 @Override public void onDismiss(android.content.DialogInterface di) {
                     annShowing = false;
                     /* 真的弹出来、用户关掉了才算读过：没弹成的不能提前记成已读 */
-                    try { com.clearblue.furrygamehub.data.Announce.markRead(MainActivity.this, ann); } catch (Throwable ignored) {}
+                    try { com.clearblue.furrygamehub.data.Announce.markRead(MainActivity.this, ann); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                 }
             });
             ok.setOnClickListener(new View.OnClickListener() {
@@ -3409,7 +3391,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
     protected void onResume() {
         super.onResume();
         markWhereAndWatch();
-        try { com.clearblue.furrygamehub.data.Online.setBackground(false); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.Online.setBackground(false); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 等级：经验只在「签到」页按一下才给，打开应用不送；
            顺带把管理层改过的等级从云端拉回来一次 */
         try {
@@ -3418,11 +3400,11 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 xpPulled = true;
                 com.clearblue.furrygamehub.data.Xp.pull(this, xpId);
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         if (bootAt > 0) {
             long cost = android.os.SystemClock.uptimeMillis() - bootAt;
             bootAt = 0;
-            try { AppLog.add("BOOT", "冷启动到首屏 " + cost + "ms · " + versionName(this)); } catch (Throwable ignored) {}
+            try { AppLog.add("BOOT", "冷启动到首屏 " + cost + "ms · " + versionName(this)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             /* 顺手留一条给「启动耗时」看板：时间|毫秒|版本，只留最近 10 条 */
             try {
                 java.text.SimpleDateFormat sf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.CHINA);
@@ -3441,35 +3423,35 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     sb.append(keep.get(i));
                 }
                 sp.edit().putString("boot_log", sb.toString()).apply();
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         }
         /* 每次启动问一次云端有没有新公告：有新的就弹一页，顺手回一条已读；
            在前台还每 60 秒问一次，在线的人不用重启也能收到 */
         annForeground = true;
         checkAnnounce();
         startAnnPoll();
-        try { com.clearblue.furrygamehub.data.UpdateLock.refreshIfStale(this, 5 * 60 * 1000L); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.UpdateLock.refreshIfStale(this, 5 * 60 * 1000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 管理层设了最低版本就把这台挡住；先按缓存判断，不让它拖慢首屏 */
         try {
             com.clearblue.furrygamehub.data.MinVersion.refreshIfStale(this, 10 * 60 * 1000L);
             if (com.clearblue.furrygamehub.data.MinVersion.blocked(this)) {
                 com.clearblue.furrygamehub.data.MinVersion.enforce(this);
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 回到前台先核一次「这个 ID 是否已被管理层注销」 */
-        try { checkKilled(); } catch (Throwable ignored) {}
+        try { checkKilled(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 应用库的在场状态变了（导入成功，或在设置里删掉/替换）：重建页面，其它页面不受影响。 */
         boolean libNow = com.clearblue.furrygamehub.data.LibraryPack.present(this);
         if (libNow != hadLibrary) {
             hadLibrary = libNow;
-            try { com.clearblue.furrygamehub.data.AppDb.reset(); } catch (Throwable ignored) {}
-            try { com.clearblue.furrygamehub.data.DataStore.reset(); } catch (Throwable ignored) {}
+            try { com.clearblue.furrygamehub.data.AppDb.reset(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            try { com.clearblue.furrygamehub.data.DataStore.reset(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
             if (content != null) renderPage();
         }
         /* 在线心跳：前台、后台都发，进程被清掉自然就停；五分钟一格，按北京时间整点。 */
-        try { com.clearblue.furrygamehub.data.Online.start(this); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.Online.start(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 上次崩了没发出去的崩溃记录、以及排队的：启动后补发一次。 */
-        try { com.clearblue.furrygamehub.data.CrashReport.flush(this); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.CrashReport.flush(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 订阅的合集隔半小时自动核一次有没有更新，别等用户自己去点「拉一轮」。 */
         try {
             final android.app.Activity self = this;
@@ -3478,25 +3460,23 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     new Thread(new Runnable() {
                         @Override public void run() {
                             try { com.clearblue.furrygamehub.data.ColSub.refreshIfStale(self, 30 * 60 * 1000L); }
-                            catch (Throwable ignored) {}
+                            catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                         }
                     }).start();
                 }
             }, 4000);
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 水印策略：管理层统一开关的那条保留消息，每次打开都读一次，读不到就沿用上次的。 */
-        try { com.clearblue.furrygamehub.data.CloudCard.applyWm(this); } catch (Throwable ignored) {}
+        try { com.clearblue.furrygamehub.data.CloudCard.applyWm(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 统计记录：先把本地快照补回 pref，再按时间戳跟云端双向对一次（半小时最多一次）。 */
         try {
             com.clearblue.furrygamehub.data.Stats.restore(this);
             com.clearblue.furrygamehub.data.Stats.syncCloudIfDue(this);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 回到前台就补一次：上次 GitHub 没连上时存下的那份（只留最新一次），通了就直接替换上去。 */
         try {
             if (CloudCard.hasPending(this)) CloudCard.retryPending(this, null);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 网断了改完内容，等网络回来自己补传一次：注册一次常驻网络回调即可。 */
         try {
             if (netCallback == null) {
@@ -3509,8 +3489,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                                 if (CloudCard.hasPending(MainActivity.this)) {
                                     CloudCard.retryPending(MainActivity.this, null);
                                 }
-                            } catch (Throwable ignored) {
-                            }
+                            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
                         }
                     };
                     /* registerDefaultNetworkCallback 是 7.0（API 24）才有的；5.x/6.x 上
@@ -3520,8 +3499,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     }
                 }
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 只有玻璃风格才需要页面快照；薄荷/浅色风格不要再启动这个重循环。 */
         GlassPageCapture.setActive(false);
         if (GlassStyle.on(this)) GlassPageCapture.setActive(true);
@@ -3639,8 +3617,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 else if ("plugins".equals(tab)) idx = Pages.TAB_PLUGINS;
                 openTab(idx);
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
     private void handleShare(android.content.Intent intent) {
@@ -3659,8 +3636,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     WebSheet.openSingle(MainActivity.this, p, L10n.tr(MainActivity.this, "分享的链接", "分享的連結", "Shared link"), url);
                 }
             }, 500);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
     @Override
@@ -3714,8 +3690,7 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                     ? getString(TAB_TITLES[current]) : getString(R.string.app_name);
             com.clearblue.furrygamehub.ui.Breadcrumb.add(tabName);
             com.clearblue.furrygamehub.ui.FrameWatch.begin(tabName);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
     @Override

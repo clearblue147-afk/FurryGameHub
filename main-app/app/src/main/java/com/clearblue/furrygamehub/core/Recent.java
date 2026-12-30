@@ -85,7 +85,7 @@ public final class Recent {
             String[] p = line.split("\t", 2);
             if (p.length < 2) continue;
             int n = 1;
-            try { n = Integer.parseInt(p[1]); } catch (Throwable ignored) {}
+            try { n = Integer.parseInt(p[1]); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Recent"); }
             if (key.equals(p[0]) && !hit) {
                 n++;
                 hit = true;
@@ -107,7 +107,7 @@ public final class Recent {
         for (String line : raw.split("\n")) {
             String[] p = line.split("\t", 2);
             if (p.length < 2) continue;
-            try { out.put(p[0].replace(':', ' '), Integer.parseInt(p[1])); } catch (Throwable ignored) {}
+            try { out.put(p[0].replace(':', ' '), Integer.parseInt(p[1])); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Recent"); }
         }
         return out;
     }
@@ -196,8 +196,7 @@ public final class Recent {
                 e.label = p[3];
                 e.extra = p.length > 4 ? p[4] : "";
                 out.add(e);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Recent"); }
         }
         Collections.sort(out, new Comparator<Entry>() {
             @Override public int compare(Entry a, Entry b) { return Long.compare(b.time, a.time); }

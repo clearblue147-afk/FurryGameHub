@@ -341,8 +341,7 @@ public final class PluginDoctor {
             try {
                 if (c.getPackageManager().checkPermission(perm, ware.pkgForDevice())
                         != PackageManager.PERMISSION_GRANTED) out.add(perm);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginDoctor"); }
         }
         return out;
     }
@@ -376,8 +375,7 @@ public final class PluginDoctor {
                 if (i.getResolveInfo() != null && i.getResolveInfo().serviceInfo != null
                         && pkg.equals(i.getResolveInfo().serviceInfo.packageName)) return true;
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginDoctor"); }
         return false;
     }
 
@@ -408,8 +406,7 @@ public final class PluginDoctor {
                     Uri.parse("package:" + pkg));
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginDoctor"); }
     }
 
     private static void openOverlay(Context c, String pkg) {
@@ -427,8 +424,7 @@ public final class PluginDoctor {
         try {
             c.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginDoctor"); }
     }
 
     private static void openNotifications(Context c, String pkg) {
@@ -446,8 +442,7 @@ public final class PluginDoctor {
         try {
             c.startActivity(new Intent("android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginDoctor"); }
     }
 
     private static boolean pingUrl(String url) {
@@ -465,7 +460,7 @@ public final class PluginDoctor {
         } catch (Throwable t) {
             return false;
         } finally {
-            try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) {}
+            try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PluginDoctor"); }
         }
     }
 

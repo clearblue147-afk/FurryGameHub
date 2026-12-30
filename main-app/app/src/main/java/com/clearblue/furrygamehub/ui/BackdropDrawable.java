@@ -51,14 +51,8 @@ public final class BackdropDrawable extends Drawable {
         paint.setAlpha(Math.max(0, Math.min(255, alpha)));
     }
 
-    /** 解码后的实际尺寸，便于自检确认降采样生效。 */
-    public int bitmapWidth() {
-        return bitmap == null ? 0 : bitmap.getWidth();
-    }
 
-    public int bitmapHeight() {
-        return bitmap == null ? 0 : bitmap.getHeight();
-    }
+
 
     private static Bitmap decode(Resources res, int resId, int maxWidthPx) {
         if (maxWidthPx <= 0) return BitmapFactory.decodeResource(res, resId);

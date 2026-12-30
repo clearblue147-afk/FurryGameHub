@@ -82,7 +82,7 @@ final class MgmtCollectionsPanel {
                 try {
                     a.startActivity(new android.content.Intent(a,
                             com.clearblue.furrygamehub.page.ColActivity.class));
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtCollectionsPanel"); }
             }
         });
         foot.addView(go);
@@ -92,7 +92,7 @@ final class MgmtCollectionsPanel {
                 try {
                     a.startActivity(new android.content.Intent(a,
                             com.clearblue.furrygamehub.page.ColDiscoverActivity.class));
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtCollectionsPanel"); }
             }
         });
         LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(
@@ -176,7 +176,7 @@ final class MgmtCollectionsPanel {
         LinearLayout r = Sheet.row(a, a.p, label, null, color);
         r.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { run.run(); } catch (Throwable ignored) {}
+                try { run.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtCollectionsPanel"); }
             }
         });
         box.addView(r);

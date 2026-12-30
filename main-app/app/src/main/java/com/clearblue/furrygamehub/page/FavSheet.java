@@ -39,8 +39,7 @@ public final class FavSheet {
         int n = FavStore.list(a).size();
         try {
             n += WebStore.favorites(a).size();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FavSheet"); }
         return n;
     }
 
@@ -52,8 +51,7 @@ public final class FavSheet {
         List<WebStore.Item> webs = new ArrayList<WebStore.Item>();
         try {
             webs.addAll(WebStore.favorites(a));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FavSheet"); }
 
         body.addView(Sheet.note(a, p, L10n.tr(a,
                 "应用、AI 官网、Furry 站点和网页收藏都在这里；点条目直接打开，点右侧 ✕ 取消收藏。",
@@ -125,8 +123,7 @@ public final class FavSheet {
                     FavStore.clear(a);
                     try {
                         WebStore.clearFavorites(a);
-                    } catch (Throwable ignored) {
-                    }
+                    } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FavSheet"); }
                     Toast.makeText(a, L10n.tr(a, "已清空收藏", "已清空收藏", "Cleared"), Toast.LENGTH_SHORT).show();
                     Sheet.dismissTop(a);
                     show(a, p);
@@ -241,8 +238,7 @@ public final class FavSheet {
                     DataStore.Software s = db.byId(it.index);
                     if (s != null) url = Pages.isUrl(s.link) ? s.link
                             : (Pages.isUrl(s.backupLink) ? s.backupLink : null);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "FavSheet"); }
             } else if (DetailActivity.TYPE_CE.equals(it.type)) {
                 url = CeInfo.URL;
             } else if (DetailActivity.TYPE_SL.equals(it.type)) {

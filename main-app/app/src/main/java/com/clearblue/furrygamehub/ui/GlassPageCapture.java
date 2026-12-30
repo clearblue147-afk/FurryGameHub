@@ -110,8 +110,7 @@ public final class GlassPageCapture {
             View root = tagged(a.getWindow().getDecorView());
             if (root == null) return;
             if (current == null || currentRoot != root) request(root);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); }
     }
 
     private static View tagged(View v) {
@@ -175,7 +174,7 @@ public final class GlassPageCapture {
     private static void bindScroll(final View root) {
         View old = scrollRootRef == null ? null : scrollRootRef.get();
         if (old != null && old != root && scrollListener != null) {
-            try { old.getViewTreeObserver().removeOnScrollChangedListener(scrollListener); } catch (Throwable ignored) {}
+            try { old.getViewTreeObserver().removeOnScrollChangedListener(scrollListener); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); }
         }
         scrollRootRef = new WeakReference<>(root);
         if (scrollListener == null) {
@@ -186,7 +185,7 @@ public final class GlassPageCapture {
                 }
             };
         }
-        try { root.getViewTreeObserver().addOnScrollChangedListener(scrollListener); } catch (Throwable ignored) {}
+        try { root.getViewTreeObserver().addOnScrollChangedListener(scrollListener); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); }
     }
 
     private static void invalidateGlass() {
@@ -332,8 +331,7 @@ public final class GlassPageCapture {
             }
             navLayer = GlassBackdrop.fromBitmap(page, loc[0], loc[1], seq++);
             invalidateGlass();
-        } catch (Throwable ignored) {
-        } finally {
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); } finally {
             capturingNav = false;
             if (page != null && !page.isRecycled()) page.recycle();
         }
@@ -393,8 +391,7 @@ public final class GlassPageCapture {
             int[] tmp = new int[2];
             root.getLocationInWindow(tmp);
             sy = tmp[1];
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); }
         if (vh <= 0) vh = 1080;
         return new int[]{vh, sy};
     }
@@ -618,8 +615,7 @@ public final class GlassPageCapture {
             GlassBackdrop.Snapshot oldOverlay = overlay;
             overlay = GlassBackdrop.fromBitmap(page, loc[0], loc[1] + clipTop, seq++);
             if (oldOverlay != overlay) invalidateGlass();
-        } catch (Throwable ignored) {
-        } finally {
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); } finally {
             capturing = false;
             if (page != null && !page.isRecycled()) page.recycle();
         }
@@ -661,7 +657,7 @@ public final class GlassPageCapture {
         }
         setActive(true);
         /* 二级页自己的壁纸尺寸可能被更深的透明 Activity 改过，先按当前页重建壁纸底。 */
-        try { GlassWallpaperView.resync(a); } catch (Throwable ignored) {}
+        try { GlassWallpaperView.resync(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "GlassPageCapture"); }
         resume(root);
     }
 
@@ -722,7 +718,7 @@ public final class GlassPageCapture {
             currentSig = 0;
         }
     }
-    static boolean lowPower() { return lowPower; }
+
     private static volatile boolean active = true;
     private static int overlayFrame;
 

@@ -47,15 +47,14 @@ public class BackupActivity extends Activity {
     public static void open(Activity a) {
         try {
             a.startActivity(new Intent(a, BackupActivity.class));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupActivity"); }
     }
 
     @Override protected void onCreate(Bundle st) {
         super.onCreate(st);
         p = Palette.of(this);
         Bars.edgeToEdge(getWindow());
-        try { Bars.sync(this); } catch (Throwable ignored) {}
+        try { Bars.sync(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupActivity"); }
         setContentView(build());
     }
 
@@ -204,7 +203,7 @@ public class BackupActivity extends Activity {
                 in.close();
                 text = new String(bo.toByteArray(), "UTF-8");
             }
-        } catch (Throwable ignored) {}
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "BackupActivity"); }
         if (text.trim().length() == 0) {
             status.setText(tr("这个文件读不出来，可能不是备份", "這個檔案讀不出來，可能不是備份",
                     "Cannot read that file; it may not be a backup"));

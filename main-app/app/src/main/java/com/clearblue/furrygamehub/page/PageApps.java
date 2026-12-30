@@ -111,8 +111,7 @@ public class PageApps extends FrameLayout {
                     .putString("rating", rating).putString("sort", sort).putString("qscope", qScope)
                     .putString("tags", TextUtils.join(",", selectedTags))
                     .apply();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageApps"); }
     }
 
     private void restoreFilters() {
@@ -134,8 +133,7 @@ public class PageApps extends FrameLayout {
             if (t != null && t.length() > 0) {
                 for (String k : t.split(",")) if (k.trim().length() > 0) selectedTags.add(k.trim());
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageApps"); }
     }
 
     private ListView list;
@@ -162,7 +160,6 @@ public class PageApps extends FrameLayout {
     /** 本页已经画了几个。 */
     private int chipOnPage = 0;
     /** 还没落地的分组标题：只有该组真有胶囊落在本页时才画出来，避免空标题。 */
-    private String pendingSection = null;
     private android.view.GestureDetector auditGesture;
     private int sheetHeight;
     /** 横屏右侧抽屉的宽度，竖屏为 0。 */
@@ -438,7 +435,7 @@ public class PageApps extends FrameLayout {
                 try {
                     a.startActivity(new android.content.Intent(a,
                             com.clearblue.furrygamehub.page.LibraryImportActivity.class));
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PageApps"); }
             }
         });
         LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
@@ -1450,25 +1447,6 @@ public class PageApps extends FrameLayout {
         return key.toLowerCase(java.util.Locale.ROOT).contains(q) || label.contains(q);
     }
 
-    private void section(String title) {
-        pendingSection = title;
-    }
-
-    /** 把挂起的标题真正放进面板；同一页里没胶囊跟上的标题直接丢掉。 */
-    private void commitSection() {
-        if (pendingSection == null) return;
-        String title = pendingSection;
-        pendingSection = null;
-        TextView t = Ui.tv(a, title, 12, p.textSub, true);
-        t.setPadding(0, Ui.dp(a, 12), 0, Ui.dp(a, 5));
-        sheetContent.addView(t);
-        if (!GlassStyle.on(a)) {
-            View line = new View(a);
-            line.setBackground(Ui.bg(a, p.divider, 0));
-            sheetContent.addView(line, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 1)));
-        }
-    }
 
     /** 标签容器：宽度有多少用多少，装不下就换行，不要横向滚动条。 */
     private com.clearblue.furrygamehub.ui.FlowLayout flow() {
@@ -1477,13 +1455,7 @@ public class PageApps extends FrameLayout {
         return f;
     }
 
-    private View hscroll(LinearLayout row) {
-        HorizontalScrollView hs = new HorizontalScrollView(a);
-        hs.setHorizontalScrollBarEnabled(false);
-        hs.setFillViewport(false);
-        hs.addView(row);
-        return hs;
-    }
+
 
     private void addSheetTag(ViewGroup row, final String key, int count, String q) {
         if (q.length() > 0 && !key.toLowerCase(java.util.Locale.ROOT).contains(q)
@@ -1512,9 +1484,7 @@ public class PageApps extends FrameLayout {
         if (!(row instanceof com.clearblue.furrygamehub.ui.FlowLayout)) row.addView(Ui.hspacer(a, 7));
     }
 
-    private void refreshSheetCounts() {
-        if (sheet != null && sheet.getVisibility() == View.VISIBLE) fillSheet();
-    }
+
 
     /** 切换筛选时让列表轻微上浮淡入，不再「啪」地瞬间换一屏。 */
     /** 顶部审核范围跟随页面左右滑动：左滑下一段，右滑上一段。 */
@@ -1650,7 +1620,25 @@ public class PageApps extends FrameLayout {
         }
         new Thread(new Runnable() {
             @Override public void run() {
-                final List<DataStore.Software> data = fetchWindow(start);
+                /* 取窗口失败（库坏了、被别的东西锁住）以前会让 loadingWindow 永远是 true、
+                   浮层永远停在“正在加载第 N 页”，之后翻页全被挡掉——看着就是「列表不显示」。
+                   现在失败也能复位，并明确告诉用户这次没取到。 */
+                final List<DataStore.Software> data;
+                try {
+                    data = fetchWindow(start);
+                } catch (Throwable t) {
+                    AppLog.add("PAGE", "fetch window failed: " + t);
+                    a.runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            loadingWindow = false;
+                            if (gate != null) gate.hide();
+                            Toast.makeText(a, L10n.tr(a, "这一页没取出来，请再试一次",
+                                    "這一頁沒取出來，請再試一次", "Couldn't load this page; try again"),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    return;
+                }
                 a.runOnUiThread(new Runnable() {
                     @Override public void run() {
                         loadingWindow = false;
@@ -1749,6 +1737,15 @@ public class PageApps extends FrameLayout {
                 });
                 } catch (Throwable t) {
                     AppLog.add("FILTER", "query failed: " + t);
+                    a.runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            /* 查询挂了就别把「正在筛选」一直挂在屏幕上 */
+                            if (gate != null) gate.hide();
+                            Toast.makeText(a, L10n.tr(a, "筛选没跑完，请再试一次",
+                                    "篩選沒跑完，請再試一次", "Filter failed; try again"),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
             }
         }, "furry-filter").start();

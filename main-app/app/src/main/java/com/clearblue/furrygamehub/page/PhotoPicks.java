@@ -153,7 +153,7 @@ public final class PhotoPicks {
                                 Toast.makeText(a, tr(a, "顺序已换", "順序已換", "Order changed"),
                                         Toast.LENGTH_SHORT).show();
                             }
-                        } catch (Throwable ignored) {}
+                        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PhotoPicks"); }
                         return true;
                     }
                     return true;
@@ -609,8 +609,7 @@ public final class PhotoPicks {
                 } else if (data.getData() != null) {
                     uris.add(data.getData());
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PhotoPicks"); }
             if (uris.isEmpty()) return true;
             new Thread(new Runnable() {
                 @Override public void run() {
@@ -676,7 +675,7 @@ public final class PhotoPicks {
 
     private static void refreshNow(Runnable refresh) {
         if (refresh != null) {
-            try { refresh.run(); } catch (Throwable ignored) {}
+            try { refresh.run(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "PhotoPicks"); }
         }
     }
 

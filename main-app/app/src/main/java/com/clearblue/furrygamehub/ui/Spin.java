@@ -70,7 +70,7 @@ public final class Spin extends View {
 
     private void stopSpin() {
         if (anim != null) {
-            try { anim.cancel(); } catch (Throwable ignored) {}
+            try { anim.cancel(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Spin"); }
             anim = null;
         }
     }
@@ -112,13 +112,13 @@ public final class Spin extends View {
     /** 浮层收起时把动画停下，别在看不见的地方一直 invalidate 耗电。 */
     public void pause() {
         if (anim != null) {
-            try { anim.pause(); } catch (Throwable ignored) {}
+            try { anim.pause(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Spin"); }
         }
     }
 
     public void resume() {
         if (anim != null) {
-            try { anim.resume(); } catch (Throwable ignored) {}
+            try { anim.resume(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Spin"); }
         } else {
             onAttachedToWindow();
         }

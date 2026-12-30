@@ -70,7 +70,6 @@ public final class CrashGate {
             });
             body.addView(later);
             holder[0] = Sheet.show(a, p, body);
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CrashGate"); }
     }
 }

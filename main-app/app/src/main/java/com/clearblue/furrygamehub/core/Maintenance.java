@@ -693,8 +693,7 @@ public final class Maintenance {
             android.content.pm.PackageInfo pi = a.getPackageManager()
                     .getPackageInfo(a.getPackageName(), 0);
             sb.append("版本：").append(pi.versionName).append("（").append(pi.versionCode).append("）\n");
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
         sb.append("屏幕：").append(a.getResources().getDisplayMetrics().widthPixels).append("×")
                 .append(a.getResources().getDisplayMetrics().heightPixels).append(" @")
                 .append(a.getResources().getDisplayMetrics().densityDpi).append("dpi\n");
@@ -710,7 +709,7 @@ public final class Maintenance {
         final android.app.Dialog[] hold = new android.app.Dialog[1];
         clear.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { com.clearblue.furrygamehub.ui.Img.clear(a); } catch (Throwable ignored) {}
+                try { com.clearblue.furrygamehub.ui.Img.clear(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
                 android.widget.Toast.makeText(a, L10n.tr(a, "已清空", "已清空", "Cleared"),
                         android.widget.Toast.LENGTH_SHORT).show();
                 if (hold[0] != null) hold[0].dismiss();
@@ -899,8 +898,7 @@ public final class Maintenance {
             try {
                 host = raw.substring(0, raw.lastIndexOf(':'));
                 port = Integer.parseInt(raw.substring(raw.lastIndexOf(':') + 1));
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
         }
         int local = PluginWare.ipToInt(localIp(c));
         int remote = PluginWare.ipToInt(host);
@@ -912,8 +910,7 @@ public final class Maintenance {
             s.connect(new java.net.InetSocketAddress(host, port), 1800);
             s.close();
             reachable = true;
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
         return "本机：" + localIp(c) + "\n目标：" + host + ":" + port
                 + "\n网络判断：" + subnet
                 + "\n端口：" + (reachable ? "可以连接" : "连接失败（防火墙、未开始共享或不在同一网络）")
@@ -929,8 +926,7 @@ public final class Maintenance {
                 if (ip != 0) return String.format(java.util.Locale.US, "%d.%d.%d.%d",
                         (ip & 0xff), (ip >> 8 & 0xff), (ip >> 16 & 0xff), (ip >> 24 & 0xff));
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
         try {
             for (NetworkInterface n : Collections.list(NetworkInterface.getNetworkInterfaces())) {
                 if (!n.isUp() || n.isLoopback()) continue;
@@ -938,8 +934,7 @@ public final class Maintenance {
                     if (x instanceof Inet4Address && !x.isLoopbackAddress()) return x.getHostAddress();
                 }
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
         return "127.0.0.1";
     }
 
@@ -955,8 +950,7 @@ public final class Maintenance {
                 PackageInfo parsed = null;
                 try {
                     parsed = a.getPackageManager().getPackageArchiveInfo(f.getAbsolutePath(), 0);
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
                 final PackageInfo pi = parsed;
                 String title = pi != null && pi.applicationInfo != null
                         ? String.valueOf(a.getPackageManager().getApplicationLabel(pi.applicationInfo)) : f.getName();
@@ -1042,8 +1036,7 @@ public final class Maintenance {
             i.setType("text/plain");
             i.putExtra(Intent.EXTRA_TEXT, text);
             a.startActivity(Intent.createChooser(i, "分享诊断报告"));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
     }
 
     public static void conflicts(final Activity a, final Palette p) {
@@ -1060,8 +1053,7 @@ public final class Maintenance {
                     if (pkg != null && pkg.startsWith("com.clearblue.")) services.add(pkg);
                 }
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
         body.addView(Sheet.note(a, p, services.isEmpty()
                 ? "没有启用本软件插件的无障碍服务。"
                 : "已启用 " + services.size() + " 个无障碍服务：\n" + android.text.TextUtils.join("\n", services)
@@ -1069,7 +1061,7 @@ public final class Maintenance {
         LinearLayout open = Sheet.row(a, p, "打开系统无障碍设置", null, p.primary);
         open.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try { a.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); } catch (Throwable ignored) {}
+                try { a.startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Maintenance"); }
             }
         });
         body.addView(open);

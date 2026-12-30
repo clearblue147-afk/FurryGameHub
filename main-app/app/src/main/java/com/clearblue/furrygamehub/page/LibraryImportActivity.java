@@ -48,8 +48,8 @@ public class LibraryImportActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) {}
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { CrashLog.install(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryImportActivity"); }
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryImportActivity"); }
         applyTheme();
         p = Palette.of(this);
         cfg = LayoutCfg.compute(this);
@@ -259,8 +259,7 @@ public class LibraryImportActivity extends Activity {
                 int idx = cur.getColumnIndex(OpenableColumns.SIZE);
                 if (idx >= 0 && !cur.isNull(idx)) size = cur.getLong(idx);
             }
-        } catch (Throwable ignored) {
-        } finally { if (cur != null) try { cur.close(); } catch (Throwable ignored) {} }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryImportActivity"); } finally { if (cur != null) try { cur.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryImportActivity"); } }
         startImport(uri, size);
     }
 
@@ -307,7 +306,7 @@ public class LibraryImportActivity extends Activity {
                                             + " 條，用時 " + cost + " 秒",
                                     "Imported " + LibraryPack.total(LibraryImportActivity.this)
                                             + " entries in " + cost + "s"));
-                            try { AppDb.reset(); } catch (Throwable ignored) {}
+                            try { AppDb.reset(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "LibraryImportActivity"); }
                             /* 导入完把源压缩包删掉：库已经在私有目录里了，再留一份等于白占几百兆。
                                删不动（外置卡只读、云盘挂载）就跳过，不打扰用户。 */
                             try {
@@ -317,7 +316,7 @@ public class LibraryImportActivity extends Activity {
                                 try {
                                     java.io.File f = new java.io.File(uri.getPath() == null ? "" : uri.getPath());
                                     if (f.exists()) f.delete();
-                                } catch (Throwable ignored2) {}
+                                } catch (Throwable ignored2) { com.clearblue.furrygamehub.core.Err.silent(ignored2, "LibraryImportActivity"); }
                             }
                             refreshInfo();
                             Toast.makeText(LibraryImportActivity.this,

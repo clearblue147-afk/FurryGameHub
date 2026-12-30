@@ -29,9 +29,9 @@ final class MgmtUpdatePanel {
         LinearLayout box = a.card();
         box.addView(a.sectionTitle(a.tr("更新与版本", "更新與版本", "Updates and versions")));
         boolean open = false;
-        try { open = com.clearblue.furrygamehub.data.UpdateLock.cachedOpen(a); } catch (Throwable ignored) {}
+        try { open = com.clearblue.furrygamehub.data.UpdateLock.cachedOpen(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUpdatePanel"); }
         int invited = 0;
-        try { invited = com.clearblue.furrygamehub.data.UpdateLock.cachedInvited(a).size(); } catch (Throwable ignored) {}
+        try { invited = com.clearblue.furrygamehub.data.UpdateLock.cachedInvited(a).size(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUpdatePanel"); }
         box.addView(Ui.tv(a, (open ? a.tr("更新锁：已开全员更新", "更新鎖：已開全員更新", "Update lock: open to everyone")
                         : a.tr("更新锁：锁着（只有邀请名单里的人能查到新版）", "更新鎖：鎖著（只有邀請名單裡的人能查到新版）",
                         "Update lock: closed (only invited accounts can see a new build)"))
@@ -81,8 +81,8 @@ final class MgmtUpdatePanel {
                 Toast.makeText(a, a.tr("正在读…", "正在讀…", "Reading…"), Toast.LENGTH_SHORT).show();
                 Bg.run("mgmt", new Runnable() {
                     @Override public void run() {
-                        try { com.clearblue.furrygamehub.data.UpdateLock.refresh(a); } catch (Throwable ignored) {}
-                        try { com.clearblue.furrygamehub.data.MinVersion.refresh(a); } catch (Throwable ignored) {}
+                        try { com.clearblue.furrygamehub.data.UpdateLock.refresh(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUpdatePanel"); }
+                        try { com.clearblue.furrygamehub.data.MinVersion.refresh(a); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MgmtUpdatePanel"); }
                         a.runOnUiThread(new Runnable() {
                             @Override public void run() { a.refreshUpdateBox(); }
                         });

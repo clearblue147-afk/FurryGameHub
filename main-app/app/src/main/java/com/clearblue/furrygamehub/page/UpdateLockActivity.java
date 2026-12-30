@@ -53,7 +53,7 @@ public class UpdateLockActivity extends Activity {
 
     @Override protected void onCreate(Bundle s0) {
         super.onCreate(s0);
-        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) {}
+        try { AppLog.init(getApplicationContext()); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLockActivity"); }
         applyTheme();
         p = Palette.of(this);
         LayoutCfg cfg = LayoutCfg.compute(this);
@@ -64,7 +64,7 @@ public class UpdateLockActivity extends Activity {
 
     @Override public void onConfigurationChanged(android.content.res.Configuration nc) {
         super.onConfigurationChanged(nc);
-        try { recreate(); } catch (Throwable ignored) {}
+        try { recreate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLockActivity"); }
     }
 
     @Override protected void onResume() {
@@ -172,7 +172,7 @@ public class UpdateLockActivity extends Activity {
         new Thread(new Runnable() {
             @Override public void run() {
                 JSONObject o = null;
-                try { o = UpdateLock.refresh(UpdateLockActivity.this); } catch (Throwable ignored) {}
+                try { o = UpdateLock.refresh(UpdateLockActivity.this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLockActivity"); }
                 final JSONObject got = o;
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
