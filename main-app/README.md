@@ -3,10 +3,17 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0885（versionCode 889）**
+- 版本：**1.7.0886（versionCode 890）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0886（890）· 发布加总预算、token 预检
+
+- `mqPublish(c, body, budgetMs)`：20 秒总预算、最多 6 台，`fetchRetained` 超时随剩余预算收紧。
+- `postRelays(..., budgetMs)`：18 秒总预算，单次 `postOnce` 读超时 12 秒，超预算即收手。
+- 直写路径新增 `checkToken`（一次 6 秒 GET）：401/403/404 直接给结论；整轮 45 秒上限。
+- `CloudCardActivity` 发布中显示「正在发布：云端 / GitHub 那一路」与 `x/y` 进度。
 
 ## 1.7.0885（889）· 发布后回读校验，默认改用能存保留消息的 broker
 

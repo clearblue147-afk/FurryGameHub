@@ -604,10 +604,23 @@ public final class CloudCard {
             @Override public void run() {
                 try {
                     int step = 0;
-                    String mqErr = mqPublish(c, cloudBody(c));
+                    long t0 = System.currentTimeMillis();
+                    /* 先验一次 token 与仓库：无效就别再拿六个文件各撞一次 30 秒超时，
+                       那是「一直转圈然后发布失败」的另一半原因。 */
+                    if (prog != null) prog.step("校验", 0, total);
+                    String bad = checkToken(c, token);
+                    if (bad != null) {
+                        com.clearblue.furrygamehub.core.AppLog.add("publish", "token 校验失败 " + bad);
+                        done.fail(bad);
+                        return;
+                    }
+                    String mqErr = mqPublish(c, cloudBody(c), 15000L);
                     /* 先把四栏写上去再写名片：中途断掉时读者最多看到「旧名片 + 新四栏」，
                        不会出现名片已经换了、下面四栏还是空的错位。 */
                     for (int i = 0; i < SECTIONS.length; i++) {
+                        if (System.currentTimeMillis() - t0 > 45000L) {
+                            throw new java.io.IOException("GitHub 45 秒还没写完，先停下（网速或仓库权限问题）");
+                        }
                         if (prog != null) prog.step(SECTIONS[i], step, total);
                         putFile(c, token, "u/" + id + "/" + SECTIONS[i] + ".json",
                                 secs[i].toString().getBytes("UTF-8"), SECTIONS[i] + " " + id);
@@ -643,7 +656,8 @@ public final class CloudCard {
                     com.clearblue.furrygamehub.core.AppLog.add("publish",
                             "直写失败 " + t.getClass().getSimpleName() + " " + t.getMessage());
                     done.fail("发布失败：" + (t.getMessage() == null
-                            ? t.getClass().getSimpleName() : t.getMessage()));
+                            ? t.getClass().getSimpleName() : t.getMessage())
+                            + "（可以清空 token 改用中转，或重新生成带 repo 写权限的 token）");
                 }
             }
         });
@@ -660,9 +674,15 @@ public final class CloudCard {
         final String payload = body.toString();
         Bg.run("cloud", new Runnable() {
             @Override public void run() {
+                long t0 = System.currentTimeMillis();
                 // 云端先发：一条保留消息，一两秒就能让所有人读到新简介
-                String mqErr = mqPublish(c, body);
-                String err = postRelays(c, payload, key, prog);
+                if (prog != null) prog.step("云端", 0, 2);
+                String mqErr = mqPublish(c, body, 20000L);
+                if (prog != null) prog.step("GitHub", 1, 2);
+                String err = postRelays(c, payload, key, prog, 18000L);
+                com.clearblue.furrygamehub.core.AppLog.add("publish",
+                        "一轮发布用时 " + (System.currentTimeMillis() - t0) + "ms，云端="
+                                + (mqErr == null ? "ok" : mqErr) + "，GitHub=" + (err == null ? "ok" : err));
                 if (err == null) {
                     clearPending(c);
                     saveSnapshot(c);
@@ -724,11 +744,25 @@ public final class CloudCard {
 
     /** 依次尝试所有中转，成功返回 null，全失败返回最后一条错误。 */
     private static String postRelays(Context c, String payload, String key, Progress prog) {
+        return postRelays(c, payload, key, prog, 18000L);
+    }
+
+    /**
+     * 依次尝试所有中转，成功返回 null，全失败返回最后一条错误。
+     * budgetMs：整轮预算，用完就收手——以前每个地址试两轮 × 30 秒读超时，
+     * 三个地址能转三分钟，界面就一直卡在「正在发布」。
+     */
+    private static String postRelays(Context c, String payload, String key, Progress prog, long budgetMs) {
         String last = "";
+        long deadline = System.currentTimeMillis() + Math.max(6000L, budgetMs);
         for (String url : relays(c)) {
+            if (System.currentTimeMillis() >= deadline) {
+                if (last.length() == 0) last = "超时（中转没在预算内答复）";
+                break;
+            }
             for (int attempt = 0; attempt < 2; attempt++) {
                 if (prog != null) prog.step("relay", 1, 2);
-                String[] r = postOnce(url, key, payload);
+                String[] r = postOnce(url, key, payload, 12000);
                 int code = Integer.parseInt(r[0]);
                 String text = r[1];
                 if (code == 200) {
@@ -753,6 +787,7 @@ public final class CloudCard {
                 }
                 last = code == 0 ? "网络不通" : ("HTTP " + code + (msg.length() == 0 ? "" : "：" + msg));
                 if (code > 0 && code < 500) break;   // 4xx 是内容或口令问题，换中转也没用
+                if (System.currentTimeMillis() >= deadline) break;
                 try {
                     Thread.sleep(1200);
                 } catch (InterruptedException ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
@@ -761,8 +796,39 @@ public final class CloudCard {
         return last.length() == 0 ? "网络不通" : last;
     }
 
+    /**
+     * 直写前的轻量校验：token 能不能用、仓库能不能写。
+     * 返回 null 表示没问题，否则返回一句给人看的话。只发一个 5 秒的 GET。
+     */
+    private static String checkToken(Context c, String token) {
+        HttpURLConnection conn = null;
+        try {
+            String url = "https://api.github.com/repos/" + owner(c) + "/" + repo(c);
+            conn = (HttpURLConnection) new URL(url).openConnection();
+            conn.setRequestProperty("Authorization", "token " + token);
+            conn.setRequestProperty("Accept", "application/vnd.github+json");
+            conn.setConnectTimeout(6000);
+            conn.setReadTimeout(6000);
+            int code = conn.getResponseCode();
+            if (code == 200) return null;   /* 仓库读得到：token 有效、仓库存在 */
+            if (code == 401) return "GitHub token 无效或已过期（HTTP 401），重新生成一个再填";
+            if (code == 403) return "GitHub token 没这个仓库的写权限（HTTP 403），勾上 repo 权限";
+            if (code == 404) return "GitHub 上找不到仓库 " + owner(c) + "/" + repo(c) + "（HTTP 404）";
+            return "GitHub 校验没通过（HTTP " + code + "）";
+        } catch (Throwable t) {
+            /* 网络本身不通：交给后面的写入去报具体错，这里不拦 */
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
     /** 一次 POST，返回 {状态码, 响应体}；连不上时状态码为 0。 */
     private static String[] postOnce(String url, String key, String payload) {
+        return postOnce(url, key, payload, 30000);
+    }
+
+    private static String[] postOnce(String url, String key, String payload, int readMs) {
         HttpURLConnection conn = null;
         try {
             conn = (HttpURLConnection) new URL(url).openConnection();
@@ -771,7 +837,7 @@ public final class CloudCard {
             conn.setRequestProperty("X-FGH-Key", key);
             conn.setDoOutput(true);
             conn.setConnectTimeout(8000);
-            conn.setReadTimeout(30000);
+            conn.setReadTimeout(Math.max(5000, readMs));
             OutputStream os = conn.getOutputStream();
             os.write(payload.getBytes("UTF-8"));
             os.flush();
@@ -925,8 +991,8 @@ public final class CloudCard {
         HttpURLConnection get = (HttpURLConnection) new URL(url).openConnection();
         get.setRequestProperty("Authorization", "token " + token);
         get.setRequestProperty("Accept", "application/vnd.github+json");
-        get.setConnectTimeout(15000);
-        get.setReadTimeout(15000);
+        get.setConnectTimeout(10000);
+        get.setReadTimeout(12000);
         int getCode = get.getResponseCode();
         if (getCode == 200) {
             JSONObject wrap = new JSONObject(read(get.getInputStream()));
@@ -1008,8 +1074,8 @@ public final class CloudCard {
             put.setRequestProperty("Accept", "application/vnd.github+json");
             put.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             put.setDoOutput(true);
-            put.setConnectTimeout(15000);
-            put.setReadTimeout(30000);
+            put.setConnectTimeout(10000);
+            put.setReadTimeout(15000);
             OutputStream os = put.getOutputStream();
             os.write(body.toString().getBytes("UTF-8"));
             os.flush();
@@ -1742,6 +1808,11 @@ public final class CloudCard {
      * 返回 null 表示成功，否则是最后一条错误。
      */
     public static String mqPublish(Context c, JSONObject body) {
+        return mqPublish(c, body, 20000L);
+    }
+
+    /** budgetMs：整轮预算。卡在「正在发布」多半就是这里没上限，十几台 × 6.5 秒串着等。 */
+    public static String mqPublish(Context c, JSONObject body, long budgetMs) {
         if (!com.clearblue.furrygamehub.data.Account.registered(c)) return "not-registered";
         byte[] payload;
         try {
@@ -1753,18 +1824,24 @@ public final class CloudCard {
         String last = "";
         String firstOk = "";
         int okCount = 0;
+        long deadline = System.currentTimeMillis() + Math.max(6000L, budgetMs);
+        int tried = 0;
         for (String hp : orderLive(c)) {
             String host = hostOf(hp);
             int port = portOf(hp);
             if (host.length() == 0) continue;
+            if (tried++ >= 6) { if (last.length() == 0) last = "试了 6 台都没存住"; break; }
+            long left = deadline - System.currentTimeMillis();
+            if (left < 4000) { if (last.length() == 0) last = "预算用完了"; break; }
             Mq m = null;
             try {
-                m = Mq.openAuto(host, port, 2500);
+                m = Mq.openAuto(host, port, (int) Math.min(2500L, left));
                 m.publishRetained(mqTopic(id), payload);
                 /* 发出去不等于存住了：EMQX 那台公共 broker 实测收下 PUBLISH 却
                    不保存保留消息（自己再订阅也读不回来）。所以必须当场回读一遍，
                    读得到才算这台能用，否则别人永远看不到这张名片。 */
-                byte[] back = m.fetchRetained(mqTopic(id), 4000);
+                byte[] back = m.fetchRetained(mqTopic(id),
+                        (int) Math.min(4000L, Math.max(1500L, deadline - System.currentTimeMillis())));
                 if (back == null || back.length == 0) {
                     Mq.noteBad(host, port);
                     last = hp + " 收下了却不保存（读不回来）";

@@ -625,11 +625,21 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
                     saveAll(relayField, relayBackup, mirrorField, mqField, ownerField, repoField, token);
                     push.setEnabled(false);
                     push.setText(tr("发布中…", "發布中…", "Publishing…"));
-                    setStatus(status, tr("正在上传…", "正在上傳…", "Uploading…"));
+                    setStatus(status, tr("正在上传…（最多约 40 秒）", "正在上傳…（最多約 40 秒）",
+                            "Uploading… (up to ~40s)"));
                     CloudCard.publish(CloudCardActivity.this, new CloudCard.Progress() {
                         @Override public void step(final String label, final int done, final int total) {
                             runOnUiThread(new Runnable() {
-                                @Override public void run() { push.setText(done + "/" + total); }
+                                @Override public void run() {
+                                    push.setText(done + "/" + total);
+                                    /* 卡在这里的时候得让人看见在等哪一段，
+                                       不然「正在发布」转半分钟跟死机没区别 */
+                                    String what = "relay".equals(label)
+                                            ? tr("GitHub 那一路", "GitHub 那一路", "GitHub path")
+                                            : ("云端".equals(label) ? tr("云端", "雲端", "Cloud") : label);
+                                    setStatus(status, tr("正在发布：", "正在發布：", "Publishing: ")
+                                            + what + " …");
+                                }
                             });
                         }
                     }, new CloudCard.Done() {
