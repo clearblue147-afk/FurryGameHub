@@ -845,11 +845,18 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             int railGap = adaptiveEdgeGapPx();
             LinearLayout.LayoutParams navLp = new LinearLayout.LayoutParams(
                     Ui.dp(this, cfg.railWidthDp()), ViewGroup.LayoutParams.MATCH_PARENT);
+            /* 横屏侧栏不再只有玻璃风格让位：薄荷/新春侧栏原来贴着屏幕上下沿，
+               第一项「主页」直接画到状态栏时间底下、最后一项压进系统手势条。
+               现在三种风格都让出系统栏 + 一段呼吸位；玻璃仍在容器上留边距（面板要浮起来），
+               另外两种把内边距加在条目容器里，面板底色照旧铺满整条。 */
             if (glass) {
                 navLp.topMargin = SystemBars.top() + railGap;
-                navLp.bottomMargin = 0;
+                navLp.bottomMargin = SystemBars.bottom() + railGap;
                 if (cfg.railRight) navLp.rightMargin = SystemBars.right() + railGap;
                 else navLp.leftMargin = SystemBars.left() + railGap;
+            } else {
+                nav.setPadding(Ui.dp(this, 4), SystemBars.top() + railGap,
+                        Ui.dp(this, 4), SystemBars.bottom() + railGap);
             }
             LinearLayout.LayoutParams contentLp = new LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
@@ -875,6 +882,8 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
             shell.addView(navHost, navLp);
         }
         root.addView(shell);
+        /* 横屏左右各留一段基础边距（档位可在设置里改），竖屏这里是 0，观感不变。 */
+        shiftContentFor(0);
         if (overlayNav) {
             FrameLayout.LayoutParams navLp = new FrameLayout.LayoutParams(
                     glassNavWidthPx(), Ui.dp(this, 58));
@@ -1018,12 +1027,24 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         return Math.max(Ui.dp(this, 252), Math.min(want, cap));
     }
 
+    /** 横屏时正文两侧的基础边距：侧栏贴着屏幕一侧，正文再贴边文字就全堆到左边了。 */
+    private int landEdgeBasePx() {
+        return (cfg != null && cfg.landscape) ? LayoutCfg.landMarginPx(this) : 0;
+    }
+
     /** 分栏模式下把正文让出一侧；非分栏保持原样，不改变手机上的抽屉行为。 */
     private void shiftContentFor(int which) {
-        if (content == null || !splitMode()) return;
+        if (content == null) return;
+        int base = landEdgeBasePx();
+        if (!splitMode()) {
+            if (content.getPaddingLeft() != base) {
+                content.setPadding(base, content.getPaddingTop(), base, content.getPaddingBottom());
+            }
+            return;
+        }
         int w = sidePanelWidthPx();
-        int left = which == 1 ? w : 0;
-        int right = which == 2 ? w : 0;
+        int left = (which == 1 ? w : 0) + base;
+        int right = (which == 2 ? w : 0) + base;
         content.setPadding(left, content.getPaddingTop(), right, content.getPaddingBottom());
     }
 

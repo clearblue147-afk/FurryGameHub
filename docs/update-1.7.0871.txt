@@ -1,0 +1,18 @@
+Furry Game Hub 1.7.0871（versionCode 875）
+
+一、横屏侧栏不再压系统栏
+- 问题：横屏侧边导航只有玻璃风格给容器加了上边距；薄荷与新春风格里第一项「主页」被画到状态栏时间底下，最后一项压进底部手势条，文字被遮住。
+- 处理：三种风格统一让出 SystemBars.top()/bottom() + 呼吸位。玻璃仍加在容器外边距上（面板要浮起来），薄荷/新春加在条目容器的内边距里，侧栏底色照旧铺满整条，不会出现断头。
+
+二、横屏正文左右留边（新设置项）
+- 问题：横屏时侧栏占掉屏幕一侧，正文只剩 pad 那点边距，文字被挤到最左边、贴着屏幕边缘。
+- 处理：正文容器新增横屏基础边距，默认 18dp；设置 → 外观 新增「横屏页边距」三档：紧凑 8 / 标准 18 / 宽松 30，选完即时生效。竖屏边距为 0，观感不变。
+- 实现：LayoutCfg.landMarginPx / landMarginIdx / setLandMarginIdx；MainActivity.shiftContentFor 统一叠加。
+
+三、唤出条闲置淡出（体验优化）
+- 抽屉把手闲置 3.2 秒后淡到 45%（抽屉展开态 70%，仍可点），手指一按立刻回 92% 亮度，操作完重新计时。既不挡视线，也还找得到入口。
+
+四、验证
+- compileReleaseJavaWithJavac：BUILD SUCCESSFUL
+- :app:lintRelease：No issues found
+- assembleRelease：2,723,007B，签名 SHA-256 30ea81fb…b837f6（与既有证书一致）

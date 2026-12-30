@@ -132,6 +132,24 @@ public class LayoutCfg {
                 .putInt("density", Math.max(0, Math.min(2, mode))).apply();
     }
 
+    /** 横屏页边距档位：0 紧凑 8dp、1 标准 18dp、2 宽松 30dp。 */
+    public static int landMarginIdx(android.content.Context c) {
+        return c.getSharedPreferences("fgh_ui", android.content.Context.MODE_PRIVATE)
+                .getInt("landPad", 1);
+    }
+
+    public static void setLandMarginIdx(android.content.Context c, int mode) {
+        c.getSharedPreferences("fgh_ui", android.content.Context.MODE_PRIVATE).edit()
+                .putInt("landPad", Math.max(0, Math.min(2, mode))).apply();
+    }
+
+    /** 横屏时正文左右各让出的宽度（px）。侧栏占了屏幕一侧，正文不能再贴着边缘。 */
+    public static int landMarginPx(android.content.Context c) {
+        int idx = landMarginIdx(c);
+        float d = idx == 0 ? 8f : (idx == 2 ? 30f : 18f);
+        return Ui.dp(c, d);
+    }
+
     public static int density(android.content.Context c) {
         return c.getSharedPreferences("fgh_ui", android.content.Context.MODE_PRIVATE)
                 .getInt("density", 1);

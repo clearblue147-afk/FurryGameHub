@@ -400,6 +400,11 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 drawerWidthLabel(a), new View.OnClickListener() {
                     @Override public void onClick(View v) { drawerWidthDialog(a); }
                 });
+        /* 横屏正文左右让出多少：侧栏已经占了一侧，正文再贴边字就全堆在左边 */
+        row(a, col, L10n.tr(a, "横屏页边距", "橫屏頁邊距", "Landscape page margins"),
+                landPadLabel(a), new View.OnClickListener() {
+                    @Override public void onClick(View v) { landPadDialog(a); }
+                });
         row(a, col, L10n.tr(a, "抽屉展开后点任意处收回", "抽屜展開後點任意處收回",
                         "Close drawer on any tap"),
                 com.clearblue.furrygamehub.data.DrawerCfg.tapClose(a)
@@ -1660,6 +1665,44 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             row.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     com.clearblue.furrygamehub.data.DrawerCfg.setWidthMode(a, mode);
+                    if (holder[0] != null) holder[0].dismiss();
+                    try { a.recreate(); } catch (Throwable ignored) {
+                        com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");
+                    }
+                }
+            });
+            body.addView(row);
+        }
+        holder[0] = Sheet.show(a, p, body);
+    }
+
+    private String landPadLabel(Activity a) {
+        int idx = com.clearblue.furrygamehub.ui.LayoutCfg.landMarginIdx(a);
+        if (idx == 0) return L10n.tr(a, "紧凑", "緊湊", "Tight");
+        if (idx == 2) return L10n.tr(a, "宽松", "寬鬆", "Roomy");
+        return L10n.tr(a, "标准", "標準", "Standard");
+    }
+
+    private void landPadDialog(final Activity a) {
+        final Dialog[] holder = new Dialog[1];
+        LinearLayout body = Sheet.body(a, p);
+        body.addView(Sheet.title(a, p, L10n.tr(a, "横屏页边距", "橫屏頁邊距", "Landscape page margins")));
+        body.addView(Sheet.note(a, p, L10n.tr(a,
+                "横屏时正文左右各让出这么多，免得文字贴着侧边导航或屏幕边缘。竖屏不受影响。",
+                "橫屏時正文左右各讓出這麼多，免得文字貼著側邊導覽或螢幕邊緣。直向不受影響。",
+                "How much room the content keeps on both sides in landscape, so text does not hug "
+                        + "the side rail or the screen edge. Portrait is unaffected.")));
+        int cur = com.clearblue.furrygamehub.ui.LayoutCfg.landMarginIdx(a);
+        String[] labels = {
+                L10n.tr(a, "紧凑 · 8", "緊湊 · 8", "Tight · 8"),
+                L10n.tr(a, "标准 · 18", "標準 · 18", "Standard · 18"),
+                L10n.tr(a, "宽松 · 30", "寬鬆 · 30", "Roomy · 30")};
+        for (int i = 0; i < labels.length; i++) {
+            final int idx = i;
+            LinearLayout row = Sheet.choice(a, p, labels[i], i == cur);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    com.clearblue.furrygamehub.ui.LayoutCfg.setLandMarginIdx(a, idx);
                     if (holder[0] != null) holder[0].dismiss();
                     try { a.recreate(); } catch (Throwable ignored) {
                         com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");

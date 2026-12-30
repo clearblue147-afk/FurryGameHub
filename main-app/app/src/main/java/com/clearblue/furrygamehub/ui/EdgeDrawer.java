@@ -121,6 +121,9 @@ public final class EdgeDrawer {
         host.addView(arrow, alp);
         handle = arrow;
         arrow.setAlpha(0.92f);
+        /* 没人碰的时候把唤出条淡下去，别一直压在列表上；手指一挨上来立刻回原亮度。
+           这是「不挡视线」和「找得到入口」之间的折中，不做位移、不做闪动。 */
+        dimHandleSoon();
         arrow.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (open) close(); else open();
@@ -136,11 +139,14 @@ public final class EdgeDrawer {
                     case MotionEvent.ACTION_DOWN:
                         downY = e.getY();
                         dragged = false;
+                        arrow.animate().alpha(0.92f).setDuration(90).start();
+                        arrow.removeCallbacks(dimHandle);
                         return false;
                     case MotionEvent.ACTION_MOVE:
                         if (Math.abs(e.getY() - downY) > Ui.dp(a, 14)) dragged = true;
                         return false;
                     case MotionEvent.ACTION_UP:
+                        dimHandleSoon();
                         if (dragged) {
                             if (e.getY() < downY) open(); else close();
                             return true;
@@ -152,6 +158,20 @@ public final class EdgeDrawer {
             }
         });
     }
+
+    /** 闲置一小会儿就把唤出条压到 45% 透明，落手即复亮。 */
+    private void dimHandleSoon() {
+        if (handle == null) return;
+        handle.removeCallbacks(dimHandle);
+        handle.postDelayed(dimHandle, 3200);
+    }
+
+    private final Runnable dimHandle = new Runnable() {
+        @Override public void run() {
+            if (handle == null || moving) { if (handle != null) handle.postDelayed(this, 1200); return; }
+            handle.animate().alpha(open ? 0.7f : 0.45f).setDuration(260).start();
+        }
+    };
 
     /** 给面板里的内容让出系统栏与挖孔的位置（见 {@link #insetContent} 的调用点）。 */
     private void insetContent() {
@@ -189,7 +209,11 @@ public final class EdgeDrawer {
         }
         open = true;
         moving = true;
-        if (handle != null) handle.setText("▼");
+        if (handle != null) {
+            handle.setText("▼");
+            handle.setAlpha(0.92f);
+            dimHandleSoon();
+        }
         BackStack.push(layer);
         final TinyBob bob = showBob();
         shift.animate().alpha(0f).setDuration(90).start();
@@ -208,7 +232,11 @@ public final class EdgeDrawer {
         if (!open || moving) return;
         open = false;
         moving = true;
-        if (handle != null) handle.setText("▲");
+        if (handle != null) {
+            handle.setText("▲");
+            handle.setAlpha(0.92f);
+            dimHandleSoon();
+        }
         BackStack.pop(layer);
         final TinyBob bob = showBob();
         shift.animate().alpha(0f).setDuration(90).start();
