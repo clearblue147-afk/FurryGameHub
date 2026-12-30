@@ -102,6 +102,11 @@ public final class Maintenance {
         addTool(a, p, body, L10n.tr(a, "扫码识别", "掃碼辨識", "Scan QR code"), L10n.tr(a, "相机拍照或相册选图识别二维码", "相機拍照或相簿選圖辨識 QR Code", "Use camera or gallery to read a QR code"), new Runnable() {
             @Override public void run() { a.startActivity(new android.content.Intent(a, QrScanActivity.class)); }
         });
+        addTool(a, p, body, L10n.tr(a, "插件权限总览", "外掛權限總覽", "Plugin permissions"),
+                L10n.tr(a, "逐个数各插件声明了什么权限、装没装", "逐個數各外掛宣告了什麼權限、裝沒裝",
+                        "What each plugin declares, and whether it is installed"), new Runnable() {
+            @Override public void run() { perms(a, p); }
+        });
     }
 
     /** 关键偏好键整理：旧版那份全局资料迁移完就没人读了，留着白占空间。 */

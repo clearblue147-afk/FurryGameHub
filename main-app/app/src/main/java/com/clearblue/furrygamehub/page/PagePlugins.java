@@ -625,62 +625,6 @@ public class PagePlugins extends FrameLayout {
         holder[0] = Sheet.show(a, p, body);
     }
 
-    /** 还没下载/安装时点了打开：提示先下载，确认后立即下载并直接唤起系统安装界面。 */
-    private void showDownloadPrompt(final Activity a, final PluginWare.Item ware) {
-        LinearLayout body = Sheet.body(a, p);
-        body.addView(Sheet.title(a, p, a.getString(R.string.plugin_download_title)));
-        body.addView(Sheet.note(a, p, a.getString(R.string.plugin_download_message)));
-
-        final Dialog[] holder = new Dialog[1];
-        LinearLayout yes = Sheet.row(a, p, a.getString(R.string.plugin_download_yes), null, p.primary);
-        yes.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (holder[0] != null) holder[0].dismiss();
-                ware.downloadThenInstall(a);
-            }
-        });
-        body.addView(yes);
-        LinearLayout no = Sheet.row(a, p, a.getString(R.string.action_cancel), null, p.textSub);
-        no.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (holder[0] != null) holder[0].dismiss();
-            }
-        });
-        body.addView(no);
-        holder[0] = Sheet.show(a, p, body);
-    }
-
-    /** 卸载插件：先确认，再交给系统卸载界面；返回主软件后本页会自动刷新安装状态。 */
-    private void showUninstall(final Activity a, final PluginWare.Item ware) {
-        LinearLayout body = Sheet.body(a, p);
-        body.addView(Sheet.title(a, p, a.getString(R.string.plugin_uninstall_title)));
-        body.addView(Sheet.note(a, p, a.getString(R.string.plugin_uninstall_message)));
-
-        final Dialog[] holder = new Dialog[1];
-        LinearLayout yes = Sheet.row(a, p, a.getString(R.string.plugin_uninstall_yes), null, p.primary);
-        yes.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (holder[0] != null) holder[0].dismiss();
-                if (!ware.uninstall(a)) {
-                    Toast.makeText(a, R.string.plugin_uninstall_failed, Toast.LENGTH_LONG).show();
-                }
-            }
-        });
-        body.addView(yes);
-        LinearLayout no = Sheet.row(a, p, a.getString(R.string.action_cancel), null, p.textSub);
-        no.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (holder[0] != null) holder[0].dismiss();
-            }
-        });
-        body.addView(no);
-        holder[0] = Sheet.show(a, p, body);
-    }
-
     /**
      * 权限管理：本软件自己的权限逐条列出；插件权限要么只列指定那一个，要么把两个插件都列出来。
      * 主软件只「看得见」它们申请了什么，不会去改。

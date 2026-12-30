@@ -633,14 +633,6 @@ public class ProfileGuestActivity extends Activity implements com.clearblue.furr
         }
     }
 
-    private int webCount() {
-        try { return WebStore.favorites(this).size(); } catch (Throwable t) { return 0; }
-    }
-
-    private int historyCount() {
-        try { return WebStore.history(this).size(); } catch (Throwable t) { return 0; }
-    }
-
     /** 供外部（个人页入口）跳转用。 */
     static void open(Activity a) {
         a.startActivity(new android.content.Intent(a, ProfileGuestActivity.class));

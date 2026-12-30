@@ -2158,14 +2158,6 @@ public class CloudCardActivity extends Activity implements com.clearblue.furryga
     }
 
     /**
-     * 内容整体让多少：0——返回、标题、副标题、卡片全都直接压在图上，
-     * 图只是垫在最底下一层，不是单独占一行。
-     */
-    private int heroInset() {
-        return 0;
-    }
-
-    /**
      * 顶部头图：跟个人页一个逻辑——图是一层背景，铺满整幅宽度、上沿贴顶，
      * 返回、标题、卡片全都盖在图上；下沿一大段渐变收进页面底色，不留一条硬边。
      */

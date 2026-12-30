@@ -210,23 +210,6 @@ public final class PluginWare {
         }
     }
 
-    private static void copyFile(File from, File to) {
-        java.io.InputStream in = null;
-        java.io.OutputStream out = null;
-        try {
-            in = new java.io.FileInputStream(from);
-            out = new java.io.FileOutputStream(to, false);
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-            out.flush();
-        } catch (Throwable ignored) {
-        } finally {
-            try { if (in != null) in.close(); } catch (Throwable ignored) {}
-            try { if (out != null) out.close(); } catch (Throwable ignored) {}
-        }
-    }
-
     /** 插件页与详情页共用的元数据。 */
     public static final class Item {
         public final String key;

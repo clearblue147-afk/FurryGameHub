@@ -1,12 +1,18 @@
 package com.clearblue.furrygamehub.ui;
 
 import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import android.util.Base64;
+
+import java.util.Locale;
 
 /**
  * 管理层的通用小部件。
@@ -20,6 +26,39 @@ import android.widget.TextView;
 public final class MgmtKit {
 
     private MgmtKit() {}
+
+    /** 名片头像解码：同一个 base64 只解一次，按 96px 上限采样，避免小圆圈解一张 512 的图。 */
+private static final android.util.LruCache<String, Bitmap> AV_CACHE =
+            new android.util.LruCache<String, Bitmap>(12 * 1024 * 1024) {
+        @Override protected int sizeOf(String k, Bitmap b) {
+            return b == null ? 0 : b.getByteCount();
+        }
+    };
+
+    public static Bitmap decodeAvatar(Activity c, String b64) {
+        if (b64 == null || b64.length() == 0) return null;
+        String key = Integer.toHexString(b64.hashCode()) + ":" + b64.length();
+        Bitmap hit = AV_CACHE.get(key);
+        if (hit != null && !hit.isRecycled()) return hit;
+        try {
+            byte[] raw = Base64.decode(b64, Base64.NO_WRAP);
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(raw, 0, raw.length, o);
+            int side = Math.max(1, Math.min(o.outWidth, o.outHeight));
+            int sample = 1;
+            int want = Math.max(96, Ui.dp(c, 50) * 2);
+            while (side / (sample * 2) >= want) sample *= 2;
+            o.inJustDecodeBounds = false;
+            o.inSampleSize = sample;
+            o.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Bitmap bmp = BitmapFactory.decodeByteArray(raw, 0, raw.length, o);
+            if (bmp != null) AV_CACHE.put(key, bmp);
+            return bmp;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 
     public static LinearLayout.LayoutParams tileLp() {
         return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);

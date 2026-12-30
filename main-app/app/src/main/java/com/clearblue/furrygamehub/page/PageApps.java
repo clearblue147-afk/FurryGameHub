@@ -86,7 +86,6 @@ public class PageApps extends FrameLayout {
     private static final LinkedHashSet<String> selectedTags = new LinkedHashSet<String>();
     private static int scrollPos = 0;
     private static int sheetTab = 1;
-    private static final long RANDOM_SEED = 20261121L;
 
     /** 左侧栏全站搜索跳进来时用：只设关键词并清掉筛选，保证搜到的条目一定出现。 */
     public static void setSearch(String q) {
@@ -157,7 +156,6 @@ public class PageApps extends FrameLayout {
     private LinearLayout selectedBar;
     private SearchEditText tagSearch;
     /** 标签/分类面板一页最多画 50 个胶囊；翻页再画下一批，避免一次建几百个 View 卡住。 */
-    private static final int SHEET_PAGE_SIZE = 50;
     private int sheetPage = 0;
     /** 本页签下第几个胶囊（含前几页的），用来算页数。 */
     private int chipSeen = 0;
@@ -165,12 +163,12 @@ public class PageApps extends FrameLayout {
     private int chipOnPage = 0;
     /** 还没落地的分组标题：只有该组真有胶囊落在本页时才画出来，避免空标题。 */
     private String pendingSection = null;
+    private android.view.GestureDetector auditGesture;
     private int sheetHeight;
     /** 横屏右侧抽屉的宽度，竖屏为 0。 */
     private int sheetWidth;
     /** 横屏走右侧抽屉，竖屏走底部抽屉。 */
     private boolean sheetRail;
-    private android.view.GestureDetector auditGesture;
     private boolean animateSheetOpen;
     /** 一页 50 条；内存里最多留一个 5000 条的窗口，翻出窗口就整块换掉，防止数量堆到崩溃。 */
     private static final int PAGE_SIZE = 50;
@@ -188,14 +186,11 @@ public class PageApps extends FrameLayout {
     private TextView pagerNext;
     private TextView pagerTotal;
     private EditText pagerInput;
-    private int reviewedCache = -1;
     private final IdentityHashMap<DataStore.Software, String> searchHayCache =
             new IdentityHashMap<DataStore.Software, String>();
     /** 应用卡片的健康点按 URL 缓存，避免每次 bind 都去 SQLite 查一遍。 */
     private final java.util.HashMap<String, String> healthCache = new java.util.HashMap<String, String>();
     /** 标签数量在本次页面生命周期内不变，缓存后避免每开一次筛选面板就全表重扫 18k 条。 */
-    private final java.util.HashMap<String, Integer> tagCountCache =
-            new java.util.HashMap<String, Integer>();
     private Runnable pendingFilter;
     /** 题材型分类的实时计数缓存，按分类名存，避免每次打开面板都全表扫一遍。 */
     private static final java.util.HashMap<String, Integer> liveCatCache = new java.util.HashMap<String, Integer>();
@@ -512,47 +507,6 @@ public class PageApps extends FrameLayout {
                 String.valueOf(countAudit(false)), String.valueOf(countVpn())};
     }
 
-    private View auditCell(CharSequence label, final String key, int n) {
-        boolean on = key.equals(audit);
-        LinearLayout cell = Ui.col(a);
-        cell.setGravity(Gravity.CENTER);
-        cell.setPadding(0, Ui.dp(a, 5), 0, 0);
-        TextView t = Ui.tv(a, label, 13, on ? p.text : p.textSub, on);
-        t.setGravity(Gravity.CENTER);
-        TextView c = Ui.tv(a, String.valueOf(n), 10.5f, on ? p.textSub : p.textSub);
-        c.setGravity(Gravity.CENTER);
-        c.setAlpha(on ? 0.9f : 0.7f);
-        cell.addView(t); cell.addView(c);
-        if (GlassStyle.on(a)) {
-            if (on) cell.setBackground(GlassStyle.selection(a, 18));
-            cell.setPadding(0, Ui.dp(a, 3), 0, Ui.dp(a, 3));
-        } else {
-            View line = new View(a);
-            line.setBackground(Ui.bg(a, on ? p.primary : Color.TRANSPARENT, 1));
-            LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 2));
-            lineLp.topMargin = Ui.dp(a, 6);
-            cell.addView(line, lineLp);
-        }
-        if (GlassStyle.on(a)) Ui.glassPress(a, cell);
-        cell.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                audit = key;
-                if ("vpn".equals(key)) {
-                    cat = "all"; selectedTags.clear();
-                } else {
-                    if (cat.startsWith("vpn-cat-")) cat = "all";
-                    selectedTags.remove("vpn-free"); selectedTags.remove("vpn-ads");
-                    selectedTags.remove("vpn-paid"); selectedTags.remove("cn-yes"); selectedTags.remove("cn-no");
-                }
-                applyFilter(); rebuildAuditSegments();
-                animateListRefresh();
-            }
-        });
-        cell.setTag("audit-cell");
-        return cell;
-    }
-
     private int countVpnTag(String tag) {
         return DB().tag(Pages.canonicalTag(tag));
     }
@@ -562,50 +516,6 @@ public class PageApps extends FrameLayout {
             return;
         }
         this.auditBar.setItems(this.auditKeys(), this.auditLabels(), this.auditCounts(), audit);
-    }
-
-    private HorizontalScrollView quickRow() {
-        LinearLayout row = Ui.row((Context)this.a);
-        row.setPadding(0, Ui.dp((Context)this.a, 9.0f), 0, 0);
-        this.addQuick(row, L10n.tr((Context)this.a, "\u5168\u90e8", "\u5168\u90e8", "All"), "all", "rating");
-        this.addQuick(row, "Furry", "furry", "kind");
-        this.addQuick(row, L10n.tr((Context)this.a, "\u5168\u5e74\u9f84", "\u5168\u5e74\u9f61", "All ages"), "all-ages", "rating");
-        this.addQuick(row, L10n.tr((Context)this.a, "\u542b\u6210\u4eba\u5185\u5bb9", "\u542b\u6210\u4eba\u5167\u5bb9", "Adult content"), "adult-contains", "rating");
-        this.addQuick(row, "Steam", "source-steam", "tag");
-        this.addQuick(row, "Android", "platform-android", "platform");
-        HorizontalScrollView hs = new HorizontalScrollView((Context)this.a);
-        hs.setHorizontalScrollBarEnabled(false);
-        hs.addView((View)row);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = Ui.dp((Context)this.a, 2.0f);
-        hs.setLayoutParams((ViewGroup.LayoutParams)lp);
-        return hs;
-    }
-
-    private void addQuick(LinearLayout row, CharSequence label, final String key, final String group) {
-        boolean on = "kind".equals(group) ? key.equals(kind) : ("rating".equals(group) ? key.equals(rating) : ("platform".equals(group) ? key.equals(platform) : selectedTags.contains(key)));
-        LinearLayout c = Pages.tagChip(this.a, this.p, key, label, -1, on, true);
-        c.setOnClickListener(new View.OnClickListener(){
-
-            public void onClick(View v) {
-                if ("kind".equals(group)) {
-                    kind = key.equals(kind) ? "all" : key;
-                } else if ("rating".equals(group)) {
-                    rating = key.equals(rating) ? "all" : key;
-                } else if ("platform".equals(group)) {
-                    platform = key.equals(platform) ? "all" : key;
-                } else if (selectedTags.contains(key)) {
-                    selectedTags.remove(key);
-                } else {
-                    selectedTags.add(key);
-                }
-                PageApps.this.applyFilter();
-                PageApps.this.refreshSheetCounts();
-                PageApps.this.animateListRefresh();
-            }
-        });
-        row.addView((View)c);
-        row.addView(Ui.hspacer((Context)this.a, 8.0f));
     }
 
     private void buildSelectedBar(LinearLayout root) {
@@ -1541,44 +1451,6 @@ public class PageApps extends FrameLayout {
         return key.toLowerCase(java.util.Locale.ROOT).contains(q) || label.contains(q);
     }
 
-    private void addTagGroup(String prefix, String title, String q) {
-        List<String> keys = new ArrayList<String>();
-        /* 标签清单来自打包时算好的 tag_count 表，不再全表扫 8 万条。 */
-        for (String k : DB().tags.keySet()) {
-            if (!k.startsWith(prefix)) continue;
-            if (DB().tag(k) <= 0) continue;
-            keys.add(k);
-        }
-        Collections.sort(keys);
-        List<String> filtered = new ArrayList<String>();
-        for (String k : keys) {
-            String label = Pages.tagLabel(a, k).toString();
-            if (q.length() == 0 || k.toLowerCase(java.util.Locale.ROOT).contains(q) || label.toLowerCase(java.util.Locale.ROOT).contains(q)) filtered.add(k);
-        }
-        if (filtered.isEmpty()) return;
-        section(title);
-        LinearLayout row = Ui.row(a);
-        for (String k : filtered) {
-            int n = "vpn".equals(audit) ? countVpnTag(k) : countTag(k);
-            if (n == 0) continue;
-            addSheetTag(row, k, n, q);
-        }
-        addChipRow(row);
-    }
-
-    private void addFixedTagGroup(String title, String[] keys, String q) {
-        boolean any = false;
-        for (String k : keys) if (countTag(k) > 0) { any = true; break; }
-        if (!any) return;
-        section(title);
-        LinearLayout row = Ui.row(a);
-        for (String k : keys) {
-            int n = countTag(k);
-            if (n > 0) addSheetTag(row, k, n, q);
-        }
-        addChipRow(row);
-    }
-
     private void section(String title) {
         pendingSection = title;
     }
@@ -1599,23 +1471,6 @@ public class PageApps extends FrameLayout {
         }
     }
 
-    /**
-     * 面板已改为折叠分组 + 自动换行，不再分页。
-     * 这里一律放行，只做计数，避免再出现“超过 50 个标签后面的全不显示”。
-     */
-    private boolean takeChipSlot() {
-        chipSeen++;
-        chipOnPage++;
-        return true;
-    }
-
-    /** 一行胶囊只有真装进东西才加进面板，空行不留间距。 */
-    private void addChipRow(LinearLayout row) {
-        if (row.getChildCount() == 0) return;
-        commitSection();
-        sheetContent.addView(hscroll(row));
-    }
-
     /** 标签容器：宽度有多少用多少，装不下就换行，不要横向滚动条。 */
     private com.clearblue.furrygamehub.ui.FlowLayout flow() {
         com.clearblue.furrygamehub.ui.FlowLayout f =
@@ -1629,37 +1484,6 @@ public class PageApps extends FrameLayout {
         hs.setFillViewport(false);
         hs.addView(row);
         return hs;
-    }
-
-    private void addSheetFilter(LinearLayout row, final String key, CharSequence label, int count,
-                                final String group) {
-        if (!takeChipSlot()) return;
-        boolean on;
-        if ("audit".equals(group)) on = key.equals(audit);
-        else if ("kind".equals(group)) on = key.equals(kind);
-        else if ("rating".equals(group)) on = key.equals(rating);
-        else if ("platform".equals(group)) on = key.equals(platform);
-        else if ("tag".equals(group)) on = !"all".equals(key) && selectedTags.contains(key);
-        else on = key.equals(cat);
-        LinearLayout c = Pages.tagChip(a, p, key, label, count, on, true);
-        c.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if ("audit".equals(group)) audit = key;
-                else if ("kind".equals(group)) kind = key;
-                else if ("rating".equals(group)) rating = key;
-                else if ("platform".equals(group)) platform = key;
-                else if ("tag".equals(group)) {
-                    if ("all".equals(key)) selectedTags.clear();
-                    else if (selectedTags.contains(key)) selectedTags.remove(key);
-                    else selectedTags.add(key);
-                }
-                else cat = key;
-                applyFilter(); rebuildAuditSegments(); fillSheet();
-                animateListRefresh();
-            }
-        });
-        row.addView(c);
-        row.addView(Ui.hspacer(a, 7));
     }
 
     private void addSheetTag(ViewGroup row, final String key, int count, String q) {
@@ -1720,7 +1544,6 @@ public class PageApps extends FrameLayout {
     }
 
     /** 审核数量只跟全量清单有关，缓存一次，避免每次搜索都重复遍历 9000 多条。 */
-    private int vpnCache = -1;
 
     private int countVpn() {
         return DB().vpn;
@@ -1760,48 +1583,6 @@ public class PageApps extends FrameLayout {
             }
         };
         postDelayed(pendingFilter, 320L);
-    }
-
-    private int countTag(String tag) {
-        return DB().tag(Pages.canonicalTag(tag));
-    }
-
-    private int countCat(String key) {
-        /* 空库或纯标签型分类才走实查；普通分类继续用库里预置好的计数，点开面板不卡。 */
-        if ("anime".equals(key) || "doujin".equals(key) || "fanwork".equals(key)
-                || "other".equals(key) || "none".equals(key)) {
-            return countLiveCat(key);
-        }
-        return DB().cat(key);
-    }
-
-    private int countLiveCat(String key) {
-        Integer hit = liveCatCache.get(key);
-        if (hit != null) return hit;
-        try {
-            AppDb.Filter f = new AppDb.Filter();
-            f.cat = key;
-            if ("vpn".equals(audit)) f.audit = "vpn";
-            int n = DataStore.get(a).db().count(f);
-            liveCatCache.put(key, n);
-            return n;
-        } catch (Throwable t) {
-            AppLog.add("CAT", "count " + key + " failed: " + t);
-            return 0;
-        }
-    }
-
-    private int countKind(String key) {
-        if (!"nonfurry".equals(key)) return countTag(key);
-        try {
-            AppDb.Filter f = new AppDb.Filter();
-            f.kind = key;
-            if ("vpn".equals(audit)) f.audit = "vpn";
-            return DataStore.get(a).db().count(f);
-        } catch (Throwable t) {
-            AppLog.add("CAT", "count kind " + key + " failed: " + t);
-            return 0;
-        }
     }
 
     private boolean filtersOn() {
@@ -2046,18 +1827,6 @@ public class PageApps extends FrameLayout {
     }
 
     private int matchCount() { return matchCount; }
-
-    /** 分类 key 直接对应显示名，避免再走一遍中文名称猜测。 */
-    private String catLabelKey(String key) {
-        if ("game".equals(key)) return a.getString(R.string.cat_game);
-        if ("tool".equals(key)) return a.getString(R.string.cat_tool);
-        if ("special".equals(key)) return a.getString(R.string.cat_special);
-        if ("social".equals(key)) return a.getString(R.string.cat_social);
-        if ("trade".equals(key)) return a.getString(R.string.cat_trade);
-        if ("resource".equals(key)) return a.getString(R.string.cat_resource);
-        if ("other".equals(key)) return a.getString(R.string.cat_other);
-        return a.getString(R.string.cat_none);
-    }
 
     private class Adapter extends BaseAdapter {
         @Override public int getCount() { return shown.size(); }

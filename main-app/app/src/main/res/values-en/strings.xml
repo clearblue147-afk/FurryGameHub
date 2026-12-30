@@ -339,8 +339,6 @@ Daily logs kept. Seven days, crash logs kept.</string>
     <string name="plugin_state_label">Status</string>
     <string name="label_unknown">Unknown</string>
     <string name="action_uninstall_plugin">Uninstall plugin</string>
-    <string name="plugin_uninstall_title">Uninstall plugin?</string>
-    <string name="plugin_uninstall_message">The plugin and its local data will be removed. The main app is not affected.</string>
     <string name="plugin_uninstall_yes">Uninstall</string>
     <string name="plugin_uninstall_failed">Could not open the system uninstaller</string>
     <string name="plugins_tools">Plugin tools</string>

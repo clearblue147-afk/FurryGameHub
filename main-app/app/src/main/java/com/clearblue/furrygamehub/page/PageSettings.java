@@ -780,10 +780,6 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         UpdateNotice.show(a, Palette.of(a), null);
     }
 
-    private void showAnnouncement(final Activity a) {
-        UpdateNotice.show(a, p, null);
-    }
-
     /**
      * 设置项：纯文字一行，不给白底；按下时才浮出一层浅色，松手即消失；
      * 项与项之间用一道虚线隔开。

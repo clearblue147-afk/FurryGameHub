@@ -1028,16 +1028,6 @@ public class DetailActivity extends Activity implements com.clearblue.furrygameh
         }
     }
 
-    /** 取第一条可访问链接，用于详情页顶部的下载/访问按钮。 */
-    private String primaryUrl(DataStore.Software s) {
-        if (Pages.isUrl(s.backupLink)) return s.backupLink;
-        if (Pages.isUrl(s.link)) return s.link;
-        if (s.links != null) {
-            for (DataStore.Link l : s.links) if (l != null && Pages.isUrl(l.url)) return l.url;
-        }
-        return "";
-    }
-
     /** 分级横幅：不同等级用不同颜色和图形，避免把「含成人内容」看成「18+」。 */
     private View ratingBanner(DataStore.Software s, String rating) {
         int accent;

@@ -1619,12 +1619,6 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         root.addView(edge, lp);
     }
 
-    private void cycleLanguage() {
-        int next = (LocaleHelper.langIndex(this) + 1) % 3;
-        LocaleHelper.setLanguage(this, LocaleHelper.langCode(next));
-        recreate();
-    }
-
     private void rebuildLeftPanel() {
         if (leftSideLayer == null) return;
         int panelW = sidePanelWidthPx();
@@ -3707,14 +3701,6 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         }
         if (getIntent() != null) handleShare(getIntent());
         if (getIntent() != null) handleDeepLink(getIntent());
-    }
-
-    private String currentPageName() {
-        try {
-            return getString(TAB_TITLES[current]);
-        } catch (Throwable t) {
-            return getString(R.string.app_name);
-        }
     }
 
     /**

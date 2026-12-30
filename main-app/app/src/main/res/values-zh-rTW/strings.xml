@@ -339,8 +339,6 @@
     <string name="plugin_state_label">狀態</string>
     <string name="label_unknown">未知</string>
     <string name="action_uninstall_plugin">解除安裝外掛</string>
-    <string name="plugin_uninstall_title">解除安裝外掛？</string>
-    <string name="plugin_uninstall_message">外掛及其本機資料會被移除，主軟體不受影響。</string>
     <string name="plugin_uninstall_yes">解除安裝</string>
     <string name="plugin_uninstall_failed">無法開啟系統解除安裝介面</string>
     <string name="plugins_tools">外掛工具</string>

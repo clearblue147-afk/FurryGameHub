@@ -1,0 +1,42 @@
+FurryGameHub 1.7.0859（863）更新说明
+
+一、「忽略此版本」从上线起就没生效过（真 bug，已修）
+- Updater.skip() 会把跳过版本号写进本机，但检查更新时从不读它：
+  isSkipped() 定义了却零引用，所以点了「忽略此版本」，下次打开还是照弹同一个版本。
+- 修法：在 Updater.show(..., manual) 入口判断 —— 自动检查（manual=false）遇到
+  已忽略的 code 直接静默返回；手动点「检查更新」（manual=true）不受限制，自己点了就该看见。
+- 没改任何界面文案，也没动这四处的调用逻辑（主页、关于、设置、管理层更新面板）。
+
+二、插件权限总览：写好了但没挂入口（已接回）
+- Maintenance.perms() 是一整套三语权限总览面板（逐插件列声明权限 + 装没装），
+  但没有任何入口调用它，用户点不到。
+- 已在「维护中心 → 运行与诊断」里加「插件权限总览」一项。
+
+三、死代码清理：21 个零引用方法 + 5 个零引用字段
+- MainActivity：cycleLanguage、currentPageName。
+- DataStore：readLinks/readTags/readExtras/readPlatforms —— JSON 直读已被 AppDb（SQLite）取代，
+  AppDb 已完整填 links/tags/platforms/backupLink/ratingNote，这四条是迁移后的残留。
+- Online.msToNextSlot、CloudCardActivity.heroInset（固定返回 0 的桩）。
+- DetailActivity.primaryUrl（改成 backupLink/link 分流后遗留）。
+- MgmtActivity.drainParts（注释说「点导航跳转时用」，实际跳转走 waitThenJump 等块建完，这条路没人走）。
+- PageSettings.showAnnouncement、ProfileGuestActivity.webCount/historyCount（计数已内联）。
+- PagePlugins.showDownloadPrompt/showUninstall（下载与卸载确认已内联，这两套是旧版重复实现）。
+- PluginWare.copyFile（安装走 downloadThenInstall，没有本地复制需求）。
+- PageApps 旧标签筛选链：auditCell/quickRow/addTagGroup/addFixedTagGroup/addSheetFilter/
+  countCat/countKind/catLabelKey/addQuick/takeChipSlot/addChipRow/countTag/countLiveCat，
+  以及 RANDOM_SEED/SHEET_PAGE_SIZE/reviewedCache/tagCountCache/vpnCache 五个字段。
+  现役筛选走「先选字段再搜」那一套，这条链没有任何调用点。
+- 顺带删掉随之失效的 6 条三语字符串（plugin_uninstall_title/message）。
+
+四、清理过程中差点犯的错（记下来，防以后重复）
+- 「零引用」判定必须把 `this.xxx` / `m.xxx` 这种带前缀的调用也算进去。
+  第一版正则排除了带点的形式，把 Mq.gate（实际被 m.gate() 调用两次）判成死代码，
+  还把 PageApps 的 selectedBar/selectedScroll/auditGesture 字段删了，编译立刻报 17 个错；
+  三个字段已按原样补回，重新编译通过。
+- 结论：删任何东西之前先编译一遍，编译通过才算删干净；报错就按原声明恢复，不硬改调用点。
+
+五、验证
+- compileReleaseJavaWithJavac 通过；lint 0 error / 374 warnings（862 是 373，
+  多出的 1 条是删 string 后另一处引用变成 UnusedResources，不是新代码问题）。
+- APK 2,720,154 字节（比 862 小 3.5KB），签名 SHA-256
+  30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6（与其他版本一致）。
