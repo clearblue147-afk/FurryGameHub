@@ -1,0 +1,21 @@
+Furry Game Hub 1.7.0870（versionCode 874）
+
+一、横屏应用页抽屉唤出条
+- 问题：唤出条原为贴左边缘的竖向小条（26×76dp），与软件自带「从左边滑出侧栏」的手势区重叠，两者抢触摸。
+- 处理：改为 84×28dp 横向小胶囊，位置在屏幕下沿正中（离系统导航条 8dp），左边缘不再有任何可点区域。未展开显示 ▲，展开后变 ▼；点一下或上下划均可开合。
+
+二、抽屉面板压状态栏
+- 问题：横屏抽屉面板是零内边距的新列，标题「应用」被画到屏幕顶沿，盖住状态栏时间。
+- 处理：EdgeDrawer 新增 insetContent()，对面板内容抬 SystemBars 内边距（左+10 / 上+8 / 右 12 / 下+12 dp）；若面板首层是滚动壳，自动往下钻一层，把内边距加在带底色的那一层，避免顶部露出没底色的缝。
+
+三、抽屉里的计数被切
+- 问题：「全部/已审/未审/VPN」一格只有六十来 dp，六位数照原样写会被硬裁，1073736 显示成 10737。
+- 处理：横屏时改短写（中文 107.4万，英文 1.07M/k），计数与页码加单行 + 省略号兜底。
+
+四、验证
+- compileReleaseJavaWithJavac：BUILD SUCCESSFUL
+- :app:lintRelease：No issues found
+- assembleRelease：签名 SHA-256 与既有发布证书一致（30ea81fb…b837f6）
+
+五、其它
+- 本次只动 ui/EdgeDrawer.java、page/PageApps.java、ui/GlassSegment.java，未改任何文案与版式常量。
