@@ -3,10 +3,15 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0880（versionCode 884）**
+- 版本：**1.7.0881（versionCode 885）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0881（885）· 可清理本机用户名单快照
+
+- 设置 → 存储占用新增「本机用户名单快照」一行：显示位数与占用，点一下清掉（清掉后断网没有名单，回用户页重新从云端读）。
+- 存储清单补上该项；名片离线副本单独一行，互不影响。`CloudCard` 新增 `userCacheCount/userCacheBytes`。
 
 ## 1.7.0880（884）· 名片先存本机、自动上传可关
 

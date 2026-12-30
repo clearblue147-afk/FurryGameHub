@@ -3168,6 +3168,21 @@ public final class CloudCard {
         try { userCacheFile(c).delete(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
     }
 
+    /** 本机名单快照里现在存了多少位（设置里显示、清理前后对比用）。 */
+    public static int userCacheCount(Context c) {
+        return loadUserCache(c).length();
+    }
+
+    /** 本机名单快照占多少字节。 */
+    public static long userCacheBytes(Context c) {
+        try {
+            java.io.File f = userCacheFile(c);
+            return f.isFile() ? f.length() : 0L;
+        } catch (Throwable t) {
+            return 0L;
+        }
+    }
+
     /** 管理层把某个号彻底清掉后，本机快照里那条也要删，否则列表会一直挂着它。 */
     public static void dropUserCache(Context c, String id) {
         try {

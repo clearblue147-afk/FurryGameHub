@@ -1082,6 +1082,8 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
         /* 名片离线副本：断网还能看名片的代价，占用很小，但要让人看得见、能清 */
         long cardBytes = dirSize(new File(a.getFilesDir(), "cardcache"));
         int cardCount = com.clearblue.furrygamehub.data.CardCache.count(a);
+        int ucCount = com.clearblue.furrygamehub.data.CloudCard.userCacheCount(a);
+        long ucBytes = com.clearblue.furrygamehub.data.CloudCard.userCacheBytes(a);
         Runtime rt = Runtime.getRuntime();
         long ramUsed = rt.totalMemory() - rt.freeMemory();
         long ramMax = rt.maxMemory();
@@ -1099,6 +1101,8 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                         + Downloads.mb(profileBytes) + L10n.tr(a, " · ", " · ", " · ") + photoCount
                         + L10n.tr(a, " 张精选", " 張精選", " highlights")
                         + "\n" + L10n.tr(a, "壁纸：", "壁紙：", "Wallpaper: ") + Downloads.mb(wallBytes)
+                        + "\n" + L10n.tr(a, "本机用户名单快照：", "本機使用者名單快照：", "Local user list snapshot: ")
+                        + ucCount + L10n.tr(a, " 位 · ", " 位 · ", " entries · ") + Downloads.mb(ucBytes)
                         + "\n" + L10n.tr(a, "名片离线副本：", "名片離線副本：", "Card offline copies: ")
                         + cardCount + L10n.tr(a, " 张 · ", " 張 · ", " · ") + Downloads.mb(cardBytes)
                         + "\n" + L10n.tr(a, "操作审计（本机）：", "操作審計（本機）：", "Audit log (this phone): ")
@@ -1131,6 +1135,26 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
             }
         });
         body.addView(cleanApk);
+
+        LinearLayout cleanUsers = Sheet.row(a, p,
+                L10n.tr(a, "清理本机用户名单快照", "清理本機使用者名單快照", "Clear local user list snapshot"),
+                L10n.tr(a, "当前 ", "目前 ", "Now ") + com.clearblue.furrygamehub.data.CloudCard.userCacheCount(a)
+                        + L10n.tr(a, " 位 · 清掉后断网就没有名单，回到用户页会重新从云端读",
+                        " 位 · 清掉後斷網就沒有名單，回到使用者頁會重新從雲端讀",
+                        " entries · without it, offline shows no list; reopening reads the cloud again"), p.text);
+        cleanUsers.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                com.clearblue.furrygamehub.data.CloudCard.clearUserCache(a);
+                Toast.makeText(a, L10n.tr(a, "已清掉本机名单快照，回到用户页会重新从云端读",
+                                "已清掉本機名單快照，回到使用者頁會重新從雲端讀",
+                                "Local snapshot cleared; reopening the users page reads the cloud again"),
+                        Toast.LENGTH_SHORT).show();
+                try { a.recreate(); } catch (Throwable ignored) {
+                    com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");
+                }
+            }
+        });
+        body.addView(cleanUsers);
 
         LinearLayout cleanCard = Sheet.row(a, p, L10n.tr(a, "清理名片离线副本", "清理名片離線副本", "Clear offline card copies"),
                 L10n.tr(a, "当前 ", "目前 ", "Now ") + com.clearblue.furrygamehub.data.CardCache.count(a)
