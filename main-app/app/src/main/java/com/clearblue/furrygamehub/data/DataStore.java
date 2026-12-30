@@ -107,17 +107,25 @@ public class DataStore {
         // Robolectric 里每个测试都会重建 Application，预读线程只会拖慢用例，也没有收益。
         if ("robolectric".equals(Build.FINGERPRINT)) return;
         preloading = true;
-        new Thread(new Runnable() {
+        Thread t = new Thread(new Runnable() {
             @Override public void run() {
+                /* 后台优先级：解析 33MB JSON、拷 60MB 库都不该跟首屏抢 CPU 时间片 */
+                try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND); }
+                catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DataStore"); }
                 try { get(c.getApplicationContext()); }
                 catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DataStore"); }
+                /* 两件事之间让一下：首屏建页、首帧绘制都发生在这几秒里，
+                   连续两段重活会把主线程饿到系统提示无响应。 */
+                try { Thread.sleep(280L); } catch (Throwable ignored) { }
                 /* 首次启动要把 60MB 的 apps.db 从 assets 拷到私有目录，放在这个后台线程里做完，
                    免得用户点进应用页时在主线程卡住。 */
                 try { AppDb.get(c.getApplicationContext()); }
                 catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "DataStore"); }
                 finally { preloading = false; }
             }
-        }, "data-preload").start();
+        }, "data-preload");
+        try { t.setPriority(Thread.MIN_PRIORITY); } catch (Throwable ignored) { }
+        t.start();
     }
 
     /** 语言切换后清空缓存，下一次读取按新语言重建。 */

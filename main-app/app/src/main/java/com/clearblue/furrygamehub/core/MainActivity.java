@@ -319,7 +319,8 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                             "Preparing library " + pct + "%"));
                 }
                 if (com.clearblue.furrygamehub.data.AppDb.prepared()) {
-                    recreate();
+                    if (rootView == null) enterMain();
+                    else recreate();
                 } else if (prepTries < 190) {
                     pollPrep();
                 } else {
@@ -364,12 +365,27 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         super.attachBaseContext(LocaleHelper.wrap(base));
     }
 
+    /** 排到主线程稍后再跑；Activity 已经关了就不跑。 */
+    private void later(long ms, final Runnable r) {
+        try {
+            prepHandler.postDelayed(new Runnable() {
+                @Override public void run() {
+                    if (isFinishing() || isDestroyed()) return;
+                    try { r.run(); } catch (Throwable ignored) {
+                        com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity.later");
+                    }
+                }
+            }, ms);
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity.later"); }
+    }
+
     /** 冷启动打点：从进 onCreate 到第一次 onResume 结束的毫秒数，写进运行日志备查。 */
     private long bootAt;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        Boot.onActivityCreate(Boot.ageMs());
         if (state == null) bootAt = android.os.SystemClock.uptimeMillis();
         /* 横屏右键/三键栏也铺到导航栏后面，避免侧栏底部出现一条被截断的黑带；
            实际底部高度仍由 applySystemBarInsets 让给导航项。 */
@@ -451,8 +467,28 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 /* 准备页画不出来就继续走正常流程，让后台线程慢慢就绪 */
             }
         }
+        enterMain();
+    }
+
+    /**
+     * 真正进入主界面。冷启动与「解压准备页跑完」都走这一条，
+     * 不再用 recreate() —— 重建会把 Activity 拆一遍再建一遍，等于把入口的活干两遍。
+     */
+    private void enterMain() {
         try {
             setContentView(buildRoot());
+            Boot.onUiSet(Boot.ageMs());
+            final android.view.View decor = getWindow().getDecorView();
+            decor.post(new Runnable() {
+                @Override public void run() {
+                    Boot.onFirstFrame(Boot.ageMs());
+                    /* 首帧后再看 2 秒：这段正是「进去了却被系统判定无响应」的窗口，
+                       把最长的一帧间隔记下来，配合 UiWatch 的主线程栈就能定位。 */
+                    decor.postDelayed(new Runnable() {
+                        @Override public void run() { Boot.reportOnce(); }
+                    }, 2000L);
+                }
+            });
         } catch (Throwable t) {
             /* 页面构建失败时给一个能操作的兜底页，而不是让启动直接闪退。 */
             try { CrashLog.write(this, Thread.currentThread(), t); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
@@ -3459,7 +3495,14 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         annForeground = true;
         checkAnnounce();
         startAnnPoll();
-        try { com.clearblue.furrygamehub.data.UpdateLock.refreshIfStale(this, 5 * 60 * 1000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+        /* 下面几件都排到首帧之后：它们各自要读偏好、连云端，堆在进屏那一刻会跟建页撞车。
+           排序按「用户多久会用到」：更新锁 2s、水印 1.2s、统计 1.8s、崩溃补发 2.5s。 */
+        later(2000L, new Runnable() {
+            @Override public void run() {
+                try { com.clearblue.furrygamehub.data.UpdateLock.refreshIfStale(MainActivity.this, 5 * 60 * 1000L); }
+                catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            }
+        });
         /* 管理层设了最低版本就把这台挡住；先按缓存判断，不让它拖慢首屏 */
         try {
             com.clearblue.furrygamehub.data.MinVersion.refreshIfStale(this, 10 * 60 * 1000L);
@@ -3480,7 +3523,12 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         /* 在线心跳：前台、后台都发，进程被清掉自然就停；五分钟一格，按北京时间整点。 */
         try { com.clearblue.furrygamehub.data.Online.start(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
         /* 上次崩了没发出去的崩溃记录、以及排队的：启动后补发一次。 */
-        try { com.clearblue.furrygamehub.data.CrashReport.flush(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+        later(2500L, new Runnable() {
+            @Override public void run() {
+                try { com.clearblue.furrygamehub.data.CrashReport.flush(MainActivity.this); }
+                catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            }
+        });
         /* 订阅的合集隔半小时自动核一次有没有更新，别等用户自己去点「拉一轮」。 */
         try {
             final android.app.Activity self = this;
@@ -3506,12 +3554,21 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
                 }
             }, 1400);
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
-        try { com.clearblue.furrygamehub.data.CloudCard.applyWm(this); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+        later(1200L, new Runnable() {
+            @Override public void run() {
+                try { com.clearblue.furrygamehub.data.CloudCard.applyWm(MainActivity.this); }
+                catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            }
+        });
         /* 统计记录：先把本地快照补回 pref，再按时间戳跟云端双向对一次（半小时最多一次）。 */
-        try {
-            com.clearblue.furrygamehub.data.Stats.restore(this);
-            com.clearblue.furrygamehub.data.Stats.syncCloudIfDue(this);
-        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+        later(1800L, new Runnable() {
+            @Override public void run() {
+                try {
+                    com.clearblue.furrygamehub.data.Stats.restore(MainActivity.this);
+                    com.clearblue.furrygamehub.data.Stats.syncCloudIfDue(MainActivity.this);
+                } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            }
+        });
         /* 回到前台就补一次：上次 GitHub 没连上时存下的那份（只留最新一次），通了就直接替换上去。 */
         try {
             if (CloudCard.hasPending(this)) CloudCard.retryPending(this, null);

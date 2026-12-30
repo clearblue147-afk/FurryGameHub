@@ -24,6 +24,7 @@ public class FghApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        try { Boot.begin(); } catch (Throwable ignored) { }
         try {
             CrashLog.install(this);
         } catch (Throwable ignored) {

@@ -269,8 +269,24 @@ public class PageApps extends FrameLayout {
         /* 顶栏最右一栏：收藏总页入口。分段控件让位，胶囊固定宽度不挤压文字。 */
         LinearLayout auditRow = Ui.row(a);
         auditRow.setGravity(Gravity.CENTER_VERTICAL);
-        auditBar.setLayoutParams(new LinearLayout.LayoutParams(0, Ui.dp(a, 42), 1f));
-        auditRow.addView(auditBar);
+        boolean narrowPanel = split;
+        if (narrowPanel) {
+            /* 抽屉只有屏幕的三分之一，五个分段硬塞进这一行 → 每格六十来 dp，计数被切成「107…」、
+               点不到的项也没有任何办法滑过去。这里给每格 92dp 的下限，外面套一层横向滚动：
+               看得清、也滑得动。 */
+            int cells = Math.max(4, auditKeys().length);
+            auditBar.setLayoutParams(new LinearLayout.LayoutParams(
+                    Ui.dp(a, 92) * cells, Ui.dp(a, 42)));
+            android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(a);
+            hs.setHorizontalScrollBarEnabled(false);
+            hs.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            hs.addView(auditBar, new android.widget.HorizontalScrollView.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 42)));
+            auditRow.addView(hs, new LinearLayout.LayoutParams(0, Ui.dp(a, 42), 1f));
+        } else {
+            auditBar.setLayoutParams(new LinearLayout.LayoutParams(0, Ui.dp(a, 42), 1f));
+            auditRow.addView(auditBar);
+        }
         TextView favChip = FavSheet.chip(a, p);
         LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 42));
@@ -308,9 +324,13 @@ public class PageApps extends FrameLayout {
             page.addView(caveat);
         }
 
-        // 工具条：搜索 + 排序 + 筛选。三者同一行，搜索占满剩余宽度。
+        // 工具条：搜索 + 范围 + 排序 + 标签。
+        // 宽屏一行放完；横屏三分之一的窄抽屉里拆成两行——搜索独占一行，
+        // 按钮那一行外面套横向滚动，免得「标签」被挤到屏幕外、点都点不到。
         LinearLayout tools = Ui.row(a);
         tools.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout btnRow = Ui.row(a);
+        btnRow.setGravity(Gravity.CENTER_VERTICAL);
         SearchEditText search = new SearchEditText(a);
         searchBox = search;
         search.setSingleLine(true);
@@ -326,9 +346,7 @@ public class PageApps extends FrameLayout {
                     : Ui.bgStroke(a, p.surfaceAlt, 9, p.divider, 1));
         }
         search.setPadding(Ui.dp(a, 13), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
-        /* 横屏/窄窗口时这一行还有三个方块按钮，别让搜索框被压到只剩几 dp */
         search.setMinWidth(Ui.dp(a, 120));
-        tools.addView(search, new LinearLayout.LayoutParams(0, Ui.dp(a, 44), 1f));
         SearchBox.fix(a, search);
         if (query.length() > 0) { search.setText(query); search.setSelection(query.length()); }
         search.addTextChangedListener(new TextWatcher() {
@@ -339,15 +357,23 @@ public class PageApps extends FrameLayout {
             }
             @Override public void afterTextChanged(Editable s) {}
         });
+        if (narrowPanel) {
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 44));
+            slp.topMargin = Ui.dp(a, 10);
+            page.addView(search, slp);
+        } else {
+            tools.addView(search, new LinearLayout.LayoutParams(0, Ui.dp(a, 44), 1f));
+        }
 
-        tools.addView(Ui.hspacer(a, 6));
+        btnRow.addView(Ui.hspacer(a, narrowPanel ? 0 : 6));
         final TextView scopeBtn = squareButton(scopeLabel());
         scopeBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { scopeSheet(scopeBtn); }
         });
-        tools.addView(scopeBtn);
+        btnRow.addView(scopeBtn);
 
-        tools.addView(Ui.hspacer(a, 8));
+        btnRow.addView(Ui.hspacer(a, 8));
         sortBtn = squareButton(L10n.tr(a, "名称", "名稱", "Name"));
         sortBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -364,9 +390,9 @@ public class PageApps extends FrameLayout {
                 }
             }
         });
-        tools.addView(sortBtn);
+        btnRow.addView(sortBtn);
 
-        tools.addView(Ui.hspacer(a, 8));
+        btnRow.addView(Ui.hspacer(a, 8));
         filterBtn = squareButton(L10n.tr(a, "标签", "標籤", "Tags"));
         filterBtn.setTextColor(p.primary);
         filterBtn.setBackground(spring ? SpringStyle.fill(a, SpringStyle.accent(a), 0)
@@ -376,11 +402,26 @@ public class PageApps extends FrameLayout {
         filterBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openSheet(); }
         });
-        tools.addView(filterBtn);
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.topMargin = Ui.dp(a, 10);
-        page.addView(tools, tp);
+        btnRow.addView(filterBtn);
+
+        if (narrowPanel) {
+            android.widget.HorizontalScrollView btnScroll = new android.widget.HorizontalScrollView(a);
+            btnScroll.setHorizontalScrollBarEnabled(false);
+            btnScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            btnScroll.addView(btnRow, new android.widget.HorizontalScrollView.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            blp.topMargin = Ui.dp(a, 8);
+            page.addView(btnScroll, blp);
+        } else {
+            tools.addView(btnRow, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tp.topMargin = Ui.dp(a, 10);
+            page.addView(tools, tp);
+        }
 
         buildSelectedBar(page);
         if (split) {
@@ -527,9 +568,10 @@ public class PageApps extends FrameLayout {
     private String shortCount(int n) {
         if (n < 10000) return String.valueOf(n);
         boolean en = "en".equals(L10n.tr(a, "zh", "tw", "en"));
-        if (!en) return trimZero(n / 10000.0) + L10n.tr(a, "万", "萬", "万");
-        if (n >= 1000000) return trimZero(n / 1000000.0) + "M";
-        return trimZero(n / 1000.0) + "k";
+        /* 一格只有 92dp：小数点那一位留着反而把数字挤出去，取整就够了 */
+        if (!en) return (n / 10000) + L10n.tr(a, "万", "萬", "万");
+        if (n >= 1000000) return (n / 1000000) + "M";
+        return (n / 1000) + "k";
     }
 
     private static String trimZero(double v) {

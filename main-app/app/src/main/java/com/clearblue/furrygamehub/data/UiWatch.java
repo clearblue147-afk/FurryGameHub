@@ -12,8 +12,11 @@ import android.os.Looper;
  */
 public final class UiWatch {
 
-    /** 超过这么久没回话就算卡住。 */
+    /** 稳定期超过这么久没回话就算卡住。 */
     private static final long STALL_MS = 2500L;
+    /** 冷启动后 20 秒内门槛放低：这段时间本来活就多，卡 1.2 秒就值得记一笔。 */
+    private static final long STARTUP_MS = 1200L;
+    private static final long STARTUP_WINDOW_MS = 20000L;
     /** 同一次卡顿只记一条，别把日志刷满。 */
     private static final long REPORT_GAP_MS = 8000L;
 
@@ -52,9 +55,12 @@ public final class UiWatch {
                         Thread.sleep(1000L);
                         if (!foreground) continue;
                         long gap = System.currentTimeMillis() - beat;
-                        if (gap < STALL_MS) continue;
+                        long age = com.clearblue.furrygamehub.core.Boot.ageMs();
+                        boolean startup = age >= 0 && age < STARTUP_WINDOW_MS;
+                        if (startup) com.clearblue.furrygamehub.core.Boot.noteGap(gap);
+                        if (gap < (startup ? STARTUP_MS : STALL_MS)) continue;
                         long now = System.currentTimeMillis();
-                        if (now - lastReport < REPORT_GAP_MS) continue;
+                        if (now - lastReport < (startup ? 3000L : REPORT_GAP_MS)) continue;
                         lastReport = now;
                         String where = "";
                         try {
@@ -70,7 +76,8 @@ public final class UiWatch {
                             }
                         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UiWatch"); }
                         try {
-                            com.clearblue.furrygamehub.core.AppLog.add("ui", "界面卡住 " + gap + "ms，主线程停在这里：" + where);
+                            com.clearblue.furrygamehub.core.AppLog.add("ui",
+                                    (startup ? "启动期卡住 " : "界面卡住 ") + gap + "ms，主线程停在这里：" + where);
                         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UiWatch"); }
                     } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UiWatch"); }
                 }

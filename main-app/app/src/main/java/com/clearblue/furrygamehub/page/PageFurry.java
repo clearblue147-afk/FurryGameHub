@@ -19,6 +19,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -42,8 +43,13 @@ public class PageFurry extends FrameLayout {
     private final java.util.IdentityHashMap<DataStore.FurrySite, Integer> idxOf =
             new java.util.IdentityHashMap<DataStore.FurrySite, Integer>();
     /** 当前已经放到列表里的条数：146/85 条一次全建太浪费，按段往后追加。 */
-    private int limit = 30;
-    private static final int SEG = 30;
+    /** 一页 30 条，固定分页条钉在搜索框下面：不再靠"滑到底自动追加"，页码看得见、也随时能跳。 */
+    private static final int PAGE = 30;
+    private int pageNo = 0;
+    private TextView pagerPrev;
+    private TextView pagerNext;
+    private TextView pagerTotal;
+    private EditText pagerInput;
     private String query = "";
 
     private static int section = 0;
@@ -120,6 +126,8 @@ public class PageFurry extends FrameLayout {
             }
         });
 
+        buildPager(root);
+
         list = new ListView(a);
         list.setDivider(null);
         list.setDividerHeight(0);
@@ -136,18 +144,14 @@ public class PageFurry extends FrameLayout {
             @Override public void onScrollStateChanged(android.widget.AbsListView v, int st) {}
             @Override public void onScroll(android.widget.AbsListView v, int first, int visible, int total) {
                 scrollPos = first;
-                /* 滑到已显示部分的底部附近就再放一段出来；数据已经在本机，追加不卡 */
-                if (total > 0 && first + visible >= total - 3 && limit < current.size()) {
-                    limit = Math.min(current.size(), limit + SEG);
-                    adapter.notifyDataSetChanged();
-                }
             }
         });
         list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View v, int pos, long id) {
-                if (pos < 0 || pos >= current.size()) return;
-                DataStore.FurrySite s = current.get(pos);
+                int real = pageNo * PAGE + pos;
+                if (real < 0 || real >= current.size()) return;
+                DataStore.FurrySite s = current.get(real);
                 Integer gi = idxOf.get(s);
                 DetailActivity.open(PageFurry.this.a, DetailActivity.TYPE_FURRY,
                         gi == null ? 0 : gi.intValue(), s.name);
@@ -171,6 +175,146 @@ public class PageFurry extends FrameLayout {
 
         buildTabs();
         setSection(section);
+    }
+
+    /**
+     * 固定分页条：钉在搜索框下面，页数、当前页与「上一页 / 下一页 / 跳」始终在视野里。
+     * 原先滑到底自动追加，一超出屏幕就看不出还有多少内容，也翻不到下一页。
+     */
+    private void buildPager(LinearLayout root) {
+        LinearLayout bar = Ui.row(a);
+        bar.setGravity(Gravity.CENTER);
+        pagerPrev = pagerButton("‹");
+        pagerPrev.setContentDescription(L10n.tr(a, "上一页", "上一頁", "Previous page"));
+        pagerPrev.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { goPage(pageNo - 1); }
+        });
+        bar.addView(pagerPrev);
+
+        pagerInput = new EditText(a);
+        pagerInput.setSingleLine(true);
+        pagerInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        pagerInput.setGravity(Gravity.CENTER);
+        pagerInput.setTextSize(13);
+        pagerInput.setTextColor(p.text);
+        pagerInput.setHintTextColor(p.textSub);
+        pagerInput.setSelectAllOnFocus(true);
+        pagerInput.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        pagerInput.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
+                : Ui.bgStroke(a, p.surfaceAlt, 7, p.divider, 1));
+        pagerInput.setPadding(Ui.dp(a, 3), 0, Ui.dp(a, 3), 0);
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(Ui.dp(a, 52), Ui.dp(a, 34));
+        ip.leftMargin = Ui.dp(a, 6);
+        ip.rightMargin = Ui.dp(a, 4);
+        bar.addView(pagerInput, ip);
+        pagerInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override public boolean onEditorAction(TextView v, int actionId, android.view.KeyEvent event) {
+                if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                        || (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER)) {
+                    jumpToPage();
+                    return true;
+                }
+                return false;
+            }
+        });
+
+        pagerTotal = Ui.tv(a, "", 12, p.textSub, false);
+        pagerTotal.setGravity(Gravity.CENTER);
+        pagerTotal.setSingleLine(true);
+        pagerTotal.setEllipsize(TextUtils.TruncateAt.END);
+        bar.addView(pagerTotal, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 34)));
+
+        pagerNext = pagerButton("›");
+        pagerNext.setContentDescription(L10n.tr(a, "下一页", "下一頁", "Next page"));
+        pagerNext.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { goPage(pageNo + 1); }
+        });
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 34));
+        np.leftMargin = Ui.dp(a, 4);
+        bar.addView(pagerNext, np);
+
+        TextView jump = pagerButton(L10n.tr(a, "跳", "跳", "Go"));
+        jump.setContentDescription(L10n.tr(a, "跳到输入的页码", "跳到輸入的頁碼", "Go to page"));
+        jump.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { jumpToPage(); }
+        });
+        LinearLayout.LayoutParams jp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 34));
+        jp.leftMargin = Ui.dp(a, 4);
+        bar.addView(jump, jp);
+
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(a);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setFillViewport(true);
+        hs.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        hs.addView(bar, new android.widget.HorizontalScrollView.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(a, 34)));
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 40));
+        bp.topMargin = Ui.dp(a, 6);
+        root.addView(hs, bp);
+        syncPager();
+    }
+
+    private TextView pagerButton(CharSequence text) {
+        TextView t = Ui.tv(a, text, 13, p.text, true);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setPadding(Ui.dp(a, 12), 0, Ui.dp(a, 12), 0);
+        t.setBackground(GlassStyle.on(a) ? GlassStyle.row(a, p.primary)
+                : Ui.bgStroke(a, p.surfaceAlt, 7, p.divider, 1));
+        t.setClickable(true);
+        return t;
+    }
+
+    private int pageCount() {
+        return Math.max(1, (current.size() + PAGE - 1) / PAGE);
+    }
+
+    private void syncPager() {
+        if (pagerPrev == null || pagerNext == null || pagerTotal == null) return;
+        int total = pageCount();
+        if (pageNo >= total) pageNo = total - 1;
+        if (pageNo < 0) pageNo = 0;
+        boolean any = !current.isEmpty();
+        pagerPrev.setEnabled(any && pageNo > 0);
+        pagerPrev.setAlpha(any && pageNo > 0 ? 1f : 0.35f);
+        pagerNext.setEnabled(any && pageNo + 1 < total);
+        pagerNext.setAlpha(any && pageNo + 1 < total ? 1f : 0.35f);
+        pagerTotal.setText(" / " + total + L10n.tr(a, " 页", " 頁", " p"));
+        if (pagerInput != null) {
+            pagerInput.setText(String.valueOf(pageNo + 1));
+            pagerInput.setSelection(pagerInput.length());
+        }
+    }
+
+    private void jumpToPage() {
+        if (pagerInput == null) return;
+        String raw = pagerInput.getText().toString().trim();
+        if (raw.length() == 0) { syncPager(); return; }
+        int n;
+        try { n = Integer.parseInt(raw); } catch (Exception e) { syncPager(); return; }
+        goPage(n - 1);
+        pagerInput.clearFocus();
+        android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
+                a.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(pagerInput.getWindowToken(), 0);
+    }
+
+    private void goPage(int target) {
+        int total = pageCount();
+        int t = Math.max(0, Math.min(total - 1, target));
+        if (t == pageNo) { syncPager(); return; }
+        pageNo = t;
+        scrollPos = 0;
+        if (adapter != null) adapter.notifyDataSetChanged();
+        if (list != null) {
+            list.setSelection(0);
+            Fx.revealOnScroll(list, LocaleHelper.animFactor(a));
+        }
+        syncPager();
     }
 
     private void buildTabs() {
@@ -236,9 +380,10 @@ public class PageFurry extends FrameLayout {
                     .toLowerCase(java.util.Locale.ROOT);
             if (hay.contains(q)) current.add(s);
         }
-        limit = Math.min(current.size(), Math.max(SEG, limit));
-        if (limit < SEG) limit = Math.min(current.size(), SEG);
+        pageNo = 0;
+        scrollPos = 0;
         adapter.notifyDataSetChanged();
+        syncPager();
         if (list != null && q.length() > 0) list.setSelection(0);
     }
 
@@ -307,13 +452,14 @@ public class PageFurry extends FrameLayout {
     private class Adapter extends BaseAdapter {
         @Override
         public int getCount() {
-            /* 只放出 limit 条：146/85 条的整段一次全建，滚动会一顿一顿的 */
-            return Math.min(limit, current.size());
+            /* 一页只画 30 条：整段一次全建会一顿一顿的，页与页之间靠固定分页条切换 */
+            int left = current.size() - pageNo * PAGE;
+            return Math.max(0, Math.min(PAGE, left));
         }
 
         @Override
         public Object getItem(int position) {
-            return current.get(position);
+            return current.get(pageNo * PAGE + position);
         }
 
         @Override
@@ -383,7 +529,9 @@ public class PageFurry extends FrameLayout {
                 h = (RowHolder) convertView.getTag(R.id.tag_row_holder);
             }
 
-            DataStore.FurrySite s = current.get(position);
+            int real = pageNo * PAGE + position;
+            if (real < 0 || real >= current.size()) return convertView;
+            DataStore.FurrySite s = current.get(real);
             h.name.setText(s.name);
             h.sub.setText(nz(s.desc).length() > 0 ? s.desc : s.en);
             if (Pages.isUrl(s.link)) {
