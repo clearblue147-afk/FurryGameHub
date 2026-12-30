@@ -3,10 +3,16 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.8.0901（versionCode 905）**
+- 版本：**1.8.0902（versionCode 906）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.8.0902（906）· 关于页补齐 QQ 群聊二～五群
+
+- 「官方账号 / 群聊 / 频道 → QQ」原来只有一条群，现在一群到五群齐全，每条带群号与邀请链接。
+- 一群 `1073369724`（沿用旧链接）、二群 `1139684073`、三群 `1134620799`、四群 `1139687403`、五群 `1142125526`。
+- 简体 / 繁體 / English 三语同步补齐，逻辑未动。
 
 ## 1.8.0901（905）· 全工程自检：修掉一批真问题
 

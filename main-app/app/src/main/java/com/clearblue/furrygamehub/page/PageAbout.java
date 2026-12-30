@@ -130,9 +130,21 @@ public class PageAbout extends FrameLayout {
         OFFICIAL.add(new Acc("qq", "ClearBlue 清蓝 QQ", "ClearBlue 清藍 QQ", "ClearBlue on QQ",
                 "QQ · ClearBlue清蓝", "QQ · ClearBlue清藍", "QQ · ClearBlue",
                 "https://qm.qq.com/q/V2eYXVWp66"));
-        OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 群聊", "獸遊聚集 QQ 群聊", "Furry Game Hub QQ group",
+        OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 一群", "獸遊聚集 QQ 一群", "Furry Game Hub QQ group 1",
                 "Furry Game Hub 兽游聚集", "Furry Game Hub 獸遊聚集", "Furry Game Hub",
                 "https://qun.qq.com/universal-share/share?ac=1&authKey=3abfHCSr%2BfLWJVUh81ACe%2BrJprqsA9ZIucQNdQWy7NUU1bwVBByyuHg7isx7xjAy&busi_data=eyJncm91cENvZGUiOiIxMDczMzY5NzI0IiwidG9rZW4iOiI5TTlwcXF1eWpQTzRucmFLRkpJY3N2bDNyQnBpUHVKSXFuWFBtOXdBL054WXhkRVVjTGJRTnNMRm1qRk9hSWtZIiwidWluIjoiNTUxMzc5ODMxIn0%3D&data=gsOUAMcO_3VrnNOcJ0xSykUTGHp5-H884mAm05oXaguRK2lI7RfUPpkr2kp2ah_2v1z00GU29c4y7erPFqDT7w&svctype=4&tempid=h5_group_info"));
+        OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 二群", "獸遊聚集 QQ 二群", "Furry Game Hub QQ group 2",
+                "群号 1139684073 · 点击加入", "群號 1139684073 · 點擊加入", "Group 1139684073 · tap to join",
+                "https://qm.qq.com/q/OVCvFj43Cg"));
+        OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 三群", "獸遊聚集 QQ 三群", "Furry Game Hub QQ group 3",
+                "群号 1134620799 · 点击加入", "群號 1134620799 · 點擊加入", "Group 1134620799 · tap to join",
+                "https://qm.qq.com/q/1MAq6pHy76"));
+        OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 四群", "獸遊聚集 QQ 四群", "Furry Game Hub QQ group 4",
+                "群号 1139687403 · 点击加入", "群號 1139687403 · 點擊加入", "Group 1139687403 · tap to join",
+                "https://qm.qq.com/q/brlYh29yKs"));
+        OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 五群", "獸遊聚集 QQ 五群", "Furry Game Hub QQ group 5",
+                "群号 1142125526 · 点击加入", "群號 1142125526 · 點擊加入", "Group 1142125526 · tap to join",
+                "https://qm.qq.com/q/7oaji1hh9S"));
         OFFICIAL.add(new Acc("qq", "兽游聚集 QQ 频道", "獸遊聚集 QQ 頻道", "FurryGameHub QQ channel",
                 "FurryGameHub 兽游聚集", "FurryGameHub 獸遊聚集", "FurryGameHub",
                 "https://pd.qq.com/s/wbri7rc?b=9"));
