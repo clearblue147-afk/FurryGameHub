@@ -402,6 +402,9 @@ public class PageApps extends FrameLayout {
             panelScroll.addView(page, new ScrollView.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             drawer = EdgeDrawer.install(a, this, panelScroll, root, EdgeDrawer.widthFor(a), p);
+            if (drawer != null) drawer.setBeforeOpen(new Runnable() {
+                @Override public void run() { closeSheetIfOpen(); }
+            });
         }
         buildSheet();
         applyFilter();
@@ -1031,10 +1034,13 @@ public class PageApps extends FrameLayout {
         if (sheetRail) {
             sheetWidth = full;
             LayoutParams lp = new LayoutParams(full, ViewGroup.LayoutParams.MATCH_PARENT);
-            lp.gravity = Gravity.END | Gravity.TOP;
+            /* 标签面板贴哪一侧由设置决定：默认右侧，跟左侧功能抽屉错开；
+               选「左侧」时抽屉打开会自动把面板收起来，不会两层叠着。 */
+            boolean tagsLeft = com.clearblue.furrygamehub.data.DrawerCfg.tagsSide(a) == 1;
+            lp.gravity = (tagsLeft ? Gravity.START : Gravity.END) | Gravity.TOP;
             lp.topMargin = SystemBars.top() + Ui.dp(a, 10);
             lp.bottomMargin = SystemBars.bottom() + Ui.dp(a, 10);
-            lp.rightMargin = Ui.dp(a, 10);
+            if (tagsLeft) lp.leftMargin = Ui.dp(a, 10); else lp.rightMargin = Ui.dp(a, 10);
             sheet.setLayoutParams(lp);
             sheetWidth = full;
         } else {
@@ -1212,8 +1218,22 @@ public class PageApps extends FrameLayout {
         row.addView(Ui.hspacer(a, 12));
     }
 
+    /** 右侧标签面板如果开着，直接收掉（抽屉要占左边，不能让两层浮层叠着）。 */
+    void closeSheetIfOpen() {
+        try {
+            if (sheet == null || sheet.getVisibility() != View.VISIBLE) return;
+            sheet.setVisibility(View.GONE);
+            if (scrim != null) scrim.setVisibility(View.GONE);
+            if (sheetGate != null) sheetGate.hide();
+        } catch (Throwable t) {
+            com.clearblue.furrygamehub.core.Err.silent(t, "PageApps.closeSheet");
+        }
+    }
+
     private void openSheet() {
         if (sheet == null) return;
+        /* 两侧浮层互斥：左边抽屉开着就先收起，免得两套浮层叠在一起看不清 */
+        if (drawer != null) drawer.close();
         if (GlassStyle.on(getContext())) {
             GlassBlur.clearBehind(this);
             GlassBlur.blurBehind(this, scrim, sheet);

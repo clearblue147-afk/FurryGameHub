@@ -33,6 +33,15 @@ public final class EdgeDrawer {
     private final int width;
     private boolean open;
     private boolean moving;
+    private Runnable beforeOpen;
+    /** 返回键的一层：抽屉开着时先吃一次返回，收起抽屉，不会直接把整页退掉。 */
+    private final BackStack.Layer layer = new BackStack.Layer() {
+        @Override public boolean back() {
+            if (!open) return false;
+            close();
+            return true;
+        }
+    };
 
     private EdgeDrawer(Activity a, FrameLayout host, View panel, View shift, int width) {
         this.a = a;
@@ -45,9 +54,14 @@ public final class EdgeDrawer {
         scrim = new View(a);
         scrim.setBackground(g);
         scrim.setVisibility(View.GONE);
-        scrim.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { close(); }
-        });
+        /* 「点任意位置收回」可以在设置里关掉；关掉时这层不吃触摸，直接透给列表。 */
+        if (com.clearblue.furrygamehub.data.DrawerCfg.tapClose(a)) {
+            scrim.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { close(); }
+            });
+        } else {
+            scrim.setClickable(false);
+        }
     }
 
     /**
@@ -120,10 +134,21 @@ public final class EdgeDrawer {
     }
 
     /** 拉出来：列表往右让一格，中间先让条目淡掉、原地浮一颗小动画，动画停在终点再放回来。 */
+    /** 打开前先让页面收掉别的浮层（例如右侧标签面板），免得两层叠在一起。 */
+    public void setBeforeOpen(Runnable r) {
+        beforeOpen = r;
+    }
+
     public void open() {
         if (open || moving) return;
+        if (beforeOpen != null) {
+            try { beforeOpen.run(); } catch (Throwable t) {
+                com.clearblue.furrygamehub.core.Err.silent(t, "EdgeDrawer.beforeOpen");
+            }
+        }
         open = true;
         moving = true;
+        BackStack.push(layer);
         final TinyBob bob = showBob();
         shift.animate().alpha(0f).setDuration(90).start();
         panel.animate().translationX(0).setDuration(230).start();
@@ -141,6 +166,7 @@ public final class EdgeDrawer {
         if (!open || moving) return;
         open = false;
         moving = true;
+        BackStack.pop(layer);
         final TinyBob bob = showBob();
         shift.animate().alpha(0f).setDuration(90).start();
         panel.animate().translationX(-width).setDuration(230).start();
@@ -177,12 +203,31 @@ public final class EdgeDrawer {
         }, 220L);
     }
 
-    /** 横屏抽屉宽度：屏幕宽度的三分之一，但不超过 340dp，也不小于 220dp。 */
+    /**
+     * 横屏抽屉宽度：不是死板的「三分之一」，按屏幕实际宽度分档。
+     *
+     * 小屏手机（横屏 <600dp）三分之一刚好；中等屏（600–839dp，折叠/小平板）给 0.32 屏宽、
+     * 上限 300dp，免得占掉一半列表；大平板（≥840dp）固定 320–380dp 的「一栏宽」，
+     * 三分之一会宽到空得离谱。用户在设置里选窄/宽时在此基础上再收/放。
+     */
     public static int widthFor(Activity a) {
-        int w = a.getResources().getDisplayMetrics().widthPixels / 3;
-        int max = Ui.dp(a, 340);
-        int min = Ui.dp(a, 220);
-        int v = Math.min(max, Math.max(min, w));
-        return Math.min(v, (int) (a.getResources().getDisplayMetrics().widthPixels * 0.42f));
+        int px = a.getResources().getDisplayMetrics().widthPixels;
+        int widthDp = (int) (px / a.getResources().getDisplayMetrics().density + 0.5f);
+        int w;
+        if (widthDp >= 840) {
+            /* 平板：按「一栏」给，不按比例，屏再宽也不会越拉越宽 */
+            w = Ui.dp(a, 360);
+        } else if (widthDp >= 600) {
+            w = (int) (px * 0.32f);
+            w = Math.min(w, Ui.dp(a, 300));
+        } else {
+            w = px / 3;
+        }
+        int mode = com.clearblue.furrygamehub.data.DrawerCfg.widthMode(a);
+        if (mode == com.clearblue.furrygamehub.data.DrawerCfg.NARROW) w = (int) (w * 0.82f);
+        if (mode == com.clearblue.furrygamehub.data.DrawerCfg.WIDE) w = (int) (w * 1.22f);
+        int min = Ui.dp(a, widthDp >= 840 ? 260 : 200);
+        int max = Math.min(Ui.dp(a, 440), (int) (px * 0.52f));
+        return Math.max(min, Math.min(w, max));
     }
 }

@@ -394,6 +394,31 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 densityLabel(a), new View.OnClickListener() {
                     @Override public void onClick(View v) { densityDialog(a); }
                 });
+
+        /* 横屏抽屉：宽度怎么算、点哪里能收回、标签面板贴哪一侧 —— 都放在这里自己定 */
+        row(a, col, L10n.tr(a, "横屏抽屉宽度", "橫屏抽屜寬度", "Landscape drawer width"),
+                drawerWidthLabel(a), new View.OnClickListener() {
+                    @Override public void onClick(View v) { drawerWidthDialog(a); }
+                });
+        row(a, col, L10n.tr(a, "抽屉展开后点任意处收回", "抽屜展開後點任意處收回",
+                        "Close drawer on any tap"),
+                com.clearblue.furrygamehub.data.DrawerCfg.tapClose(a)
+                        ? L10n.tr(a, "开", "開", "On") : L10n.tr(a, "关", "關", "Off"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        com.clearblue.furrygamehub.data.DrawerCfg.setTapClose(a,
+                                !com.clearblue.furrygamehub.data.DrawerCfg.tapClose(a));
+                        try { a.recreate(); } catch (Throwable ignored) {
+                            com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");
+                        }
+                    }
+                });
+        row(a, col, L10n.tr(a, "横屏标签面板位置", "橫屏標籤面板位置", "Landscape tag panel side"),
+                com.clearblue.furrygamehub.data.DrawerCfg.tagsSide(a) == 1
+                        ? L10n.tr(a, "左侧", "左側", "Left") : L10n.tr(a, "右侧", "右側", "Right"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) { tagsSideDialog(a); }
+                });
         if (!SpringStyle.on(a)) {
             /* 新春风格锁定宣纸/朱砂/鎏金配色，自定义文字色在这套风格下没有意义。 */
             row(a, col, R.string.settings_text_color, textColorLabel(a), new View.OnClickListener() {
@@ -1604,6 +1629,74 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                 LocaleHelper.setLayout(act, value);
             }
         });
+    }
+
+    // ---------- 横屏抽屉 ----------
+
+    private String drawerWidthLabel(Activity a) {
+        int m = com.clearblue.furrygamehub.data.DrawerCfg.widthMode(a);
+        if (m == com.clearblue.furrygamehub.data.DrawerCfg.NARROW) return L10n.tr(a, "窄", "窄", "Narrow");
+        if (m == com.clearblue.furrygamehub.data.DrawerCfg.WIDE) return L10n.tr(a, "宽", "寬", "Wide");
+        return L10n.tr(a, "跟随屏幕", "跟隨螢幕", "Match screen");
+    }
+
+    private void drawerWidthDialog(final Activity a) {
+        final Dialog[] holder = new Dialog[1];
+        LinearLayout body = Sheet.body(a, p);
+        body.addView(Sheet.title(a, p, L10n.tr(a, "横屏抽屉宽度", "橫屏抽屜寬度", "Landscape drawer width")));
+        body.addView(Sheet.note(a, p, L10n.tr(a,
+                "「跟随屏幕」会按实际屏幕宽度分档：小屏约三分之一，折叠/小平板约三成并封顶，平板按一栏宽给。",
+                "「跟隨螢幕」會依實際螢幕寬度分檔：小屏約三分之一，折疊/小平板約三成並封頂，平板依一欄寬給。",
+                "Match screen sizes the drawer by real screen width: about 1/3 on phones, "
+                        + "about 30% capped on foldables, a single-column width on tablets.")));
+        final int[] picked = new int[]{com.clearblue.furrygamehub.data.DrawerCfg.widthMode(a)};
+        String[] labels = {
+                L10n.tr(a, "跟随屏幕", "跟隨螢幕", "Match screen"),
+                L10n.tr(a, "窄一点 · 列表多留位置", "窄一點 · 列表多留位置", "Narrower"),
+                L10n.tr(a, "宽一点 · 一次看全筛选", "寬一點 · 一次看全篩選", "Wider")};
+        for (int i = 0; i < labels.length; i++) {
+            final int mode = i;
+            LinearLayout row = Sheet.choice(a, p, labels[i], i == picked[0]);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    com.clearblue.furrygamehub.data.DrawerCfg.setWidthMode(a, mode);
+                    if (holder[0] != null) holder[0].dismiss();
+                    try { a.recreate(); } catch (Throwable ignored) {
+                        com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");
+                    }
+                }
+            });
+            body.addView(row);
+        }
+        holder[0] = Sheet.show(a, p, body);
+    }
+
+    private void tagsSideDialog(final Activity a) {
+        final Dialog[] holder = new Dialog[1];
+        LinearLayout body = Sheet.body(a, p);
+        body.addView(Sheet.title(a, p, L10n.tr(a, "横屏标签面板位置", "橫屏標籤面板位置", "Tag panel side")));
+        body.addView(Sheet.note(a, p, L10n.tr(a,
+                "标签面板跟功能抽屉各占一边，免得叠在一起看不清；两个都放在左边时会互相自动让位。",
+                "標籤面板跟功能抽屜各佔一邊，免得疊在一起看不清；兩個都放左邊時會互相自動讓位。",
+                "The tag panel and the function drawer each take one side; if both are on the left, "
+                        + "opening one closes the other.")));
+        int cur = com.clearblue.furrygamehub.data.DrawerCfg.tagsSide(a);
+        String[] labels = {L10n.tr(a, "右侧", "右側", "Right"), L10n.tr(a, "左侧", "左側", "Left")};
+        for (int i = 0; i < labels.length; i++) {
+            final int side = i;
+            LinearLayout row = Sheet.choice(a, p, labels[i], i == cur);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    com.clearblue.furrygamehub.data.DrawerCfg.setTagsSide(a, side);
+                    if (holder[0] != null) holder[0].dismiss();
+                    try { a.recreate(); } catch (Throwable ignored) {
+                        com.clearblue.furrygamehub.core.Err.silent(ignored, "PageSettings");
+                    }
+                }
+            });
+            body.addView(row);
+        }
+        holder[0] = Sheet.show(a, p, body);
     }
 
     // ---------- 字号 / 字体颜色 / 动画速度 ----------
