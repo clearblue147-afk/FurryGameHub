@@ -356,6 +356,15 @@ public final class Mq {
         return null;
     }
 
+    /**
+     * 只要这台 broker 上的保留消息，不走 Gitee 镜像。
+     * 给「多台 broker 并行读 + 最后单独读一份镜像」的模块用：
+     * 否则 8 台全挂时会对着 Gitee 同一个文件读 8 次，白白多等好几秒。
+     */
+    public byte[] fetchBrokerOnly(String topic, int timeoutMs) throws IOException {
+        return readOnce(topic, timeoutMs);
+    }
+
     /** 只问这台 broker，不管镜像。 */
     private byte[] readOnce(String topic, int timeoutMs) throws IOException {
         ByteArrayOutputStream vh = new ByteArrayOutputStream();

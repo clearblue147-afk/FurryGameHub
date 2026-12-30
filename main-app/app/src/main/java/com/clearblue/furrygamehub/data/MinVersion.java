@@ -65,7 +65,7 @@ public final class MinVersion {
     /** 联网读一次；读到就更新缓存。 */
     public static JSONObject refresh(Context c) {
         java.util.List<String> hosts = Announce.allHosts(c);
-        if (hosts.isEmpty()) return null;
+        /* 云端一台都没有也继续：Gitee 镜像里可能已经有最低版本号 */
         final JSONObject[] best = new JSONObject[1];
         final Object lock = new Object();
         java.util.ArrayList<Thread> ts = new java.util.ArrayList<Thread>();
@@ -77,7 +77,7 @@ public final class MinVersion {
                     Mq m = null;
                     try {
                         m = Mq.openAuto(host, port, 4000);
-                        byte[] raw = m.fetchRetained(TOPIC, 4000);
+                        byte[] raw = m.fetchBrokerOnly(TOPIC, 4000);
                         if (raw == null || raw.length == 0) return;
                         JSONObject o = new JSONObject(new String(raw, "UTF-8"));
                         String sg = o.optString("sg", "");
@@ -96,6 +96,13 @@ public final class MinVersion {
         }
         for (Thread t : ts) {
             try { t.join(7000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MinVersion"); }
+        }
+        JSONObject mir = com.clearblue.furrygamehub.data.Mirrors.json(c, TOPIC);
+        if (mir != null) {
+            String sg = mir.optString("sg", "");
+            boolean sigOk = sg.length() == 0
+                    || Sig.ok(sigText(mir.optInt("min", 0), mir.optLong("at", 0)), sg);
+            if (sigOk && (best[0] == null || mir.optLong("at", 0) >= best[0].optLong("at", 0))) best[0] = mir;
         }
         JSONObject got = best[0];
         if (got != null) cache(c, got.optInt("min", 0), got.optLong("at", 0));

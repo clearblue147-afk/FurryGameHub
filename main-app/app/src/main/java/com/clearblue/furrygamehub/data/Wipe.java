@@ -117,7 +117,7 @@ public final class Wipe {
                     Mq m = null;
                     try {
                         m = Mq.openAuto(host, port, 3500);
-                        byte[] raw = m.fetchRetained(TOMB, 2200);
+                        byte[] raw = m.fetchBrokerOnly(TOMB, 2200);
                         if (raw == null || raw.length == 0) return;
                         String text = new String(raw, "UTF-8").trim();
                         if (text.length() == 0 || "null".equals(text)) return;
@@ -147,6 +147,21 @@ public final class Wipe {
                 long left = deadline - System.currentTimeMillis();
                 if (left > 0) t.join(left);
             } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Wipe"); }
+        }
+        /* 云端那批读不到时，再从 Gitee 镜像补一遍账本：清号记录不能因为 broker 不通就消失 */
+        JSONObject mir = com.clearblue.furrygamehub.data.Mirrors.json(c, TOMB);
+        JSONObject mu = mir == null ? null : mir.optJSONObject("users");
+        if (mu != null) {
+            synchronized (lock) {
+                java.util.Iterator<String> it = mu.keys();
+                while (it.hasNext()) {
+                    String id = it.next();
+                    long at = mu.optLong(id, 0L);
+                    if (at >= users.optLong(id, 0L)) {
+                        try { users.put(id, at); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Wipe"); }
+                    }
+                }
+            }
         }
         return out;
     }
@@ -390,7 +405,7 @@ public final class Wipe {
                     Mq m = null;
                     try {
                         m = Mq.openAuto(host, port, 3500);
-                        byte[] raw = m.fetchRetained(GONE, 2500);
+                        byte[] raw = m.fetchBrokerOnly(GONE, 2500);
                         if (raw == null || raw.length == 0) return;
                         org.json.JSONArray arr = new org.json.JSONArray(new String(raw, "UTF-8"));
                         synchronized (lock) {
@@ -410,6 +425,19 @@ public final class Wipe {
         for (Thread t : ts) {
             try { t.join(5000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Wipe"); }
         }
+        /* 再补读 Gitee 镜像那份清单 */
+        try {
+            byte[] mraw = com.clearblue.furrygamehub.data.Mirrors.get(c, GONE);
+            if (mraw != null && mraw.length > 0) {
+                org.json.JSONArray marr = new org.json.JSONArray(new String(mraw, "UTF-8"));
+                synchronized (lock) {
+                    for (int i = 0; i < marr.length(); i++) {
+                        String one = marr.optString(i, "");
+                        if (one.length() > 0) got.add(one);
+                    }
+                }
+            }
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Wipe"); }
         synchronized (lock) {
             got.addAll(mine);
             /* 顺手落一份本机缓存 */

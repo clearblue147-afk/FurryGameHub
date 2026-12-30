@@ -120,7 +120,7 @@ public final class Announce {
                 }
                 try { com.clearblue.furrygamehub.core.AppLog.add("ANN", err == null ? "公告已推送：" + title : "公告推送失败：" + err); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Announce"); }
                 if (cb != null) {
-                    if (err == null) cb.ok("公告已经推到云端，打开软件的人都会看到。");
+                    if (err == null) cb.ok("公告已经推上去（Gitee 优先，其次云端），打开软件的人都会看到。");
                     else cb.fail("没推出去：" + err);
                 }
             }
@@ -176,7 +176,7 @@ public final class Announce {
     /** 读云端那条公告：每台都读，取时间最新的那条（旧 broker 上的旧公告不能盖住新的）。 */
     public static JSONObject fetch(Context c) {
         java.util.List<String> hosts = allHosts(c);
-        if (hosts.isEmpty()) return null;
+        /* 云端一台都没有也继续往下：Gitee 镜像里可能就有一条公告 */
         final JSONObject[] best = new JSONObject[1];
         final Object lock = new Object();
         java.util.ArrayList<Thread> ts = new java.util.ArrayList<Thread>();
@@ -202,6 +202,9 @@ public final class Announce {
                 if (left > 0) t.join(left);
             } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Announce"); }
         }
+        /* 云端读不到时补读 Gitee 镜像：公告必须能在这条通道上找到，不然「推上去了」没法核对 */
+        JSONObject mir = com.clearblue.furrygamehub.data.Mirrors.json(c, TOPIC);
+        if (mir != null && (best[0] == null || mir.optLong("at", 0) > best[0].optLong("at", 0))) best[0] = mir;
         return best[0];
     }
 
@@ -211,7 +214,7 @@ public final class Announce {
         Mq m = null;
         try {
             m = Mq.openAuto(host, port, 4000);
-            byte[] raw = m.fetchRetained(TOPIC, 4500);
+            byte[] raw = m.fetchBrokerOnly(TOPIC, 4500);
             JSONObject o = parse(raw);
             if (o != null) return o;
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Announce"); } finally {

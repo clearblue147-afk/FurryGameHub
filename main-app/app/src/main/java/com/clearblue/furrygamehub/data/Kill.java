@@ -49,7 +49,7 @@ public final class Kill {
                     Mq m = null;
                     try {
                         m = Mq.openAuto(host, port, 3000);
-                        byte[] raw = m.fetchRetained(topic, 2000);
+                        byte[] raw = m.fetchBrokerOnly(topic, 2000);
                         if (raw == null || raw.length == 0) return;
                         String text = new String(raw, "UTF-8").trim();
                         if (text.length() == 0 || "null".equals(text)) return;
@@ -76,6 +76,16 @@ public final class Kill {
                 long left = deadline - System.currentTimeMillis();
                 if (left > 0) t.join(left);
             } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Kill"); }
+        }
+        /* 云端那批读不到，再补读 Gitee 镜像：注销标记留在这里，一样作数 */
+        org.json.JSONObject mir = com.clearblue.furrygamehub.data.Mirrors.json(c, topic);
+        if (mir != null) {
+            String sg = mir.optString("sg", "");
+            String sid = mir.optString("id", "");
+            long at = mir.optLong("at", 0L);
+            boolean ok = (sid.length() == 0 || id.equals(sid)) && at > 0L
+                    && (sg.length() == 0 || Sig.ok(sigText(id, at), sg));
+            if (ok && (best[0] == null || at >= best[0].optLong("at", 0L))) best[0] = mir;
         }
         if (best[0] == null) return null;
         flag(c, id, true);

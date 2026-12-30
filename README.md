@@ -3,10 +3,19 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0898（versionCode 902）**
+- 版本：**1.7.0899（versionCode 903）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0899（903）· 更新锁等内容补齐 Gitee 读侧
+
+- 原来这几种「先列云端 broker 再并行读」的模块，`hosts` 为空就直接 `return null`，Gitee 镜像根本轮不到读；
+  另加 8 台逐台读时每台失败都各自读同一份 Gitee，重复最多 8 次。
+- 新增 `Mq.fetchBrokerOnly`（只问 broker、不触发镜像）；各模块并行读改用它，读完统一补读一份 Gitee 镜像
+  （`Mirrors.json`），按时间取更新、签名照旧校验。
+- 覆盖：更新锁、最低版本、公告、注销标记（Kill）、清号账本、已注销清单（Wipe.readGone）。
+- 更新锁页与公告文案同步改为「Gitee 优先」，保存结果写清落到哪条通道。
 
 ## 1.7.0898（902）· 管理层全面接入 Gitee
 

@@ -168,7 +168,7 @@ public class UpdateLockActivity extends Activity {
 
     private void load() {
         if (spin != null) spin.setVisibility(View.VISIBLE);
-        state.setText(tr("正在读云端的更新锁…", "正在讀雲端的更新鎖…", "Reading the lock from the cloud…"));
+        state.setText(tr("正在读更新锁（Gitee 优先）…", "正在讀更新鎖（Gitee 優先）…", "Reading the lock (Gitee first)…"));
         new Thread(new Runnable() {
             @Override public void run() {
                 JSONObject o = null;
@@ -190,9 +190,9 @@ public class UpdateLockActivity extends Activity {
                         loaded = true;
                         if (spin != null) spin.setVisibility(View.GONE);
                         state.setText(got == null
-                                ? tr("没连上云端，显示的是本机上次保存的状态", "沒連上雲端，顯示的是本機上次儲存的狀態",
+                                ? tr("Gitee 和云端都没读到，显示的是本机上次保存的状态", "沒連上雲端，顯示的是本機上次儲存的狀態",
                                 "Cloud unreachable; showing the last saved state")
-                                : tr("已读到云端状态 · " + When.stamp(UpdateLock.cachedAt(UpdateLockActivity.this)),
+                                : tr("已读到最新状态 · " + When.stamp(UpdateLock.cachedAt(UpdateLockActivity.this)),
                                 "已讀到雲端狀態 · " + When.stamp(UpdateLock.cachedAt(UpdateLockActivity.this)),
                                 "Loaded · " + When.stamp(UpdateLock.cachedAt(UpdateLockActivity.this))));
                         render();
@@ -310,7 +310,7 @@ public class UpdateLockActivity extends Activity {
         box.addView(card2);
 
         LinearLayout card3 = card();
-        TextView save = pill(tr("保存到云端", "儲存到雲端", "Save to cloud"), true);
+        TextView save = pill(tr("保存（Gitee 优先）", "儲存（Gitee 優先）", "Save (Gitee first)"), true);
         save.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { save(); }
         });

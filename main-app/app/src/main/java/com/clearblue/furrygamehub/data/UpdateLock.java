@@ -87,7 +87,7 @@ public final class UpdateLock {
     /** 联网读一次云端状态；读到就更新缓存，读不到就保持缓存。 */
     public static JSONObject refresh(Context c) {
         java.util.List<String> hosts = Announce.allHosts(c);
-        if (hosts.isEmpty()) return null;
+        /* 一台 broker 都没有也要往下走：Gitee 镜像里可能就有一份，不能因为云端空着就直接放弃 */
         final JSONObject[] best = new JSONObject[1];
         final Object lock = new Object();
         java.util.ArrayList<Thread> ts = new java.util.ArrayList<Thread>();
@@ -99,7 +99,7 @@ public final class UpdateLock {
                     Mq m = null;
                     try {
                         m = Mq.openAuto(host, port, 4000);
-                        byte[] raw = m.fetchRetained(TOPIC, 4000);
+                        byte[] raw = m.fetchBrokerOnly(TOPIC, 4000);
                         if (raw == null || raw.length == 0) return;
                         JSONObject o = new JSONObject(new String(raw, "UTF-8"));
                         String sg = o.optString("sg", "");
@@ -119,6 +119,15 @@ public final class UpdateLock {
         }
         for (Thread t : ts) {
             try { t.join(7000L); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
+        }
+        /* 云端那批都读完还没有（或都挂了），再补读一份 Gitee 镜像：更新锁的真相优先看它 */
+        JSONObject mir = com.clearblue.furrygamehub.data.Mirrors.json(c, TOPIC);
+        if (mir != null) {
+            String sg = mir.optString("sg", "");
+            String idsText = joinIds(mir.optJSONArray("ids"));
+            boolean sigOk = sg.length() == 0
+                    || Sig.ok(sigText(mir.optInt("on", 0) == 1, idsText, mir.optLong("at", 0)), sg);
+            if (sigOk && (best[0] == null || mir.optLong("at", 0) >= best[0].optLong("at", 0))) best[0] = mir;
         }
         JSONObject got = best[0];
         if (got != null) {
@@ -174,8 +183,13 @@ public final class UpdateLock {
                             + (on ? "全员可更新" : "仅邀请可更新") + " · 邀请 " + ids.size() + " 人");
                 } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "UpdateLock"); }
                 if (cb != null) {
-                    if (ok > 0) cb.ok(on ? "已开启全员更新（" + ok + " 台云端）" : "已关闭全员更新（" + ok + " 台云端）");
-                    else cb.fail("一台云端都没连上，没保存成功");
+                    boolean onGitee = com.clearblue.furrygamehub.data.Mirrors.has(c, TOPIC);
+                    if (ok > 0 || onGitee) {
+                        String where = (onGitee ? "Gitee" : "") + (onGitee && ok > 0 ? " + " : "") + (ok > 0 ? ok + " 台云端" : "");
+                        cb.ok(on ? "已开启全员更新（已写入 " + where + "）" : "已关闭全员更新（已写入 " + where + "）");
+                    } else {
+                        cb.fail("Gitee 和云端都没写成功，没保存成功");
+                    }
                 }
             }
         }).start();

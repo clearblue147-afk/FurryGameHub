@@ -198,4 +198,26 @@ public final class Mirrors {
             return WROTE.size();
         }
     }
+
+    /** 本机刚才是不是真的把这条写进过 Gitee（用来给「已写入哪里」一个实在的说法）。 */
+    public static boolean has(Context c, String topic) {
+        if (topic == null) return false;
+        synchronized (WROTE) { return WROTE.containsKey(topic); }
+    }
+
+    /**
+     * 读一份镜像并解析成 JSON（没有或不是 JSON 就返回 null）。
+     * 管理层各面板「多台 broker 并行读 + 最后补一份镜像」时统一走这里。
+     */
+    public static org.json.JSONObject json(Context c, String topic) {
+        try {
+            byte[] raw = get(c, topic);
+            if (raw == null || raw.length == 0) return null;
+            String text = new String(raw, "UTF-8").trim();
+            if (text.length() == 0 || text.charAt(0) != '{') return null;
+            return new org.json.JSONObject(text);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 }
