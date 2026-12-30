@@ -41,14 +41,9 @@ public final class Drafts {
 
     private static JSONArray read(Context c) {
         try {
-            File f = file(c);
-            if (!f.isFile() || f.length() == 0) return new JSONArray();
-            FileInputStream in = new FileInputStream(f);
-            byte[] buf = new byte[(int) f.length()];
-            int n = in.read(buf);
-            in.close();
-            if (n <= 0) return new JSONArray();
-            return new JSONArray(new String(buf, 0, n, "UTF-8"));
+            String text = SafeFile.readText(c, file(c));
+            if (text == null || text.length() == 0) return new JSONArray();
+            return new JSONArray(text);
         } catch (Throwable t) {
             return new JSONArray();
         }
@@ -56,10 +51,8 @@ public final class Drafts {
 
     private static void write(Context c, JSONArray arr) {
         try {
-            FileOutputStream out = new FileOutputStream(file(c));
-            out.write(arr.toString().getBytes("UTF-8"));
-            out.flush();
-            out.close();
+            /* 草稿是一整份名片（含昵称、简介、四栏），落盘前加密 */
+            SafeFile.writeText(c, file(c), arr.toString());
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "Drafts"); }
     }
 

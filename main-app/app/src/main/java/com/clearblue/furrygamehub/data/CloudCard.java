@@ -1308,7 +1308,9 @@ public final class CloudCard {
         try {
             java.io.File f = pendingFile(c);
             if (!f.exists() || f.length() == 0) return null;
-            return read(new java.io.FileInputStream(f));
+            String text = SafeFile.readText(c, f);
+            if (text == null || text.length() == 0) return null;
+            return text;
         } catch (Throwable t) {
             return null;
         }
@@ -2427,10 +2429,8 @@ public final class CloudCard {
                 putSection(o, key, outSection(c, key));
             }
             java.io.File f = snapFile(c);
-            java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
-            fo.write(o.toString().getBytes("UTF-8"));
-            fo.flush();
-            fo.close();
+            /* 自己的名片快照（含昵称、简介、照片地址、四栏）落盘前加密 */
+            SafeFile.writeText(c, f, o.toString());
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
     }
 
@@ -2441,7 +2441,9 @@ public final class CloudCard {
             java.io.File f = snapFile(c);
             if (!f.exists() || f.length() == 0) return null;
             if (System.currentTimeMillis() - f.lastModified() > 30L * 24 * 3600 * 1000) return null;
-            return new JSONObject(read(new java.io.FileInputStream(f)));
+            String text = SafeFile.readText(c, f);
+            if (text == null || text.length() == 0) return null;
+            return new JSONObject(text);
         } catch (Throwable t) {
             return null;
         }
@@ -3954,16 +3956,10 @@ public final class CloudCard {
         java.io.File f = userCacheFile(c);
         if (!f.isFile() || f.length() <= 0) return out;
         try {
-            byte[] buf = new byte[(int) f.length()];
-            java.io.FileInputStream in = new java.io.FileInputStream(f);
-            int n = 0;
-            while (n < buf.length) {
-                int r = in.read(buf, n, buf.length - n);
-                if (r <= 0) break;
-                n += r;
-            }
-            in.close();
-            JSONArray arr = new JSONArray(new String(buf, 0, n, "UTF-8"));
+            /* 名单快照里有别人的昵称、头像、称号、ID，整份加密存放 */
+            String text = SafeFile.readText(c, f);
+            if (text == null || text.length() == 0) return out;
+            JSONArray arr = new JSONArray(text);
             /* 彻底删掉的 ID 连本机快照里都不再返回：各处人数、列表、邀请名单都靠这一道统一过滤 */
             java.util.Set<String> gone = null;
             try { gone = Wipe.cachedGone(c); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
@@ -3978,19 +3974,10 @@ public final class CloudCard {
     }
 
     private static void saveUserCache(Context c, JSONArray arr) {
-        java.io.File f = userCacheFile(c);
-        java.io.File t = new java.io.File(f.getPath() + ".tmp");
         try {
             trimCache(arr);
-            java.io.FileOutputStream out = new java.io.FileOutputStream(t);
-            out.write(arr.toString().getBytes("UTF-8"));
-            out.flush();
-            out.close();
-            if (f.isFile()) f.delete();
-            if (!t.renameTo(f)) t.delete();
-        } catch (Throwable ignored) {
-            try { t.delete(); } catch (Throwable ignored2) { com.clearblue.furrygamehub.core.Err.silent(ignored2, "CloudCard"); }
-        }
+            SafeFile.writeText(c, userCacheFile(c), arr.toString());
+        } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CloudCard"); }
     }
 
     /** 只留必要字段，头像过大的丢掉，超过上限按上传日期砍。 */

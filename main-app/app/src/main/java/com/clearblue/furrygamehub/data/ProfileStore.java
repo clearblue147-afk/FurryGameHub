@@ -228,6 +228,35 @@ public final class ProfileStore {
         sp(c).edit().putString(mine(c, base), v).apply();
     }
 
+    /**
+     * 名字、简介这类个人信息：写的时候封起来，读的时候解开。
+     * 老版本留下的明文值读到就顺手转成密文，用户不用做任何事。
+     */
+    private static String getSecret(Context c, String base, String def) {
+        String raw = getS(c, base, def);
+        if (raw == null || raw.length() == 0) return raw == null ? def : raw;
+        if (raw.startsWith("enc:") || raw.startsWith("raw:")) {
+            String plain = SecretBox.open(c, raw);
+            return plain == null ? "" : plain;
+        }
+        putS(c, base, SecretBox.seal(c, raw));
+        return raw;
+    }
+
+    private static void putSecret(Context c, String base, String v) {
+        putS(c, base, (v == null || v.length() == 0) ? "" : SecretBox.seal(c, v));
+    }
+
+    /** 别的账号存着的那份也是密文，读的时候统一解。 */
+    private static String openStored(Context c, String stored) {
+        if (stored == null || stored.length() == 0) return "";
+        if (stored.startsWith("enc:") || stored.startsWith("raw:")) {
+            String plain = SecretBox.open(c, stored);
+            return plain == null ? "" : plain;
+        }
+        return stored;
+    }
+
     private static boolean getB(Context c, String base, boolean def) {
         SharedPreferences p = sp(c);
         String k = mine(c, base);
@@ -292,7 +321,7 @@ public final class ProfileStore {
 
     /** 名称默认就是 ID。 */
     public static String name(Context c) {
-        String n = getS(c, KEY_NAME, "");
+        String n = getSecret(c, KEY_NAME, "");
         if (n == null || n.trim().length() == 0) return id(c);
         return n;
     }
@@ -301,7 +330,7 @@ public final class ProfileStore {
         com.clearblue.furrygamehub.data.Rev.bump(Rev.PROFILE);
         String v = clean(name, 24);
         if (v.length() > 24) v = v.substring(0, 24);
-        putS(c, KEY_NAME, v);
+        putSecret(c, KEY_NAME, v);
         CloudCard.autoSync(c);
     }
 
@@ -312,14 +341,14 @@ public final class ProfileStore {
     }
 
     public static String bio(Context c) {
-        String b = getS(c, KEY_BIO, "");
+        String b = getSecret(c, KEY_BIO, "");
         return b == null ? "" : b;
     }
 
     public static void setBio(Context c, String bio) {
         com.clearblue.furrygamehub.data.Rev.bump(Rev.PROFILE);
         String v = soft(bio, 200);
-        putS(c, KEY_BIO, v);
+        putSecret(c, KEY_BIO, v);
         CloudCard.autoSync(c);
     }
 
@@ -827,15 +856,13 @@ public final class ProfileStore {
     /** 别的账号（不是当前这个）存着的名称；没有就返回空串。 */
     public static String nameOf(Context c, String id) {
         if (id == null || id.length() == 0) return "";
-        String v = sp(c).getString(KEY_NAME + "|" + id, "");
-        return v == null ? "" : v;
+        return openStored(c, sp(c).getString(KEY_NAME + "|" + id, ""));
     }
 
     /** 别的账号存着的简介；没有就空串。 */
     public static String bioOf(Context c, String id) {
         if (id == null || id.length() == 0) return "";
-        String v = sp(c).getString(KEY_BIO + "|" + id, "");
-        return v == null ? "" : v;
+        return openStored(c, sp(c).getString(KEY_BIO + "|" + id, ""));
     }
 
     /** 别的账号在本机存着的头像文件（按 ID 命名，读谁的都行）。 */

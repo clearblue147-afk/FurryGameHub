@@ -1110,6 +1110,10 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                         + L10n.tr(a, " 条 · 管理层可导出或清空", " 條 · 管理層可匯出或清空", " entries · export or clear in Management")
                         + "\n" + L10n.tr(a, "偏好备份：", "偏好備份：", "Preference backups: ")
                         + backupCount(a) + L10n.tr(a, " 份 · ", " 份 · ", " files · ") + Downloads.mb(backupBytes(a))
+                        + "\n" + L10n.tr(a, "本机个人信息加密：", "本機個人資訊加密：", "Local personal data encryption: ")
+                        + L10n.tr(a, "名单快照 / 自己的名片 / 名片副本 / 待发草稿 · AES-256-GCM 密文存放，密钥在系统 Keystore",
+                                "名單快照 / 自己的名片 / 名片副本 / 待發草稿 · AES-256-GCM 密文存放，金鑰在系統 Keystore",
+                                "List snapshot / own card / card copies / drafts · stored as AES-256-GCM ciphertext, key held in the system Keystore")
                         + "\n" + L10n.tr(a, "运行内存：", "執行記憶體：", "RAM in use: ")
                         + (ramUsed / 1048576) + " MB / " + (ramMax / 1048576)
                         + L10n.tr(a, " MB（本进程上限，不是整机）", " MB（本程序上限，不是整機）", " MB (this process cap, not the whole device)")

@@ -3,10 +3,22 @@
 原生 Android 应用（Java 主体 + 一个 Kotlin 纯函数模块），全部界面用 framework 手写自绘，不依赖 AndroidX / Material。
 
 - 包名：`com.clearblue.furrygamehub`
-- 版本：**1.7.0890（versionCode 894）**
+- 版本：**1.7.0891（versionCode 895）**
 - minSdk 21 / targetSdk 35 / compileSdk 35
 - 应用名：简体中文「Furry Game Hub 兽游聚集」、繁體中文「Furry Game Hub 獸遊聚集」、English「Furry Game Hub」
 - 模块：`app/`（业务与界面）、`ktext/`（Kotlin 纯函数：折行、按码点安全截断、等级曲线）
+
+## 1.7.0891（895）· 本机个人信息加密（AES-256-GCM 落盘）
+
+- 新增 `data/SafeFile.java`：本机敏感文件的统一读写口，`readText` / `writeText` 自动识别密文与老明文，
+  明文读一次即回写成密文；原子写（`.tmp` 再换名），加密失败按原样写明文，绝不丢数据。
+- `data/SecretBox.java` 补 `sealBytes` / `openBytes`：同一把 Keystore 密钥，整段字节加密，
+  密文头 `FGB1` + 12 字节 IV + GCM 密文（自带完整性校验，改一字节即解不开）。
+- 接入点：本机用户名单快照 `user_cache.json`、自己的名片快照 `cloud_card_<ID>.json`、
+  名片离线副本 `cardcache/*.json`（`CardCache`）、待发队列 `cloud_pending.json` 与草稿 `cloud_drafts.json`（`Drafts`）。
+- 名字与简介（`ProfileStore` 的 `name` / `bio`，含「别的账号在本机存的那份」）改为 `SecretBox` 加密存取，老明文自动迁移。
+- 设置 → 存储占用新增一行，直接写明这四类数据已加密存放、密钥在系统 Keystore。
+- 格式自检（JVM）：写入→解回原样、明文老文件兼容、篡改一字节即 `AEADBadTagException`。
 
 ## 1.7.0890（894）· 称号 / 统计 / 全局开关也走「Gitee 优先 → 云端 → GitHub」
 

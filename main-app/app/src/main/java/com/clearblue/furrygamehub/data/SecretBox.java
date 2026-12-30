@@ -70,6 +70,48 @@ public final class SecretBox {
         }
     }
 
+    /* ---- 整文件用：同样的密钥，密文带自己的头，便于和明文老文件区分 ---- */
+    private static final byte[] BIN_MAGIC = {'F', 'G', 'B', '1'};
+
+    /** 把一整段明文封成密文（头 4 字节 + iv 12 字节 + 密文）。 */
+    public static byte[] sealBytes(Context c, byte[] plain) {
+        if (plain == null) return null;
+        try {
+            byte[] iv = new byte[12];
+            new SecureRandom().nextBytes(iv);
+            Cipher cp = Cipher.getInstance("AES/GCM/NoPadding");
+            cp.init(Cipher.ENCRYPT_MODE, key(c), spec(iv));
+            byte[] ct = cp.doFinal(plain);
+            byte[] out = new byte[4 + 12 + ct.length];
+            System.arraycopy(BIN_MAGIC, 0, out, 0, 4);
+            System.arraycopy(iv, 0, out, 4, 12);
+            System.arraycopy(ct, 0, out, 16, ct.length);
+            return out;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 看着像本类的密文就解，不是就原样返回（兼容老版本明文文件）。解不开返回 null。 */
+    public static byte[] openBytes(Context c, byte[] stored) {
+        if (stored == null) return null;
+        if (stored.length < 17 || stored[0] != BIN_MAGIC[0] || stored[1] != BIN_MAGIC[1]
+                || stored[2] != BIN_MAGIC[2] || stored[3] != BIN_MAGIC[3]) {
+            return stored;
+        }
+        try {
+            byte[] iv = new byte[12];
+            System.arraycopy(stored, 4, iv, 0, 12);
+            byte[] ct = new byte[stored.length - 16];
+            System.arraycopy(stored, 16, ct, 0, ct.length);
+            Cipher cp = Cipher.getInstance("AES/GCM/NoPadding");
+            cp.init(Cipher.DECRYPT_MODE, key(c), spec(iv));
+            return cp.doFinal(ct);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static AlgorithmParameterSpec spec(byte[] iv) {
         if (Build.VERSION.SDK_INT >= 23) return new GCMParameterSpec(128, iv);
         return new javax.crypto.spec.IvParameterSpec(iv);

@@ -49,30 +49,15 @@ public final class CardCache {
         if (card == null) return;
         File f = file(c, id);
         if (f == null) return;
-        File tmp = new File(f.getAbsolutePath() + ".tmp");
-        FileOutputStream out = null;
         try {
             JSONObject copy = new JSONObject(card.toString());
             /* 有的通道返回的 JSON 不带 id，副本里补上：离线时可复制 ID、可重新连 */
             if (copy.optString("id", "").length() == 0 && id != null) copy.put("id", id);
             copy.put("__cached_at", System.currentTimeMillis());
-            out = new FileOutputStream(tmp);
-            out.write(copy.toString().getBytes("UTF-8"));
-            out.flush();
-            out.close();
-            out = null;
-            if (f.exists() && !f.delete()) return;
-            if (!tmp.renameTo(f)) {
-                /* 个别机型 rename 会失败（跨挂载点），退回直接写 */
-                FileOutputStream direct = new FileOutputStream(f);
-                direct.write(copy.toString().getBytes("UTF-8"));
-                direct.close();
-                tmp.delete();
-            }
+            /* 副本里有昵称、简介、称号，整份加密再落盘 */
+            SafeFile.writeText(c, f, copy.toString());
         } catch (Throwable ignored) {
-            try { tmp.delete(); } catch (Throwable ignored2) { com.clearblue.furrygamehub.core.Err.silent(ignored2, "CardCache"); }
-        } finally {
-            try { if (out != null) out.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CardCache"); }
+            com.clearblue.furrygamehub.core.Err.silent(ignored, "CardCache");
         }
     }
 
@@ -80,21 +65,15 @@ public final class CardCache {
     public static JSONObject get(Context c, String id) {
         File f = file(c, id);
         if (f == null || !f.isFile() || f.length() == 0) return null;
-        FileInputStream in = null;
         try {
             if (System.currentTimeMillis() - f.lastModified() > KEEP) return null;
-            in = new FileInputStream(f);
-            ByteArrayOutputStream bo = new ByteArrayOutputStream();
-            byte[] buf = new byte[4096];
-            int n;
-            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
-            JSONObject o = new JSONObject(bo.toString("UTF-8"));
+            String text = SafeFile.readText(c, f);
+            if (text == null || text.length() == 0) return null;
+            JSONObject o = new JSONObject(text);
             if (o.optLong("__cached_at", 0) <= 0) o.put("__cached_at", f.lastModified());
             return o;
         } catch (Throwable t) {
             return null;
-        } finally {
-            try { if (in != null) in.close(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "CardCache"); }
         }
     }
 
