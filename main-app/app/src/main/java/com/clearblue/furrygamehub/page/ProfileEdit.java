@@ -214,6 +214,11 @@ public final class ProfileEdit {
         startPick(a, true, refresh);
     }
 
+    /** 引导页用：直接进相册选背景图。 */
+    public static void pickBanner(Activity a, Runnable refresh) {
+        startPick(a, false, refresh);
+    }
+
     /** 个人页行内按钮：直接进相册选背景图。 */
     public static void pickCover(Activity a, Runnable refresh) {
         startPick(a, false, refresh);

@@ -358,6 +358,23 @@ public class PageSettings extends FrameLayout implements com.clearblue.furrygame
                         a.startActivity(new android.content.Intent(a, LinkHealthActivity.class));
                     }
                 });
+        row(a, col, L10n.tr(a, "新手引导（重新看一遍）", "新手引導（重新看一遍）", "First-run guide (replay)"),
+                L10n.tr(a, "注册 → 头像背景 → 名称简介标签 → 自动上传，共四页",
+                        "註冊 → 頭像背景 → 名稱簡介標籤 → 自動上傳，共四頁",
+                        "Sign-up, avatar and cover, name/bio/tags, auto upload — four pages"),
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        try {
+                            a.getSharedPreferences("fgh_state", android.app.Activity.MODE_PRIVATE).edit()
+                                    .putBoolean("onboard_done", false).apply();
+                            a.startActivity(new android.content.Intent(a,
+                                    com.clearblue.furrygamehub.page.OnboardActivity.class));
+                        } catch (Throwable t) {
+                            android.widget.Toast.makeText(a, L10n.tr(a, "打不开引导", "打不開引導", "Cannot open the guide"),
+                                    android.widget.Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
         row(a, col, R.string.settings_profile,
                 L10n.tr(a, "名称、简介、标签、头像、背景图、精选图片",
                         "名稱、簡介、標籤、頭像、背景圖、精選圖片",

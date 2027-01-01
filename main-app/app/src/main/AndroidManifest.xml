@@ -297,6 +297,13 @@
         android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection" 
             android:windowSoftInputMode="adjustResize" />
     <activity
+        android:name="com.clearblue.furrygamehub.page.OnboardActivity"
+        android:exported="false"
+        android:resizeableActivity="true"
+        android:parentActivityName=".core.MainActivity"
+        android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection"
+            android:windowSoftInputMode="adjustResize" />
+    <activity
         android:name="com.clearblue.furrygamehub.page.UpdateLockActivity"
         android:exported="false"
         android:resizeableActivity="true"

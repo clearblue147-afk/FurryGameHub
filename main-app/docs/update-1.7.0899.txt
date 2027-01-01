@@ -1,0 +1,34 @@
+Furry Game Hub 兽游聚集 · 1.7.0899（903）
+更新锁等内容补齐 Gitee：云端一台都没有也能读到
+
+一、这次修的实际漏洞
+- 更新锁、最低版本、公告、注销标记、清号账本、已注销清单这几处，读取时都是
+  「先列一遍云端 broker，再逐台并行读」。
+- 问题出在开头那句 `hosts.isEmpty() 就 return null`：云端列表一空（国内网络很常见），
+  后面整段都不执行，Gitee 镜像根本不会被读 —— 表现就是「管理层明明保存了，别人那边跟没设一样」。
+- 另一个浪费：8 台 broker 逐台读时，每台失败都会各自去读同一个 Gitee 文件，最多重复读 8 次。
+
+二、改法
+- 新增 Mq.fetchBrokerOnly(topic, ms)：只问这一台 broker，不触发镜像兜底。
+- 各模块并行读 broker 改用这个；读完再统一补读一份 Gitee 镜像（Mirrors.json / Mirrors.get），
+  按时间取更新的那份，签名照旧校验。这样云端全挂时只读一次 Gitee，且一定读得到。
+- 覆盖：更新锁 UpdateLock、最低版本 MinVersion、公告 Announce、注销标记 Kill、
+  清号账本 Wipe.readAll、已注销清单 Wipe.readGone。
+
+三、界面文案同步
+- 更新锁页：「正在读云端的更新锁…」→「正在读更新锁（Gitee 优先）…」；
+  「保存到云端」→「保存（Gitee 优先）」；
+  读不到时的提示改成「Gitee 和云端都没读到，显示的是本机上次保存的状态」。
+- 保存成功后的结果会写清落到哪：例如「已开启全员更新（已写入 Gitee + 3 台云端）」，
+  两边都没写成才报「没保存成功」。
+- 公告推送成功的提示改为「已推上去（Gitee 优先，其次云端）」。
+
+四、保持不变
+- 写入路径仍是「先落 Gitee r/ 镜像 → 再发云端 → 有 GitHub token 再镜像一份」，签名与数据格式没变。
+- 更新检测本身早就同时读 Gitee 的 v/latest.json 与 GitHub 的多镜像，这一版没动。
+- 五层凭据加密、本机个人信息加密、插件链接未动；可直接覆盖安装。
+
+签名与包信息
+- versionCode 903 / versionName 1.7.0899，包名 com.clearblue.furrygamehub
+- 证书 SHA-256 与 902 一致：30ea81fb54bdaae3e62f3a5b12cc98628cc5935b73496547042f522c51b837f6
+- lint 无问题

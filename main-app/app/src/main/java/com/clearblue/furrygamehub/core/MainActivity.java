@@ -306,6 +306,9 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
         } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
     }
 
+    /** 引导页只在这一次启动里尝试弹一次，返回后不再追着弹。 */
+    private boolean onboardTried = false;
+
     /** 每 160ms 读一次解压进度；就绪或超时（30s）都重走 onCreate。 */
     private void pollPrep() {
         prepHandler.postDelayed(new Runnable() {
@@ -623,8 +626,22 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
     /** 首次打开：必须读过条款并勾选同意；不同意就去系统卸载页。 */
     private void termsGate() {
         android.content.SharedPreferences sp = getSharedPreferences("fgh_state", MODE_PRIVATE);
-        if (sp.getBoolean("terms_ok", false)
-                && TermsGate.TERMS_VERSION.equals(sp.getString("terms_version", ""))) {
+        /* 刚装好第一次打开：先走四页引导（注册 / 头像背景 / 名称简介标签 / 自动上传）。
+           条款勾选就在引导第一页上，所以不再单独弹那一整页。 */
+        boolean termsOk = sp.getBoolean("terms_ok", false)
+                && TermsGate.TERMS_VERSION.equals(sp.getString("terms_version", ""));
+        if (!termsOk && !onboardTried) {
+            onboardTried = true;
+            try {
+                if (com.clearblue.furrygamehub.page.OnboardActivity.shouldShow(this)) {
+                    startActivityForResult(new android.content.Intent(this,
+                            com.clearblue.furrygamehub.page.OnboardActivity.class),
+                            com.clearblue.furrygamehub.page.OnboardActivity.REQ);
+                    return;
+                }
+            } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+        }
+        if (termsOk) {
             updateNotice();
             scheduleFirstSync();
             scheduleUpdateCheck();
@@ -3629,6 +3646,11 @@ public class MainActivity extends Activity implements Pages.Host, com.clearblue.
     @Override
     protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == com.clearblue.furrygamehub.page.OnboardActivity.REQ) {
+            /* 引导页回来：条款若已勾选就直接进主流程，没勾就退回老的条款页 */
+            try { termsGate(); } catch (Throwable ignored) { com.clearblue.furrygamehub.core.Err.silent(ignored, "MainActivity"); }
+            return;
+        }
         if (PluginBatchInstaller.onActivityResult(this, requestCode, resultCode, data)) return;
         if (WallpaperPicker.onResult(this, requestCode, resultCode, data)) return;
         if (com.clearblue.furrygamehub.page.ProfileEdit.onResult(this, requestCode, resultCode, data)) return;
